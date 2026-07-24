@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TNP-FormHelpers ERP — Case Study · Nutthawut Prosritong</title>
+  <title>TNP-FormHelpers ERP — Case Study · Nutthawut Phosritong</title>
   <meta name="description" content="A ten-module ERP for a custom-apparel factory, built and operated solo across Laravel, React and NestJS.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../components.css">
+  <link rel="stylesheet" href="../../responsive.css">
 </head>
 <body class="case-page">
   <a class="skip-link" href="#content">Skip to content</a>
   <nav class="site-nav case-nav" aria-label="Case study navigation">
     <a class="text-link case-nav__back" href="../../index.html"><span aria-hidden="true">←</span> All work</a>
-    <a class="site-nav__brand" href="../../index.html"><span class="brand-mark">NP</span><span>Nutthawut Prosritong</span></a>
+    <a class="site-nav__brand" href="../../index.html"><span class="brand-mark">NP</span><span>Nutthawut Phosritong</span></a>
     <a class="text-link case-nav__next" href="../rankpilot/index.html">Next case <span aria-hidden="true">→</span></a>
   </nav>
 
@@ -24,8 +26,8 @@
       <h1 class="case-hero__title reveal">TNP<em>FormHelpers</em></h1>
       <div class="case-hero__intro reveal">
         <div>
-          <p class="case-hero__lead">A factory operating system built around the way people actually work — not around the shape of an off-the-shelf ERP.</p>
-          <p class="case-hero__thai" lang="th">ระบบ ERP สำหรับโรงงานเสื้อผ้าสั่งทำที่พัฒนาจาก pain point ของผู้ใช้จริง ครอบคลุมตั้งแต่งานผลิต เอกสารบัญชี ไปจนถึง CRM และการติดตามงาน</p>
+          <p class="case-hero__lead">A custom factory ERP designed specifically for garment manufacturing workflows, covering production planning, accounting, and CRM.</p>
+          <p class="case-hero__thai" lang="th">ระบบ ERP สำหรับโรงงานเสื้อผ้าสั่งทำ ออกแบบตามขั้นตอนการทำงานจริง ครอบคลุมการวางแผนผลิต บัญชี CRM และการติดตามออเดอร์</p>
         </div>
         <dl class="case-meta">
           <div><dt>Role</dt><dd>Sole Full-Stack Developer</dd></div>
@@ -45,36 +47,13 @@
       <div class="section-heading section-heading--compact case-section-heading reveal">
         <p class="section-index"><span>01</span><span>Product evidence</span></p>
         <div>
-          <h2>A shared view of production.</h2>
-          <p>The production board brings job state, technique, deadlines and workload into one operational surface. This is a coded reconstruction, not a fabricated screenshot.</p>
+          <h2>Operations dashboard.</h2>
+          <p>The daily home screen — every tool grouped by function, with a live In Process panel counting shirts by production technique across the factory floor.</p>
         </div>
       </div>
-      <div class="case-stage reveal">
-        <div class="product-frame product-frame--tnp" role="img" aria-label="Reconstruction of the TNP production workflow">
-          <div class="window-bar"><span></span><span></span><span></span><b>TNP / PRODUCTION</b></div>
-          <div class="tnp-toolbar">
-            <div><small>LIVE BOARD</small><strong>Production flow</strong></div>
-            <span class="status-chip">SYNCED · ACTIVE</span>
-          </div>
-          <div class="kanban">
-            <div class="kanban__column">
-              <span class="kanban__label">Queue <b>04</b></span>
-              <div class="job-card"><i class="job-card__tone job-card__tone--rust"></i><strong>DTF · New order</strong><small>Artwork · Awaiting review</small></div>
-              <div class="job-card"><i class="job-card__tone job-card__tone--sand"></i><strong>Screen · Job ready</strong><small>Artwork · Approved</small></div>
-            </div>
-            <div class="kanban__column">
-              <span class="kanban__label">In production <b>05</b></span>
-              <div class="job-card job-card--active"><i class="job-card__tone job-card__tone--green"></i><strong>Embroidery · Active</strong><small>Work points · Calculated</small><span class="job-card__bar"><i></i></span></div>
-              <div class="job-card"><i class="job-card__tone job-card__tone--blue"></i><strong>Sublimation · Active</strong><small>Printing · In progress</small></div>
-            </div>
-            <div class="kanban__column kanban__column--last">
-              <span class="kanban__label">Quality check <b>03</b></span>
-              <div class="job-card"><i class="job-card__tone job-card__tone--ink"></i><strong>Jersey · Review</strong><small>QC checklist · In progress</small></div>
-              <div class="mini-metric"><small>WEEKLY LOAD</small><strong>Balanced</strong><span><i></i></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <figure class="case-stage reveal">
+        <img src="images/sanitized/Screenshot%202026-07-24%20154557.png" width="1823" height="863" loading="lazy" decoding="async" alt="The TNP ERP home dashboard: tool groups for Basic, CRM, Specific Sale and Max Supply tools shown as icon tiles, alongside a live In Process panel counting shirts by production technique — Screen, DTF, Sub and EM.">
+      </figure>
       <p class="case-evidence__more reveal"><a class="text-link" href="../worksheet/index.html">Deep-dive: the Worksheet module — from order to production sheet <span aria-hidden="true">↗</span></a></p>
     </section>
 
@@ -82,8 +61,8 @@
       <div class="section-heading section-heading--compact case-section-heading reveal">
         <p class="section-index"><span>02</span><span>What I owned</span></p>
         <div>
-          <h2>From observation<br>to operation.</h2>
-          <p>The core product areas I designed, built and maintained end to end.</p>
+          <h2>Core modules &amp;<br>responsibilities.</h2>
+          <p>Key features designed, developed, and maintained for daily operations.</p>
         </div>
       </div>
       <div class="story-grid">
@@ -110,8 +89,8 @@
         <div class="section-heading section-heading--compact case-system-heading reveal">
           <p class="section-index"><span>03</span><span>System shape</span></p>
           <div>
-            <h2>Three services.<br>One working product.</h2>
-            <p>Separate responsibilities, connected through one operational workflow.</p>
+            <h2>System<br>architecture.</h2>
+            <p>Microservices architecture handling interface, domain logic, real-time events, and background queues.</p>
           </div>
         </div>
         <div class="system-map reveal">

@@ -3,22 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nutthawut Prosritong — Full-Stack &amp; Systems Developer</title>
+  <title>Nutthawut Phosritong — Full-Stack &amp; Systems Developer</title>
   <meta name="description" content="Bangkok-based full-stack developer building and operating ERP, SaaS, data and AI products end to end.">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23181410'/%3E%3Cpath d='M10 23V9h3l6 9V9h3v14h-3l-6-9v9z' fill='%23f0eee8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
   <nav class="site-nav" aria-label="Primary navigation" data-mobile-nav>
-    <a class="site-nav__brand" href="#top" aria-label="Nutthawut Prosritong, home">
+    <a class="site-nav__brand" href="#top" aria-label="Nutthawut Phosritong, home">
       <span class="brand-mark">NP</span>
-      <span>Nutthawut Prosritong</span>
+      <span>Nutthawut Phosritong</span>
     </a>
 
     <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav-menu">
@@ -32,32 +34,32 @@
         <a href="#experience" data-index="02">Experience</a>
         <a href="#capabilities" data-index="03">Capabilities</a>
       </div>
-      <a class="text-link site-nav__contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      <a class="text-link site-nav__contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 
   <main id="content">
     <header class="hero shell" id="top">
       <div class="hero__copy">
-        <p class="hero__kicker reveal">Full-stack developer / systems builder</p>
+        <p class="hero__kicker reveal">Full-stack developer</p>
         <h1 class="hero__title reveal">
           I build<br>
-          software that<br>
-          <em>survives real work.</em>
+          reliable software for<br>
+          <em>real operations.</em>
         </h1>
       </div>
 
       <div class="hero__aside reveal">
         <p class="hero__aside-index">01 / What I do</p>
-        <p class="hero__lead">From user pain points and database design to UI, deployment and iteration. I build the whole product, then stay close enough to make it better.</p>
-        <p class="hero__thai" lang="th">นักพัฒนาที่รับผิดชอบงานตั้งแต่โจทย์ของผู้ใช้ โครงสร้างข้อมูล ไปจนถึงระบบที่ขึ้นใช้งานจริง — ไม่ได้จบแค่ส่งมอบโค้ด</p>
+        <p class="hero__lead">Designing databases, building user interfaces, handling deployment, and maintaining production systems. I take ownership of the full development lifecycle.</p>
+        <p class="hero__thai" lang="th">ออกแบบฐานข้อมูล พัฒนาหน้าเว็บ ดูแลระบบ backend และการ deploy พร้อมดูแลและปรับปรุงระบบต่อเนื่องหลังใช้งานจริง</p>
         <div class="hero__scope" aria-label="Core capabilities">
-          <span>End-to-end products</span>
-          <span>Reliable systems</span>
-          <span>Continuous iteration</span>
+          <span>Full-stack development</span>
+          <span>Backend &amp; APIs</span>
+          <span>System maintenance</span>
         </div>
         <div class="hero__actions">
-          <a class="button button--dark" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+          <a class="button button--dark" href="#work">View selected work <span aria-hidden="true">↓</span></a>
           <a class="button button--quiet" href="https://github.com/oat1122" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -76,15 +78,15 @@
         <strong>16+</strong>
         <span>applications<br>self-hosted</span>
       </div>
-      <p class="proof__note reveal">Small teams deserve software with the same care as big products.</p>
+      <p class="proof__note reveal">Building scalable systems and internal tools tailored for growing teams.</p>
     </section>
 
     <section class="work-section" id="work">
       <div class="section-heading shell reveal">
         <p class="section-index"><span>01</span><span>Selected work</span></p>
         <div>
-          <h2>Systems with<br>some mileage.</h2>
-          <p>Production work, explained through decisions and evidence — not concept renders.</p>
+          <h2>Production<br>projects.</h2>
+          <p>Case studies of live software, focused on technical decisions and real-world results.</p>
         </div>
       </div>
 
@@ -96,7 +98,7 @@
               <span>ERP · Factory operations · 2025—Now</span>
             </div>
             <h3>TNP-FormHelpers</h3>
-            <p>A three-service ERP for a custom-apparel factory. Ten business modules, Thai accounting flows and live production planning — built and operated solo.</p>
+            <p>A three-service ERP for a custom apparel factory with ten modules, covering production planning, accounting, and inventory — built and maintained as sole developer.</p>
             <ul class="work-card__facts" aria-label="Project facts">
               <li><strong>~40</strong><span>daily users</span></li>
               <li><strong>10</strong><span>live modules</span></li>
@@ -105,29 +107,8 @@
             <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
           </div>
 
-          <div class="product-frame product-frame--tnp" aria-hidden="true">
-            <div class="window-bar"><span></span><span></span><span></span><b>TNP / PRODUCTION</b></div>
-            <div class="tnp-toolbar">
-              <div><small>LIVE BOARD</small><strong>Production flow</strong></div>
-              <span class="status-chip">SYNCED · ACTIVE</span>
-            </div>
-            <div class="kanban">
-              <div class="kanban__column">
-                <span class="kanban__label">Queue <b>04</b></span>
-                <div class="job-card"><i class="job-card__tone job-card__tone--rust"></i><strong>DTF · New order</strong><small>Artwork · Awaiting review</small></div>
-                <div class="job-card"><i class="job-card__tone job-card__tone--sand"></i><strong>Screen · Job ready</strong><small>Artwork · Approved</small></div>
-              </div>
-              <div class="kanban__column">
-                <span class="kanban__label">In production <b>05</b></span>
-                <div class="job-card job-card--active"><i class="job-card__tone job-card__tone--green"></i><strong>Embroidery · Active</strong><small>Work points · Calculated</small><span class="job-card__bar"><i></i></span></div>
-                <div class="job-card"><i class="job-card__tone job-card__tone--blue"></i><strong>Sublimation · Active</strong><small>Printing · In progress</small></div>
-              </div>
-              <div class="kanban__column kanban__column--last">
-                <span class="kanban__label">Quality check <b>03</b></span>
-                <div class="job-card"><i class="job-card__tone job-card__tone--ink"></i><strong>Jersey · Review</strong><small>QC checklist · In progress</small></div>
-                <div class="mini-metric"><small>WEEKLY LOAD</small><strong>Balanced</strong><span><i></i></span></div>
-              </div>
-            </div>
+          <div class="product-frame product-frame--shot" aria-hidden="true">
+            <img src="work/thanaplus/images/sanitized/Screenshot%202026-07-24%20154557.png" width="1823" height="863" loading="lazy" decoding="async" alt="">
           </div>
         </a>
       </article>
@@ -140,7 +121,7 @@
               <span>SaaS · SEO intelligence · Agent pipeline</span>
             </div>
             <h3>RankPilot</h3>
-            <p>An SEO analysis product that turns a long-running crawl into a clear, resumable pipeline — with real job state instead of a spinning loader.</p>
+            <p>An SEO analysis platform built with a multi-stage, resumable background pipeline to handle heavy crawls and data analysis reliably.</p>
             <ul class="work-card__facts" aria-label="Project facts">
               <li><strong>04</strong><span>pipeline stages</span></li>
               <li><strong>Live</strong><span>job progress</span></li>
@@ -182,7 +163,7 @@
               <span>Reporting · RAG · Internal tools</span>
             </div>
             <h3>Seoprime Systems</h3>
-            <p>Three practical systems for a software house: automated competitive reports, customer support chat and Thai-language document retrieval.</p>
+            <p>Internal tools and services for a software agency: automated competitor report generation, customer support chat, and a Thai PDF RAG system.</p>
             <ul class="work-card__facts" aria-label="Project facts">
               <li><strong>03</strong><span>systems shipped</span></li>
               <li><strong>PDF</strong><span>and Excel export</span></li>
@@ -223,8 +204,8 @@
       <div class="section-heading section-heading--compact reveal">
         <p class="section-index"><span>02</span><span>Experience</span></p>
         <div>
-          <h2>Close to the work.</h2>
-          <p>One year of professional experience, with unusually broad ownership.</p>
+          <h2>Work<br>experience.</h2>
+          <p>Full-stack development experience with full ownership across frontend, backend, and infrastructure.</p>
         </div>
       </div>
 
@@ -234,7 +215,7 @@
           <div>
             <p class="timeline__org">Thanaplus153 · Bangkok</p>
             <h3>Full-Stack Developer</h3>
-            <p>Sole developer and operator of a ten-module factory ERP, covering production planning, accounting, CRM and internal workflows.</p>
+            <p>Sole developer and maintainer of a ten-module factory ERP, covering production planning, accounting, CRM, and internal workflows.</p>
           </div>
           <a href="work/thanaplus/index.html" aria-label="Read Thanaplus case study">↗</a>
         </article>
@@ -243,7 +224,7 @@
           <div>
             <p class="timeline__org">Seoprime-th · Bangkok</p>
             <h3>Full-Stack Developer</h3>
-            <p>Built reporting automation, AI support tools, Thai PDF retrieval and SEO systems for client work.</p>
+            <p>Built reporting automation, support chat tools, Thai PDF document retrieval, and SEO systems.</p>
           </div>
           <a href="work/seoprime/index.html" aria-label="Read Seoprime case study">↗</a>
         </article>
@@ -252,7 +233,7 @@
           <div>
             <p class="timeline__org">Swift Dynamics Co., Ltd</p>
             <h3>Web Developer Intern</h3>
-            <p>Built an Astro marketing site, containerized it and deployed it to a VPS.</p>
+            <p>Built an Astro website, containerized it with Docker, and deployed it to a VPS.</p>
           </div>
           <span aria-hidden="true">—</span>
         </article>
@@ -263,8 +244,8 @@
       <div class="section-heading section-heading--compact reveal">
         <p class="section-index"><span>03</span><span>Capabilities</span></p>
         <div>
-          <h2>Wide range.<br>Narrow focus.</h2>
-          <p>Tools change. The job remains: make the system coherent.</p>
+          <h2>Technical<br>capabilities.</h2>
+          <p>Selected technologies used to build, deploy, and scale web applications and systems.</p>
         </div>
       </div>
 
@@ -292,8 +273,8 @@
       <div class="section-heading section-heading--compact reveal">
         <p class="section-index"><span>04</span><span>Other builds</span></p>
         <div>
-          <h2>Selected experiments.</h2>
-          <p>Different domains, same habit of learning by shipping.</p>
+          <h2>Other projects.</h2>
+          <p>Additional applications and specialized tools built across different domains.</p>
         </div>
       </div>
       <div class="selected-list">
@@ -316,8 +297,8 @@
       <div class="section-heading section-heading--compact contact__heading reveal">
         <p class="section-index"><span>05</span><span>Contact</span></p>
         <div>
-          <h2>Let’s make it<br><em>work properly.</em></h2>
-          <p>Have a useful problem? Let’s talk it through.</p>
+          <h2>Get in<br><em>touch.</em></h2>
+          <p>Available for full-stack developer roles and technical projects.</p>
         </div>
       </div>
       <div class="contact__links reveal">
@@ -328,7 +309,7 @@
       </div>
       <div class="contact__foot">
         <span>Dusit, Bangkok · Thailand</span>
-        <span>© 2026 Nutthawut Prosritong</span>
+        <span>© 2026 Nutthawut Phosritong</span>
       </div>
     </div>
   </footer>
