@@ -1,3 +1,5 @@
 dist/
 .sites-tmp/
 *.tgz
+
+work/*/images/raw
