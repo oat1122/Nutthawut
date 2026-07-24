@@ -1,268 +1,334 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="th">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nutthawut Prosritong — Full-Stack Developer</title>
-<meta name="description" content="Full-Stack Developer in Bangkok — React, Next.js, Laravel, NestJS, Go, AI/RAG. Portfolio 2026.">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23C8401D%27/%3E%3Ctext%20x%3D%2716%27%20y%3D%2716%27%20font-family%3D%27Archivo%2CArial%2CHelvetica%2Csans-serif%27%20font-size%3D%2723%27%20font-weight%3D%27900%27%20fill%3D%27%23F3EFE6%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27central%27%3EN%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nutthawut Prosritong — Full-Stack &amp; Systems Developer</title>
+  <meta name="description" content="Bangkok-based full-stack developer building and operating ERP, SaaS, data and AI products end to end.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23181410'/%3E%3Cpath d='M10 23V9h3l6 9V9h3v14h-3l-6-9v9z' fill='%23f0eee8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
 
-<!-- NAV -->
-<nav class="nav">
-  <a href="#top" class="nav__logo">N.PROSRITONG</a>
-  <div class="nav__right">
-    <div class="nav__links mono">
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a class="site-nav__brand" href="#top" aria-label="Nutthawut Prosritong, home">
+      <span class="brand-mark">NP</span>
+      <span>Nutthawut Prosritong</span>
+    </a>
+    <div class="site-nav__links">
       <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#capabilities">Capabilities</a>
     </div>
-    <div class="controls">
-      <button type="button" id="langToggle" class="lang-toggle mono" aria-pressed="true" title="แสดง / ซ่อน คำแปลภาษาไทย">TH</button>
-    </div>
-    <a href="#contact" class="btn btn--sm">ติดต่อ <span class="dim">/ Contact</span></a>
-  </div>
-</nav>
+    <a class="text-link site-nav__contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
 
-<!-- HERO -->
-<header id="top" class="hero wrap">
-  <div class="eyebrow eyebrow--flex rise">
-    <span class="line-grow" aria-hidden="true"></span>
-    Portfolio — 2026 · Bangkok, TH
-  </div>
-  <h1 class="hero__name rise" style="animation-delay:.06s">NUTTHAWUT<br>PROSRITONG</h1>
-  <div class="hero__role rise" style="animation-delay:.14s">
-    <span class="hero__role-title">Full-Stack Developer</span>
-    <span class="hero__role-stack mono">React · Next · Laravel · NestJS · Go · AI/RAG</span>
-  </div>
-  <div class="hero__cols">
-    <div class="hero__intro rise" style="animation-delay:.22s">
-      <p class="lead">I design, build and operate end-to-end products solo — from user pain points and database design through API, UI, deployment and iteration. Currently leading a 10-module ERP serving ~40 daily users, self-hosted on my own infrastructure.</p>
-      <p class="lead-th th-only">ผมออกแบบ พัฒนา และดูแลระบบครบวงจรด้วยตัวคนเดียว ตั้งแต่เก็บ pain point ผู้ใช้ ออกแบบฐานข้อมูล ไปจนถึง API, UI, deploy และ iterate — ปัจจุบันดูแล ERP 10 โมดูล ให้ผู้ใช้ ~40 คนต่อวัน บนเซิร์ฟเวอร์ที่ดูแลเอง</p>
-      <div class="hero__actions">
-        <a href="#contact" class="btn btn--accent">ติดต่อ / Get in touch <span aria-hidden="true">→</span></a>
-        <a href="https://github.com/oat1122" target="_blank" rel="noopener" class="btn btn--outline">GitHub <span aria-hidden="true" class="dim">↗</span></a>
+  <main id="content">
+    <header class="hero shell" id="top">
+      <div class="hero__copy">
+        <div class="availability reveal">
+          <span class="availability__dot" aria-hidden="true"></span>
+          Bangkok · Open to thoughtful work
+        </div>
+        <p class="hero__kicker reveal">Full-stack developer / systems builder</p>
+        <h1 class="hero__title reveal">
+          I build<br>
+          software that<br>
+          <em>survives real work.</em>
+        </h1>
+      </div>
+
+      <div class="hero__aside reveal">
+        <p class="hero__aside-index">01 / What I do</p>
+        <p class="hero__lead">From user pain points and database design to UI, deployment and iteration. I build the whole product, then stay close enough to make it better.</p>
+        <p class="hero__thai" lang="th">นักพัฒนาที่รับผิดชอบงานตั้งแต่โจทย์ของผู้ใช้ โครงสร้างข้อมูล ไปจนถึงระบบที่ขึ้นใช้งานจริง — ไม่ได้จบแค่ส่งมอบโค้ด</p>
+        <div class="hero__scope" aria-label="Core capabilities">
+          <span>End-to-end products</span>
+          <span>Reliable systems</span>
+          <span>Continuous iteration</span>
+        </div>
+        <div class="hero__actions">
+          <a class="button button--dark" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+          <a class="button button--quiet" href="https://github.com/oat1122" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="proof shell" aria-label="Selected impact">
+      <div class="proof__item reveal">
+        <strong>10</strong>
+        <span>ERP modules<br>in daily operation</span>
+      </div>
+      <div class="proof__item reveal">
+        <strong>~40</strong>
+        <span>daily users<br>on one system</span>
+      </div>
+      <div class="proof__item reveal">
+        <strong>16+</strong>
+        <span>applications<br>self-hosted</span>
+      </div>
+      <p class="proof__note reveal">Small teams deserve software with the same care as big products.</p>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="section-heading shell reveal">
+        <p class="section-index"><span>01</span><span>Selected work</span></p>
+        <div>
+          <h2>Systems with<br>some mileage.</h2>
+          <p>Production work, explained through decisions and evidence — not concept renders.</p>
+        </div>
+      </div>
+
+      <article class="work-card shell reveal">
+        <a class="work-card__link" href="work/thanaplus/index.html" aria-label="Read TNP-FormHelpers ERP case study">
+          <div class="work-card__copy">
+            <div class="work-card__topline">
+              <span class="work-card__number">01</span>
+              <span>ERP · Factory operations · 2025—Now</span>
+            </div>
+            <h3>TNP-FormHelpers</h3>
+            <p>A three-service ERP for a custom-apparel factory. Ten business modules, Thai accounting flows and live production planning — built and operated solo.</p>
+            <ul class="work-card__facts" aria-label="Project facts">
+              <li><strong>~40</strong><span>daily users</span></li>
+              <li><strong>10</strong><span>live modules</span></li>
+              <li><strong>3</strong><span>connected services</span></li>
+            </ul>
+            <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
+          </div>
+
+          <div class="product-frame product-frame--tnp" aria-hidden="true">
+            <div class="window-bar"><span></span><span></span><span></span><b>TNP / PRODUCTION</b></div>
+            <div class="tnp-toolbar">
+              <div><small>LIVE BOARD</small><strong>Production flow</strong></div>
+              <span class="status-chip">SYNCED · ACTIVE</span>
+            </div>
+            <div class="kanban">
+              <div class="kanban__column">
+                <span class="kanban__label">Queue <b>04</b></span>
+                <div class="job-card"><i class="job-card__tone job-card__tone--rust"></i><strong>DTF · New order</strong><small>Artwork · Awaiting review</small></div>
+                <div class="job-card"><i class="job-card__tone job-card__tone--sand"></i><strong>Screen · Job ready</strong><small>Artwork · Approved</small></div>
+              </div>
+              <div class="kanban__column">
+                <span class="kanban__label">In production <b>05</b></span>
+                <div class="job-card job-card--active"><i class="job-card__tone job-card__tone--green"></i><strong>Embroidery · Active</strong><small>Work points · Calculated</small><span class="job-card__bar"><i></i></span></div>
+                <div class="job-card"><i class="job-card__tone job-card__tone--blue"></i><strong>Sublimation · Active</strong><small>Printing · In progress</small></div>
+              </div>
+              <div class="kanban__column kanban__column--last">
+                <span class="kanban__label">Quality check <b>03</b></span>
+                <div class="job-card"><i class="job-card__tone job-card__tone--ink"></i><strong>Jersey · Review</strong><small>QC checklist · In progress</small></div>
+                <div class="mini-metric"><small>WEEKLY LOAD</small><strong>Balanced</strong><span><i></i></span></div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="work-card shell reveal">
+        <a class="work-card__link work-card__link--reverse" href="work/rankpilot/index.html" aria-label="Read RankPilot SEO SaaS case study">
+          <div class="work-card__copy">
+            <div class="work-card__topline">
+              <span class="work-card__number">02</span>
+              <span>SaaS · SEO intelligence · Agent pipeline</span>
+            </div>
+            <h3>RankPilot</h3>
+            <p>An SEO analysis product that turns a long-running crawl into a clear, resumable pipeline — with real job state instead of a spinning loader.</p>
+            <ul class="work-card__facts" aria-label="Project facts">
+              <li><strong>04</strong><span>pipeline stages</span></li>
+              <li><strong>Live</strong><span>job progress</span></li>
+              <li><strong>B2B</strong><span>tenant access</span></li>
+            </ul>
+            <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
+          </div>
+
+          <div class="product-frame product-frame--rank" aria-hidden="true">
+            <div class="window-bar window-bar--dark"><span></span><span></span><span></span><b>RANKPILOT / ANALYSIS</b></div>
+            <div class="rank-layout">
+              <aside class="rank-sidebar">
+                <b>RP</b>
+                <i></i><i></i><i></i><i></i>
+              </aside>
+              <div class="rank-main">
+                <div class="rank-heading"><div><small>DOMAIN ANALYSIS</small><strong>tnp153.com</strong></div><span>Running · 72%</span></div>
+                <div class="pipeline">
+                  <div class="pipeline__step is-done"><b>01</b><span>Crawl</span><i>✓</i></div>
+                  <div class="pipeline__step is-done"><b>02</b><span>PageSpeed</span><i>✓</i></div>
+                  <div class="pipeline__step is-active"><b>03</b><span>Trends</span><i></i></div>
+                  <div class="pipeline__step"><b>04</b><span>Analysis</span><i></i></div>
+                </div>
+                <div class="rank-bottom">
+                  <div class="score-ring"><span>SEO SCORE</span><strong>Ready</strong><small>Signals processed</small></div>
+                  <div class="trend-chart"><span>ORGANIC VISIBILITY</span><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Trend view <b>Analysis ready</b></small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="work-card shell reveal">
+        <a class="work-card__link" href="work/seoprime/index.html" aria-label="Read Seoprime AI and Reporting case study">
+          <div class="work-card__copy">
+            <div class="work-card__topline">
+              <span class="work-card__number">03</span>
+              <span>Reporting · RAG · Internal tools</span>
+            </div>
+            <h3>Seoprime Systems</h3>
+            <p>Three practical systems for a software house: automated competitive reports, customer support chat and Thai-language document retrieval.</p>
+            <ul class="work-card__facts" aria-label="Project facts">
+              <li><strong>03</strong><span>systems shipped</span></li>
+              <li><strong>PDF</strong><span>and Excel export</span></li>
+              <li><strong>TH</strong><span>document RAG</span></li>
+            </ul>
+            <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
+          </div>
+
+          <div class="product-frame product-frame--seo" aria-hidden="true">
+            <div class="window-bar"><span></span><span></span><span></span><b>SEOPRIME / REPORT</b></div>
+            <div class="report-layout">
+              <div class="report-main">
+                <div class="report-heading"><div><small>COMPETITOR REPORT</small><strong>Monthly performance</strong></div><span>Export ↗</span></div>
+                <div class="report-kpis">
+                  <div><small>Visibility</small><strong>Trend</strong><i></i></div>
+                  <div><small>Keywords</small><strong>Coverage</strong><i></i></div>
+                  <div><small>Issues</small><strong>Review</strong><i></i></div>
+                </div>
+                <div class="report-table">
+                  <span><i>01</i><b>Technical structure</b><em>Ready</em></span>
+                  <span><i>02</i><b>Content coverage</b><em>Ready</em></span>
+                  <span><i>03</i><b>Search intent</b><em>Ready</em></span>
+                </div>
+              </div>
+              <aside class="chat-panel">
+                <small>DOCUMENT ASSISTANT</small>
+                <div class="chat-bubble">สรุปเงื่อนไขการรับประกันจากเอกสารนี้</div>
+                <div class="chat-answer"><i></i><span>พบคำตอบจากเอกสาร พร้อมแหล่งอ้างอิงและเลขหน้าสำหรับตรวจสอบ</span></div>
+                <div class="source-row"><span>PDF · SOURCE</span><span>PAGE · REF</span></div>
+              </aside>
+            </div>
+          </div>
+        </a>
+      </article>
+    </section>
+
+    <section class="experience-section shell" id="experience">
+      <div class="section-heading section-heading--compact reveal">
+        <p class="section-index"><span>02</span><span>Experience</span></p>
+        <div>
+          <h2>Close to the work.</h2>
+          <p>One year of professional experience, with unusually broad ownership.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline__item reveal">
+          <time>2025—Now</time>
+          <div>
+            <p class="timeline__org">Thanaplus153 · Bangkok</p>
+            <h3>Full-Stack Developer</h3>
+            <p>Sole developer and operator of a ten-module factory ERP, covering production planning, accounting, CRM and internal workflows.</p>
+          </div>
+          <a href="work/thanaplus/index.html" aria-label="Read Thanaplus case study">↗</a>
+        </article>
+        <article class="timeline__item reveal">
+          <time>2025—Now</time>
+          <div>
+            <p class="timeline__org">Seoprime-th · Bangkok</p>
+            <h3>Full-Stack Developer</h3>
+            <p>Built reporting automation, AI support tools, Thai PDF retrieval and SEO systems for client work.</p>
+          </div>
+          <a href="work/seoprime/index.html" aria-label="Read Seoprime case study">↗</a>
+        </article>
+        <article class="timeline__item reveal">
+          <time>2024</time>
+          <div>
+            <p class="timeline__org">Swift Dynamics Co., Ltd</p>
+            <h3>Web Developer Intern</h3>
+            <p>Built an Astro marketing site, containerized it and deployed it to a VPS.</p>
+          </div>
+          <span aria-hidden="true">—</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="capabilities-section shell" id="capabilities">
+      <div class="section-heading section-heading--compact reveal">
+        <p class="section-index"><span>03</span><span>Capabilities</span></p>
+        <div>
+          <h2>Wide range.<br>Narrow focus.</h2>
+          <p>Tools change. The job remains: make the system coherent.</p>
+        </div>
+      </div>
+
+      <div class="capability-list">
+        <article class="capability reveal">
+          <span>01</span><h3>Product front ends</h3>
+          <p>React · Next.js · Vue · Astro · Angular · Three.js</p>
+        </article>
+        <article class="capability reveal">
+          <span>02</span><h3>Application back ends</h3>
+          <p>Laravel · NestJS · Go · FastAPI · PostgreSQL · MySQL</p>
+        </article>
+        <article class="capability reveal">
+          <span>03</span><h3>Data &amp; applied AI</h3>
+          <p>RAG · LangGraph · pgvector · hybrid retrieval · document pipelines</p>
+        </article>
+        <article class="capability reveal">
+          <span>04</span><h3>Production ownership</h3>
+          <p>Docker · nginx · Linux/VPS · CI · queues · monitoring · backups</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="selected-section shell">
+      <div class="section-heading section-heading--compact reveal">
+        <p class="section-index"><span>04</span><span>Other builds</span></p>
+        <div>
+          <h2>Selected experiments.</h2>
+          <p>Different domains, same habit of learning by shipping.</p>
+        </div>
+      </div>
+      <div class="selected-list">
+        <article class="selected-row reveal"><span>A1</span><h3>Enterprise ERP · Nx Monorepo</h3><p>NestJS · Angular · CASL · BullMQ</p></article>
+        <article class="selected-row reveal"><span>A2</span><h3>BizLow · Fintech Lending</h3><p>Go · double-entry ledger · Next.js</p></article>
+        <article class="selected-row reveal"><span>A3</span><h3>AI Pricing Advisor</h3><p>FastAPI · RAG · pgvector + BM25</p></article>
+        <article class="selected-row reveal"><span>A4</span><h3>Fashion Commerce</h3><p>Astro · React · NestJS · Drizzle</p></article>
+        <article class="selected-row reveal"><span>A5</span><h3>3D Sneaker Configurator</h3><p>Three.js · React Three Fiber</p></article>
+      </div>
+      <div class="education-note reveal">
+        <span>Education</span>
+        <p>B.Sc. Computer Science · Phetchabun Rajabhat University</p>
+        <strong>GPA 3.37</strong>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="contact__inner shell">
+      <div class="section-heading section-heading--compact contact__heading reveal">
+        <p class="section-index"><span>05</span><span>Contact</span></p>
+        <div>
+          <h2>Let’s make it<br><em>work properly.</em></h2>
+          <p>Have a useful problem? Let’s talk it through.</p>
+        </div>
+      </div>
+      <div class="contact__links reveal">
+        <a href="mailto:nutthawut1.pho@gmail.com">nutthawut1.pho@gmail.com <span>↗</span></a>
+        <a href="tel:0624977952">062-497-7952 <span>↗</span></a>
+        <a href="https://github.com/oat1122" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        <a href="https://linkedin.com/in/nutthawut-phosritong" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+      </div>
+      <div class="contact__foot">
+        <span>Dusit, Bangkok · Thailand</span>
+        <span>© 2026 Nutthawut Prosritong</span>
       </div>
     </div>
-    <div class="stats grid-hairline rise" style="animation-delay:.3s">
-      <div class="stat"><div class="stat__num">10</div><div class="stat__label mono">ERP modules live</div></div>
-      <div class="stat"><div class="stat__num">16<span class="accent">+</span></div><div class="stat__label mono">apps self-hosted</div></div>
-      <div class="stat"><div class="stat__num">~40</div><div class="stat__label mono">daily ERP users</div></div>
-      <div class="stat"><div class="stat__num">~1<span class="stat__unit">yr</span></div><div class="stat__label mono">pro experience</div></div>
-    </div>
-  </div>
-</header>
+  </footer>
 
-<!-- SKILLS -->
-<section id="skills" class="section wrap reveal">
-  <div class="eyebrow section__eyebrow">02 / ทักษะ — Technical Skills</div>
-  <div class="skills-grid grid-hairline">
-    <div class="skill"><div class="skill__label mono">Languages</div><p class="skill__body">JavaScript · TypeScript · PHP · Go · Python</p></div>
-    <div class="skill"><div class="skill__label mono">Frontend</div><p class="skill__body">React 18/19 · Next.js 15/16 · Vue 3 · Astro · Angular 21 · Vite · three.js / R3F · Inertia.js</p></div>
-    <div class="skill"><div class="skill__label mono">Backend</div><p class="skill__body">Laravel · NestJS · Fastify · FastAPI · Flask · Django · Slim (PHP) · Express · Socket.io</p></div>
-    <div class="skill"><div class="skill__label mono">Data &amp; AI</div><p class="skill__body">LangChain · LangGraph · OpenAI RAG · pgvector · hybrid retrieval (BM25 + vector) · Supabase</p></div>
-    <div class="skill"><div class="skill__label mono">Database &amp; ORM</div><p class="skill__body">PostgreSQL · MySQL / MariaDB · Prisma · Drizzle · Eloquent · SQLAlchemy</p></div>
-    <div class="skill"><div class="skill__label mono">DevOps</div><p class="skill__body">Docker &amp; Compose · nginx · Cloudflare Workers · VPS/Linux (certbot, fail2ban) · GitHub Actions CI</p></div>
-    <div class="skill"><div class="skill__label mono">Testing &amp; Queue</div><p class="skill__body">Vitest · Playwright · BullMQ · Redis · sqlc</p></div>
-    <div class="skill skill--dark">
-      <div class="skill__title">End-to-end<br>ownership.</div>
-      <p class="skill__note th-only">รันระบบสำคัญได้เองตั้งแต่ออกแบบจนขึ้นโปรดักชัน · เรียนสแตกใหม่ไว</p>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="section wrap">
-  <div class="eyebrow section__eyebrow section__eyebrow--lg">03 / ประสบการณ์ — Experience</div>
-
-  <article class="exp exp--bordered reveal">
-    <div class="exp__time mono">2025 — Present</div>
-    <div class="exp__body">
-      <h3 class="exp__role">Full-Stack Developer</h3>
-      <div class="exp__org mono">Thanaplus153 (TNP) · Bangkok</div>
-      <p class="exp__desc">Sole developer of <strong>TNP-FormHelpers</strong>, a 3-service ERP (Laravel 10 API + React 18 SPA + NestJS realtime server) for a custom-apparel factory — owned the full lifecycle from user pain points and DB design to API/UI, deployment and iteration. ~40 daily users across 10 business modules.</p>
-      <ul class="exp__list">
-        <li><span class="dash mono">—</span><span><strong>MaxSupply:</strong> drag-and-drop Kanban with calendar and a "Work Points" engine scoring jobs by production technique (Screen, DTF, Sublimation, Embroidery), with Socket.io live updates and BullMQ/Redis background jobs.</span></li>
-        <li><span class="dash mono">—</span><span><strong>Accounting:</strong> full financial flow (Quotation → Invoice → Delivery Note → Receipt) with VAT, withholding tax and deposits; automated Thai-law PDF generation, caching and audit logs.</span></li>
-        <li><span class="dash mono">—</span><span><strong>CRM &amp; Leads:</strong> pool-based lead allocation, automated Thai-address parsing, follow-up reminders and duplicate checks, secured by strict API resource access (RBAC).</span></li>
-      </ul>
-      <a href="work/thanaplus/index.html" class="exp__link mono">ดู case study <span aria-hidden="true">→</span></a>
-    </div>
-  </article>
-
-  <article class="exp exp--bordered reveal">
-    <div class="exp__time mono">2025 — Present<br><span class="muted">concurrent</span></div>
-    <div class="exp__body">
-      <h3 class="exp__role">Full-Stack Developer</h3>
-      <div class="exp__org mono">Seoprime-th (software house) · Bangkok</div>
-      <ul class="exp__list">
-        <li><span class="dash mono">—</span><span><strong>Automated Reporting:</strong> on-demand competitive-performance analysis (Next.js, Prisma, NextAuth) with Socket.IO live progress, Puppeteer headless crawling, node-cron scheduling and PDF/Excel export.</span></li>
-        <li><span class="dash mono">—</span><span><strong>AI &amp; Data:</strong> customer-support chatbot (Next.js, LangChain, OpenAI) and a Thai-language PDF RAG (FastAPI, pgvector, PyMuPDF, pythainlp) with Alembic-migrated schema and a layered repository architecture.</span></li>
-        <li><span class="dash mono">—</span><span><strong>WordPress &amp; SEO:</strong> optimized client site structure and competitor analysis to improve search rankings.</span></li>
-      </ul>
-      <a href="work/seoprime/index.html" class="exp__link mono">ดู case study <span aria-hidden="true">→</span></a>
-    </div>
-  </article>
-
-  <article class="exp reveal">
-    <div class="exp__time mono">2024<br><span class="muted">internship</span></div>
-    <div class="exp__body">
-      <h3 class="exp__role">Web Developer</h3>
-      <div class="exp__org mono">Swift Dynamics Co., Ltd</div>
-      <p class="exp__desc">Built a manufacturer marketing website with Astro, containerized it with Docker and deployed to a VPS — first hands-on exposure to production deployment.</p>
-    </div>
-  </article>
-</section>
-
-<!-- FEATURED WORK -->
-<section id="work" class="work">
-  <div class="wrap work__head reveal">
-    <div class="eyebrow">04 / ผลงานเด่น — Featured Work</div>
-    <h2 class="work__title">Case studies you can open and page through.</h2>
-    <p class="work__sub th-only">กดเข้าไปดูรายละเอียดและภาพงานจริงของแต่ละโปรเจกต์ได้เลย</p>
-  </div>
-
-  <a href="work/thanaplus/index.html" class="feature reveal">
-    <div class="feature__inner wrap">
-      <div class="feature__text">
-        <div class="feature__meta"><span class="feature__idx">01</span><span class="feature__tags mono">ERP · Laravel · React · NestJS</span></div>
-        <h3 class="feature__title">TNP-FormHelpers ERP</h3>
-        <p class="feature__desc">A 3-service ERP for a custom-apparel factory — Kanban production, Thai-law accounting and CRM, built and operated solo for ~40 daily users.</p>
-        <span class="feature__cta mono">View case study <span aria-hidden="true">→</span></span>
-      </div>
-      <div class="feature__media">
-        <div class="slot"><span class="slot__label mono">TNP-FormHelpers — dashboard / Kanban board</span></div>
-      </div>
-    </div>
-  </a>
-
-  <a href="work/rankpilot/index.html" class="feature feature--rev reveal">
-    <div class="feature__inner wrap">
-      <div class="feature__media">
-        <div class="slot"><span class="slot__label mono">RankPilot — SEO dashboard / agent pipeline</span></div>
-      </div>
-      <div class="feature__text">
-        <div class="feature__meta"><span class="feature__idx">02</span><span class="feature__tags mono">SaaS · LangGraph · NestJS · Next.js</span></div>
-        <h3 class="feature__title">RankPilot — SEO SaaS</h3>
-        <p class="feature__desc">A LangGraph agent pipeline (crawl → PageSpeed → trends → analysis) on NestJS + Ahrefs API + BullMQ, with a Clerk-auth Next.js 16 dashboard.</p>
-        <span class="feature__cta mono">View case study <span aria-hidden="true">→</span></span>
-      </div>
-    </div>
-  </a>
-
-  <a href="work/seoprime/index.html" class="feature feature--last reveal">
-    <div class="feature__inner wrap">
-      <div class="feature__text">
-        <div class="feature__meta"><span class="feature__idx">03</span><span class="feature__tags mono">AI · Reporting · RAG · Next.js</span></div>
-        <h3 class="feature__title">Seoprime — AI &amp; Reporting</h3>
-        <p class="feature__desc">Automated competitive reports, a LangChain support chatbot and a Thai-language PDF RAG — Puppeteer crawling, live progress and PDF/Excel export.</p>
-        <span class="feature__cta mono">View case study <span aria-hidden="true">→</span></span>
-      </div>
-      <div class="feature__media">
-        <div class="slot"><span class="slot__label mono">Seoprime — report / chatbot UI</span></div>
-      </div>
-    </div>
-  </a>
-</section>
-
-<!-- SELECTED PROJECTS -->
-<section class="section wrap reveal">
-  <div class="eyebrow section__eyebrow">05 / โปรเจกต์อื่น — Selected Projects</div>
-  <div class="projects">
-    <div class="proj-row">
-      <span class="proj-row__id mono">A1</span>
-      <div class="proj-row__main"><span class="proj-row__name">Enterprise ERP — Nx Monorepo</span><span class="proj-row__desc">NestJS/Fastify + Prisma, CASL authz, BullMQ/Redis — Angular 21 (PrimeNG, ag-Grid, NgRx) front end; Dockerized CI.</span></div>
-      <span class="proj-row__tag mono">Full ERP</span>
-    </div>
-    <div class="proj-row">
-      <span class="proj-row__id mono">A2</span>
-      <div class="proj-row__main"><span class="proj-row__name">BizLow — Fintech Lending</span><span class="proj-row__desc">Peer-lending marketplace with reverse-interest-rate auctions and a double-entry ledger in Go (go-chi, pgx, sqlc, decimal-safe) behind Next.js 16.</span></div>
-      <span class="proj-row__tag mono">Go · Next</span>
-    </div>
-    <div class="proj-row">
-      <span class="proj-row__id mono">A3</span>
-      <div class="proj-row__main"><span class="proj-row__name">AI Pricing Advisor (RAG)</span><span class="proj-row__desc">Pricing-recommendation RAG over ~1,300 historical quotes; FastAPI + LangChain, hybrid retrieval (pgvector + BM25), Next.js BFF.</span></div>
-      <span class="proj-row__tag mono">RAG</span>
-    </div>
-    <div class="proj-row">
-      <span class="proj-row__id mono">A4</span>
-      <div class="proj-row__main"><span class="proj-row__name">Astro E-Commerce</span><span class="proj-row__desc">~30-page fashion storefront (admin / cart / checkout) on Astro 4 + React 18, OpenAPI-typed client over a NestJS/Drizzle backend.</span></div>
-      <span class="proj-row__tag mono">Astro · React</span>
-    </div>
-    <div class="proj-row">
-      <span class="proj-row__id mono">A5</span>
-      <div class="proj-row__main"><span class="proj-row__name">Self-Hosted Deployment</span><span class="proj-row__desc">One VPS serving ~16 apps behind a single nginx reverse proxy, shared MariaDB, automated SSL, backups and hardening (fail2ban, ClamAV).</span></div>
-      <span class="proj-row__tag mono">Infra</span>
-    </div>
-    <div class="proj-row">
-      <span class="proj-row__id mono">A6</span>
-      <div class="proj-row__main"><span class="proj-row__name">Aichatbot</span><span class="proj-row__desc">Production RAG chatbot (Next.js, LangChain, Supabase, pdf-parse) with auth, embeddings, rate-limiting and email delivery (Upstash, Resend).</span></div>
-      <span class="proj-row__tag mono">RAG</span>
-    </div>
-    <div class="proj-row">
-      <span class="proj-row__id mono">A7</span>
-      <div class="proj-row__main"><span class="proj-row__name">Student Platform</span><span class="proj-row__desc">Course/student management with a hash-chain audit log, optimistic locking, soft-delete and FullCalendar (Next.js, Drizzle, Auth.js v5).</span></div>
-      <span class="proj-row__tag mono">Next · Drizzle</span>
-    </div>
-    <div class="proj-row">
-      <span class="proj-row__id mono">A8</span>
-      <div class="proj-row__main"><span class="proj-row__name">3D Sneaker Configurator</span><span class="proj-row__desc">Interactive 3D product configurator built with three.js / React Three Fiber / drei.</span></div>
-      <span class="proj-row__tag mono">three.js</span>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section class="section section--tight wrap reveal">
-  <div class="edu">
-    <div class="eyebrow">06 / การศึกษา</div>
-    <div class="edu__body">
-      <div>
-        <h3 class="edu__school">Phetchabun Rajabhat University</h3>
-        <p class="edu__degree">B.Sc. Computer Science — Faculty of Science &amp; Technology</p>
-      </div>
-      <div class="edu__gpa mono">GPA 3.37</div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<footer id="contact" class="contact">
-  <div class="wrap reveal">
-    <div class="eyebrow eyebrow--on-dark">07 / ติดต่อ — Get in touch</div>
-    <h2 class="contact__title">Let's build<br>something.</h2>
-    <p class="contact__sub th-only">เปิดรับงานและโปรเจกต์ใหม่ — ทักมาคุยกันได้เลยครับ</p>
-    <div class="contact-grid grid-hairline grid-hairline--dark">
-      <a href="mailto:nutthawut1.pho@gmail.com" class="contact-cell">
-        <div class="contact-cell__label mono">Email</div>
-        <div class="contact-cell__val contact-cell__val--break">nutthawut1.pho@gmail.com</div>
-      </a>
-      <a href="tel:0624977952" class="contact-cell">
-        <div class="contact-cell__label mono">Phone</div>
-        <div class="contact-cell__val">062-497-7952</div>
-      </a>
-      <a href="https://github.com/oat1122" target="_blank" rel="noopener" class="contact-cell">
-        <div class="contact-cell__label mono">GitHub</div>
-        <div class="contact-cell__val">github.com/oat1122 ↗</div>
-      </a>
-      <a href="https://linkedin.com/in/nutthawut-phosritong" target="_blank" rel="noopener" class="contact-cell">
-        <div class="contact-cell__label mono">LinkedIn</div>
-        <div class="contact-cell__val">in/nutthawut-phosritong ↗</div>
-      </a>
-    </div>
-    <div class="contact__foot mono">
-      <span>Dusit, Bangkok 10300 · TH</span>
-      <span>© 2026 Nutthawut Prosritong</span>
-    </div>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

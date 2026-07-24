@@ -1,74 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RankPilot — SEO SaaS · Case Study · Nutthawut Prosritong</title>
-<meta name="description" content="An SEO-analysis SaaS built around a LangGraph agent pipeline on NestJS + Ahrefs API + BullMQ, with a Clerk-auth Next.js 16 dashboard.">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RankPilot SEO SaaS — Case Study · Nutthawut Prosritong</title>
+  <meta name="description" content="An SEO analysis SaaS built around a resumable LangGraph pipeline on NestJS, BullMQ and Next.js.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
+<body class="case-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <nav class="site-nav case-nav" aria-label="Case study navigation">
+    <a class="text-link case-nav__back" href="../../index.html"><span aria-hidden="true">←</span> All work</a>
+    <a class="site-nav__brand" href="../../index.html"><span class="brand-mark">NP</span><span>Nutthawut Prosritong</span></a>
+    <a class="text-link case-nav__next" href="../seoprime/index.html">Next case <span aria-hidden="true">→</span></a>
+  </nav>
 
-<!-- NAV -->
-<nav class="nav">
-  <a href="../../index.html" class="nav__back"><span aria-hidden="true">←</span> กลับหน้าแรก / Back</a>
-  <a href="../../index.html" class="nav__logo">N.PROSRITONG</a>
-</nav>
+  <main id="content">
+    <header class="case-hero shell">
+      <h1 class="case-hero__title reveal">Rank<em>Pilot</em></h1>
+      <div class="case-hero__intro reveal">
+        <div>
+          <p class="case-hero__lead">An analysis product that makes a long-running agent pipeline legible, resumable and useful to the person waiting for an answer.</p>
+          <p class="case-hero__thai" lang="th">SaaS วิเคราะห์ SEO ที่แยกงาน crawl, PageSpeed, trends และ analysis ออกเป็นขั้นตอนชัดเจน พร้อมสถานะงานที่ติดตามและกลับมาทำต่อได้</p>
+        </div>
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>Full-Stack Developer</dd></div>
+          <div><dt>Product</dt><dd>SEO Analysis SaaS</dd></div>
+          <div><dt>Core stack</dt><dd>NestJS · LangGraph · Ahrefs API · BullMQ · Next.js 16 · Clerk</dd></div>
+        </dl>
+      </div>
+    </header>
 
-<!-- HEADER -->
-<header class="cs-header cs-wrap">
-  <div class="cs-eyebrow rise">Case Study 02 · SaaS · LangGraph · NestJS · Next.js 16</div>
-  <h1 class="cs-title rise" style="animation-delay:.05s">RankPilot<br>SEO SaaS</h1>
-  <div class="cs-intro">
-    <div>
-      <p class="cs-lead">An SEO-analysis SaaS built around a LangGraph agent pipeline — crawl → PageSpeed → trends → analysis — running on NestJS with the Ahrefs API and BullMQ queues, surfaced through a Clerk-authenticated Next.js 16 dashboard.</p>
-      <p class="cs-lead-th">SaaS วิเคราะห์ SEO ที่สร้างรอบ agent pipeline ของ LangGraph — crawl → PageSpeed → trends → analysis — รันบน NestJS ต่อ Ahrefs API และคิว BullMQ แสดงผลผ่าน dashboard Next.js 16 ที่ยืนยันตัวตนด้วย Clerk</p>
+    <section class="impact-band shell reveal" aria-label="Project characteristics">
+      <div><strong>04</strong><span>pipeline stages</span></div>
+      <div><strong>Live</strong><span>job progress</span></div>
+      <div><strong>B2B</strong><span>tenant access</span></div>
+    </section>
+
+    <section class="case-evidence shell">
+      <div class="section-heading section-heading--compact case-section-heading reveal">
+        <p class="section-index"><span>01</span><span>Product evidence</span></p>
+        <div>
+          <h2>Progress is part<br>of the product.</h2>
+          <p>Each stage exposes meaningful state, so slow crawls and external API work feel controlled instead of opaque. This is a coded reconstruction of that system logic.</p>
+        </div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="product-frame product-frame--rank" role="img" aria-label="Reconstruction of the RankPilot analysis pipeline">
+          <div class="window-bar window-bar--dark"><span></span><span></span><span></span><b>RANKPILOT / ANALYSIS</b></div>
+          <div class="rank-layout">
+            <aside class="rank-sidebar"><b>RP</b><i></i><i></i><i></i><i></i></aside>
+            <div class="rank-main">
+              <div class="rank-heading"><div><small>DOMAIN ANALYSIS</small><strong>tnp153.com</strong></div><span>Running · 72%</span></div>
+              <div class="pipeline">
+                <div class="pipeline__step is-done"><b>01</b><span>Crawl</span><i>✓</i></div>
+                <div class="pipeline__step is-done"><b>02</b><span>PageSpeed</span><i>✓</i></div>
+                <div class="pipeline__step is-active"><b>03</b><span>Trends</span><i></i></div>
+                <div class="pipeline__step"><b>04</b><span>Analysis</span><i></i></div>
+              </div>
+              <div class="rank-bottom">
+                <div class="score-ring"><span>SEO SCORE</span><strong>Ready</strong><small>Signals processed</small></div>
+                <div class="trend-chart"><span>ORGANIC VISIBILITY</span><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Trend view <b>Analysis ready</b></small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-story shell">
+      <div class="section-heading section-heading--compact case-section-heading reveal">
+        <p class="section-index"><span>02</span><span>What I built</span></p>
+        <div>
+          <h2>The work behind<br>the progress bar.</h2>
+          <p>Orchestration, interface and reliable execution working as one product.</p>
+        </div>
+      </div>
+      <div class="story-grid">
+        <article class="story-block reveal">
+          <span class="story-block__index">01 / Orchestration</span>
+          <h3>Agent pipeline</h3>
+          <p>LangGraph coordinates crawl, PageSpeed, trends and analysis as discrete steps, with Ahrefs data feeding keyword and backlink context.</p>
+        </article>
+        <article class="story-block reveal">
+          <span class="story-block__index">02 / Interface</span>
+          <h3>Analysis dashboard</h3>
+          <p>A Clerk-authenticated Next.js 16 dashboard presents job state, analysis results, keyword tables and trends with tenant-level access.</p>
+        </article>
+        <article class="story-block reveal">
+          <span class="story-block__index">03 / Reliability</span>
+          <h3>Background jobs</h3>
+          <p>BullMQ moves long-running crawls and PageSpeed work away from requests, allowing progress reporting and more reliable execution.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="system-section">
+      <div class="shell">
+        <div class="section-heading section-heading--compact case-system-heading reveal">
+          <p class="section-index"><span>03</span><span>Pipeline</span></p>
+          <div>
+            <h2>One question.<br>Four explicit stages.</h2>
+            <p>Each stage produces visible state before the final analysis is assembled.</p>
+          </div>
+        </div>
+        <div class="system-map reveal">
+          <article class="system-node"><span>01 / DISCOVER</span><h3>Crawl</h3><p>Pages · metadata · technical signals</p></article>
+          <article class="system-node"><span>02 / MEASURE</span><h3>PageSpeed</h3><p>Performance · Core Web Vitals</p></article>
+          <article class="system-node"><span>03 / CONTEXT</span><h3>Trends + Ahrefs</h3><p>Search demand · keywords · backlinks</p></article>
+          <article class="system-node"><span>04 / EXPLAIN</span><h3>Analysis</h3><p>LangGraph synthesis · usable findings</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="case-next" href="../seoprime/index.html">
+    <div class="shell">
+      <p class="case-next__label">Next case study · 03</p>
+      <div class="case-next__row"><h2>Seoprime</h2><span class="case-next__arrow" aria-hidden="true">↗</span></div>
     </div>
-    <div class="cs-meta">
-      <div class="cs-meta__row"><div class="cs-meta__label">Role</div><div class="cs-meta__val">Full-Stack Developer</div></div>
-      <div class="cs-meta__row"><div class="cs-meta__label">Type</div><div class="cs-meta__val">SEO Analysis SaaS</div></div>
-      <div class="cs-meta__row"><div class="cs-meta__label">Stack</div><div class="cs-meta__val">NestJS · LangGraph · Ahrefs API · BullMQ · Next.js 16 · Clerk</div></div>
-    </div>
-  </div>
-</header>
-
-<!-- GALLERY — replace each .shot__ph with <img src="images/…" alt="…" loading="lazy"> -->
-<section class="gallery cs-wrap reveal" aria-label="Screenshots">
-  <figure class="shot shot--wide"><div class="shot__ph"><span>Dashboard — SEO overview</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>LangGraph agent pipeline view</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Analysis report</span></div></figure>
-  <figure class="shot shot--pano"><div class="shot__ph"><span>Keyword / ranking table</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>PageSpeed results</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Trends chart</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Job queue / crawl status</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Settings / auth (Clerk)</span></div></figure>
-</section>
-
-<!-- KEY WORK -->
-<section class="keywork cs-wrap reveal">
-  <div class="keywork__eyebrow">สิ่งที่ทำ — Key Work</div>
-  <div class="kw-grid">
-    <div><h3 class="kw__title">Agent Pipeline</h3><p class="kw__body">A LangGraph pipeline orchestrating crawl → PageSpeed → trends → analysis as discrete, resumable steps on NestJS + BullMQ, integrating the Ahrefs API for backlink and keyword data.</p></div>
-    <div><h3 class="kw__title">Dashboard</h3><p class="kw__body">A Clerk-authenticated Next.js 16 dashboard presenting analysis results, keyword tables and trend charts, with per-tenant auth and job status.</p></div>
-    <div><h3 class="kw__title">Queue &amp; Jobs</h3><p class="kw__body">BullMQ-backed background processing so long crawls and PageSpeed runs execute reliably and report progress back to the dashboard.</p></div>
-  </div>
-</section>
-
-<!-- NEXT CASE STUDY -->
-<a href="../seoprime/index.html" class="cs-next">
-  <div class="cs-next__inner cs-wrap">
-    <div>
-      <div class="cs-next__label">Next case study →</div>
-      <div class="cs-next__title">Seoprime — AI &amp; Reporting</div>
-    </div>
-    <span aria-hidden="true" class="cs-next__arrow">→</span>
-  </div>
-</a>
-
-<script src="script.js"></script>
+  </a>
+  <script src="../../script.js"></script>
 </body>
 </html>

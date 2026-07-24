@@ -1,74 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TNP-FormHelpers ERP — Case Study · Nutthawut Prosritong</title>
-<meta name="description" content="A 3-service ERP (Laravel 10 + React 18 + NestJS) for a custom-apparel factory — Kanban production, Thai-law accounting and CRM, built and operated solo.">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TNP-FormHelpers ERP — Case Study · Nutthawut Prosritong</title>
+  <meta name="description" content="A ten-module ERP for a custom-apparel factory, built and operated solo across Laravel, React and NestJS.">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
 </head>
-<body>
+<body class="case-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <nav class="site-nav case-nav" aria-label="Case study navigation">
+    <a class="text-link case-nav__back" href="../../index.html"><span aria-hidden="true">←</span> All work</a>
+    <a class="site-nav__brand" href="../../index.html"><span class="brand-mark">NP</span><span>Nutthawut Prosritong</span></a>
+    <a class="text-link case-nav__next" href="../rankpilot/index.html">Next case <span aria-hidden="true">→</span></a>
+  </nav>
 
-<!-- NAV -->
-<nav class="nav">
-  <a href="../../index.html" class="nav__back"><span aria-hidden="true">←</span> กลับหน้าแรก / Back</a>
-  <a href="../../index.html" class="nav__logo">N.PROSRITONG</a>
-</nav>
+  <main id="content">
+    <header class="case-hero shell">
+      <h1 class="case-hero__title reveal">TNP<em>FormHelpers</em></h1>
+      <div class="case-hero__intro reveal">
+        <div>
+          <p class="case-hero__lead">A factory operating system built around the way people actually work — not around the shape of an off-the-shelf ERP.</p>
+          <p class="case-hero__thai" lang="th">ระบบ ERP สำหรับโรงงานเสื้อผ้าสั่งทำที่พัฒนาจาก pain point ของผู้ใช้จริง ครอบคลุมตั้งแต่งานผลิต เอกสารบัญชี ไปจนถึง CRM และการติดตามงาน</p>
+        </div>
+        <dl class="case-meta">
+          <div><dt>Role</dt><dd>Sole Full-Stack Developer</dd></div>
+          <div><dt>Period</dt><dd>2025—Present</dd></div>
+          <div><dt>Core stack</dt><dd>Laravel 10 · React 18 · NestJS · Socket.io · BullMQ · Redis · MySQL</dd></div>
+        </dl>
+      </div>
+    </header>
 
-<!-- HEADER -->
-<header class="cs-header cs-wrap">
-  <div class="cs-eyebrow rise">Case Study 01 · ERP · Laravel 10 · React 18 · NestJS</div>
-  <h1 class="cs-title rise" style="animation-delay:.05s">TNP-FormHelpers<br>ERP</h1>
-  <div class="cs-intro">
-    <div>
-      <p class="cs-lead">A 3-service ERP (Laravel 10 API + React 18 SPA + NestJS realtime server) for a custom-apparel factory. I owned the full lifecycle solo — from user pain points and database design to API, UI, deployment and iteration — now serving ~40 daily users across 10 business modules.</p>
-      <p class="cs-lead-th">ERP 3 เซอร์วิสสำหรับโรงงานเสื้อผ้าสั่งทำ ผมทำเองคนเดียวทั้งหมด ตั้งแต่เก็บ pain point ผู้ใช้ ออกแบบฐานข้อมูล ไปจนถึง API, UI, deploy และปรับปรุงต่อเนื่อง ปัจจุบันมีผู้ใช้ ~40 คน/วัน ครอบคลุม 10 โมดูลธุรกิจ</p>
+    <section class="impact-band shell reveal" aria-label="Project impact">
+      <div><strong>10</strong><span>business modules live</span></div>
+      <div><strong>~40</strong><span>daily users</span></div>
+      <div><strong>03</strong><span>connected services</span></div>
+    </section>
+
+    <section class="case-evidence shell">
+      <div class="section-heading section-heading--compact case-section-heading reveal">
+        <p class="section-index"><span>01</span><span>Product evidence</span></p>
+        <div>
+          <h2>A shared view of production.</h2>
+          <p>The production board brings job state, technique, deadlines and workload into one operational surface. This is a coded reconstruction, not a fabricated screenshot.</p>
+        </div>
+      </div>
+      <div class="case-stage reveal">
+        <div class="product-frame product-frame--tnp" role="img" aria-label="Reconstruction of the TNP production workflow">
+          <div class="window-bar"><span></span><span></span><span></span><b>TNP / PRODUCTION</b></div>
+          <div class="tnp-toolbar">
+            <div><small>LIVE BOARD</small><strong>Production flow</strong></div>
+            <span class="status-chip">SYNCED · ACTIVE</span>
+          </div>
+          <div class="kanban">
+            <div class="kanban__column">
+              <span class="kanban__label">Queue <b>04</b></span>
+              <div class="job-card"><i class="job-card__tone job-card__tone--rust"></i><strong>DTF · New order</strong><small>Artwork · Awaiting review</small></div>
+              <div class="job-card"><i class="job-card__tone job-card__tone--sand"></i><strong>Screen · Job ready</strong><small>Artwork · Approved</small></div>
+            </div>
+            <div class="kanban__column">
+              <span class="kanban__label">In production <b>05</b></span>
+              <div class="job-card job-card--active"><i class="job-card__tone job-card__tone--green"></i><strong>Embroidery · Active</strong><small>Work points · Calculated</small><span class="job-card__bar"><i></i></span></div>
+              <div class="job-card"><i class="job-card__tone job-card__tone--blue"></i><strong>Sublimation · Active</strong><small>Printing · In progress</small></div>
+            </div>
+            <div class="kanban__column kanban__column--last">
+              <span class="kanban__label">Quality check <b>03</b></span>
+              <div class="job-card"><i class="job-card__tone job-card__tone--ink"></i><strong>Jersey · Review</strong><small>QC checklist · In progress</small></div>
+              <div class="mini-metric"><small>WEEKLY LOAD</small><strong>Balanced</strong><span><i></i></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-story shell">
+      <div class="section-heading section-heading--compact case-section-heading reveal">
+        <p class="section-index"><span>02</span><span>What I owned</span></p>
+        <div>
+          <h2>From observation<br>to operation.</h2>
+          <p>The core product areas I designed, built and maintained end to end.</p>
+        </div>
+      </div>
+      <div class="story-grid">
+        <article class="story-block reveal">
+          <span class="story-block__index">01 / Production</span>
+          <h3>MaxSupply</h3>
+          <p>Drag-and-drop Kanban, calendar planning and a Work Points engine that scores jobs by production technique, with Socket.io updates and BullMQ background jobs.</p>
+        </article>
+        <article class="story-block reveal">
+          <span class="story-block__index">02 / Accounting</span>
+          <h3>Thai financial flow</h3>
+          <p>Quotation to invoice, delivery note and receipt, with VAT, withholding tax, deposits, automated PDF documents, caching and audit logs.</p>
+        </article>
+        <article class="story-block reveal">
+          <span class="story-block__index">03 / CRM</span>
+          <h3>Lead operations</h3>
+          <p>Pool-based allocation, Thai-address parsing, follow-up reminders, duplicate checks and strict API resource access through role-based permissions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="system-section">
+      <div class="shell">
+        <div class="section-heading section-heading--compact case-system-heading reveal">
+          <p class="section-index"><span>03</span><span>System shape</span></p>
+          <div>
+            <h2>Three services.<br>One working product.</h2>
+            <p>Separate responsibilities, connected through one operational workflow.</p>
+          </div>
+        </div>
+        <div class="system-map reveal">
+          <article class="system-node"><span>01 / INTERFACE</span><h3>React SPA</h3><p>Operational UI · Kanban · forms · accounting</p></article>
+          <article class="system-node"><span>02 / DOMAIN</span><h3>Laravel API</h3><p>Business rules · data · permissions · PDFs</p></article>
+          <article class="system-node"><span>03 / REALTIME</span><h3>NestJS</h3><p>Socket.io events · live job state</p></article>
+          <article class="system-node"><span>04 / ASYNC</span><h3>BullMQ + Redis</h3><p>Background work · queues · reliable processing</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="case-next" href="../rankpilot/index.html">
+    <div class="shell">
+      <p class="case-next__label">Next case study · 02</p>
+      <div class="case-next__row"><h2>RankPilot</h2><span class="case-next__arrow" aria-hidden="true">↗</span></div>
     </div>
-    <div class="cs-meta">
-      <div class="cs-meta__row"><div class="cs-meta__label">Role</div><div class="cs-meta__val">Sole Full-Stack Developer</div></div>
-      <div class="cs-meta__row"><div class="cs-meta__label">Period</div><div class="cs-meta__val">2025 — Present</div></div>
-      <div class="cs-meta__row"><div class="cs-meta__label">Stack</div><div class="cs-meta__val">Laravel 10 · React 18 · NestJS · Socket.io · BullMQ · Redis · MySQL</div></div>
-    </div>
-  </div>
-</header>
-
-<!-- GALLERY — replace each .shot__ph with <img src="images/…" alt="…" loading="lazy"> -->
-<section class="gallery cs-wrap reveal" aria-label="Screenshots">
-  <figure class="shot shot--wide"><div class="shot__ph"><span>Main dashboard — overview</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>MaxSupply — Kanban board</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Production calendar</span></div></figure>
-  <figure class="shot shot--pano"><div class="shot__ph"><span>Accounting — Quotation → Invoice → Receipt flow</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Thai-law PDF document</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>CRM — lead pool allocation</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Work Points scoring engine</span></div></figure>
-  <figure class="shot"><div class="shot__ph"><span>Mobile / responsive view</span></div></figure>
-</section>
-
-<!-- KEY WORK -->
-<section class="keywork cs-wrap reveal">
-  <div class="keywork__eyebrow">สิ่งที่ทำ — Key Work</div>
-  <div class="kw-grid">
-    <div><h3 class="kw__title">MaxSupply</h3><p class="kw__body">Drag-and-drop Kanban with calendar and a "Work Points" engine scoring jobs by production technique (Screen, DTF, Sublimation, Embroidery), with Socket.io live updates and BullMQ/Redis background jobs.</p></div>
-    <div><h3 class="kw__title">Accounting</h3><p class="kw__body">Full financial flow — Quotation → Invoice → Delivery Note → Receipt — with inclusive/exclusive VAT, withholding tax and deposits; automated Thai-law PDF generation, caching and audit logs.</p></div>
-    <div><h3 class="kw__title">CRM &amp; Leads</h3><p class="kw__body">Pool-based lead allocation, automated Thai-address parsing, follow-up reminders and duplicate checks, secured by strict API resource access (RBAC).</p></div>
-  </div>
-</section>
-
-<!-- NEXT CASE STUDY -->
-<a href="../rankpilot/index.html" class="cs-next">
-  <div class="cs-next__inner cs-wrap">
-    <div>
-      <div class="cs-next__label">Next case study →</div>
-      <div class="cs-next__title">RankPilot — SEO SaaS</div>
-    </div>
-    <span aria-hidden="true" class="cs-next__arrow">→</span>
-  </div>
-</a>
-
-<script src="script.js"></script>
+  </a>
+  <script src="../../script.js"></script>
 </body>
 </html>
