@@ -15,26 +15,30 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <nav class="site-nav" aria-label="Primary navigation">
+  <nav class="site-nav" aria-label="Primary navigation" data-mobile-nav>
     <a class="site-nav__brand" href="#top" aria-label="Nutthawut Prosritong, home">
       <span class="brand-mark">NP</span>
       <span>Nutthawut Prosritong</span>
     </a>
-    <div class="site-nav__links">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#capabilities">Capabilities</a>
+
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav-menu">
+      <span class="site-nav__toggle-label">Menu</span>
+      <span class="site-nav__toggle-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+
+    <div class="site-nav__menu" id="primary-nav-menu">
+      <div class="site-nav__links">
+        <a href="#work" data-index="01">Work</a>
+        <a href="#experience" data-index="02">Experience</a>
+        <a href="#capabilities" data-index="03">Capabilities</a>
+      </div>
+      <a class="text-link site-nav__contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="text-link site-nav__contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
   </nav>
 
   <main id="content">
     <header class="hero shell" id="top">
       <div class="hero__copy">
-        <div class="availability reveal">
-          <span class="availability__dot" aria-hidden="true"></span>
-          Bangkok · Open to thoughtful work
-        </div>
         <p class="hero__kicker reveal">Full-stack developer / systems builder</p>
         <h1 class="hero__title reveal">
           I build<br>
