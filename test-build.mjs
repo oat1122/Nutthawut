@@ -7,6 +7,7 @@ const contentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".pdf": "application/pdf",
   ".png": "image/png"
 };
 
@@ -32,6 +33,7 @@ const routes = [
   "/components.css",
   "/responsive.css",
   "/script.js",
+  "/cv/resumeV3.pdf",
   "/work/thanaplus/",
   "/work/worksheet/",
   "/work/crm/",

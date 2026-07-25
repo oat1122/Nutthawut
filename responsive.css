@@ -6,17 +6,17 @@
 
 /* ---- Small-screen exceptions (retain original 359 / 440 / 720 cutoffs) ---- */
 @media (max-width: 359px) {
-  .hero__actions {
+  .cv-actions {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 440px) {
-  .work-card__facts {
+  .case-brief__facts {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .work-card__facts li {
+  .case-brief__facts li {
     display: flex;
     gap: 10px;
     align-items: baseline;
@@ -26,10 +26,6 @@
 @media (max-width: 720px) {
   .site-nav__brand > span:last-child {
     display: none;
-  }
-
-  .work-card__link {
-    padding-inline: var(--gutter);
   }
 }
 
@@ -52,36 +48,18 @@
     max-width: none;
   }
 
-  .hero {
-    padding-top: 64px;
+  .hero__actions,
+  .about__actions {
+    display: flex;
+    flex-wrap: wrap;
   }
 
-  .hero__aside {
-    max-width: 610px;
-    margin-left: 10%;
-    padding: 30px;
+  .case-brief__facts {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
 
-  .proof {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .proof__item:nth-child(2) {
-    border-right: 1px solid var(--line);
-  }
-
-  .proof__item:nth-child(3) {
-    grid-column: auto;
-    border-top: 0;
-    border-right: 0;
-  }
-
-  .proof__note {
-    grid-column: 1 / -1;
-    min-height: 86px;
-  }
-
-  .product-frame {
+  /* Mock-UI frames keep a fixed ratio; real screenshots keep their own. */
+  .product-frame:not(.product-frame--shot) {
     aspect-ratio: 1.34;
   }
 
@@ -119,10 +97,6 @@
 
   .chat-panel {
     display: block;
-  }
-
-  .capability {
-    grid-template-columns: 48px minmax(0, 1fr);
   }
 
   .impact-band div {
@@ -193,7 +167,7 @@
     width: auto;
     margin-inline: 0;
     padding-inline: 0;
-    gap: clamp(20px, 3vw, 42px);
+    gap: clamp(15px, 2.4vw, 34px);
     overflow: visible;
     border-top: 0;
   }
@@ -215,31 +189,33 @@
   }
 
   .site-nav__contact {
+    justify-content: center;
+    gap: 8px;
     width: auto;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: var(--ink);
+    min-height: 42px;
+    padding: 0 16px;
+    white-space: nowrap;
   }
 
   .site-nav__contact:hover {
-    color: var(--rust);
+    border-color: var(--rust);
+    background: var(--rust);
   }
 
-  .hero {
-    gap: 68px;
-    padding-top: 76px;
-    padding-bottom: 90px;
+  .proof {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .hero__title {
-    font-size: clamp(68px, 11vw, 92px);
+  .proof__item:nth-child(2n) {
+    border-right: 1px solid var(--line);
   }
 
-  .hero__aside {
-    margin-left: 18%;
+  .proof__item:nth-child(4) {
+    border-right: 0;
+  }
+
+  .proof__item:nth-child(n + 3) {
+    border-top: 0;
   }
 
   .section-heading > div {
@@ -255,6 +231,10 @@
     border-left: 1px solid var(--line);
   }
 
+  .section-heading--dark > div > p {
+    border-left-color: #4b4742;
+  }
+
   .timeline__item {
     grid-template-columns: minmax(110px, .5fr) 1.5fr auto;
     gap: 28px;
@@ -264,28 +244,37 @@
     grid-column: auto;
   }
 
-  .capability {
-    grid-template-columns: 64px minmax(0, .9fr) minmax(0, 1.1fr);
-    gap: 22px;
+  .note {
+    grid-template-columns: minmax(90px, .3fr) minmax(0, 1.7fr) auto;
+    gap: 10px 26px;
   }
 
-  .capability p {
+  .note > div {
     grid-column: auto;
   }
 
-  .selected-row {
-    grid-template-columns: 42px minmax(0, 1fr) minmax(230px, .8fr);
-    gap: 22px;
-    align-items: center;
+  .note__soon {
+    grid-area: auto;
   }
 
-  .selected-row p {
-    grid-column: auto;
+  .contact__thai {
+    padding-left: 56px;
   }
 
-  .education-note {
-    grid-template-columns: 1fr 2fr auto;
-    gap: 24px;
+  .cv-frame {
+    display: block;
+    max-width: 780px;
+    /* A4 (1.414) plus the ~8px the Chrome PDF viewer pads each side, so the whole
+       page fits without the viewer scrolling inside the frame. */
+    aspect-ratio: 1 / 1.45;
+  }
+
+  .cv-fallback {
+    display: none;
+  }
+
+  .cv-actions {
+    max-width: 780px;
   }
 
   .contact__links {
@@ -298,7 +287,7 @@
 
   .contact__links a:nth-child(even) {
     padding-left: 28px;
-    border-left: 1px solid #c77a66;
+    border-left: 1px solid #3b3834;
   }
 
   .contact__foot {
@@ -307,8 +296,31 @@
 
 }
 
-/* ---- Case-study bento & headings go two-up (>= 900px) --------------------- */
+/* ---- Content blocks go two-up (>= 900px) ---------------------------------- */
 @media (min-width: 900px) {
+  .hero__intro {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+    gap: clamp(28px, 5vw, 80px);
+  }
+
+  .process-list li {
+    grid-template-columns: 56px minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 14px 26px;
+  }
+
+  .process-list li > div {
+    grid-column: auto;
+  }
+
+  .about {
+    grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+  }
+
+  .about__portrait {
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
   .case-heading {
     grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
   }
@@ -335,48 +347,16 @@
     --section: clamp(120px, 10vw, 154px);
   }
 
-  .hero {
-    grid-template-columns: minmax(0, 1.42fr) minmax(330px, .58fr);
-    gap: clamp(60px, 7vw, 108px);
-    align-items: end;
-    min-height: min(790px, calc(100vh - 72px));
+  .work-layout {
+    grid-template-columns: minmax(190px, .24fr) minmax(0, 1fr);
   }
 
-  .hero__title {
-    font-size: clamp(74px, 7.6vw, 112px);
-  }
-
-  .hero__aside {
-    max-width: none;
-    margin-left: 0;
-  }
-
-  .proof {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 1.35fr;
-  }
-
-  .proof__item:nth-child(3) {
-    border-right: 1px solid var(--line);
-  }
-
-  .proof__note {
-    grid-column: auto;
-    min-height: 150px;
-    border-top: 0;
-  }
-
-  .work-card__link,
-  .work-card__link--reverse {
-    grid-template-columns: minmax(280px, .72fr) minmax(520px, 1.28fr);
-    gap: clamp(44px, 6vw, 92px);
-  }
-
-  .work-card__link--reverse {
-    grid-template-columns: minmax(520px, 1.28fr) minmax(280px, .72fr);
-  }
-
-  .work-card__link--reverse .work-card__copy {
-    order: 2;
+  .work-rail {
+    position: sticky;
+    top: 96px;
+    display: block;
+    align-self: start;
+    border-top: 1px solid var(--line);
   }
 
   .product-frame {
@@ -397,7 +377,7 @@
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .work-card__link:hover .product-frame,
+  .case-brief:hover .product-frame,
   .case-next:hover .case-next__arrow {
     transform: none;
   }

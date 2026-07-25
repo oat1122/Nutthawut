@@ -16,6 +16,7 @@
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
 
   <nav class="site-nav" aria-label="Primary navigation" data-mobile-nav>
     <a class="site-nav__brand" href="#top" aria-label="Nutthawut Phosritong, home">
@@ -29,153 +30,285 @@
     <div class="site-nav__menu" id="primary-nav-menu">
       <div class="site-nav__links">
         <a href="#work" data-index="01">Work</a>
-        <a href="#experience" data-index="02">Experience</a>
-        <a href="#capabilities" data-index="03">Capabilities</a>
+        <a href="#process" data-index="02">Process</a>
+        <a href="#stack" data-index="03">Stack</a>
+        <a href="#experience" data-index="04">Experience</a>
+        <a href="#about" data-index="05">About</a>
       </div>
-      <a class="text-link site-nav__contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <a class="site-nav__contact" href="#contact">Hire me <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 
   <main id="content">
     <header class="hero shell" id="top">
-      <div class="hero__copy">
-        <p class="hero__kicker reveal">Full-stack developer</p>
-        <h1 class="hero__title reveal">
-          <span>Systems built</span>
-          <span>for <em>real work.</em></span>
-        </h1>
-      </div>
-      <div class="hero__aside reveal">
-        <p class="hero__aside-index">01 / What I do</p>
-        <p class="hero__lead">Designing databases, building user interfaces, handling deployment, and maintaining production systems. I take ownership of the full development lifecycle.</p>
-        <p class="hero__thai" lang="th">ออกแบบฐานข้อมูล พัฒนาหน้าเว็บ ดูแลระบบ backend และการ deploy พร้อมดูแลและปรับปรุงระบบต่อเนื่องหลังใช้งานจริง</p>
-        <div class="hero__scope" aria-label="Core capabilities">
-          <span>Frontend</span><span>Backend</span><span>Infrastructure</span>
+      <p class="hero__meta">
+        <span>Bangkok, Thailand · GMT+7</span>
+        <span>3 yrs shipping production systems</span>
+      </p>
+
+      <h1 class="hero__title">
+        <span class="hero__line"><span>Nutthawut</span></span>
+        <span class="hero__line"><span>Phosritong<em>.</em></span></span>
+      </h1>
+
+      <div class="hero__intro">
+        <div class="hero__copy">
+          <p class="hero__lead">Full-stack developer who builds the systems a business actually runs on — <em>ERP, CRM and internal tools</em> — from database schema to the server they live on.</p>
+          <p class="hero__thai" lang="th">รับงานตั้งแต่ออกแบบฐานข้อมูล ทำหน้าเว็บ เขียน backend ไปจนถึง deploy และดูแลระบบจริงที่มีคนใช้ทุกวัน ไม่ใช่แค่ทำเดโมให้ดูสวย</p>
+          <div class="hero__actions">
+            <a class="button button--dark" href="#work">See what I've shipped <span aria-hidden="true">↓</span></a>
+            <a class="button" href="cv/resumeV3.pdf" download="nutthawut-phosritong-resume.pdf">Download CV (PDF) <span aria-hidden="true">↓</span></a>
+            <a class="button button--quiet" href="https://github.com/oat1122" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="hero__actions">
-          <a class="button button--dark" href="#work">View selected work <span aria-hidden="true">↓</span></a>
-          <a class="button button--quiet" href="https://github.com/oat1122" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+        <dl class="hero__spec">
+          <div><dt>Current</dt><dd>Sole dev, 10-module ERP</dd></div>
+          <div><dt>Core stack</dt><dd>Next.js · Laravel · PostgreSQL</dd></div>
+          <div><dt>Also do</dt><dd>Docker · nginx · VPS · RAG</dd></div>
+          <div><dt>Education</dt><dd>B.Sc. CS · GPA 3.37</dd></div>
+          <div><dt>Languages</dt><dd>Thai (native) · English (working)</dd></div>
+        </dl>
       </div>
     </header>
 
-    <section class="proof shell" aria-label="Selected impact">
-      <div class="proof__item reveal"><strong>10</strong><span>business modules live</span></div>
-      <div class="proof__item reveal"><strong>~40</strong><span>daily ERP users</span></div>
-      <div class="proof__item reveal"><strong>4</strong><span>documented case studies</span></div>
-      <p class="proof__note reveal">Building scalable systems and internal tools tailored for growing teams.</p>
+    <section class="proof shell" aria-label="Impact in numbers">
+      <div class="proof__item reveal"><strong data-count="10">10</strong><span>business modules live in production</span></div>
+      <div class="proof__item reveal"><strong data-count="40" data-prefix="~">~40</strong><span>staff using the ERP every day</span></div>
+      <div class="proof__item reveal"><strong data-count="1194">1,194</strong><span>real worksheets processed</span></div>
+      <div class="proof__item reveal"><strong>Zero</strong><span>handovers — I own build &amp; ops</span></div>
     </section>
 
-    <section class="work-section" id="work">
-      <div class="section-heading shell reveal">
+    <section class="work-section shell" id="work">
+      <div class="section-heading reveal">
         <p class="section-index"><span>01</span><span>Selected work</span></p>
         <div>
-          <h2>Production<br>projects.</h2>
-          <p>Four case studies backed by live product screens, real workflows and the engineering decisions behind them.</p>
+          <h2>Four systems,<br>all still running.</h2>
+          <p>Not concepts. Each one is used by a real team every working day — with the workflow decisions and trade-offs behind it.</p>
         </div>
       </div>
 
-      <article class="work-card shell reveal">
-        <a class="work-card__link" href="work/thanaplus/" aria-label="Read TNP-FormHelpers ERP case study">
-          <div class="work-card__copy">
-            <div class="work-card__topline"><span class="work-card__number">01</span><span>ERP · Factory operations · 2025—Now</span></div>
-            <h3>TNP-FormHelpers</h3>
-            <p>A custom factory ERP spanning production planning, accounting, inventory and CRM — built and maintained as sole developer.</p>
-            <ul class="work-card__facts" aria-label="Project facts">
+      <div class="work-layout">
+        <aside class="work-rail" aria-label="Case study index">
+          <a href="#case-1" data-toc="case-1"><span>01</span><span>TNP-FormHelpers</span></a>
+          <a href="#case-2" data-toc="case-2"><span>02</span><span>Worksheet</span></a>
+          <a href="#case-3" data-toc="case-3"><span>03</span><span>THANAplus CRM</span></a>
+          <a href="#case-4" data-toc="case-4"><span>04</span><span>Sales Notebook</span></a>
+        </aside>
+
+        <div class="work-stream">
+          <article class="case-brief" id="case-1" data-section="case-1">
+            <div class="case-brief__tags reveal">
+              <span class="case-brief__tag">ERP</span><span>Factory operations</span><span class="case-brief__sep">/</span><span>2025 — Now</span>
+            </div>
+            <h3 class="reveal">TNP-FormHelpers</h3>
+            <p class="case-brief__lead reveal">A custom factory ERP covering production planning, accounting, inventory and CRM. I designed the schema, built every screen, and still run the servers it lives on.</p>
+            <p class="case-brief__thai reveal" lang="th">ระบบ ERP โรงงานที่ทำคนเดียวตั้งแต่ต้น ใช้จริงทุกวันในงานผลิต บัญชี สต็อก และงานขาย</p>
+            <div class="product-frame product-frame--shot reveal">
+              <img src="work/thanaplus/images/sanitized/Screenshot%202026-07-24%20154557.png" width="1823" height="863" loading="lazy" decoding="async" alt="TNP-FormHelpers ERP production board">
+            </div>
+            <ul class="case-brief__facts reveal" aria-label="Project facts">
               <li><strong>~40</strong><span>daily users</span></li>
               <li><strong>10</strong><span>live modules</span></li>
               <li><strong>3</strong><span>connected services</span></li>
+              <li><strong>Laravel</strong><span>+ React · MySQL</span></li>
             </ul>
-            <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
-          </div>
-          <div class="product-frame product-frame--shot" aria-hidden="true">
-            <img src="work/thanaplus/images/sanitized/Screenshot%202026-07-24%20154557.png" width="1823" height="863" loading="lazy" decoding="async" alt="">
-          </div>
-        </a>
-      </article>
+            <a class="case-brief__cta reveal" href="work/thanaplus/">Read the case study <span aria-hidden="true">↗</span></a>
+          </article>
 
-      <article class="work-card shell reveal">
-        <a class="work-card__link work-card__link--reverse" href="work/worksheet/" aria-label="Read Worksheet module case study">
-          <div class="work-card__copy">
-            <div class="work-card__topline"><span class="work-card__number">02</span><span>Production · Workflow · ERP module</span></div>
-            <h3>Worksheet</h3>
-            <p>The production-spec core of TNP-FormHelpers, turning custom-apparel orders into structured sheets the factory floor can execute.</p>
-            <ul class="work-card__facts" aria-label="Project facts">
+          <article class="case-brief" id="case-2" data-section="case-2">
+            <div class="case-brief__tags reveal">
+              <span class="case-brief__tag">Workflow</span><span>Production spec</span><span class="case-brief__sep">/</span><span>ERP module</span>
+            </div>
+            <h3 class="reveal">Worksheet</h3>
+            <p class="case-brief__lead reveal">The production-spec core of the ERP: it turns a messy custom-apparel order into a structured sheet the factory floor can actually execute — nine sections, two product types, one source of truth.</p>
+            <p class="case-brief__thai reveal" lang="th">แปลงออเดอร์เสื้อสั่งทำให้เป็นใบสเปคที่หน้างานอ่านแล้วทำต่อได้เลย ลดการถามซ้ำและงานผิดสเปค</p>
+            <div class="product-frame product-frame--shot reveal">
+              <img src="work/worksheet/images/sanitized/Screenshot%202026-07-24%20154645.png" width="1867" height="842" loading="lazy" decoding="async" alt="Worksheet production spec form">
+            </div>
+            <ul class="case-brief__facts reveal" aria-label="Project facts">
               <li><strong>1,194</strong><span>live worksheets</span></li>
               <li><strong>09</strong><span>form sections</span></li>
               <li><strong>02</strong><span>product types</span></li>
+              <li><strong>Autosave</strong><span>draft recovery</span></li>
             </ul>
-            <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
-          </div>
-          <div class="product-frame product-frame--shot" aria-hidden="true">
-            <img src="work/worksheet/images/sanitized/Screenshot%202026-07-24%20154645.png" width="1867" height="842" loading="lazy" decoding="async" alt="">
-          </div>
-        </a>
-      </article>
+            <a class="case-brief__cta reveal" href="work/worksheet/">Read the case study <span aria-hidden="true">↗</span></a>
+          </article>
 
-      <article class="work-card shell reveal">
-        <a class="work-card__link" href="work/crm/" aria-label="Read THANAplus CRM case study">
-          <div class="work-card__copy">
-            <div class="work-card__topline"><span class="work-card__number">03</span><span>CRM · Recall workflow · Sales operations</span></div>
-            <h3>THANAplus CRM</h3>
-            <p>A sales CRM that grades leads, prioritizes follow-ups, manages quote requests and supports cross-team customer hand-offs.</p>
-            <ul class="work-card__facts" aria-label="Project facts">
+          <article class="case-brief" id="case-3" data-section="case-3">
+            <div class="case-brief__tags reveal">
+              <span class="case-brief__tag">CRM</span><span>Sales operations</span><span class="case-brief__sep">/</span><span>Recall workflow</span>
+            </div>
+            <h3 class="reveal">THANAplus CRM</h3>
+            <p class="case-brief__lead reveal">Grades every lead A—D, tells sales who to call today, handles quote requests, and passes customers between teams without losing the history.</p>
+            <p class="case-brief__thai reveal" lang="th">จัดเกรดลูกค้า A—D บอกทีมขายว่าวันนี้ควรโทรใคร และส่งต่อลูกค้าข้ามทีมได้โดยประวัติไม่หาย</p>
+            <div class="product-frame product-frame--shot reveal">
+              <img src="work/crm/images/sanitized/Screenshot%202026-07-24%20172638.png" width="1821" height="864" loading="lazy" decoding="async" alt="THANAplus CRM lead grading board">
+            </div>
+            <ul class="case-brief__facts reveal" aria-label="Project facts">
               <li><strong>05</strong><span>core modules</span></li>
               <li><strong>A—D</strong><span>customer grading</span></li>
               <li><strong>03</strong><span>sales channels</span></li>
+              <li><strong>Role-based</strong><span>access control</span></li>
             </ul>
-            <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
-          </div>
-          <div class="product-frame product-frame--shot" aria-hidden="true">
-            <img src="work/crm/images/sanitized/Screenshot%202026-07-24%20172638.png" width="1821" height="864" loading="lazy" decoding="async" alt="">
-          </div>
-        </a>
-      </article>
+            <a class="case-brief__cta reveal" href="work/crm/">Read the case study <span aria-hidden="true">↗</span></a>
+          </article>
 
-      <article class="work-card shell reveal">
-        <a class="work-card__link work-card__link--reverse" href="work/notebook/" aria-label="Read Sales Notebook case study">
-          <div class="work-card__copy">
-            <div class="work-card__topline"><span class="work-card__number">04</span><span>Lead care · Central queue · Server Actions</span></div>
-            <h3>Sales Notebook</h3>
-            <p>A lead and customer-care notebook that ranks every follow-up by urgency and keeps unowned leads moving through a central sales queue.</p>
-            <ul class="work-card__facts" aria-label="Project facts">
+          <article class="case-brief" id="case-4" data-section="case-4">
+            <div class="case-brief__tags reveal">
+              <span class="case-brief__tag">Lead care</span><span>Central queue</span><span class="case-brief__sep">/</span><span>Server Actions</span>
+            </div>
+            <h3 class="reveal">Sales Notebook</h3>
+            <p class="case-brief__lead reveal">Ranks every follow-up by urgency and keeps unowned leads moving through a central queue, so nothing sits forgotten in someone's private list.</p>
+            <p class="case-brief__thai reveal" lang="th">เรียงงานติดตามตามความด่วน และดันลีดที่ยังไม่มีเจ้าของเข้าคิวกลาง ไม่ให้ค้างอยู่ในสมุดของใครคนเดียว</p>
+            <div class="product-frame product-frame--shot reveal">
+              <img src="work/notebook/images/sanitized/Screenshot%202026-07-24%20174350.png" width="1907" height="907" loading="lazy" decoding="async" alt="Sales Notebook follow-up queue">
+            </div>
+            <ul class="case-brief__facts reveal" aria-label="Project facts">
               <li><strong>03</strong><span>work queues</span></li>
               <li><strong>06</strong><span>live KPIs</span></li>
               <li><strong>03</strong><span>note types</span></li>
+              <li><strong>Next.js</strong><span>server actions</span></li>
             </ul>
-            <span class="work-card__cta">Open case study <span aria-hidden="true">↗</span></span>
+            <a class="case-brief__cta reveal" href="work/notebook/">Read the case study <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" id="process">
+      <div class="section-heading section-heading--dark reveal">
+        <p class="section-index"><span>02</span><span>How I work</span></p>
+        <div>
+          <h2>Ship small,<br>then own it.</h2>
+          <p>The loop I run on every internal system — it's why the ERP got adopted instead of abandoned.</p>
+        </div>
+      </div>
+      <ol class="process-list">
+        <li class="reveal">
+          <span>01</span>
+          <h3>Sit with the people doing the work</h3>
+          <div>
+            <p>Before any schema, I watch the current process — the Excel file, the LINE messages, the printed sheet. The real requirements are always in the workaround.</p>
+            <p lang="th">ดูวิธีทำงานจริงก่อนเขียนโค้ด ความต้องการจริงมักซ่อนอยู่ในวิธีที่เขาเลี่ยงปัญหากันเอง</p>
           </div>
-          <div class="product-frame product-frame--shot" aria-hidden="true">
-            <img src="work/notebook/images/sanitized/Screenshot%202026-07-24%20174350.png" width="1907" height="907" loading="lazy" decoding="async" alt="">
+        </li>
+        <li class="reveal">
+          <span>02</span>
+          <h3>Model the data first</h3>
+          <div>
+            <p>Tables, states and permissions on paper before UI. A wrong schema costs months; a wrong screen costs an afternoon.</p>
+            <p lang="th">ออกแบบตารางและสถานะให้จบก่อน แก้ฐานข้อมูลผิดแพงกว่าแก้หน้าจอเยอะ</p>
           </div>
-        </a>
-      </article>
+        </li>
+        <li class="reveal">
+          <span>03</span>
+          <h3>Release one thin slice</h3>
+          <div>
+            <p>One module, end to end, in real hands within weeks — not a ten-module big bang that lands after the business has moved on.</p>
+            <p lang="th">ปล่อยทีละโมดูลให้ใช้ได้จริงเร็ว ๆ ดีกว่ารอทำครบทุกอย่างแล้วค่อยส่ง</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span>04</span>
+          <h3>Train, watch, adjust</h3>
+          <div>
+            <p>I teach the first users myself and fix what confuses them the same week. Adoption is a design problem, not a memo.</p>
+            <p lang="th">สอนผู้ใช้เองแล้วรีบแก้จุดที่เขาสับสน คนจะใช้ระบบต่อเมื่อมันไม่ขัดใจ</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span>05</span>
+          <h3>Keep it alive in production</h3>
+          <div>
+            <p>Docker, nginx, backups, queues and monitoring on my own VPS. When it breaks at 9pm, there is no one else to page.</p>
+            <p lang="th">ดูแล deploy สำรองข้อมูล และมอนิเตอร์เองทั้งหมด ระบบล่มตอนกลางคืนก็คือหน้าที่ผม</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stack-section shell" id="stack">
+      <div class="section-heading reveal">
+        <p class="section-index"><span>03</span><span>Stack</span></p>
+        <div>
+          <h2>Tools I've used<br>on real deadlines.</h2>
+          <p>Bold = what I reach for first and know deeply. The rest I've shipped with at least once.</p>
+        </div>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-cell reveal">
+          <p class="stack-cell__head"><span>Front end</span><span>01</span></p>
+          <div class="stack-tags">
+            <span class="stack-tag stack-tag--lead">Next.js</span>
+            <span class="stack-tag stack-tag--lead">React</span>
+            <span class="stack-tag">Vue</span>
+            <span class="stack-tag">Astro</span>
+            <span class="stack-tag">Angular</span>
+            <span class="stack-tag">Three.js</span>
+            <span class="stack-tag">Tailwind</span>
+          </div>
+        </div>
+        <div class="stack-cell reveal">
+          <p class="stack-cell__head"><span>Back end</span><span>02</span></p>
+          <div class="stack-tags">
+            <span class="stack-tag stack-tag--lead">Laravel</span>
+            <span class="stack-tag stack-tag--lead">PostgreSQL</span>
+            <span class="stack-tag stack-tag--lead">MySQL</span>
+            <span class="stack-tag">NestJS</span>
+            <span class="stack-tag">FastAPI</span>
+            <span class="stack-tag">Go</span>
+            <span class="stack-tag">Redis</span>
+          </div>
+        </div>
+        <div class="stack-cell reveal">
+          <p class="stack-cell__head"><span>Data &amp; applied AI</span><span>03</span></p>
+          <div class="stack-tags">
+            <span class="stack-tag stack-tag--lead">RAG</span>
+            <span class="stack-tag stack-tag--lead">pgvector</span>
+            <span class="stack-tag">LangGraph</span>
+            <span class="stack-tag">Hybrid retrieval</span>
+            <span class="stack-tag">Thai PDF pipelines</span>
+          </div>
+        </div>
+        <div class="stack-cell reveal">
+          <p class="stack-cell__head"><span>Ship &amp; operate</span><span>04</span></p>
+          <div class="stack-tags">
+            <span class="stack-tag stack-tag--lead">Docker</span>
+            <span class="stack-tag stack-tag--lead">nginx</span>
+            <span class="stack-tag stack-tag--lead">Linux / VPS</span>
+            <span class="stack-tag">CI</span>
+            <span class="stack-tag">Queues</span>
+            <span class="stack-tag">Monitoring</span>
+            <span class="stack-tag">Backups</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="experience-section shell" id="experience">
-      <div class="section-heading section-heading--compact reveal">
-        <p class="section-index"><span>02</span><span>Experience</span></p>
+      <div class="section-heading reveal">
+        <p class="section-index"><span>04</span><span>Experience</span></p>
         <div>
-          <h2>Work<br>experience.</h2>
-          <p>Full-stack development experience with ownership across frontend, backend and infrastructure.</p>
+          <h2>Where I've<br>done it.</h2>
+          <p>Three roles, one pattern: given a vague business problem, come back with a working system.</p>
         </div>
       </div>
       <div class="timeline">
         <article class="timeline__item reveal">
-          <time>2025—Now</time>
+          <time>2025—Now <b class="timeline__badge">Current</b></time>
           <div>
             <p class="timeline__org">Thanaplus153 · Bangkok</p>
             <h3>Full-Stack Developer</h3>
-            <p>Sole developer and maintainer of a ten-module factory ERP, covering production planning, accounting, CRM and internal workflows.</p>
+            <p>Sole developer and maintainer of a ten-module factory ERP — production planning, accounting, inventory, CRM and internal workflows — from schema design through daily operations.</p>
           </div>
-          <a href="work/thanaplus/" aria-label="Read Thanaplus case study">↗</a>
+          <a href="work/thanaplus/" aria-label="Read the Thanaplus case study">↗</a>
         </article>
         <article class="timeline__item reveal">
           <time>2025—Now</time>
           <div>
             <p class="timeline__org">Seoprime-th · Bangkok</p>
             <h3>Full-Stack Developer</h3>
-            <p>Built reporting automation, support chat tools, Thai PDF document retrieval and SEO systems.</p>
+            <p>Built reporting automation, support chat tooling, Thai PDF document retrieval and SEO systems used by the agency's own delivery team.</p>
           </div>
           <span aria-hidden="true">—</span>
         </article>
@@ -184,46 +317,110 @@
           <div>
             <p class="timeline__org">Swift Dynamics Co., Ltd</p>
             <h3>Web Developer Intern</h3>
-            <p>Built an Astro website, containerized it with Docker and deployed it to a VPS.</p>
+            <p>Built an Astro website, containerized it with Docker and deployed it to a VPS — my first taste of owning something end to end.</p>
           </div>
           <span aria-hidden="true">—</span>
         </article>
       </div>
     </section>
 
-    <section class="capabilities-section shell" id="capabilities">
-      <div class="section-heading section-heading--compact reveal">
-        <p class="section-index"><span>03</span><span>Capabilities</span></p>
-        <div>
-          <h2>Technical<br>capabilities.</h2>
-          <p>Selected technologies used to build, deploy and maintain production web systems.</p>
+    <section class="about-section shell" id="about">
+      <div class="about reveal">
+        <!-- Portrait slot: replace this block with
+             <img src="assets/portrait.jpg" alt="Nutthawut Phosritong" width="900" height="1100" loading="lazy" decoding="async">
+             and add "assets/portrait.jpg" to staticFiles in build.mjs. -->
+        <div class="about__portrait">
+          <span class="about__monogram" aria-hidden="true">NP</span>
+          <span class="about__portrait-note">Portrait — coming soon</span>
+        </div>
+        <div class="about__copy">
+          <p class="section-index"><span>05</span><span>About</span></p>
+          <h2>I like problems that<br>look boring from outside.</h2>
+          <p class="about__lead">Most of my work is unglamorous: order sheets, follow-up queues, stock counts. But that's where a bad system costs a company real money every day — and where a good one shows up immediately. I'd rather be the developer a team trusts with that than one who only ships landing pages.</p>
+          <p class="about__thai" lang="th">ชอบงานระบบหลังบ้านที่คนไม่ค่อยเห็น เพราะเป็นจุดที่ระบบแย่ทำให้ธุรกิจเสียเงินทุกวัน และระบบที่ดีเห็นผลทันที</p>
+          <div class="about__actions">
+            <a class="button button--dark" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+            <a class="button" href="cv/resumeV3.pdf" download="nutthawut-phosritong-resume.pdf">Download CV <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </div>
-      <div class="capability-list">
-        <article class="capability reveal"><span>01</span><h3>Product front ends</h3><p>React · Next.js · Vue · Astro · Angular · Three.js</p></article>
-        <article class="capability reveal"><span>02</span><h3>Application back ends</h3><p>Laravel · NestJS · Go · FastAPI · PostgreSQL · MySQL</p></article>
-        <article class="capability reveal"><span>03</span><h3>Data &amp; applied AI</h3><p>RAG · LangGraph · pgvector · hybrid retrieval · document pipelines</p></article>
-        <article class="capability reveal"><span>04</span><h3>Production ownership</h3><p>Docker · nginx · Linux/VPS · CI · queues · monitoring · backups</p></article>
+    </section>
+
+    <section class="notes-section shell" id="notes">
+      <div class="section-heading reveal">
+        <p class="section-index"><span>06</span><span>Notes</span></p>
+        <div>
+          <h2>Working notes.</h2>
+          <p>Short write-ups of decisions I had to make on real systems — kept honest, including what I'd do differently.</p>
+        </div>
       </div>
-      <div class="education-note reveal">
-        <span>Education</span>
-        <p>B.Sc. Computer Science · Phetchabun Rajabhat University</p>
-        <strong>GPA 3.37</strong>
+      <div class="notes-list">
+        <article class="note reveal">
+          <span class="note__date">2026 · 06</span>
+          <div>
+            <h3>Designing a worksheet schema that survives the factory floor</h3>
+            <p>Nine form sections, two product types, and every edge case the sales team invents on a Friday afternoon.</p>
+          </div>
+          <span class="note__soon">Coming soon</span>
+        </article>
+        <article class="note reveal">
+          <span class="note__date">2026 · 04</span>
+          <div>
+            <h3>Grading leads A—D without annoying the sales team</h3>
+            <p>How the CRM decides who to call today, and why the first scoring rule I shipped was wrong.</p>
+          </div>
+          <span class="note__soon">Coming soon</span>
+        </article>
+        <article class="note reveal">
+          <span class="note__date">2026 · 02</span>
+          <div>
+            <h3>Retrieving answers from Thai PDFs: what actually worked</h3>
+            <p>Tokenization, hybrid search and pgvector — plus the parts of the pipeline I threw away.</p>
+          </div>
+          <span class="note__soon">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="cv-section shell" id="cv">
+      <div class="section-heading reveal">
+        <p class="section-index"><span>07</span><span>Résumé</span></p>
+        <div>
+          <h2>Curriculum<br>vitae.</h2>
+          <p>A one-page résumé covering experience, stack and education. Preview it here or take the PDF with you.</p>
+        </div>
+      </div>
+      <div class="cv-panel reveal">
+        <div class="product-frame cv-frame">
+          <iframe src="cv/resumeV3.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH" title="Résumé of Nutthawut Phosritong — PDF preview" loading="lazy"></iframe>
+        </div>
+        <div class="cv-fallback">
+          <span>PDF · 1 page · 582 KB</span>
+          <p>Inline preview is unreliable on mobile browsers — open or download the file instead.</p>
+        </div>
+        <div class="cv-actions">
+          <a class="button button--dark" href="cv/resumeV3.pdf" download="nutthawut-phosritong-resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+          <a class="button button--quiet" href="cv/resumeV3.pdf" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="contact" id="contact">
     <div class="contact__inner shell">
-      <div class="section-heading section-heading--compact contact__heading reveal">
-        <p class="section-index"><span>04</span><span>Contact</span></p>
-        <div><h2>Get in<br><em>touch.</em></h2><p>Available to discuss product development, internal systems and full-stack roles.</p></div>
+      <div class="section-heading section-heading--dark contact__heading reveal">
+        <p class="section-index"><span>08</span><span>Contact</span></p>
+        <div>
+          <h2>Let's talk about<br>what needs <em>building.</em></h2>
+          <p>Open to full-time full-stack roles in Bangkok or remote. Send a role description and I'll tell you honestly whether I'm the right fit.</p>
+        </div>
       </div>
+      <p class="contact__thai reveal" lang="th">เปิดรับงานประจำสาย full-stack ทั้งในกรุงเทพและรีโมท ส่งรายละเอียดตำแหน่งมาได้เลยครับ</p>
       <div class="contact__links reveal">
-        <a href="mailto:nutthawut1.pho@gmail.com">nutthawut1.pho@gmail.com <span>↗</span></a>
-        <a href="tel:0624977952">062-497-7952 <span>↗</span></a>
-        <a href="https://github.com/oat1122" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-        <a href="https://linkedin.com/in/nutthawut-phosritong" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+        <a href="mailto:nutthawut1.pho@gmail.com">nutthawut1.pho@gmail.com <span aria-hidden="true">↗</span></a>
+        <a href="tel:0624977952">062-497-7952 <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/oat1122" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://linkedin.com/in/nutthawut-phosritong" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
       <div class="contact__foot"><span>Bangkok, Thailand</span><span>© 2026 Nutthawut Phosritong</span></div>
     </div>

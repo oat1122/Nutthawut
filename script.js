@@ -41,11 +41,12 @@
   const countUp = (node) => {
     const target = Number(node.dataset.count);
     if (!target) return;
+    const prefix = node.dataset.prefix || '';
     const start = performance.now();
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / 1100);
       const eased = 1 - Math.pow(1 - progress, 3);
-      node.textContent = Math.round(target * eased).toLocaleString('en-US');
+      node.textContent = prefix + Math.round(target * eased).toLocaleString('en-US');
       if (progress < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

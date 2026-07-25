@@ -16,7 +16,8 @@ const staticFiles = [
   "base.css",
   "components.css",
   "responsive.css",
-  "script.js"
+  "script.js",
+  "cv/resumeV3.pdf"
 ];
 
 const workRoot = join(root, "work");
