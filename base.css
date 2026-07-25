@@ -32,6 +32,9 @@ html {
   scroll-padding-top: 112px;
 }
 
+/* Case pages stack a sticky nav (62px) on a sticky section index (52px). */
+.case-doc { scroll-padding-top: 114px; }
+
 body {
   min-width: 320px;
   background: var(--paper);

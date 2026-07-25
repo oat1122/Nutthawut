@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="case-doc">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,8 @@
 </head>
 <body class="case-page">
   <a class="skip-link" href="#content">Skip to content</a>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+
   <nav class="site-nav case-nav" aria-label="Case study navigation">
     <a class="text-link case-nav__back" href="../../#work"><span aria-hidden="true">←</span> All work</a>
     <a class="site-nav__brand" href="../../"><span class="brand-mark">NP</span><span>Nutthawut Phosritong</span></a>
@@ -23,7 +25,8 @@
   </nav>
 
   <main id="content">
-    <header class="case-hero shell" data-case="03 / Selected work">
+    <header class="case-hero shell">
+      <p class="case-hero__kicker reveal">03 / Selected work · Sales CRM</p>
       <h1 class="case-hero__title reveal">THANA<em>plus</em> CRM</h1>
       <div class="case-hero__intro reveal">
         <div>
@@ -31,101 +34,126 @@
           <p class="case-hero__thai" lang="th">ระบบ CRM งานขาย รวบรวมลูกค้าจากทุกช่องทาง ให้เกรด A–D ตั้งรอบติดตาม (recall) แจ้งเตือนงานที่เกินกำหนด ออกใบขอราคา และโอนลูกค้าข้ามทีมได้ในที่เดียว</p>
         </div>
         <dl class="case-meta">
-          <div><dt>Role</dt><dd>Sole Full-Stack Developer</dd></div>
+          <div><dt>Role</dt><dd>Sole full-stack developer</dd></div>
           <div><dt>Type</dt><dd>Standalone sales CRM</dd></div>
           <div><dt>Stack</dt><dd>Next.js 16 · React 19 · Redux Toolkit · RTK Query · NestJS · Fastify · Drizzle · MySQL</dd></div>
         </dl>
       </div>
     </header>
 
-    <section class="impact-band shell reveal" aria-label="System facts">
-      <div><strong>5</strong><span>core modules</span></div>
-      <div><strong>4</strong><span>customer grades · A–D</span></div>
-      <div><strong>3</strong><span>sales channels · online / sales / office</span></div>
-    </section>
+    <div class="shell">
+      <section class="impact-band reveal" aria-label="System facts">
+        <div><strong data-count="5">5</strong><span>core modules</span></div>
+        <div><strong data-count="4">4</strong><span>customer grades · A–D</span></div>
+        <div><strong data-count="3">3</strong><span>sales channels · online / sales / office</span></div>
+      </section>
+    </div>
 
-    <section class="case-evidence shell">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>01</span><span>Product evidence</span></p>
+    <div class="case-toc">
+      <nav class="case-toc__inner shell" aria-label="Section index">
+        <a href="#evidence" data-toc="evidence">01 Evidence</a>
+        <a href="#built" data-toc="built">02 What I built</a>
+        <a href="#api" data-toc="api">03 Backend</a>
+        <a href="#decisions" data-toc="decisions">04 Decisions</a>
+      </nav>
+    </div>
+
+    <section class="case-evidence shell" id="evidence" data-section="evidence">
+      <div class="case-heading reveal">
         <div>
+          <p class="case-heading__index"><span>01</span>Product evidence</p>
           <h2>Dashboard &amp;<br>daily follow-up.</h2>
-          <p>A follow-up cockpit that ranks the whole customer base by urgency — overdue first — then breaks it down by grade and channel.</p>
         </div>
+        <p class="case-heading__lead">A follow-up cockpit that ranks the whole customer base by urgency — overdue first — then breaks it down by grade and channel.</p>
       </div>
 
-      <div class="shot-stack reveal">
-        <figure class="shot">
-          <div class="shot__frame">
+      <div class="bento">
+        <figure class="bento__cell bento__cell--w6 bento__cell--lead reveal">
+          <div class="bento__frame" data-parallax>
             <img src="images/sanitized/Screenshot%202026-07-24%20172638.png" width="1821" height="864" loading="lazy" decoding="async" alt="The CRM dashboard: five KPI cards across the top (overdue follow-ups, due today, due within 7 days, not yet started, total customers), an urgent follow-up queue in the centre, and grade and channel breakdown panels down the right.">
           </div>
-          <figcaption><b>THE COCKPIT</b><span>Five KPI cards — <em lang="th">เกินกำหนด</em>, due today, due in 7 days, not-yet-started, total — over an urgency-ranked <em lang="th">คิวติดตามด่วน</em>, with live grade (A–D) and channel (Online / Sales / Office) distributions on the side. All fed by one <code>/customers/stats</code> call.</span></figcaption>
+          <figcaption>
+            <b>THE COCKPIT</b>
+            <span>Five KPI cards — <em lang="th">เกินกำหนด</em>, due today, due in 7 days, not-yet-started, total — over an urgency-ranked <em lang="th">คิวติดตามด่วน</em>, with live grade (A–D) and channel (Online / Sales / Office) distributions on the side. All fed by one <code>/customers/stats</code> call.</span>
+          </figcaption>
         </figure>
 
-        <div class="shot-split">
-          <figure class="shot">
-            <div class="shot__frame">
-              <img src="images/sanitized/Screenshot%202026-07-24%20172654.png" width="1813" height="868" loading="lazy" decoding="async" alt="Customer detail page: a dark profile header with follow-up, edit and transfer buttons, a contact-info block, a Recall status card showing the due date and grade, plus pricing, note and contact-timeline panels.">
-            </div>
-            <figcaption><b>THE CUSTOMER</b><span>One profile ties it together — contact details, a Recall card with the due date &amp; grade and a one-tap <em lang="th">ติดตามแล้ว → เริ่มนับรอบใหม่</em>, the latest quote, notes, and a full contact timeline from <code>recall_action_logs</code>.</span></figcaption>
-          </figure>
-
-          <div class="shot-col">
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20172647.png" width="1801" height="873" loading="lazy" decoding="async" alt="All-customers table with channel tabs (all / Sales / Online / Office), a grade filter and a recall-status filter; each row shows the customer, channel, grade, recall status and source.">
-              </div>
-              <figcaption><b>THE BOOK</b><span>Every customer in one server-paginated table — channel tabs, a grade filter and a recall-status filter, each row carrying channel, grade, recall and source.</span></figcaption>
-            </figure>
-
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20172720.png" width="1808" height="870" loading="lazy" decoding="async" alt="Pricing-request list with status tabs (all, awaiting request, awaiting price, edit requested, priced, rejected, cannot price); columns for code, sales, job name, customer, quantity, price and status.">
-              </div>
-              <figcaption><b>THE QUOTES</b><span>Quote requests tabbed by status — <em lang="th">รอทำราคา</em>, <em lang="th">ได้ราคาแล้ว</em>, <em lang="th">แก้ไขรอทำราคา</em> — the sales-to-production handshake in one board.</span></figcaption>
-            </figure>
-
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20172728.png" width="1811" height="868" loading="lazy" decoding="async" alt="Create-quote form: customer picker, job details (product type, quantity, pattern, fabric, colour, size, due date), print-technique fields for SILK and DFT, a reference-image uploader, and note panels from sales and from production.">
-              </div>
-              <figcaption><b>NEW QUOTE</b><span>The job spec sales fills in — product type, pattern, fabric, colour, sizes, print techniques (SILK / DFT) and a reference image — with a note thread that production answers with a price.</span></figcaption>
-            </figure>
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20172654.png" width="1813" height="868" loading="lazy" decoding="async" alt="Customer detail page: a dark profile header with follow-up, edit and transfer buttons, a contact-info block, a Recall status card showing the due date and grade, plus pricing, note and contact-timeline panels.">
           </div>
-        </div>
+          <figcaption>
+            <b>THE CUSTOMER</b>
+            <span>One profile ties it together — contact details, a Recall card with the due date &amp; grade and a one-tap <em lang="th">ติดตามแล้ว → เริ่มนับรอบใหม่</em>, the latest quote, notes, and a full contact timeline from <code>recall_action_logs</code>.</span>
+          </figcaption>
+        </figure>
 
-        <div class="shot-split">
-          <figure class="shot">
-            <div class="shot__frame">
-              <img src="images/sanitized/Screenshot%202026-07-24%20172701.png" width="1817" height="866" loading="lazy" decoding="async" alt="Transfer-across-teams screen: three tabs (transfer out, receive/allocate pool, follow-up after transfer); a customer picker on the left, and a list on the right showing transfer routes such as Online to Online and Offline to Sales with each customer's latest quote status.">
-            </div>
-            <figcaption><b>HAND-OFF</b><span>Move a customer into another team's pool — <em lang="th">Sales ↔ Online</em> — where the destination lead re-assigns an owner. The side list flags whether each transferred customer has been quoted yet.</span></figcaption>
-          </figure>
-
-          <div class="shot-col">
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20172710.png" width="1659" height="948" loading="lazy" decoding="async" alt="Post-transfer follow-up view: for each transferred customer, a row of pipeline milestones — reached pricing, got a quote, got an invoice — with recent activity badges.">
-              </div>
-              <figcaption><b>AFTER THE HAND-OFF</b><span>Post-transfer tracking answers one question — <em lang="th">ไปถึงขั้นไหนแล้ว?</em> — showing how far each handed-off customer has moved down the sales pipeline.</span></figcaption>
-            </figure>
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20172647.png" width="1801" height="873" loading="lazy" decoding="async" alt="All-customers table with channel tabs (all / Sales / Online / Office), a grade filter and a recall-status filter; each row shows the customer, channel, grade, recall status and source.">
           </div>
-        </div>
+          <figcaption>
+            <b>THE BOOK</b>
+            <span>Every customer in one server-paginated table — channel tabs, a grade filter and a recall-status filter, each row carrying channel, grade, recall and source.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20172720.png" width="1808" height="870" loading="lazy" decoding="async" alt="Pricing-request list with status tabs (all, awaiting request, awaiting price, edit requested, priced, rejected, cannot price); columns for code, sales, job name, customer, quantity, price and status.">
+          </div>
+          <figcaption>
+            <b>THE QUOTES</b>
+            <span>Quote requests tabbed by status — <em lang="th">รอทำราคา</em>, <em lang="th">ได้ราคาแล้ว</em>, <em lang="th">แก้ไขรอทำราคา</em> — the sales-to-production handshake in one board.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20172728.png" width="1811" height="868" loading="lazy" decoding="async" alt="Create-quote form: customer picker, job details (product type, quantity, pattern, fabric, colour, size, due date), print-technique fields for SILK and DFT, a reference-image uploader, and note panels from sales and from production.">
+          </div>
+          <figcaption>
+            <b>NEW QUOTE</b>
+            <span>The job spec sales fills in — product type, pattern, fabric, colour, sizes, print techniques (SILK / DFT) and a reference image — with a note thread that production answers with a price.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20172701.png" width="1817" height="866" loading="lazy" decoding="async" alt="Transfer-across-teams screen: three tabs (transfer out, receive/allocate pool, follow-up after transfer); a customer picker on the left, and a list on the right showing transfer routes such as Online to Online and Offline to Sales with each customer's latest quote status.">
+          </div>
+          <figcaption>
+            <b>HAND-OFF</b>
+            <span>Move a customer into another team’s pool — <em lang="th">Sales ↔ Online</em> — where the destination lead re-assigns an owner. The side list flags whether each transferred customer has been quoted yet.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20172710.png" width="1659" height="948" loading="lazy" decoding="async" alt="Post-transfer follow-up view: for each transferred customer, a row of pipeline milestones — reached pricing, got a quote, got an invoice — with recent activity badges.">
+          </div>
+          <figcaption>
+            <b>AFTER THE HAND-OFF</b>
+            <span>Post-transfer tracking answers one question — <em lang="th">ไปถึงขั้นไหนแล้ว?</em> — showing how far each handed-off customer has moved down the sales pipeline.</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="case-story shell">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>02</span><span>What I built</span></p>
+    <section class="case-story shell" id="built" data-section="built">
+      <div class="case-heading reveal">
         <div>
+          <p class="case-heading__index"><span>02</span>What I built</p>
           <h2>Capture, grade &amp;<br>the recall loop.</h2>
-          <p>A customer master, a grade-driven recall engine, quote requests and cross-team hand-off — the full lifecycle of a sales lead.</p>
         </div>
+        <p class="case-heading__lead">A customer master, a grade-driven recall engine, quote requests and cross-team hand-off — the full lifecycle of a sales lead.</p>
       </div>
+
       <div class="story-grid">
         <article class="story-block reveal">
           <span class="story-block__index">01 / Capture &amp; grade</span>
           <h3>One customer master</h3>
-          <p>Add a customer with channel and source, deduped against a <code>master_customers</code> table shared across the company's systems, then set an A–D grade that decides how hard and how often they get followed up.</p>
+          <p>Add a customer with channel and source, deduped against a <code>master_customers</code> table shared across the company’s systems, then set an A–D grade that decides how hard and how often they get followed up.</p>
         </article>
         <article class="story-block reveal">
           <span class="story-block__index">02 / Recall engine</span>
@@ -135,17 +163,17 @@
         <article class="story-block reveal">
           <span class="story-block__index">03 / Quote &amp; hand-off</span>
           <h3>Sales → production → team</h3>
-          <p>Raise a quote request with the job spec and artwork; production answers with a price through a note thread. Transfer a customer to another team's pool and track how far the sale gets after the hand-off.</p>
+          <p>Raise a quote request with the job spec and artwork; production answers with a price through a note thread. Transfer a customer to another team’s pool and track how far the sale gets after the hand-off.</p>
         </article>
       </div>
 
       <ol class="flow-list reveal" aria-label="The customer lifecycle">
         <li><h3>Capture<em lang="th">เพิ่มลูกค้า</em></h3><p>New customer with channel and source, deduped against the shared master-customer table before it is written.</p></li>
         <li><h3>Grade<em lang="th">ให้เกรด A–D</em></h3><p>An A–D grade sets the recall cadence — the higher the grade, the tighter the follow-up rhythm.</p></li>
-        <li><h3>Recall cycle<em lang="th">รอบติดตาม</em></h3><p>A due-date engine ranks the whole base by urgency and lights up the dashboard's overdue, today and 7-day queues.</p></li>
+        <li><h3>Recall cycle<em lang="th">รอบติดตาม</em></h3><p>A due-date engine ranks the whole base by urgency and lights up the dashboard’s overdue, today and 7-day queues.</p></li>
         <li><h3>Log follow-up<em lang="th">บันทึกการติดตาม</em></h3><p>Each contact is logged to <code>recall_action_logs</code> and shown on the timeline; marking it done starts a fresh cycle.</p></li>
         <li><h3>Quote<em lang="th">ขอราคา</em></h3><p>A pricing request carries the job spec and a reference image; production replies with a price via the note thread.</p></li>
-        <li><h3>Transfer<em lang="th">โอนข้ามทีม</em></h3><p>Hand a customer to another team's pool for re-assignment, then track their post-transfer sales progress.</p></li>
+        <li><h3>Transfer<em lang="th">โอนข้ามทีม</em></h3><p>Hand a customer to another team’s pool for re-assignment, then track their post-transfer sales progress.</p></li>
       </ol>
 
       <div class="status-legend reveal" aria-label="Sales channels">
@@ -156,50 +184,47 @@
       </div>
     </section>
 
-    <section class="case-evidence shell" style="padding-top:0">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>03</span><span>Backend surface</span></p>
+    <section class="case-evidence shell" id="api" data-section="api">
+      <div class="case-heading reveal">
         <div>
+          <p class="case-heading__index"><span>03</span>Backend surface</p>
           <h2>Backend API &amp;<br>data transactions.</h2>
-          <p>A NestJS + Fastify API over Drizzle and MySQL — customers and quotes as the two working surfaces.</p>
         </div>
+        <p class="case-heading__lead">A NestJS + Fastify API over Drizzle and MySQL — customers and quotes as the two working surfaces.</p>
       </div>
       <div class="api-list reveal" aria-label="CRM API endpoints">
         <div class="api-row"><span class="api-row__verb">GET</span><code>/customers</code><p>Paginated book. Server-side search by name / company / phone, plus channel, grade and recall-status filters.</p></div>
         <div class="api-row"><span class="api-row__verb">GET</span><code>/customers/stats</code><p>Every dashboard number in one call — the overdue / today / 7-day / not-started KPIs plus grade and channel distributions.</p></div>
         <div class="api-row"><span class="api-row__verb">GET</span><code>/customers/:id</code><p>Full profile reshaped for the client — contact details, recall status, latest quote, notes and the contact timeline.</p></div>
         <div class="api-row"><span class="api-row__verb">POST</span><code>/customers/:id/recall</code><p>Log a follow-up — writes a <code>recall_action_logs</code> entry and rolls the recall cycle to its next due date.</p></div>
-        <div class="api-row"><span class="api-row__verb">POST</span><code>/customers/:id/transfer</code><p>Hand the customer to another team's pool; a paired <code>/assign</code> lets the receiving lead pick the new owner.</p></div>
-        <div class="api-row"><span class="api-row__verb">GET</span><code>/pricing</code><p>Quote requests, tabbed by status — awaiting request, awaiting price, edit-requested, priced, rejected, can't-price.</p></div>
+        <div class="api-row"><span class="api-row__verb">POST</span><code>/customers/:id/transfer</code><p>Hand the customer to another team’s pool; a paired <code>/assign</code> lets the receiving lead pick the new owner.</p></div>
+        <div class="api-row"><span class="api-row__verb">GET</span><code>/pricing</code><p>Quote requests, tabbed by status — awaiting request, awaiting price, edit-requested, priced, rejected, can’t-price.</p></div>
         <div class="api-row"><span class="api-row__verb">POST</span><code>/pricing</code><p>Create a quote request — job spec, print techniques and a note thread that links back to the customer.</p></div>
         <div class="api-row"><span class="api-row__verb">PUT</span><code>/pricing/:id/status</code><p>The quote workflow — advance a request through its status, keeping the sales-to-production handshake auditable.</p></div>
         <div class="api-row"><span class="api-row__verb">POST</span><code>/pricing/:id/image</code><p>Reference-artwork upload via Fastify multipart, so production quotes from the actual design.</p></div>
         <div class="api-row"><span class="api-row__verb">GET</span><code>/masters/*</code><p>Address cascade (province → district → sub-district) and dropdown data — business types, product categories, customer groups.</p></div>
       </div>
+      <div class="note-band reveal">
+        <b>HONEST NOTE</b>
+        <p>The screenshots are from the running app with customer names, phones and figures masked — the CRM holds real business data. The customer master (<code>master_customers</code>) is a table shared with the company’s older Laravel systems, so some invariants — the unique <code>cus_no</code>, for one — are enforced in the shared database rather than in this service alone. The Notebook (lead / customer-care) module lives in the same repo but gets its own case study.</p>
+      </div>
     </section>
 
-    <section class="system-section">
+    <section class="system-section" id="decisions" data-section="decisions">
       <div class="shell">
-        <div class="section-heading section-heading--compact case-system-heading reveal">
-          <p class="section-index"><span>04</span><span>Engineering decisions</span></p>
+        <div class="case-heading case-heading--dark reveal">
           <div>
+            <p class="case-heading__index"><span>04</span>Engineering decisions</p>
             <h2>Engineering &amp;<br>technical decisions.</h2>
-            <p>Choices made to keep dates, validation and shared data correct across a multi-system customer table.</p>
           </div>
+          <p class="case-heading__lead">Choices made to keep dates, validation and shared data correct across a multi-system customer table.</p>
         </div>
         <div class="system-map reveal">
           <article class="system-node"><span>01 / TIME</span><h3>Timezone-pinned recall</h3><p>TZ=Asia/Bangkok is pinned in env and the Dockerfile, and the date paths made TZ-safe — so recall due-dates and per-year customer codes never drift when the container runs UTC.</p></article>
           <article class="system-node"><span>02 / VALIDATION</span><h3>One Zod schema, both ends</h3><p>The same Zod contracts validate the React Hook Form on the client and the NestJS request on the server — no drift between what the form accepts and what the API trusts.</p></article>
           <article class="system-node"><span>03 / SAFETY</span><h3>Drizzle transactions</h3><p>Customer, recall and quote writes span several related tables, so each write path is wrapped in a Drizzle transaction — all-or-nothing, no half-saved records.</p></article>
-          <article class="system-node"><span>04 / SHARED DATA</span><h3>A customer table three systems share</h3><p><code>master_customers</code> is shared with the legacy Laravel apps, so the human <code>cus_no</code> is guarded by a database-level unique index rather than app locks that can't see across systems.</p></article>
+          <article class="system-node"><span>04 / SHARED DATA</span><h3>A customer table three systems share</h3><p><code>master_customers</code> is shared with the legacy Laravel apps, so the human <code>cus_no</code> is guarded by a database-level unique index rather than app locks that can’t see across systems.</p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="case-evidence shell" style="padding-top:0">
-      <div class="note-band reveal">
-        <b>HONEST NOTE</b>
-        <p>The screenshots are from the running app with customer names, phones and figures masked — the CRM holds real business data. The customer master (<code>master_customers</code>) is a table shared with the company's older Laravel systems, so some invariants — the unique <code>cus_no</code>, for one — are enforced in the shared database rather than in this service alone. The Notebook (lead / customer-care) module lives in the same repo but gets its own case study.</p>
       </div>
     </section>
   </main>
@@ -210,6 +235,15 @@
       <div class="case-next__row"><h2>Sales Notebook</h2><span class="case-next__arrow" aria-hidden="true">↗</span></div>
     </div>
   </a>
+
+  <footer class="case-footer">
+    <div class="case-footer__inner shell">
+      <a href="../../#work">← All work</a>
+      <a href="../../#contact">Get in touch ↗</a>
+      <span>© 2026 Nutthawut Phosritong</span>
+    </div>
+  </footer>
+
   <script src="../../script.js"></script>
 </body>
 </html>

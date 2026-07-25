@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="case-doc">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,8 @@
 </head>
 <body class="case-page">
   <a class="skip-link" href="#content">Skip to content</a>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+
   <nav class="site-nav case-nav" aria-label="Case study navigation">
     <a class="text-link case-nav__back" href="../../#work"><span aria-hidden="true">←</span> All work</a>
     <a class="site-nav__brand" href="../../"><span class="brand-mark">NP</span><span>Nutthawut Phosritong</span></a>
@@ -23,7 +25,8 @@
   </nav>
 
   <main id="content">
-    <header class="case-hero shell" data-case="04 / Selected work">
+    <header class="case-hero shell">
+      <p class="case-hero__kicker reveal">04 / Selected work · Lead care</p>
       <h1 class="case-hero__title reveal">Sales <em>Notebook</em></h1>
       <div class="case-hero__intro reveal">
         <div>
@@ -31,76 +34,96 @@
           <p class="case-hero__thai" lang="th">สมุดจดบันทึกการขาย จดทุกครั้งที่คุยกับลูกค้า แล้วระบบจัดอันดับว่าต้องติดตามใครก่อน — เกินกำหนด/วันนี้/รอครั้งแรก ลีดที่ยังไม่มีเจ้าของรออยู่ในคิวกลาง กดรับหรือมอบหมายทีมขายได้ทีละหลายรายการ</p>
         </div>
         <dl class="case-meta">
-          <div><dt>Role</dt><dd>Sole Full-Stack Developer</dd></div>
+          <div><dt>Role</dt><dd>Sole full-stack developer</dd></div>
           <div><dt>Type</dt><dd>Lead &amp; customer-care follow-up module</dd></div>
           <div><dt>Stack</dt><dd>Next.js 16 · React 19 · Server Actions · Drizzle · MySQL · TanStack Query · react-pdf</dd></div>
         </dl>
       </div>
     </header>
 
-    <section class="impact-band shell reveal" aria-label="System facts">
-      <div><strong>3</strong><span>work queues · mine / all / central pool</span></div>
-      <div><strong>6</strong><span>live KPIs · from one summary pass</span></div>
-      <div><strong>3</strong><span>note types · lead / customer-care / personal</span></div>
-    </section>
+    <div class="shell">
+      <section class="impact-band reveal" aria-label="System facts">
+        <div><strong data-count="3">3</strong><span>work queues · mine / all / central pool</span></div>
+        <div><strong data-count="6">6</strong><span>live KPIs · from one summary pass</span></div>
+        <div><strong data-count="3">3</strong><span>note types · lead / customer-care / personal</span></div>
+      </section>
+    </div>
 
-    <section class="case-evidence shell">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>01</span><span>Product evidence</span></p>
+    <div class="case-toc">
+      <nav class="case-toc__inner shell" aria-label="Section index">
+        <a href="#evidence" data-toc="evidence">01 Evidence</a>
+        <a href="#built" data-toc="built">02 What I built</a>
+        <a href="#api" data-toc="api">03 Backend</a>
+        <a href="#decisions" data-toc="decisions">04 Decisions</a>
+      </nav>
+    </div>
+
+    <section class="case-evidence shell" id="evidence" data-section="evidence">
+      <div class="case-heading reveal">
         <div>
+          <p class="case-heading__index"><span>01</span>Product evidence</p>
           <h2>The follow-up<br>list &amp; the pool.</h2>
-          <p>A recall cockpit that ranks the whole base by urgency, a shared central pool of unowned leads, and one drawer to log the next contact.</p>
         </div>
+        <p class="case-heading__lead">A recall cockpit that ranks the whole base by urgency, a shared central pool of unowned leads, and one drawer to log the next contact.</p>
       </div>
 
-      <div class="shot-stack reveal">
-        <figure class="shot">
-          <div class="shot__frame">
+      <div class="bento">
+        <figure class="bento__cell bento__cell--w4 bento__cell--lead reveal">
+          <div class="bento__frame" data-parallax>
             <img src="images/sanitized/Screenshot%202026-07-24%20174350.png" width="1907" height="907" loading="lazy" decoding="async" alt="The Notebook home — a follow-up list titled รายการที่ต้องติดตาม. Scope tabs (my customers / all / central queue) sit above six KPI cards: total, due today, overdue, interested, converted-to-customer and awaiting-first-follow-up. Below them: type tabs, a search box, a date-range picker and status-filter chips, then an empty state prompting a first note.">
           </div>
-          <figcaption><b>THE FOLLOW-UP LIST</b><span>The cockpit — three scopes (<em lang="th">ลูกค้าของฉัน / ทั้งหมด / คิวกลาง</em>) over six live KPIs — <em lang="th">ต้องติดตามวันนี้</em>, <em lang="th">เลยกำหนดแล้ว</em>, <em lang="th">ลูกค้าสนใจ</em>, converted and <em lang="th">รอติดตามครั้งแรก</em> (fresh) — all from one <code>getNotebookKpiSummary</code> pass, with a card / table toggle.</span></figcaption>
+          <figcaption>
+            <b>THE FOLLOW-UP LIST</b>
+            <span>The cockpit — three scopes (<em lang="th">ลูกค้าของฉัน / ทั้งหมด / คิวกลาง</em>) over six live KPIs — <em lang="th">ต้องติดตามวันนี้</em>, <em lang="th">เลยกำหนดแล้ว</em>, <em lang="th">ลูกค้าสนใจ</em>, converted and <em lang="th">รอติดตามครั้งแรก</em> (fresh) — all from one <code>getNotebookKpiSummary</code> pass, with a card / table toggle.</span>
+          </figcaption>
         </figure>
 
-        <div class="shot-split">
-          <figure class="shot">
-            <div class="shot__frame">
-              <img src="images/sanitized/Screenshot%202026-07-24%20174404.png" width="469" height="918" loading="lazy" decoding="async" alt="A lead detail drawer: a status badge and next-follow-up date at the top, a contact block (phone, contact person, email, source = onsite, business category, owner), a history timeline down the side, and three actions along the bottom — transfer, create-as-customer and log-follow-up.">
-            </div>
-            <figcaption><b>THE LEAD</b><span>One drawer ties a lead together — contact block, next recall date and a <em lang="th">ไทม์ไลน์ประวัติ</em> from <code>notebook_histories</code> — with three moves: <em lang="th">โอน</em>, <em lang="th">สร้างเป็นลูกค้า</em> and a one-tap <em lang="th">บันทึกการติดตาม</em> that logs the call and rolls the recall cycle.</span></figcaption>
-          </figure>
-
-          <div class="shot-col">
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20174357.png" width="1904" height="896" loading="lazy" decoding="async" alt="The all scope in table view, with a filter-by-owner dropdown. Columns: customer / lead, contact, status, next step, next follow-up and a manage column with view, edit, assign and delete icons. Rows show status awaiting-customer-decision and next steps like not-set or call-the-customer.">
-              </div>
-              <figcaption><b>THE BOOK</b><span>Every note in one server-read table — <em lang="th">กรองตามผู้ดูแล</em>, status and date-range filters, each row carrying status, next step and next-follow-up, with view / edit / assign / delete per row.</span></figcaption>
-            </figure>
-
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20174412.png" width="1910" height="906" loading="lazy" decoding="async" alt="The central queue — คิวกลาง รอรับลีด: unowned leads with a select-all checkbox column, a queued-at column, and a green claim-this-lead button on every row for one-click pickup or bulk assignment to a salesperson.">
-              </div>
-              <figcaption><b>THE POOL</b><span>Unowned leads wait in <em lang="th">คิวกลาง</em> — tick several and assign to a salesperson in one click (<code>assignNotebooks</code>), or a rep grabs one with <em lang="th">รับลีดนี้</em> (<code>reserveNotebook</code>), stamped with <code>claimed_at</code>.</span></figcaption>
-            </figure>
+        <figure class="bento__cell bento__cell--w2 bento__cell--tall reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20174404.png" width="469" height="918" loading="lazy" decoding="async" alt="A lead detail drawer: a status badge and next-follow-up date at the top, a contact block (phone, contact person, email, source = onsite, business category, owner), a history timeline down the side, and three actions along the bottom — transfer, create-as-customer and log-follow-up.">
           </div>
-        </div>
+          <figcaption>
+            <b>THE LEAD</b>
+            <span>One drawer ties a lead together — contact block, next recall date and a <em lang="th">ไทม์ไลน์ประวัติ</em> from <code>notebook_histories</code> — with three moves: <em lang="th">โอน</em>, <em lang="th">สร้างเป็นลูกค้า</em> and a one-tap <em lang="th">บันทึกการติดตาม</em> that logs the call and rolls the recall cycle.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w4 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20174357.png" width="1904" height="896" loading="lazy" decoding="async" alt="The all scope in table view, with a filter-by-owner dropdown. Columns: customer / lead, contact, status, next step, next follow-up and a manage column with view, edit, assign and delete icons. Rows show status awaiting-customer-decision and next steps like not-set or call-the-customer.">
+          </div>
+          <figcaption>
+            <b>THE BOOK</b>
+            <span>Every note in one server-read table — <em lang="th">กรองตามผู้ดูแล</em>, status and date-range filters, each row carrying status, next step and next-follow-up, with view / edit / assign / delete per row.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w6 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20174412.png" width="1910" height="906" loading="lazy" decoding="async" alt="The central queue — คิวกลาง รอรับลีด: unowned leads with a select-all checkbox column, a queued-at column, and a green claim-this-lead button on every row for one-click pickup or bulk assignment to a salesperson.">
+          </div>
+          <figcaption>
+            <b>THE POOL</b>
+            <span>Unowned leads wait in <em lang="th">คิวกลาง</em> — tick several and assign to a salesperson in one click (<code>assignNotebooks</code>), or a rep grabs one with <em lang="th">รับลีดนี้</em> (<code>reserveNotebook</code>), stamped with <code>claimed_at</code>.</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="case-story shell">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>02</span><span>What I built</span></p>
+    <section class="case-story shell" id="built" data-section="built">
+      <div class="case-heading reveal">
         <div>
+          <p class="case-heading__index"><span>02</span>What I built</p>
           <h2>Jot, queue &amp;<br>the recall loop.</h2>
-          <p>A note-first capture, a grade-of-urgency recall engine, a claimable central pool and lead-to-customer conversion — the full life of a sales lead.</p>
         </div>
+        <p class="case-heading__lead">A note-first capture, a grade-of-urgency recall engine, a claimable central pool and lead-to-customer conversion — the full life of a sales lead.</p>
       </div>
+
       <div class="story-grid">
         <article class="story-block reveal">
           <span class="story-block__index">01 / Capture &amp; queue</span>
-          <h3>Jot it, don't lose it</h3>
-          <p>Log a lead with source and business type — deduped against existing records by <code>checkNotebookDuplicate</code> before it is written. Care notes and personal errands are their own note types, so the book stays honest about where a rep's time went.</p>
+          <h3>Jot it, don’t lose it</h3>
+          <p>Log a lead with source and business type — deduped against existing records by <code>checkNotebookDuplicate</code> before it is written. Care notes and personal errands are their own note types, so the book stays honest about where a rep’s time went.</p>
         </article>
         <article class="story-block reveal">
           <span class="story-block__index">02 / Recall engine</span>
@@ -119,7 +142,7 @@
         <li><h3>Queue<em lang="th">เข้าคิวกลาง</em></h3><p>A lead with no owner drops into the shared central pool, tagged with the time it entered the queue.</p></li>
         <li><h3>Claim<em lang="th">รับลีด</em></h3><p>A rep grabs one with <code>reserveNotebook</code>, or a lead ticks several and hands them out via <code>assignNotebooks</code>.</p></li>
         <li><h3>Follow up<em lang="th">บันทึกการติดตาม</em></h3><p>Each contact is logged to <code>recall_action_logs</code> and the timeline; marking it done starts a fresh recall cycle.</p></li>
-        <li><h3>Recall<em lang="th">รอบติดตาม</em></h3><p>A due-date engine ranks the base and lights the dashboard's overdue, due-today and fresh queues.</p></li>
+        <li><h3>Recall<em lang="th">รอบติดตาม</em></h3><p>A due-date engine ranks the base and lights the dashboard’s overdue, due-today and fresh queues.</p></li>
         <li><h3>Convert / return<em lang="th">แปลง / คืนคิว</em></h3><p>Promote an interested lead to a customer with <code>convertNotebook</code>, or let an idle one auto-return to the pool.</p></li>
       </ol>
 
@@ -132,13 +155,13 @@
       </div>
     </section>
 
-    <section class="case-evidence shell" style="padding-top:0">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>03</span><span>Backend surface</span></p>
+    <section class="case-evidence shell" id="api" data-section="api">
+      <div class="case-heading reveal">
         <div>
+          <p class="case-heading__index"><span>03</span>Backend surface</p>
           <h2>Server Actions &amp;<br>data reads.</h2>
-          <p>No separate REST layer — mutations are guarded Server Actions and reads query Drizzle straight from Server Components, revalidating on write.</p>
         </div>
+        <p class="case-heading__lead">No separate REST layer — mutations are guarded Server Actions and reads query Drizzle straight from Server Components, revalidating on write.</p>
       </div>
       <div class="api-list reveal" aria-label="Notebook Server Actions and reads">
         <div class="api-row"><span class="api-row__verb">ACTION</span><code>createLeadNotebook</code><p>Jot a new lead with source and business type — dedup-checked, then written and dropped into the right queue.</p></div>
@@ -151,16 +174,20 @@
         <div class="api-row"><span class="api-row__verb">READ</span><code>getNotebookSelfReport</code><p>A telesale self-report over a date range — recall counts and overdue days — that feeds the PDF.</p></div>
         <div class="api-row"><span class="api-row__verb">ACTION</span><code>createBusinessType</code><p>Business-type master CRUD (<code>update</code> / <code>delete</code>) gated by sub-role permissions on the <em lang="th">ประเภทธุรกิจ</em> page.</p></div>
       </div>
+      <div class="note-band reveal">
+        <b>HONEST NOTE</b>
+        <p>The screenshots are from the running app with customer names, phones and figures masked — the Notebook holds real business data. It rides the shared TNP MariaDB and the same Sanctum login as the accounting app, so its Drizzle config is introspect-only: new columns are authored as Laravel migrations upstream, never pushed from here. The guards, permissions, queue-return and report grouping ship with their own Vitest suites. The THANAplus CRM is a sibling in the same TNP ecosystem and gets its own case study.</p>
+      </div>
     </section>
 
-    <section class="system-section">
+    <section class="system-section" id="decisions" data-section="decisions">
       <div class="shell">
-        <div class="section-heading section-heading--compact case-system-heading reveal">
-          <p class="section-index"><span>04</span><span>Engineering decisions</span></p>
+        <div class="case-heading case-heading--dark reveal">
           <div>
+            <p class="case-heading__index"><span>04</span>Engineering decisions</p>
             <h2>Engineering &amp;<br>technical decisions.</h2>
-            <p>Choices made to keep recall dates, writes and a shared database correct — and to get idle leads back into circulation on their own.</p>
           </div>
+          <p class="case-heading__lead">Choices made to keep recall dates, writes and a shared database correct — and to get idle leads back into circulation on their own.</p>
         </div>
         <div class="system-map reveal">
           <article class="system-node"><span>01 / TIME</span><h3>TZ-safe recall dates</h3><p>Dates run through a <code>dbNow</code> helper and Thai-datetime parsing, kept as strings end to end — so recall due-dates and the <em lang="th">fresh</em> flag never drift when the container runs UTC.</p></article>
@@ -168,13 +195,6 @@
           <article class="system-node"><span>03 / QUEUE</span><h3>Leads that free themselves</h3><p><code>shouldReturnToQueue</code> sends an idle lead back to <em lang="th">คิวกลาง</em> unless it is in a terminal status (<em lang="th">หลุด</em> / <em lang="th">ไม่ได้งาน</em>) — no lead strands on an inactive owner.</p></article>
           <article class="system-node"><span>04 / REPORTS</span><h3>PDF as pure functions</h3><p>The recall report is <code>react-pdf</code> driven by pure <code>report-groups</code> — Thai fonts embedded, an auto-print route and a custom date range — so the same grouped data renders on screen and on paper.</p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="case-evidence shell" style="padding-top:0">
-      <div class="note-band reveal">
-        <b>HONEST NOTE</b>
-        <p>The screenshots are from the running app with customer names, phones and figures masked — the Notebook holds real business data. It rides the shared TNP MariaDB and the same Sanctum login as the accounting app, so its Drizzle config is introspect-only: new columns are authored as Laravel migrations upstream, never pushed from here. The guards, permissions, queue-return and report grouping ship with their own Vitest suites. The THANAplus CRM is a sibling in the same TNP ecosystem and gets its own case study.</p>
       </div>
     </section>
   </main>
@@ -185,6 +205,15 @@
       <div class="case-next__row"><h2>Back to selected work</h2><span class="case-next__arrow" aria-hidden="true">↗</span></div>
     </div>
   </a>
+
+  <footer class="case-footer">
+    <div class="case-footer__inner shell">
+      <a href="../../#work">← All work</a>
+      <a href="../../#contact">Get in touch ↗</a>
+      <span>© 2026 Nutthawut Phosritong</span>
+    </div>
+  </footer>
+
   <script src="../../script.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="case-doc">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,8 @@
 </head>
 <body class="case-page">
   <a class="skip-link" href="#content">Skip to content</a>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+
   <nav class="site-nav case-nav" aria-label="Case study navigation">
     <a class="text-link case-nav__back" href="../../#work"><span aria-hidden="true">←</span> All work</a>
     <a class="site-nav__brand" href="../../"><span class="brand-mark">NP</span><span>Nutthawut Phosritong</span></a>
@@ -23,101 +25,128 @@
   </nav>
 
   <main id="content">
-    <header class="case-hero shell" data-case="02 / Selected work">
-      <h1 class="case-hero__title reveal">Work<em>sheet</em></h1>
+    <header class="case-hero shell">
+      <p class="case-hero__kicker reveal">02 / Selected work · ERP module</p>
+      <h1 class="case-hero__title reveal">Work<em>sheet.</em></h1>
       <div class="case-hero__intro reveal">
         <div>
-          <p class="case-hero__lead">The core module of the factory ERP — managing apparel production spec sheets from customer order details to shop-floor execution.</p>
-          <p class="case-hero__thai" lang="th">โมดูลใบงานหลักของระบบ TNP-FormHelpers รวบรวมรายละเอียดออเดอร์ ข้อมูลผ้า แพทเทิร์น ไซส์ และสเปกงานสกรีน เพื่อส่งเข้าสายการผลิต</p>
+          <p class="case-hero__lead">The production-spec core of the factory ERP — it turns a custom-apparel order into a sheet the shop floor can cut, print and pack from.</p>
+          <p class="case-hero__thai" lang="th">โมดูลใบงานหลักของ TNP-FormHelpers รวมรายละเอียดออเดอร์ ข้อมูลผ้า แพทเทิร์น ไซส์ และสเปกงานสกรีน แล้วส่งต่อเข้าสายการผลิต</p>
         </div>
         <dl class="case-meta">
-          <div><dt>Role</dt><dd>Sole Full-Stack Developer</dd></div>
-          <div><dt>Part of</dt><dd>TNP-FormHelpers ERP — 1 of 10 modules</dd></div>
+          <div><dt>Role</dt><dd>Sole full-stack developer</dd></div>
+          <div><dt>Part of</dt><dd>TNP-FormHelpers ERP · 1 of 10 modules</dd></div>
           <div><dt>Stack</dt><dd>React 18 · Redux Toolkit · RTK Query · MUI v6 · Laravel · FPDF · MySQL</dd></div>
+          <div><dt>Period</dt><dd>2025 — Now · in daily use</dd></div>
         </dl>
       </div>
     </header>
 
-    <section class="impact-band shell reveal" aria-label="Module facts">
-      <div><strong>1,194</strong><span>worksheets on the live board</span></div>
-      <div><strong>2</strong><span>product types · tee &amp; polo</span></div>
-      <div><strong>9</strong><span>form sections per sheet</span></div>
-    </section>
+    <div class="shell">
+      <section class="impact-band reveal" aria-label="Module facts">
+        <div><strong data-count="1194">1,194</strong><span>worksheets on the live board</span></div>
+        <div><strong data-count="9">9</strong><span>form sections per sheet</span></div>
+        <div><strong data-count="2">2</strong><span>product types · tee &amp; polo</span></div>
+        <div><strong data-count="9">9</strong><span>tables written in one transaction</span></div>
+      </section>
+    </div>
 
-    <section class="case-evidence shell">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>01</span><span>Product evidence</span></p>
+    <div class="case-toc">
+      <nav class="case-toc__inner shell" aria-label="Section index">
+        <a href="#evidence" data-toc="evidence">01 Evidence</a>
+        <a href="#built" data-toc="built">02 What I built</a>
+        <a href="#perf" data-toc="perf">03 Performance</a>
+        <a href="#api" data-toc="api">04 Backend</a>
+        <a href="#decisions" data-toc="decisions">05 Decisions</a>
+      </nav>
+    </div>
+
+    <section class="case-evidence shell" id="evidence" data-section="evidence">
+      <div class="case-heading reveal">
         <div>
-          <h2>Worksheet dashboard &amp;<br>management.</h2>
-          <p>Interface managing over a thousand production worksheets, created and updated through a structured nine-section form.</p>
+          <p class="case-heading__index"><span>01</span>Product evidence</p>
+          <h2>The board, and<br>the form behind it.</h2>
         </div>
+        <p class="case-heading__lead">Real screens from the live system. Over a thousand sheets are created and updated through this nine-section form.</p>
       </div>
 
-      <div class="shot-stack reveal">
-        <figure class="shot">
-          <div class="shot__frame">
-            <img src="images/sanitized/Screenshot%202026-07-24%20154645.png" width="1867" height="842" loading="lazy" decoding="async" alt="The Worksheet board: a grid of job-sheet cards, each with a shirt mockup, due date, quantity and a colour-coded status such as Editing, Waiting or Complete.">
+      <div class="bento">
+        <figure class="bento__cell bento__cell--w4 bento__cell--lead reveal">
+          <div class="bento__frame" data-parallax>
+            <img src="images/sanitized/Screenshot%202026-07-24%20154645.png" width="1867" height="842" loading="lazy" decoding="async" alt="The Worksheet board: a grid of job-sheet cards with shirt mockups, due dates, quantities and colour-coded statuses.">
           </div>
-          <figcaption><b>THE BOARD</b><span>1,194 job sheets, colour-coded by status and server-paginated 15 / 30 / 50 at a time. Cards carry the shirt mockup, due &amp; sample dates, quantity, status and a row of role-gated actions.</span></figcaption>
+          <figcaption>
+            <b>THE BOARD</b>
+            <span>1,194 job sheets, colour-coded by status and server-paginated 15 / 30 / 50 at a time. Each card carries the shirt mockup, due &amp; sample dates, quantity, status and a row of role-gated actions.</span>
+          </figcaption>
         </figure>
 
-        <div class="shot-split">
-          <figure class="shot">
-            <div class="shot__frame">
-              <img src="images/sanitized/Screenshot%202026-07-24%20154726.png" width="966" height="1628" loading="lazy" decoding="async" alt="Create menu with two large cards: Create Worksheet T-Shirt and Create Worksheet Polo, each with a Start Create button.">
-            </div>
-            <figcaption><b>START</b><span>Every job begins as a <em lang="th">เสื้อยืด</em> (t-shirt) or <em lang="th">เสื้อโปโล</em> (polo) worksheet — the choice threads through the whole form and the PDF.</span></figcaption>
-          </figure>
-
-          <div class="shot-col">
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20154738.png" width="1892" height="901" loading="lazy" decoding="async" alt="Top of the create form: work details, a searchable customer picker, and fabric specification fields, all in Thai.">
-              </div>
-              <figcaption><b>DETAILS</b><span>Work details, a searchable customer picker (read-only, chosen from a paginated master-customer dialog) and the full fabric spec — type, colour, dye-lot and cutting factory.</span></figcaption>
-            </figure>
-
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20154746.png" width="1872" height="861" loading="lazy" decoding="async" alt="Pattern and sizes section: Unisex or Men/Women toggle, with chest, length and quantity fields for sizes SSS through XL.">
-              </div>
-              <figcaption><b>PATTERN &amp; SIZES</b><span>Unisex or Men/Women, with chest / length / quantity per size (SSS–XL and beyond). The per-size total is summed live and validated against the order quantity.</span></figcaption>
-            </figure>
-
-            <figure class="shot">
-              <div class="shot__frame">
-                <img src="images/sanitized/Screenshot%202026-07-24%20154754.png" width="1881" height="907" loading="lazy" decoding="async" alt="Lower create form: screen-printing techniques, sample-shirt quantities, and the order sheet, ending in a red Save button.">
-              </div>
-              <figcaption><b>SCREEN &amp; ORDER</b><span>Screen-print techniques (screen, flex, DTF, label, embroidery), sample quantities and the shop-floor order sheet — then one atomic save writes it all.</span></figcaption>
-            </figure>
+        <figure class="bento__cell bento__cell--w2 bento__cell--tall reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20154726.png" width="966" height="1628" loading="lazy" decoding="async" alt="Create menu with two cards: Create Worksheet T-Shirt and Create Worksheet Polo.">
           </div>
-        </div>
+          <figcaption>
+            <b>START</b>
+            <span>Every job begins as a <em lang="th">เสื้อยืด</em> or <em lang="th">เสื้อโปโล</em> sheet — that choice threads through the whole form and the printed PDF.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w4 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20154738.png" width="1892" height="901" loading="lazy" decoding="async" alt="Top of the create form: work details, searchable customer picker and fabric specification fields.">
+          </div>
+          <figcaption>
+            <b>DETAILS</b>
+            <span>Work details, a read-only customer picked from a paginated master-customer dialog, and the full fabric spec — type, colour, dye-lot, cutting factory.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20154746.png" width="1872" height="861" loading="lazy" decoding="async" alt="Pattern and sizes section: Unisex or Men/Women toggle with chest, length and quantity per size.">
+          </div>
+          <figcaption>
+            <b>PATTERN</b>
+            <span>Unisex or Men/Women, with chest / length / quantity per size from SSS up. The per-size total sums live and is validated against the order quantity.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="bento__cell bento__cell--w3 reveal">
+          <div class="bento__frame">
+            <img src="images/sanitized/Screenshot%202026-07-24%20154754.png" width="1881" height="907" loading="lazy" decoding="async" alt="Lower create form: screen-printing techniques, sample quantities and the order sheet.">
+          </div>
+          <figcaption>
+            <b>SCREEN &amp; ORDER</b>
+            <span>Screen, flex, DTF, label and embroidery specs, sample quantities, and the shop-floor order sheet — then one atomic save writes all of it.</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="case-story shell">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>02</span><span>What I built</span></p>
+    <section class="case-story shell" id="built" data-section="built">
+      <div class="case-heading reveal">
         <div>
-          <h2>Key workflow &amp;<br>features.</h2>
-          <p>Form authorization, real-time filtering, role-gated status transitions, and PDF document generation.</p>
+          <p class="case-heading__index"><span>02</span>What I built</p>
+          <h2>Author, operate,<br>hand off.</h2>
         </div>
+        <p class="case-heading__lead">Three jobs in one module: write the spec, run a board that scales, and move the sheet between sales, graphics and production.</p>
       </div>
+
       <div class="story-grid">
         <article class="story-block reveal">
           <span class="story-block__index">01 / Author</span>
           <h3>One form, nine sections</h3>
-          <p>Customer → fabric → pattern &amp; sizes → screen → polo tailoring → samples → order sheet, all held in Redux and validated as a whole. Unisex and Men/Women size models, plus reusable saved size templates so measurements aren’t re-typed.</p>
+          <p>Customer → fabric → pattern &amp; sizes → screen → polo tailoring → samples → order sheet, all held in Redux and validated as a whole. Two size models plus saved templates, so measurements aren’t re-typed.</p>
         </article>
         <article class="story-block reveal">
           <span class="story-block__index">02 / Operate</span>
           <h3>A board that scales</h3>
-          <p>Server-side pagination, a 500&nbsp;ms debounced search, a Sales filter and three date-range filters with quick presets and removable chips — with infinite scroll via an IntersectionObserver and skeleton loading on first paint.</p>
+          <p>Server-side pagination, a 500&nbsp;ms debounced search, a Sales filter and three date-range filters with quick presets and removable chips — infinite scroll via IntersectionObserver, skeletons on first paint.</p>
         </article>
         <article class="story-block reveal">
           <span class="story-block__index">03 / Hand off</span>
           <h3>Sales → graphic → production</h3>
-          <p>A status workflow with role-gated actions and ownership checks, an assignment dialog that routes a sheet to a graphic designer, manager and production owner, and dual PDF export for the worksheet and the order sheet.</p>
+          <p>A status workflow with role-gated actions and ownership checks, an assignment dialog that routes a sheet to designer, manager and production owner, and dual PDF export for worksheet and order sheet.</p>
         </article>
       </div>
 
@@ -142,33 +171,33 @@
       </div>
     </section>
 
-    <section class="case-evidence shell" style="padding-top:0">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>03</span><span>Performance</span></p>
+    <section class="case-evidence shell" id="perf" data-section="perf">
+      <div class="case-heading reveal">
         <div>
-          <h2>Frontend performance &amp;<br>optimizations.</h2>
-          <p>Optimizations focused on fast initial load times, smooth scrolling, and efficient API querying.</p>
+          <p class="case-heading__index"><span>03</span>Performance</p>
+          <h2>Four things that<br>actually shipped.</h2>
         </div>
+        <p class="case-heading__lead">Aimed at fast first paint, smooth scrolling and fewer API calls on a board this size.</p>
       </div>
       <div class="detail-grid reveal">
-        <article><span>SHIPPED</span><h3>Skeleton on first paint</h3><p>A card-count-matched skeleton renders immediately, so the board never shows a blank white gap while the first page loads.</p></article>
+        <article><span>SHIPPED</span><h3>Skeleton on first paint</h3><p>A card-count-matched skeleton renders immediately, so the board never shows a blank gap while page one loads.</p></article>
         <article><span>SHIPPED</span><h3>500&nbsp;ms search debounce</h3><p>Typing waits for a pause before hitting the API, and only fires for empty or ≥2-character queries — fewer requests, less flicker.</p></article>
         <article><span>SHIPPED</span><h3>IntersectionObserver scroll</h3><p>A hidden sentinel triggers the next page as it nears the viewport; RTK Query concatenates pages at the cache layer.</p></article>
-        <article><span>SHIPPED</span><h3>Filter-keyed cache</h3><p>The RTK Query cache is keyed on the filter set, not the page, so pages accumulate under one entry and mutations invalidate cleanly.</p></article>
+        <article><span>SHIPPED</span><h3>Filter-keyed cache</h3><p>The cache is keyed on the filter set rather than the page, so pages accumulate under one entry and mutations invalidate cleanly.</p></article>
       </div>
       <div class="note-band reveal">
         <b>HONEST NOTE</b>
-        <p>The optimization report lists targets — initial load −40–60%, filter changes −50–70%, API calls −60–80% — as <em>estimates, not benchmarked measurements</em>. The verifiable wins are the four above, plus memoised render paths (<code>useCallback</code> / <code>useMemo</code>). A reusable performance toolkit (debounce, virtual-scroll math, TTL cache) also exists, though the shipped board moved filtering server-side and doesn’t wire in every helper.</p>
+        <p>The internal optimization report lists targets — initial load −40–60%, filter changes −50–70%, API calls −60–80% — as <em>estimates, not benchmarked measurements</em>. The verifiable wins are the four above, plus memoised render paths (<code>useCallback</code> / <code>useMemo</code>). A reusable performance toolkit exists too, though the shipped board moved filtering server-side and doesn’t wire in every helper.</p>
       </div>
     </section>
 
-    <section class="case-evidence shell" style="padding-top:0">
-      <div class="section-heading section-heading--compact case-section-heading reveal">
-        <p class="section-index"><span>04</span><span>Backend surface</span></p>
+    <section class="case-evidence shell" id="api" data-section="api">
+      <div class="case-heading reveal">
         <div>
-          <h2>Backend API &amp;<br>data transactions.</h2>
-          <p>Laravel backend handling atomic database transactions across nine related operational tables.</p>
+          <p class="case-heading__index"><span>04</span>Backend surface</p>
+          <h2>Nine endpoints,<br>nine tables.</h2>
         </div>
+        <p class="case-heading__lead">A sheet spans nine related tables, so every write path is one transaction — all of it, or none of it.</p>
       </div>
       <div class="api-list reveal" aria-label="Worksheet API endpoints">
         <div class="api-row"><span class="api-row__verb">GET</span><code>/worksheets</code><p>Paginated board. Server-side search, Sales and three date-range filters, custom ordering by the <code>MMYY-NNN</code> work-id, eager-loaded status &amp; customer.</p></div>
@@ -183,14 +212,14 @@
       </div>
     </section>
 
-    <section class="system-section">
+    <section class="system-section" id="decisions" data-section="decisions">
       <div class="shell">
-        <div class="section-heading section-heading--compact case-system-heading reveal">
-          <p class="section-index"><span>05</span><span>Engineering decisions</span></p>
+        <div class="case-heading case-heading--dark reveal">
           <div>
-            <h2>Engineering &amp;<br>technical decisions.</h2>
-            <p>Key technical choices implemented to ensure system stability, correct encoding, and data consistency.</p>
+            <p class="case-heading__index"><span>05</span>Engineering decisions</p>
+            <h2>Four calls I’d<br>make again.</h2>
           </div>
+          <p class="case-heading__lead">Each one came out of a real failure or constraint in production — not a style guide.</p>
         </div>
         <div class="system-map reveal">
           <article class="system-node"><span>01 / IDENTITY</span><h3>Human work-ids</h3><p>MMYY-NNN codes, reset per month, reconciled against the legacy table so ids stay unique across old and new systems.</p></article>
@@ -208,6 +237,15 @@
       <div class="case-next__row"><h2>THANAplus CRM</h2><span class="case-next__arrow" aria-hidden="true">↗</span></div>
     </div>
   </a>
+
+  <footer class="case-footer">
+    <div class="case-footer__inner shell">
+      <a href="../../#work">← All work</a>
+      <a href="../../#contact">Get in touch ↗</a>
+      <span>© 2026 Nutthawut Phosritong</span>
+    </div>
+  </footer>
+
   <script src="../../script.js"></script>
 </body>
 </html>
