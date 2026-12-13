@@ -58,47 +58,6 @@
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   }
 
-  /* Mock-UI frames keep a fixed ratio; real screenshots keep their own. */
-  .product-frame:not(.product-frame--shot) {
-    aspect-ratio: 1.34;
-  }
-
-  .kanban {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .kanban__column--last {
-    display: block;
-  }
-
-  .pipeline {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .pipeline__step:nth-child(2) {
-    border-right: 1px solid #343338;
-  }
-
-  .pipeline__step:nth-child(-n + 2) {
-    border-bottom: 0;
-  }
-
-  .rank-bottom {
-    grid-template-columns: .72fr 1.28fr;
-  }
-
-  .score-ring {
-    display: block;
-  }
-
-  .report-layout {
-    grid-template-columns: 1.2fr .8fr;
-  }
-
-  .chat-panel {
-    display: block;
-  }
-
   .impact-band div {
     padding: 26px 22px 30px;
   }
@@ -357,10 +316,6 @@
     display: block;
     align-self: start;
     border-top: 1px solid var(--line);
-  }
-
-  .product-frame {
-    border-radius: 14px;
   }
 
   .case-hero__intro {

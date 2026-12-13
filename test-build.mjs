@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { extname, join } from "node:path";
+import { extname } from "node:path";
 import worker from "./dist/server/index.js";
 
 const root = new URL("./dist/client/", import.meta.url);
@@ -27,7 +27,8 @@ const env = {
   }
 };
 
-const routes = [
+const origin = "https://portfolio.test";
+const routes = new Set([
   "/",
   "/base.css",
   "/components.css",
@@ -37,22 +38,34 @@ const routes = [
   "/work/thanaplus/",
   "/work/worksheet/",
   "/work/crm/",
-  "/work/notebook/",
-  "/work/notebook/images/sanitized/Screenshot%202026-07-24%20174350.png"
-];
+  "/work/notebook/"
+]);
 
+function fetchRoute(route) {
+  return worker.fetch(new Request(new URL(route, origin)), env);
+}
+
+// Set iteration also visits newly discovered links, once per local path.
 for (const route of routes) {
-  const response = await worker.fetch(new Request(`https://portfolio.test${route}`), env);
-  if (!response.ok || Number(response.headers.get("content-length") ?? 1) === 0) {
+  const response = await fetchRoute(route);
+  const body = await response.arrayBuffer();
+  if (!response.ok || !body.byteLength) {
     throw new Error(`Route failed: ${route} (${response.status})`);
+  }
+  if (!response.headers.get("content-type")?.startsWith("text/html")) continue;
+
+  const html = new TextDecoder().decode(body).replace(/<!--[\s\S]*?-->/g, "");
+  for (const [, link] of html.matchAll(/\s(?:href|src)=["']([^"']+)["']/gi)) {
+    const url = new URL(link, origin + route);
+    if (url.origin === origin) routes.add(url.pathname);
   }
 }
 
 for (const removedRoute of ["/work/rankpilot/", "/work/seoprime/"]) {
-  const response = await worker.fetch(new Request(`https://portfolio.test${removedRoute}`), env);
+  const response = await fetchRoute(removedRoute);
   if (response.status !== 404) {
     throw new Error(`Removed route still resolves: ${removedRoute}`);
   }
 }
 
-console.log(`Verified ${routes.length} live routes and 2 removed routes.`);
+console.log(`Verified ${routes.size} live routes and 2 removed routes.`);

@@ -40,8 +40,9 @@ for (const entry of workEntries) {
         staticFiles.push(`work/${project}/images/sanitized/${image.name}`);
       }
     }
-  } catch {
-    // A case study may be text-only.
+  } catch (error) {
+    // A text-only case study has no image directory.
+    if (error.code !== "ENOENT") throw error;
   }
 }
 
@@ -59,16 +60,11 @@ const worker = `export default {
     }
 
     const incoming = new URL(request.url);
-    const pathname = incoming.pathname === "/"
-      ? "/index.html"
-      : incoming.pathname.endsWith("/")
-        ? incoming.pathname + "index.html"
-        : incoming.pathname;
-    const assetUrl = new URL(pathname + incoming.search, incoming);
-    const assetRequest = new Request(assetUrl, request);
+    if (incoming.pathname.endsWith("/")) incoming.pathname += "index.html";
+    const assetRequest = new Request(incoming, request);
     const response = await env.ASSETS.fetch(assetRequest);
 
-    if (response.status === 404 && pathname !== "/index.html") {
+    if (response.status === 404 && incoming.pathname !== "/index.html") {
       return new Response("Not found", {
         status: 404,
         headers: { "content-type": "text/plain; charset=utf-8" }

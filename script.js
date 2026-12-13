@@ -20,16 +20,15 @@
       setMenuState(!mobileNav.classList.contains('is-open'));
     });
 
-    menuLinks.forEach((link) => {
-      link.addEventListener('click', () => setMenuState(false));
-    });
+    const closeMenu = () => setMenuState(false);
+    menuLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setMenuState(false);
+      if (event.key === 'Escape') closeMenu();
     });
 
     desktopNav.addEventListener('change', (event) => {
-      if (event.matches) setMenuState(false);
+      if (event.matches) closeMenu();
     });
   }
 
