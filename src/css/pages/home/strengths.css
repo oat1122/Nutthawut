@@ -1,5 +1,4 @@
 .strengths {
-  flex-direction: column;
   min-width: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 37%);
@@ -21,7 +20,6 @@
   display: none;
 }
 .strengths__list {
-  flex: 1;
   display: flex;
   flex-direction: column;
 }
@@ -84,7 +82,6 @@
 @media (max-width: 1240px) and (min-width: 900px) {
   .strengths {
     grid-template-columns: minmax(0, 1fr) 300px;
-    border: 1px solid var(--color-line);
   }
 }
 
@@ -118,19 +115,7 @@
     border: 0;
   }
   .strengths .stage {
-    border: 0;
-    border-top: 1px solid var(--color-line);
-    border-bottom: 1px solid var(--color-line);
     border-width: 1px 0;
-  }
-  .strengths .stage__caption {
-    border-top: 1px solid var(--color-line);
-    background: var(--color-bg);
-  }
-  .strengths .stage__view {
-    aspect-ratio: 1/0.72;
-    width: 100%;
-    max-height: max(212px, calc(100vh - 130px)); /* a phone held sideways */
   }
   .strengths__list .strengths__proof .link {
     padding: 9px 0;
@@ -139,22 +124,5 @@
   .strengths__list .strengths__proof {
     padding: 0 20px 12px 50px;
     font-size: 16px;
-  }
-}
-
-/* phone, and small tablet, held upright: the picture stays while the list below it is read */
-@media (max-width: 899px) and (max-aspect-ratio: 5/8),
-  (max-width: 899px) and (min-width: 600px) and (max-aspect-ratio: 3/4) {
-  .strengths .stage {
-    position: sticky;
-    top: var(--phone-menu-height);
-    z-index: 5;
-  }
-}
-
-/* small tablet */
-@media (max-width: 899px) and (min-width: 600px) {
-  .strengths .stage__view {
-    aspect-ratio: 16/10;
   }
 }

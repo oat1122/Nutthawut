@@ -6,7 +6,7 @@ import { sections, statuses } from '../../content/site.js';
 import { icon } from '../components/icons.js';
 import { logo } from '../components/logos.js';
 import { each, escapeHtml, html, newTab } from '../html.js';
-import { text, translated } from '../text.js';
+import { hrefTo, text, translated } from '../text.js';
 
 /** A project page belongs to Work, so Work is marked there too. */
 function currentMark(section, page) {
@@ -95,6 +95,6 @@ export const dock = () => html`
   <div class="dock">
     <button type="button" data-action="open-sidebar">${icon('list')}${text(words.projects)}</button>
     <button type="button" data-action="open-search">${icon('search')}${text(words.search)}</button>
-    <a class="dock__cv" href="${profile.cv}" ${newTab}>${text(words.openCv)}</a>
+    <a class="dock__cv" ${hrefTo(profile.cv)} ${newTab}>${text(words.openCv)}</a>
   </div>
 `;

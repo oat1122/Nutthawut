@@ -109,10 +109,10 @@ export class Camera {
     for (const side in hole) this.element.style.setProperty(`--hole-${side}`, `${hole[side]}%`);
   }
 
-  /** For scenes: goes to another area, or back to the whole screen with null. */
-  look(area) {
-    if (!area) {
-      this.aimAt(null);
+  /** For scenes: goes to another area, or back to the whole screen with null. `exact` is explained there. */
+  look(area, { exact = false } = {}) {
+    if (!area || exact) {
+      this.aimAt(area && insideScreen(area));
     } else {
       const place = insideScreen(area);
       if (this.isSmall && this.phoneArea) {

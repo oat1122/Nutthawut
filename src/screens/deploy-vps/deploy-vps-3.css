@@ -30,7 +30,6 @@ body {
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
-code,
 .m {
   font-family: 'IBM Plex Mono', 'IBM Plex Sans Thai', monospace;
   font-size: 13px;
@@ -109,27 +108,6 @@ header p {
 .st.ok {
   color: var(--ok);
 }
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  flex: none;
-  display: inline-block;
-}
-.tick {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--ok1);
-  color: var(--ok);
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-}
-.tick .ic {
-  stroke-width: 2.4;
-}
 .card {
   background: #fff;
   border: 1px solid var(--l);
@@ -140,28 +118,12 @@ header p {
   border: 1px solid var(--l);
   border-radius: 6px;
 }
-.zt {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 600;
-  font-size: 16px;
-  white-space: nowrap;
-}
-.zt span {
-  font-weight: 400;
-  font-size: 14px;
-  color: var(--t2);
-}
 .lab {
   position: absolute;
   font-size: 14px;
   color: var(--t2);
   white-space: nowrap;
   line-height: 20px;
-}
-.nb {
-  white-space: nowrap;
 }
 
 .ph {

@@ -1,5 +1,5 @@
 // The list of projects: a filter by tool, and beside it a preview of the project under the pointer.
-import { find, findAll } from '../core/dom.js';
+import { find, findAll, markActive } from '../core/dom.js';
 import { onLayoutChange, prefersCalm } from '../core/media.js';
 import { Stage, readPoint } from '../stage/stage.js';
 
@@ -25,7 +25,7 @@ function preview(row) {
   clearTimeout(timer);
   if (row === current) return;
   current = row;
-  for (const item of rows) item.classList.toggle('is-active', item === row);
+  markActive(rows, row);
   for (const item of previews) item.hidden = item.dataset.preview !== row.dataset.project;
   showOnStage();
 }

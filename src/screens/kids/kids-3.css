@@ -1,24 +1,19 @@
 :root {
   --bg: #f7f8fc;
-  --surface: #fff;
   --ink: #172033;
   --ink-2: #475569;
   --line: #e2e8f0;
   --brand: #2457d6;
   --brand-deep: #173e9e;
   --brand-soft: #e8effe;
-  --brand-tint: #f3f6ff;
-  --accent: #f27a2e;
   --ok: #166534;
   --ok-soft: #dcfce7;
-  --star: #ffb51f;
   --star-soft: #fef3c7;
   --star-ink: #92400e;
   --now: #c2410c;
   --control: #64748b;
   --purple: #5b21b6;
   --purple-soft: #ede9fe;
-  --pink: #9d174d;
   --m-bg: #ffe9d6;
   --sh-1: 0 1px 2px rgba(22, 33, 58, 0.05), 0 4px 14px rgba(22, 33, 58, 0.06);
   --f: 'Anuphan', sans-serif;
@@ -53,10 +48,6 @@ body {
   stroke-linejoin: round;
   flex: none;
 }
-.i.s {
-  width: 18px;
-  height: 18px;
-}
 .a {
   width: 26px;
   height: 26px;
@@ -85,9 +76,6 @@ body {
 .scroll > * {
   flex: none;
 }
-.muted {
-  color: var(--ink-2);
-}
 .btn {
   display: flex;
   align-items: center;
@@ -104,54 +92,6 @@ body {
   background: var(--brand);
   color: #fff;
   box-shadow: 0 6px 16px rgba(36, 87, 214, 0.28);
-}
-.line {
-  background: #fff;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--control);
-}
-.accent {
-  background: var(--now);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(242, 122, 46, 0.28);
-}
-.lg {
-  min-height: 56px;
-  border-radius: 16px;
-  font-size: 17px;
-}
-.bar {
-  height: 10px;
-  border-radius: 99px;
-  background: #e3e8f2;
-  overflow: hidden;
-}
-.bar i {
-  display: block;
-  height: 100%;
-  border-radius: 99px;
-  background: var(--brand);
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 26px;
-  padding: 0 10px;
-  border-radius: 99px;
-  font-weight: 600;
-  font-size: 13px;
-  background: var(--brand-soft);
-  color: var(--brand-deep);
-  white-space: nowrap;
-}
-.chip.ok {
-  background: var(--ok-soft);
-  color: var(--ok);
-}
-.chip.star {
-  background: var(--star-soft);
-  color: var(--star-ink);
 }
 .mas {
   background: var(--m-bg);
@@ -179,15 +119,6 @@ body {
   font-size: 17px;
   font-weight: 600;
   text-align: center;
-}
-.rb {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-  flex: none;
 }
 .tabs {
   display: flex;
@@ -541,12 +472,6 @@ body {
 .po span {
   flex: 1;
   font-size: 16px;
-}
-.lg2 {
-  font-size: 14px;
-  color: var(--ink-2);
-  line-height: 1.5;
-  margin-bottom: -4px;
 }
 .pp {
   font-size: 15px;

@@ -1,8 +1,6 @@
 // ERP โรงงานเสื้อ: ติดตามการผลิต
 import { html } from '../../js/core/html.js';
 
-const narrow = (ui) => ui.isSmall();
-
 export default {
   points: [
     {
@@ -18,7 +16,7 @@ export default {
           [one] = card.querySelectorAll('.cho div'),
           tags = [...card.querySelectorAll('.tg span')],
           start = ui.$('.start'),
-          small = narrow(ui);
+          small = ui.isSmall();
         await ui.wait(200);
         await ui.click(one, { y: 0.4, after: 0 });
         ui.cls(one, 'on');
@@ -32,7 +30,7 @@ export default {
         ui.cls(tags[2], 'on');
         await ui.wait(220);
         await ui.click(start, { after: 60 });
-        ui.rest().catch(() => {});
+        ui.rest();
         /* งานเริ่มแล้ว: การ์ดเดียวกันแสดงขั้นตอนที่ยังไม่มีวันที่ มีแค่บล็อคปักที่เปิดใช้ ตามที่ติ๊กไว้ */
         const old = [...card.children].filter((e) => !e.matches('h3,h4,.im')),
           like = ui.$$('.card')[2];
@@ -75,7 +73,7 @@ export default {
       },
       async run(ui) {
         const stage = ui.$('.nav').parentElement,
-          small = narrow(ui),
+          small = ui.isSmall(),
           r = [...ui.$$('.card')[1].querySelectorAll('.rw')].find((e) => e.textContent.includes('ตัดผ้า')),
           line = r.querySelector('.l'),
           HOME = [34.6, 50.9, 30.8, 28.5];

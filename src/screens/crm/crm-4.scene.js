@@ -1,12 +1,6 @@
 // CRM ของทีมขาย: รายละเอียดคำขอราคา
 import { html } from '../../js/core/html.js';
 
-/* กล้องบนมือถือ: ล้างกรอบเดิมก่อน จะได้ซูมออกกว้างกว่ากรอบของจุดนั้นได้ */
-const see = (ui, rc) => {
-  ui.camera.look(null);
-  ui.camera.look(rc);
-};
-const small = (ui) => ui.isSmall();
 const doc = html`
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" style="color: var(--ink3)">
@@ -37,9 +31,9 @@ export default {
           nx = ui.$('.nx'),
           btn = ui.$$('.nx .btn'),
           em = ui.$('p.em'),
-          ph = small(ui),
+          ph = ui.isSmall(),
           baht = (n) => '฿' + Math.round(n);
-        see(ui, ph ? [19.2, 15.8, 44.8, 29] : [19, 15.8, 45.4, 42]);
+        ui.look(ph ? [19.2, 15.8, 44.8, 29] : [19, 15.8, 45.4, 42], { exact: true });
         await ui.wait(ph ? 700 : 450);
         /* ราคารอบที่ 2 */
         rd.textContent = 'รอบที่ 2';
@@ -53,7 +47,7 @@ export default {
         ui.text('.bs small', 'ค้างในสถานะนี้ 0 วัน');
         ui.show(b, { from: 'fade', ms: 300 });
         /* แถบ ไปต่อ เลื่อนลงมา */
-        if (ph) see(ui, [19.2, 15.8, 38.8, 24]);
+        if (ph) ui.look([19.2, 15.8, 38.8, 24], { exact: true });
         await Promise.all([
           ui.flip(
             '.cols',
@@ -67,7 +61,7 @@ export default {
         ]);
         await ui.click(btn[0], { stay: 200, after: 260 });
         /* ออกใบในระบบบัญชีแล้ว ใบกลับมาโผล่ที่การ์ดด้านขวา */
-        see(ui, ph ? [64.6, 34, 34, 25] : [19, 19.4, 79.6, 38]);
+        ui.look(ph ? [64.6, 34, 34, 25] : [19, 19.4, 79.6, 38], { exact: true });
         await Promise.all([ui.rest(), ui.wait(860)]);
         const say = document.createElement('span');
         say.style.cssText = 'align-self:center;font-size:13px;color:var(--ink3);margin-left:4px';
@@ -169,7 +163,7 @@ export default {
           ui.wait(1650),
         ]);
         await ui.click(lb.querySelector('.xx'), { ms: 420, stay: 80, after: 0 });
-        see(ui, [64.5, 47.4, 34.1, 50.4]);
+        ui.look([64.5, 47.4, 34.1, 50.4], { exact: true });
         await Promise.all([ui.leave(lb, { ms: 200 }), ui.rest(), ui.wait(900)]);
         ui.del(lb);
       },

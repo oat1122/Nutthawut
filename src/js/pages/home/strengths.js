@@ -1,13 +1,9 @@
 // My strengths: choosing one shows the screen that proves it. On a phone all of them are open,
 // and the picture above follows the one that is being read.
-import { find, findAll, markActive } from '../../core/dom.js';
+import { copyOf, find, findAll, markActive } from '../../core/dom.js';
 import { isPhone, prefersCalm } from '../../core/media.js';
 import { openViewer } from '../../shell/viewer.js';
 import { Stage, readPoint } from '../../stage/stage.js';
-
-const PHONE_MENU_HEIGHT = 46; // the menu that sticks to the top of the window
-
-const copyOf = (template) => [...template.content.cloneNode(true).childNodes];
 
 export function startStrengths() {
   const section = find('[data-strengths]');
@@ -24,12 +20,16 @@ export function startStrengths() {
     stage.show(readPoint(item));
   };
 
-  const first = readPoint(current);
-  stage.show({ screen: first.screen }, { instantly: true });
-  setTimeout(() => {
-    if (current === items[0]) stage.show(first);
-  }, 900);
-  setTimeout(() => stage.loadAll(), 1600);
+  // The live screen and the other pictures are only fetched when the visitor comes near.
+  new IntersectionObserver(
+    (entries, observer) => {
+      if (!entries.at(-1).isIntersecting) return;
+      observer.disconnect();
+      stage.introduce(readPoint(current), 900);
+      setTimeout(() => stage.loadAll(), 1600);
+    },
+    { rootMargin: '100% 0px' },
+  ).observe(section);
 
   /** On a phone held upright the picture stays at the top while the list goes by below it. */
   const isPictureHeld = () => isPhone() && getComputedStyle(stageElement).position === 'sticky';
@@ -42,7 +42,8 @@ export function startStrengths() {
       stage.bringIntoView();
       if (!isPictureHeld()) return;
       ignoreScrollUntil = performance.now() + 900;
-      const top = item.getBoundingClientRect().top - stageElement.offsetHeight - PHONE_MENU_HEIGHT;
+      const menuHeight = parseFloat(getComputedStyle(stageElement).top); // it sticks below the menu
+      const top = item.getBoundingClientRect().top - stageElement.offsetHeight - menuHeight;
       scrollBy({ top, behavior: prefersCalm() ? 'instant' : 'smooth' });
     });
   }

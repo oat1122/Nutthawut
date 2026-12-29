@@ -1,14 +1,8 @@
 // thana: สไลด์เสนอราคา
 import { html } from '../../js/core/html.js';
+import { letters } from '../../js/stage/scene-parts.js';
 
-/* กล้องบนมือถือ: ล้างกรอบเดิมก่อน จะได้ซูมออกกว้างกว่ากรอบของจุดนั้นได้ */
-const see = (ui, rc) => {
-  ui.camera.look(null);
-  ui.camera.look(rc);
-};
-const small = (ui) => ui.isSmall();
 const ic = (n, s = 14) => `<svg class="i" style="width:${s}px;height:${s}px"><use href="#${n}"/></svg>`;
-const seg = new Intl.Segmenter('th', { granularity: 'grapheme' });
 /* กรอบของชิ้นที่เลือกอยู่: เส้นน้ำเงิน จุดจับแปดจุด และจุดหมุน */
 const frame = (pad) => html`
   <i class="sel"
@@ -63,7 +57,7 @@ export default {
         });
       },
       async run(ui) {
-        const ph = small(ui),
+        const ph = ui.isSmall(),
           tp = ui.$$('.tp'),
           cv = ui.$('.cv'),
           two = ui.$('.two'),
@@ -72,7 +66,7 @@ export default {
           h4 = tp[3].querySelector('h2'),
           shirt = two.querySelector('.polo').parentElement,
           mini = tp[1].querySelector('.polo').parentElement;
-        see(ui, ph ? [17.2, 31.4, 57.2, 53] : [0.8, 19.5, 73.6, 66]);
+        ui.look(ph ? [17.2, 31.4, 57.2, 53] : [0.8, 19.5, 73.6, 66], { exact: true });
         await ui.to(shirt, { y: 0.62, ms: 520, stay: 60 });
         await ui.tap();
         ui.add(shirt, frame(0));
@@ -99,7 +93,7 @@ export default {
         shirt.querySelector('.sel').remove();
         saving(ui, false);
         /* ไปหน้า 4 */
-        if (ph) see(ui, [0.6, 38, 50, 46]);
+        if (ph) ui.look([0.6, 38, 50, 46], { exact: true });
         await ui.click(tp[3].querySelector('.th'), { still: true, stay: 60, after: 0 });
         ui.cls(tp[1], '', 'cur');
         ui.cls(tp[3], 'cur');
@@ -167,7 +161,7 @@ export default {
             </div>
           `,
         );
-        see(ui, ph ? [17.2, 24, 82.5, 58] : [17.2, 21, 82.5, 63]);
+        ui.look(ph ? [17.2, 24, 82.5, 58] : [17.2, 21, 82.5, 63], { exact: true });
         await Promise.all([ui.show(pane, { from: 'right', ms: 300 }), ui.rest(), ui.wait(820)]);
         const ed = pane.querySelector('.ed'),
           t = h.querySelector('span');
@@ -178,8 +172,8 @@ export default {
                   vertical-align: -3px; background: currentColor"></i>
         `;
         saving(ui, true);
-        for (const g of seg.segment(NEW)) {
-          s += g.segment;
+        for (const letter of letters(NEW)) {
+          s += letter;
           ed.firstChild.textContent = t.textContent = h4.textContent = s;
           await ui.wait(52);
         }
@@ -187,7 +181,7 @@ export default {
         ed.textContent = NEW;
         h.textContent = NEW;
         saving(ui, false);
-        see(ui, ph ? [17.2, 39.5, 32.6, 41] : [16.5, 31.4, 57.6, 53]);
+        ui.look(ph ? [17.2, 39.5, 32.6, 41] : [16.5, 31.4, 57.6, 53], { exact: true });
         await ui.wait(980);
       },
     },
@@ -227,7 +221,7 @@ export default {
         );
       },
       async run(ui) {
-        const ph = small(ui),
+        const ph = ui.isSmall(),
           st = ui.$('.stale'),
           up = ui.$('.up'),
           now = [259, 239, 219],
@@ -235,7 +229,7 @@ export default {
           baht = (n) => '฿' + Math.round(n),
           sec = ui.$$('.pd ~ section, .dr > .ok');
         const all = [ui.$$('.cv .s .n'), ui.$$('.cur .s .n'), ui.$$('#price td + td')];
-        see(ui, ph ? [75.2, 12.5, 24.6, 26] : [17.2, 19, 82.4, 69]);
+        ui.look(ph ? [75.2, 12.5, 24.6, 26] : [17.2, 19, 82.4, 69], { exact: true });
         await ui.wait(ph ? 400 : 250);
         await ui.click(up, { ms: 620, stay: 160, after: 0 });
         up.lastChild.textContent = 'กำลังอัปเดต…';
@@ -248,7 +242,11 @@ export default {
             { ms: 850, ease: 'linear' },
           ),
           ui.rest(),
-          ph ? ui.wait(500).then(() => see(ui, [17.4, 39.5, 32, 46])) : null,
+          ph
+            ? ui.wait(500).then(() => {
+                ui.look([17.4, 39.5, 32, 46], { exact: true });
+              })
+            : null,
         ]);
         if (ph) await ui.wait(560);
         /* ตัวเลขทั้งตาราง สไลด์ และหน้าย่อ เปลี่ยนพร้อมกัน */
@@ -278,7 +276,7 @@ export default {
         ]);
         saving(ui, false);
         await ui.wait(700);
-        see(ui, [75.4, 50.4, 24.2, 23.4]);
+        ui.look([75.4, 50.4, 24.2, 23.4], { exact: true });
         await Promise.all([ui.wait(820), ui.leave(toast, { ms: 260 })]);
         ui.del(toast);
         await ui.wait(500);

@@ -131,7 +131,7 @@ export default {
       },
       async run(ui) {
         const g = ui.$$('.card svg g');
-        await ui.grow(g, { axis: 'y', ms: 600, gap: 48 });
+        await ui.grow(g, { ms: 600, gap: 48 });
         const box = ui.$('.two > .card:last-child');
         ui.css(box, { position: 'relative' });
         const tip = ui.add(

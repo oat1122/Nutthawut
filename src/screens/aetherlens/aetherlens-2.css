@@ -1,13 +1,10 @@
 /* app tokens = Theme.cs. 1 DIP = 1.25px (--d) */
 :root {
   --d: 1.25px;
-  --bar: rgba(16, 16, 20, 0.941);
-  --barEdge: rgba(255, 255, 255, 0.1);
   --hair: rgba(255, 255, 255, 0.09);
   --text: #ecebe6;
   --strong: #f6f3ec;
   --dim: #cfcfd6;
-  --muted: #9a9aa4;
   --muted2: #83838d;
   --accent: #e3a857;
   --thai: 'Anuphan', 'IBM Plex Sans Thai', sans-serif;
@@ -15,7 +12,6 @@
   --mono: Consolas, 'IBM Plex Mono', monospace;
   --min: 'Shippori Mincho B1', serif;
   --jp: 'Zen Kaku Gothic New', sans-serif;
-  --gold: #e9d3a0;
 }
 * {
   box-sizing: border-box;
@@ -344,23 +340,6 @@ svg {
 }
 .tray .ck {
   text-align: right;
-}
-.tip {
-  position: absolute;
-  right: 168px;
-  top: 700px;
-  height: 33px;
-  padding: 0 13px;
-  display: flex;
-  align-items: center;
-  font: 400 15px/1 var(--ui);
-  color: #fff;
-  background: #262d32;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 6px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-  white-space: nowrap;
-  z-index: 8;
 }
 .cur {
   position: absolute;

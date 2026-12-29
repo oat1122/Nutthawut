@@ -1,11 +1,6 @@
 // thana: ตอบลูกค้าทาง LINE
 import { html } from '../../js/core/html.js';
 
-/* กล้องบนมือถือ: ล้างกรอบเดิมก่อน จะได้ซูมออกกว้างกว่ากรอบของจุดนั้นได้ */
-const see = (ui, rc) => {
-  ui.camera.look(null);
-  ui.camera.look(rc);
-};
 const ic = (n) => `<svg class="i"><use href="#${n}"/></svg>`;
 
 export default {
@@ -24,7 +19,7 @@ export default {
           hint = box.textContent,
           add = ' เดี๋ยวส่งผ้าสีเขียวจริงให้ดูก่อนด้วยค่ะ',
           msg = ui.$('#draft p').textContent;
-        see(ui, [33.8, 57.6, 38, 40.6]);
+        ui.look([33.8, 57.6, 38, 40.6], { exact: true });
         await ui.wait(320);
         await Promise.all([
           ui.flip(
@@ -183,7 +178,7 @@ export default {
         ].map(([c, i, t]) => ui.add(fs, `<li class="f ${c}"><span>${ic(i)}</span>${t}</li>`, more));
         ui.hide(two);
         more.textContent = 'ย่อ';
-        see(ui, [73.4, 22.5, 25.4, 33.9]);
+        ui.look([73.4, 22.5, 25.4, 33.9], { exact: true });
         ui.css(two, { display: 'none' });
         const below = [...box.parentElement.children].slice(
           [...box.parentElement.children].indexOf(box) + 1,

@@ -121,6 +121,9 @@
 
 /* phone and small tablet */
 @media (max-width: 899px) {
+  .page--contact {
+    padding-bottom: 0;
+  }
   .mail {
     display: block;
     margin: 20px calc(var(--page-padding) * -1) 0;

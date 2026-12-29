@@ -59,7 +59,7 @@ export default {
         await ui.count(total, 150, { from: 140, ms: 260 });
         ui.css(sum, { borderColor: '', boxShadow: '' });
         ui.css(label, { color: '' });
-        ui.leave(toast, { ms: 200 }).catch(() => {});
+        ui.leave(toast, { ms: 200 });
         focus(false);
         await Promise.all([ui.rest(), ui.ring(sum, { hold: 800 })]);
       },

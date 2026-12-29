@@ -1,14 +1,14 @@
 import { toolsWords } from '../../content/pages/tools.js';
 import { projects } from '../../content/projects/index.js';
-import { sections } from '../../content/site.js';
+import { sectionById } from '../../content/site.js';
 import { mainTools } from '../../content/tools.js';
-import { breadcrumb } from '../components/breadcrumb.js';
+import { sectionBreadcrumb } from '../components/breadcrumb.js';
 import { logo, logoKey } from '../components/logos.js';
+import { pageHeader } from '../components/page-header.js';
 import { each, escapeHtml, html } from '../html.js';
 import { text } from '../text.js';
 
-const page = sections.find((section) => section.id === 'tools');
-const [home] = sections;
+const page = sectionById('tools');
 
 const usage = (tool, index) => {
   const usedIn = projects.filter((project) => project.tools.includes(tool.id));
@@ -78,21 +78,12 @@ export const toolsPage = () => {
   return {
     id: page.id,
     path: page.path,
-    title: 'Tools',
+    title: page.name.en,
     description: toolsWords.description,
     script: 'tools',
     body: html`
-      ${breadcrumb([{ label: text(home.name), href: home.path }, { label: text(page.name) }])}
-      <header class="page-header">
-        <div>
-          <h1 class="heading-1 heading-1--text">
-            ${text(toolsWords.title)}
-          </h1>
-          <p class="lead">
-            ${text(toolsWords.note(projects.length))}
-          </p>
-        </div>
-      </header>
+      ${sectionBreadcrumb(page)}
+      ${pageHeader(toolsWords.title, toolsWords.note(projects.length))}
       <div class="tool-usage" data-tool-usage>${each(mainTools, usage)}</div>
       <section class="section">
         <h2 class="heading-2">${text(toolsWords.others)}</h2>

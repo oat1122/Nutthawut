@@ -303,19 +303,6 @@ h1 {
 .s13 {
   font-size: 13px;
 }
-.note {
-  margin-top: 11px;
-  border-radius: 12px;
-  background: oklch(0.95 0 0 / 60%);
-  padding: 7px 12px;
-  font-size: 13px;
-  color: var(--mfg);
-}
-.note code {
-  font-size: 12.99px;
-  color: var(--fg);
-  font-size: 13px;
-}
 .q {
   border: 1px solid var(--border);
   border-radius: 12px;

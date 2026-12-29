@@ -226,28 +226,10 @@ main {
   border-radius: 50%;
   background: #b42318;
 }
-.head {
-  background: var(--card);
-  border-bottom: 1px solid var(--line);
-  padding: 14px 28px 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-}
 h1 {
   font-size: 25px;
   font-weight: 600;
   line-height: 1.25;
-}
-.head p {
-  color: var(--ink2);
-}
-.head p b {
-  color: var(--teal);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .sel {
   height: 42px;
@@ -263,49 +245,6 @@ h1 {
 }
 .sel svg {
   color: var(--ink2);
-}
-.tabs {
-  flex-basis: 100%;
-  display: flex;
-  gap: 4px;
-  margin: 4px 0 -1px;
-}
-.tabs a {
-  height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink2);
-  border-bottom: 3px solid transparent;
-}
-.tabs a.on {
-  color: var(--ink);
-  border-color: var(--deep);
-}
-.tabs i {
-  font-style: normal;
-  font-size: 13px;
-  background: var(--foff);
-  color: var(--ink3);
-  border-radius: 99px;
-  padding: 0 8px;
-}
-.body {
-  flex: 1;
-  display: flex;
-  gap: 16px;
-  padding: 16px 28px;
-  min-height: 0;
-}
-.list {
-  width: 330px;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
 }
 .r {
   flex: 1;
@@ -333,15 +272,6 @@ h1 {
   font-weight: 600;
   line-height: 1.35;
 }
-.r p {
-  color: var(--ink2);
-  line-height: 1.35;
-}
-.pl {
-  display: flex;
-  gap: 6px;
-  margin-top: 3px;
-}
 .p {
   font-size: 13px;
   font-weight: 600;
@@ -349,111 +279,10 @@ h1 {
   padding: 1px 10px;
   white-space: nowrap;
 }
-.hi {
-  background: var(--tint);
-  color: var(--teal);
-}
-.md {
-  background: var(--warns);
-  color: var(--warn);
-}
-.lo,
-.ind {
-  background: var(--foff);
-  color: var(--ink2);
-}
-.ind {
-  font-weight: 400;
-  color: var(--ink3);
-}
-.r.on .ind {
-  background: #e6ecdf;
-}
-.det {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
 .c {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 18px;
-}
-.h {
-  padding: 13px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-.h h2 {
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.h small {
-  font-size: 13px;
-  color: var(--ink2);
-}
-.h em {
-  font-style: normal;
-  color: var(--teal);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.ai {
-  background: var(--deep);
-  color: var(--on);
-  border-radius: 18px;
-  padding: 14px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.ai .t {
-  color: var(--lime);
-  font-weight: 600;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.ai p {
-  font-size: 15px;
-  line-height: 1.55;
-}
-.ai q {
-  color: var(--on3);
-  quotes: '“' '”';
-}
-.ai .pl span {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 13px;
-  border-radius: 99px;
-  padding: 1px 11px;
-}
-.ai .pl .l {
-  background: var(--lime);
-  color: var(--deep);
-  font-weight: 600;
-  border-color: var(--lime);
-}
-.it {
-  overflow: hidden;
-}
-.it .hd {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 20px;
-  color: var(--ink2);
-  font-size: 13px;
-}
-.it h3 {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--ink);
 }
 table {
   width: 100%;
@@ -490,31 +319,6 @@ td .m.k {
   color: var(--teal);
   margin-left: 5px;
 }
-.act {
-  padding: 0 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 11px;
-  flex: 1;
-}
-.act .rw {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.act h3 {
-  font-size: 17px;
-  font-weight: 600;
-  flex: 1;
-}
-.chip {
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 3px 13px;
-  font-size: 13px;
-  font-weight: 500;
-}
 .b {
   height: 44px;
   border-radius: 12px;
@@ -525,21 +329,6 @@ td .m.k {
   font-weight: 600;
   font-size: 15px;
   white-space: nowrap;
-}
-.dk {
-  background: var(--deep);
-  color: var(--on);
-}
-.dk svg {
-  color: var(--lime);
-}
-.lm {
-  background: var(--lime);
-  color: var(--deep);
-}
-.sb {
-  border: 1px solid var(--line);
-  font-weight: 500;
 }
 
 .top {

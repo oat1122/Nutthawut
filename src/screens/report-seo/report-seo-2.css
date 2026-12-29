@@ -138,12 +138,6 @@ main {
   font-weight: 600;
   padding: 0 5px;
 }
-.hd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-}
 h1 {
   font-size: 26px;
   line-height: 1.25;
@@ -159,10 +153,6 @@ h1 {
   font-weight: 500;
   border: 1px solid transparent;
   white-space: nowrap;
-}
-.o {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: #e2e8f0;
 }
 .soft {
   background: #eeedff;
@@ -186,12 +176,7 @@ h1 {
   background: #e8f5e9;
   color: #2e7d32;
 }
-.w {
-  background: #fef3c7;
-  color: #92400e;
-}
-.bd,
-.b.b2 {
+.bd {
   background: #ffebee;
   color: #c62828;
 }
@@ -202,20 +187,6 @@ h1 {
 .i {
   background: #eeedff;
   color: #4b47c4;
-}
-.ol {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-}
-.tabs {
-  align-self: flex-start;
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 15px;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  margin: 10px 0 12px;
 }
 .t {
   height: 38px;
@@ -231,23 +202,6 @@ h1 {
   background: #2f2f2f;
   color: #fff;
 }
-.t small {
-  font-size: 13px;
-  opacity: 0.75;
-}
-.grid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 290px 1fr;
-  gap: 14px;
-  min-height: 0;
-}
-.colm {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-}
 .card {
   background: rgba(255, 255, 255, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.95);
@@ -256,16 +210,6 @@ h1 {
     0 1px 2px rgba(47, 47, 47, 0.04),
     0 14px 32px -18px rgba(108, 104, 232, 0.4);
   padding: 17px 20px;
-}
-.ch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.ch > div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 h2 {
   font-size: 17px;
@@ -282,37 +226,6 @@ h2 {
   border-radius: 12px;
   display: grid;
   place-items: center;
-}
-.tile {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 16px;
-  position: relative;
-  overflow: hidden;
-}
-.bar {
-  height: 8px;
-  border-radius: 9px;
-  background: #f1f5f9;
-  overflow: hidden;
-  display: block;
-}
-.bar i {
-  display: block;
-  height: 100%;
-  border-radius: 9px;
-}
-.ev {
-  height: 25px;
-  border-radius: 8px;
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 0 9px;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
 }
 
 .kpi {

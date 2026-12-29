@@ -36,8 +36,7 @@ body {
     radial-gradient(620px 520px at 88% 82%, rgb(255 196 172/0.34), rgb(255 196 172/0) 65%),
     linear-gradient(135deg, #e6ebf8, #dfe4f1 55%, #d2d9ea);
 }
-b,
-strong {
+b {
   font-weight: 600;
 }
 i,
@@ -904,46 +903,6 @@ svg.i {
 }
 .n > div {
   flex: 1;
-}
-.ns {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  height: 32px;
-  padding: 3px;
-  border-radius: 10px;
-  background: rgb(255 255 255/0.5);
-  font-size: 13px;
-  color: #5c4a12;
-}
-.ns span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border-radius: 8px;
-  white-space: nowrap;
-}
-.ns .on {
-  background: #fff;
-  color: var(--ink);
-  font-weight: 500;
-}
-.sm {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  height: 30px;
-  margin-top: 6px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--pri);
-  background: var(--pt);
-}
-.sm svg.i {
-  width: 14px;
-  height: 14px;
 }
 .rm {
   display: flex;

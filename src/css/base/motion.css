@@ -37,8 +37,9 @@
   mix-blend-mode: normal;
 }
 
-/* the pause button on the home page */
-.has-still-drawings :is(.factory, .ability__picture) svg * {
+/* the pause button on the home page, and what js/pages/home/stillness.js finds outside the window */
+.has-still-drawings :is(.factory, .ability__picture) svg *,
+.is-out-of-view svg * {
   animation-play-state: paused !important;
 }
 

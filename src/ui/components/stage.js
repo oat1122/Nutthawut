@@ -2,7 +2,7 @@
 // and the screen then plays a short scene. The behaviour is in src/js/stage.
 import { words } from '../../content/interface.js';
 import { each, html } from '../html.js';
-import { translated } from '../text.js';
+import { text, translated } from '../text.js';
 import { icon } from './icons.js';
 
 const picturePath = (screen) => `/images/screens/${screen}.webp`;
@@ -40,6 +40,30 @@ export const replayButton = () => html`
     ${icon('play', 14)}
     ${icon('pause', 14)}
   </button>
+`;
+
+const enlargeButton = () => html`
+  <button type="button" class="stage__enlarge" data-enlarge ${translated('aria-label', words.fullPicture)}>
+    ${icon('enlarge', 14)}
+    ${text(words.viewFullSize)}
+  </button>
+`;
+
+/**
+ * A stage with its title, its buttons and a line below it, beside a list that chooses what it shows.
+ * The viewer says `note` too when it is not the usual one.
+ */
+export const stageBesideList = ({ title, screens, note = words.screensAreRedrawn, loadLater }) => html`
+  <figure class="stage stage--beside-list"${note === words.screensAreRedrawn ? '' : ' data-has-own-note'}>
+    <header>
+      ${title}
+      <span class="stage__gap"></span>
+      ${replayButton()}
+      ${enlargeButton()}
+    </header>
+    ${stageView(screens, { loadLater })}
+    <figcaption class="stage__caption">${text(note)}</figcaption>
+  </figure>
 `;
 
 /** The place of a point as data attributes: left, top, width and height in percent of the screen. */

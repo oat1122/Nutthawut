@@ -1,8 +1,7 @@
 // Argo: ห้องตรวจรับงาน
 import { html } from '../../js/core/html.js';
 
-const narrow = (ui) => ui.isSmall(),
-  esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /* the same change as text: old line number, new line number, sign, code */
 const DIFF = [
   [22, 22, ' ', '</style>'],
@@ -70,25 +69,25 @@ export default {
         ui.add(pair, LINES);
         ui.cls(page, '', 'on');
         ui.cls(code, 'on');
-        ui.camera.look(narrow(ui) ? [29.4, 28, 33.6, 43] : [29.4, 19.2, 67, 52.6]);
+        ui.camera.look(ui.isSmall() ? [29.4, 28, 33.6, 43] : [29.4, 19.2, 67, 52.6]);
       },
       async run(ui) {
         const [page, code] = ui.$$('.mods span'),
           panes = ui.$$('.pane');
-        await ui.wait(narrow(ui) ? 650 : 300);
-        if (narrow(ui)) await ui.look([62.6, 19.2, 33.6, 43]);
+        await ui.wait(ui.isSmall() ? 650 : 300);
+        if (ui.isSmall()) await ui.look([62.6, 19.2, 33.6, 43]);
         await ui.click(page, { still: true, after: 0 });
         ui.cls(code, '', 'on');
         ui.cls(page, 'on');
         ui.del('.lines');
         await Promise.all([
           ui.show(panes, { from: 'fade', ms: 260 }),
-          narrow(ui) ? ui.wait(900).then(() => ui.look([62.6, 29, 33.6, 43])) : null,
+          ui.isSmall() ? ui.wait(900).then(() => ui.look([62.6, 29, 33.6, 43])) : null,
         ]);
         await ui.wait(350);
         await ui.rest();
         /* the same sentence: a small grey line in version 1, a bar at the top in version 2 */
-        if (!narrow(ui)) {
+        if (!ui.isSmall()) {
           ui.css('.tiny', { width: 'fit-content', marginLeft: 'auto' });
           await ui.ring('.tiny', { pad: 4, hold: 1000 });
           await ui.wait(120);
@@ -108,7 +107,7 @@ export default {
           [ok, back] = ui.$('.ac').children,
           say = ui.first('.ta')[0];
         await ui.wait(200);
-        if (!narrow(ui)) {
+        if (!ui.isSmall()) {
           await ui.ring('.said', { pad: 3, hold: 850 });
           await ui.wait(100);
         }
@@ -137,7 +136,7 @@ export default {
           ui.rest(),
         ]);
         await ui.wait(250);
-        if (narrow(ui)) {
+        if (ui.isSmall()) {
           await ui.ring('.cm strong', { hold: 1000 });
           return;
         }

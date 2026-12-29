@@ -1,18 +1,12 @@
 // Superlist: รายการสินค้าซัพพลายเออร์
 import { html } from '../../js/core/html.js';
+import { strokeIcon, whole } from '../../js/stage/scene-parts.js';
 
-const tiny = (ui) => ui.isSmall();
-const ico = (d, s = 15) => html`
-  <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-    ${d}
-  </svg>
-`;
+const ico = (d, size = 15) => strokeIcon(d, { size, style: 'flex: none' });
 const X = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   LEFT = '<path d="m15 18-6-6 6-6"/>',
   DOWN = '<path d="m6 9 6 6 6-6"/>',
   FIND = '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>';
-const num = (n) => Math.round(n).toLocaleString('en-US');
 /* สินค้าเพิ่มจากหกใบบนจอ ใช้การ์ดแบบเดียวกัน */
 const MORE = {
   tee: {
@@ -277,7 +271,7 @@ export default {
         ui.text('.found b', '1,248');
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           [cup, tee, bag, power, umb, pen, nb, fan, cap] = ui.$$('.card'),
           extra = ['mug', 'bottle', 'towel'].map((k) => make(ui, k));
         ui.gone(extra);
@@ -342,7 +336,7 @@ export default {
     {
       /* 3 เมนูบอกว่ามี 6 รายการรอแก้ เปิดคิวแล้วเห็นว่าใครตีกลับ เพราะอะไร */
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           nav = ui.$$('.nav'),
           wait = nav.find((n) => n.textContent.includes('รอแก้ไข')),
           was = nav.find((n) => n.classList.contains('on')),

@@ -1,13 +1,6 @@
 // Argo: บอร์ดที่วางเทอร์มินัลของเอเจนต์กับการ์ดงานไว้ด้วยกัน
 import { html } from '../../js/core/html.js';
 
-/* every line of a terminal becomes its own piece, so output can arrive line by line and push the status
-   line down */
-const lines = (ui, pre) => {
-  const a = pre.innerHTML.split('\n');
-  ui.html(pre, a.map((x, i) => `<span>${x}${i < a.length - 1 ? '\n' : ''}</span>`).join(''));
-  return [...pre.children];
-};
 const out = (ui, l, gap = 70) => ui.show(l, { from: 'fade', ms: 90, gap });
 
 export default {
@@ -17,7 +10,7 @@ export default {
       set(ui) {
         const c = ui.$$('.card.con')[2],
           [a, z] = c.querySelectorAll('pre'),
-          l = lines(ui, a),
+          l = ui.lines(a),
           pill = c.querySelector('.pill');
         ui.html(l[0], '<b>&gt; <span class="in"></span></b>\n');
         ui.gone(l.slice(1));
@@ -76,7 +69,7 @@ export default {
         const [b, r] = ui
           .$$('.card.con')
           .slice(0, 2)
-          .map((c) => lines(ui, c.querySelector('pre')));
+          .map((c) => ui.lines(c.querySelector('pre')));
         ui.html(
           b[5],
           html`

@@ -141,7 +141,7 @@ export default {
         state(ui, back, 'w');
         await ui.wait(520);
         /* both finish and pass their work to the reviewer */
-        ui.leave(a, { ms: 200 }).catch(() => {});
+        ui.leave(a, { ms: 200 });
         await done(front);
         steps(ui, 3);
         await done(back);
@@ -164,7 +164,7 @@ export default {
         ]);
         state(ui, rev, 'w');
         await ui.wait(620);
-        ui.leave(b, { ms: 200 }).catch(() => {});
+        ui.leave(b, { ms: 200 });
         /* and the reviewer to the tester */
         await done(rev);
         steps(ui, 5);

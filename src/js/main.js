@@ -6,7 +6,6 @@ import { startSearch } from './shell/search.js';
 import { startSidebar } from './shell/sidebar.js';
 import { startTabs } from './shell/tabs.js';
 import { startTheme } from './shell/theme.js';
-import { startViewer } from './shell/viewer.js';
 
 startLanguage();
 startTheme();
@@ -14,5 +13,4 @@ startOverlays();
 startSidebar();
 startTabs();
 startSearch();
-startViewer();
 startCopyEmail();

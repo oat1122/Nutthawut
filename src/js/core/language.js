@@ -1,5 +1,5 @@
 // Both languages are in the HTML. <html lang> decides which one CSS shows, and this file changes the rest:
-// labels for screen readers, placeholders and other attributes.
+// labels for screen readers, placeholders, the link to the CV and other attributes.
 import { onAction } from './actions.js';
 import { find, findAll } from './dom.js';
 import { prefersCalm } from './media.js';
@@ -8,6 +8,7 @@ import { saved } from './storage.js';
 /** Attributes that src/ui/text.js writes in both languages with translated(). */
 export const TRANSLATED_ATTRIBUTES = [
   'alt',
+  'href',
   'aria-label',
   'placeholder',
   'data-tip',
@@ -43,8 +44,10 @@ function animateWords() {
   const lines = findAll(
     '.page :is(h1, h2, h3, p, li, dt, dd, th, td, label), .sidebar a, .sidebar__toggle, .phone-nav a',
   );
-  for (const line of lines) {
-    const { top, bottom, height } = line.getBoundingClientRect();
+  // all places are read before anything moves, so that the browser works out the layout only once
+  const places = lines.map((line) => line.getBoundingClientRect());
+  for (const [index, line] of lines.entries()) {
+    const { top, bottom, height } = places[index];
     if (!height || bottom < 0 || top > innerHeight) continue;
     line.animate(
       { opacity: [0, 1], transform: ['translateY(5px)', 'none'] },

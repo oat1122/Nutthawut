@@ -7,7 +7,6 @@
   --green: #63d68b;
   --yellow: #f5cb45;
   --purple: #b995ff;
-  --red: #ff7b72;
   --t: #0f766e;
   --t2: #ccfbf1;
   --ink: #1f2937;
@@ -16,7 +15,6 @@
   --w2: #fef3c7;
   --ln: #dfe4ec;
   --e: #b91c1c;
-  --e2: #fee2e2;
 }
 * {
   box-sizing: border-box;
@@ -112,9 +110,6 @@ body {
 }
 .y {
   color: var(--yellow);
-}
-.d {
-  color: var(--dim);
 }
 .planner {
   --c: var(--blue);

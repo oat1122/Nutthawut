@@ -1,6 +1,5 @@
 // claude-team: ถามคนเมื่อไม่มั่นใจ แล้วออกแบบหน้าจอก่อนเขียนโค้ด
 
-const narrow = (ui) => ui.isSmall();
 /* the transcript: 0 order, 1 PM, 2 planner, 3 jev, 4 the question, 5 the owner's answer, 6 PM, 7
    team-ux, 8 qa, 9 PM, 10 dev */
 const log = (ui) => ui.$$('.l > *'),
@@ -10,11 +9,6 @@ const badge = (ui, a, t, c) => {
   e.className = c;
   ui.text(e, t);
 };
-const lines = (ui, o) => {
-  const a = o.innerHTML.split('\n');
-  ui.html(o, a.map((x, i) => `<span>${x}${i < a.length - 1 ? '\n' : ''}</span>`).join(''));
-  return [...o.children];
-};
 
 export default {
   points: [
@@ -22,14 +16,14 @@ export default {
       /* 1 jev เลือกได้หนึ่งเรื่อง อีกเรื่องได้แค่ 0.54 เลยกลายเป็นคำถามให้เจ้าของงานตอบ */
       set(ui) {
         const L = log(ui),
-          l = lines(ui, L[3].querySelector('.o'));
+          l = ui.lines(L[3].querySelector('.o'));
         badge(ui, L[3], 'running', 'nt');
         ui.hide(l);
         l[0].lastChild.data = ' p=0.00\n';
         ui.html(l[1], `<i>└</i> late_notice → <span class="y">0.00</span> <i class="lim">ไม่ถึงเกณฑ์ 0.80</i>`);
         ui.hide(L.slice(4));
         ui.hide([...ui.$$('.url > *'), ...ui.$$('.r .s')]);
-        if (narrow(ui)) ui.camera.look([0.8, 19.2, 28.4, 25.8]);
+        if (ui.isSmall()) ui.camera.look([0.8, 19.2, 28.4, 25.8]);
       },
       async run(ui) {
         const L = log(ui),
@@ -53,11 +47,11 @@ export default {
         await ui.wait(140);
         ui.css(no, { visibility: '' });
         badge(ui, L[3], 'ถามคน 1 ข้อ', 'ask');
-        await ui.ring(narrow(ui) ? low : L[3].querySelector('em'), { pad: 3, hold: 620 });
+        await ui.ring(ui.isSmall() ? low : L[3].querySelector('em'), { pad: 3, hold: 620 });
         /* the work stops here: both answers and how sure jev was of each */
         await Promise.all([
           ui.show(L[4], { from: 'up', ms: 300 }),
-          narrow(ui) ? ui.look([0.8, 29, 28.4, 25.8]) : null,
+          ui.isSmall() ? ui.look([0.8, 29, 28.4, 25.8]) : null,
         ]);
         await ui.wait(850);
         const say = L[5].lastChild;
@@ -92,7 +86,7 @@ export default {
         const a = ui.$$('.url span');
         ui.cls(a, '', 'on');
         ui.cls(a[0], 'on');
-        if (narrow(ui)) {
+        if (ui.isSmall()) {
           ui.css('.ag .h', { marginRight: '72px' });
           ui.camera.look([44, 5.6, 37.4, 44.1]);
         } else ui.camera.look([44, 5.6, 55.1, 28.4]);
@@ -114,7 +108,7 @@ export default {
         /* the pages: frame first, then row by row out of the same parts */
         tab(2);
         await Promise.all([
-          ui.look(narrow(ui) ? [62, 36.3, 37.4, 44.1] : [44, 36.3, 55.1, 56.5]),
+          ui.look(ui.isSmall() ? [62, 36.3, 37.4, 44.1] : [44, 36.3, 55.1, 56.5]),
           ui.wait(260).then(() => ui.show('.pg figure', { from: 'up', ms: 300, gap: 90 })),
         ]);
         const rows = [];
@@ -131,7 +125,7 @@ export default {
         await ui.wait(250);
         badge(ui, L[7], 'DONE', 'ok');
         ui.css(L[7].querySelector('.o'), { visibility: '' });
-        await ui.look(narrow(ui) ? [0.8, 55.4, 37.4, 38] : [0.8, 29.8, 98.4, 64]);
+        await ui.look(ui.isSmall() ? [0.8, 55.4, 37.4, 38] : [0.8, 29.8, 98.4, 64]);
         const qa = L[8],
           o = qa.querySelector('.o');
         badge(ui, qa, 'running', 'nt');
@@ -147,7 +141,7 @@ export default {
         });
         await ui.wait(160);
         await quick(ui, L.slice(9), 260);
-        await ui.ring(narrow(ui) ? L[10].querySelector('.h b') : L[10].querySelector('em'), {
+        await ui.ring(ui.isSmall() ? L[10].querySelector('.h b') : L[10].querySelector('em'), {
           pad: 3,
           hold: 850,
         });

@@ -14,36 +14,6 @@ const FILE = html`
     <path d="M14 3v5h4.5" />
   </svg>
 `;
-/* the line lies there faintly first and gets its colour when something really goes along it (dashes stay
-   dashes) */
-const ways = (ui, ids) =>
-  ids.forEach((id) => {
-    const p = ui.$(id),
-      g = p.cloneNode();
-    g.removeAttribute('id');
-    g.style.opacity = 0.22;
-    p.before(g);
-    ui.hide(p);
-  });
-const go = async (ui, id, ms = 400) => {
-  const p = ui.$(id),
-    mk = (n) => document.createElementNS(p.namespaceURI, n),
-    m = mk('mask'),
-    c = mk('path'),
-    k = 'way-' + p.id;
-  Object.entries({ id: k, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 1280, height: 800 }).forEach(
-    ([a, v]) => m.setAttribute(a, v),
-  );
-  c.setAttribute('d', p.getAttribute('d'));
-  c.style.cssText = 'stroke:#fff;stroke-width:16;fill:none';
-  m.append(c);
-  p.before(m);
-  p.setAttribute('mask', `url(#${k})`);
-  ui.css(p, { visibility: '' });
-  await ui.draw(c, { ms });
-  p.removeAttribute('mask');
-  m.remove();
-};
 /* something small carried along a path. It slides out from under one card and in under the next */
 const ride = async (ui, h, d, { ms = 700, before = '#src-visitor', css = '' } = {}) => {
   const e = ui.add(
@@ -72,30 +42,26 @@ export default {
       /* 1 ทุกคนเข้าประตูเดียว ไปถูกแอป แล้วเพิ่มเว็บใหม่ด้วยไฟล์เดียว คนแรกเปิดเข้ามาก็ได้ HTTPS เลย */
       set(ui) {
         ui.hide('#s-article');
-        ways(ui, ['#l-new-site']);
+        ui.fadeLines(['#l-new-site']);
       },
       async run(ui) {
         const glow = (e, c = 'rgba(255,255,255,.2)') =>
-          ui
-            .run(
-              [ui.$(e)],
-              {
-                borderRadius: ['1px', '1px', '1px'],
-                boxShadow: [`0 0 0 4px ${c}`, `0 0 0 4px ${c}`, '0 0 0 4px transparent'],
-                background: [c, c, 'transparent'],
-                offset: [0, 0.6, 1],
-              },
-              { ms: 800, ease: 'linear' },
-            )
-            .catch(() => {});
+          ui.run(
+            [ui.$(e)],
+            {
+              borderRadius: ['1px', '1px', '1px'],
+              boxShadow: [`0 0 0 4px ${c}`, `0 0 0 4px ${c}`, '0 0 0 4px transparent'],
+              background: [c, c, 'transparent'],
+              offset: [0, 0.6, 1],
+            },
+            { ms: 800, ease: 'linear' },
+          );
         const hit = (row) =>
-          ui
-            .run(
-              [ui.$(row)],
-              { background: ['var(--ok1)', 'var(--ok1)', 'rgba(235,246,240,0)'], offset: [0, 0.72, 1] },
-              { ms: 1300, ease: 'linear' },
-            )
-            .catch(() => {});
+          ui.run(
+            [ui.$(row)],
+            { background: ['var(--ok1)', 'var(--ok1)', 'rgba(235,246,240,0)'], offset: [0, 0.72, 1] },
+            { ms: 1300, ease: 'linear' },
+          );
         const out = async (y, row) => {
           await ride(ui, '', `M450 ${y}H540`, {
             ms: 480,
@@ -120,10 +86,10 @@ export default {
         /* a new site: one file goes in, the others are not touched */
         if (phone()) ui.css('#l-new-site', { visibility: '' });
         else {
-          ui.look([1.4, 16, 67.4, 82.2]).catch(() => {});
+          ui.look([1.4, 16, 67.4, 82.2]);
           await ui.wait(420);
           await Promise.all([
-            go(ui, '#l-new-site', 560),
+            ui.drawAlong('#l-new-site', { ms: 560 }),
             ride(ui, FILE + 'เว็บบทความ', 'M377 716V580', { ms: 700, before: '#src-visitor' }),
           ]);
           glow('#per-file');
@@ -154,7 +120,7 @@ export default {
     {
       /* 2 สามคืนติดกัน: กลางคืนสำรองไว้ในเครื่อง แล้วส่งสำเนาออกไปเก็บข้างนอกอีกที่ */
       set(ui) {
-        ways(ui, ['#l-backup']);
+        ui.fadeLines(['#l-backup']);
         ui.css('#nightly', { position: 'relative' });
         ui.add(
           '#nightly',
@@ -192,7 +158,7 @@ export default {
             { ms: 560 * q, ease: 'linear' },
           );
           const copy = ride(ui, FILE + 'สำเนา', 'M1086 604V712', { ms: 700 * q + 100, before: '#db-main' });
-          await Promise.all([copy, i ? null : go(ui, l, 620)]);
+          await Promise.all([copy, i ? null : ui.drawAlong(l, { ms: 620 })]);
           const t = ui.add(
             kept,
             html`

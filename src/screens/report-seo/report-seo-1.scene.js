@@ -1,12 +1,8 @@
 // SEO Report: ผลตรวจเว็บของลูกค้าหนึ่งราย
 import { html } from '../../js/core/html.js';
+import { strokeIcon } from '../../js/stage/scene-parts.js';
 
-const ic = (d, s = 16, w = 2) => html`
-  <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}"
-      stroke-linecap="round" stroke-linejoin="round">
-    ${d.startsWith('<') ? d : `<path d="${d}" />`}
-  </svg>
-`;
+const ic = (d, size = 16, width = 2) => strokeIcon(d, { size, width });
 const I = {
   left: 'm15 18-6-6 6-6',
   right: 'm9 18 6-6-6-6',
@@ -552,7 +548,7 @@ export default {
             ui.gone(q('.mk0'));
             q('.lk').style.display = q('.sts').style.display = 'flex';
             ui.css(d.querySelector('.sl'), { opacity: '.5' });
-            ui.run([q('.lk'), q('.sts')], { opacity: [0, 0, 1] }, { ms: 420 }).catch(() => {});
+            ui.run([q('.lk'), q('.sts')], { opacity: [0, 0, 1] }, { ms: 420 });
             ui.text(q('.st'), 'หมดอายุ 23 ม.ค. 2570 · ดูอย่างเดียว · เปลี่ยนแล้วมีผลกับลิงก์เดิมทันที');
           },
           { ms: 360 },

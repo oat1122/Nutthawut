@@ -109,6 +109,12 @@ export class Stage {
     else this.#after(90, () => this.#moveTo(point, 480));
   }
 
+  /** Opens the stage with the whole screen, and goes to the point after `delay` unless another is chosen first. */
+  introduce(point, delay) {
+    this.show({ screen: point.screen }, { instantly: true });
+    this.#after(delay, () => this.show(point));
+  }
+
   /** A new screen is seen whole for a moment before the camera goes to the part. */
   #showWholeFirst(point, picture) {
     withoutTransition(this.#element, () => this.#camera.move(null));
@@ -144,12 +150,13 @@ export class Stage {
   }
 
   #showOnly(screen) {
-    for (const item of [...this.#pictures, ...findAll('.screen', this.#element)]) {
-      item.classList.toggle('is-active', item.dataset.screen === screen);
-    }
     for (const picture of this.#pictures) {
-      picture.setAttribute('aria-hidden', picture.dataset.screen !== screen);
+      const isShown = picture.dataset.screen === screen;
+      picture.classList.toggle('is-active', isShown);
+      picture.setAttribute('aria-hidden', !isShown);
     }
+    // a live screen that is hidden would still cost layout and go on with its animations
+    for (const host of findAll('.screen', this.#element)) if (host.dataset.screen !== screen) host.remove();
   }
 
   async #bringToLife(point) {

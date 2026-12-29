@@ -2,7 +2,7 @@
 // Pressing a floor stops the round there. The button above stops everything that moves on the page, or starts it.
 import { find, findAll, markActive } from '../../core/dom.js';
 import { prefersCalm } from '../../core/media.js';
-import { setStill } from './stillness.js';
+import { restOutOfView, setStill } from './stillness.js';
 
 const TIME_ON_FLOOR = 4200;
 
@@ -53,4 +53,5 @@ export function startFactory() {
     },
     { threshold: 0.25 },
   ).observe(building);
+  restOutOfView([building]);
 }

@@ -9,7 +9,7 @@ import { drawing } from '../components/drawing.js';
 import { icon } from '../components/icons.js';
 import { jobList } from '../components/jobs.js';
 import { logo, technology } from '../components/logos.js';
-import { pointData, replayButton, screenPicture, stageView } from '../components/stage.js';
+import { pointData, screenPicture, stageBesideList } from '../components/stage.js';
 import { stats } from '../components/stats.js';
 import { inListOrder, statusDot, statusName } from '../components/status.js';
 import { each, escapeHtml, html } from '../html.js';
@@ -132,20 +132,11 @@ function myStrengths() {
     <section class="section">
       ${sectionHeader(homeWords.strengths, '/about/', homeWords.howIWork)}
       <div class="strengths" data-strengths>
-        <figure class="stage">
-          <header>
-            <span class="stage__title" data-stage-title-here>${title(strengths[0])}</span>
-            <span class="stage__gap"></span>
-            ${replayButton()}
-            <button type="button" class="stage__enlarge" data-enlarge
-                ${translated('aria-label', words.fullPicture)}>
-              ${icon('enlarge', 14)}
-              ${text(words.viewFullSize)}
-            </button>
-          </header>
-          ${stageView(strengths.map(screenOf), { loadLater: true })}
-          <figcaption class="stage__caption">${text(words.screensAreRedrawn)}</figcaption>
-        </figure>
+        ${stageBesideList({
+          title: `<span class="stage__title" data-stage-title-here>${title(strengths[0])}</span>`,
+          screens: strengths.map(screenOf),
+          loadLater: true,
+        })}
         <ul class="strengths__list" ${translated('aria-label', homeWords.strengthsList)}>
           ${each(strengths, item)}
         </ul>

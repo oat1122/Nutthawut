@@ -1,18 +1,17 @@
-import { words } from '../../content/interface.js';
 import { projectWords } from '../../content/pages/project.js';
 import { projects } from '../../content/projects/index.js';
-import { sections } from '../../content/site.js';
+import { sectionById } from '../../content/site.js';
 import { breadcrumb } from '../components/breadcrumb.js';
 import { icon } from '../components/icons.js';
 import { logo, technology } from '../components/logos.js';
-import { pointData, replayButton, screenPicture, stageView } from '../components/stage.js';
+import { pointData, screenPicture, stageBesideList } from '../components/stage.js';
 import { stats } from '../components/stats.js';
 import { inListOrder, statusDot, statusName } from '../components/status.js';
 import { each, escapeHtml, html, newTab } from '../html.js';
 import { text, translated, wholeWords, withoutMarks } from '../text.js';
 import { folderExplorer } from './project/folder-explorer.js';
 
-const work = sections.find((section) => section.id === 'work');
+const work = sectionById('work');
 const list = inListOrder(projects);
 
 const header = (project) => html`
@@ -47,28 +46,17 @@ function showcase(project) {
     ${each(screen.points, point(screen, !index))}
   `;
 
-  const note = project.screenNote ?? words.screensAreRedrawn;
   return html`
     <section class="showcase" data-showcase>
       <div class="showcase__list${project.screens.length > 3 ? ' showcase__list--many' : ''}" role="group"
           ${translated('aria-label', projectWords.screens)}>
         ${each(project.screens, screenWithPoints)}
       </div>
-      <figure class="stage"${project.screenNote ? ' data-has-own-note' : ''}>
-        <header>
-          ${logo(project.logo)}
-          <b data-stage-title-here>${text(project.screens[0].title)}</b>
-          <span class="stage__gap"></span>
-          ${replayButton()}
-          <button type="button" class="stage__enlarge" data-enlarge
-              ${translated('aria-label', words.fullPicture)}>
-            ${icon('enlarge', 14)}
-            ${text(words.viewFullSize)}
-          </button>
-        </header>
-        ${stageView(project.screens)}
-        <figcaption class="stage__caption">${text(note)}</figcaption>
-      </figure>
+      ${stageBesideList({
+        title: `${logo(project.logo)}<b data-stage-title-here>${text(project.screens[0].title)}</b>`,
+        screens: project.screens,
+        note: project.screenNote,
+      })}
     </section>
   `;
 }

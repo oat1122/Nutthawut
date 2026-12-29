@@ -48,6 +48,5 @@ export function mountScreen(screen, picture) {
     picture.after(host);
   }
   host.shadowRoot.replaceChildren(screen.content.cloneNode(true));
-  host.classList.add('is-active');
   return host;
 }

@@ -1,9 +1,8 @@
 // ERP โรงงานเสื้อ: สร้างใบแจ้งหนี้ คิด VAT และภาษีหัก ณ ที่จ่าย
 import { html } from '../../js/core/html.js';
+import { baht } from '../../js/stage/scene-parts.js';
 
-const B = (n) => '฿' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const narrow = (ui) => ui.isSmall(),
-  ALL = [3.2, 18, 93.6, 70.2];
+const ALL = [3.2, 18, 93.6, 70.2];
 const row = (ui, i) => ui.$$('.sum .r')[i],
   num = (ui, i) => row(ui, i).querySelector('.num'),
   top = (ui) => ui.$('.top .chip.g .num');
@@ -50,17 +49,17 @@ export default {
           paddingRight: '5px',
         });
         ui.text(row(ui, 1).firstElementChild, 'VAT (ยกเว้น)');
-        ui.text(num(ui, 1), B(0));
-        ui.text(num(ui, 2), B(68400));
-        ui.text(num(ui, 4), B(66348));
-        ui.text(top(ui), B(66348));
+        ui.text(num(ui, 1), baht(0));
+        ui.text(num(ui, 2), baht(68400));
+        ui.text(num(ui, 4), baht(66348));
+        ui.text(top(ui), baht(66348));
       },
       async run(ui) {
         const c = ui.$('.card.vat'),
           chip = c.querySelector('.chip'),
           r = [...c.querySelectorAll('.box .r')],
           v = r.map((e) => e.lastElementChild),
-          small = narrow(ui);
+          small = ui.isSmall();
         await ui.wait(250);
         await ui.click(c.querySelector('.sw'), { still: true, after: 0 });
         ui.css(c, { background: '' });
@@ -69,18 +68,18 @@ export default {
         ui.css(chip.querySelector('path'), { fill: '#fff' });
         c.querySelector('.cap').firstChild.data = 'ปรับแต่งอัตราภาษี';
         ui.gone('.no');
-        ui.text(v[1], B(0));
-        ui.text(v[2], B(68400));
+        ui.text(v[1], baht(0));
+        ui.text(v[2], baht(68400));
         ui.text(row(ui, 1).firstElementChild, 'VAT 7%');
         await Promise.all([
           flick(ui, c.querySelector('.sw'), true, '#a5d6a7', '#4CAF50'),
           ui.show([c.querySelector('.fl'), c.querySelector('.box')], { from: 'down', ms: 280 }),
         ]);
         await ui.rest();
-        const both = (els, to, from) => els.map((e) => ui.count(e, to, { from, ms: 520, fmt: B }));
+        const both = (els, to, from) => els.map((e) => ui.count(e, to, { from, ms: 520, fmt: baht }));
         await Promise.all([
           ...both([v[1], num(ui, 1)], 4788, 0),
-          ui.count(chip.querySelector('.num'), 4788, { ms: 520, fmt: (n) => 'VAT: ' + B(n) }),
+          ui.count(chip.querySelector('.num'), 4788, { ms: 520, fmt: (n) => 'VAT: ' + baht(n) }),
         ]);
         await Promise.all([
           ...both([v[2], num(ui, 2)], 73188, 68400),
@@ -116,8 +115,8 @@ export default {
         ui.css(sp, { color: '#bdbdbd' });
         ui.css(c.querySelector('.box').lastElementChild.lastElementChild, { alignSelf: 'flex-start' });
         ui.gone(row(ui, 3));
-        ui.text(num(ui, 4), B(73188));
-        ui.text(top(ui), B(73188));
+        ui.text(num(ui, 4), baht(73188));
+        ui.text(top(ui), baht(73188));
       },
       async run(ui) {
         const c = ui.$('.card.wht'),
@@ -128,7 +127,7 @@ export default {
           chip = c.querySelector('.chip'),
           calc = c.querySelector('.box'),
           out = calc.lastElementChild.lastElementChild,
-          small = narrow(ui);
+          small = ui.isSmall();
         const focus = (on) => {
           ui.css(box, { borderColor: on ? '#FF9800' : '', boxShadow: on ? 'inset 0 0 0 1px #FF9800' : '' });
           ui.css(em, { color: on ? '#FF9800' : '' });
@@ -150,7 +149,7 @@ export default {
         focus(true);
         ui.css(sp, { color: '' });
         await ui.type(sp, '3', { per: 60 });
-        const minus = (n) => '-' + B(n);
+        const minus = (n) => '-' + baht(n);
         await Promise.all([
           ui.show(calc, { from: 'fade', ms: 240 }),
           ui.show(chip, { from: 'fade', ms: 240 }),
@@ -173,11 +172,10 @@ export default {
             { ms: 380 },
           ),
           ui.show(w, { from: 'fade', ms: 320 }),
-          ui.count(num(ui, 4), 71136, { from: 73188, ms: 720, fmt: B }),
-          ui.count(top(ui), 71136, { from: 73188, ms: 720, fmt: B }),
+          ui.count(num(ui, 4), 71136, { from: 73188, ms: 720, fmt: baht }),
+          ui.count(top(ui), 71136, { from: 73188, ms: 720, fmt: baht }),
         ]);
-        if (small) sum.catch(() => {});
-        else await sum;
+        if (!small) await sum;
         await ui.ring(small ? out : t, { pad: small ? 5 : 2, hold: 950 });
         await ui.wait(150);
       },

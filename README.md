@@ -55,7 +55,7 @@ dist/           ผลลัพธ์ สร้างใหม่ได้เส
 | เนื้อหาของโปรเจกต์ | `src/content/projects/<ชื่อ>.js` |
 | โครงสร้างโฟลเดอร์ของโปรเจกต์ | `src/content/folders/<ชื่อ>.js` |
 | สี ขนาด ตัวอักษร | `src/css/base/tokens.css` |
-| CV | วางไฟล์ใหม่ทับ `public/cv/resumeV3.pdf` |
+| CV | วางไฟล์ใหม่ทับ `public/cv/resumeV3-th.pdf` (ไทย) และ `resumeV3.pdf` (อังกฤษ) |
 
 ## รูปแบบโค้ด
 

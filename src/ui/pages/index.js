@@ -14,6 +14,7 @@ import { workPage } from './work.js';
  *   title        name in the browser tab
  *   description  { th, en }, for search engines and link previews
  *   script       file in src/js/pages, when the page needs one
+ *   isListed     false for a page that search engines should not show
  *   body         the HTML inside <main>
  */
 export const pages = () => [

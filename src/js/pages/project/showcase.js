@@ -1,10 +1,8 @@
 // The screens of a project. Choosing a screen shows all of it and lists its points;
 // choosing a point sends the camera there and plays its scene.
-import { find, findAll } from '../../core/dom.js';
+import { copyOf, find, findAll } from '../../core/dom.js';
 import { openViewer } from '../../shell/viewer.js';
 import { Stage, readPoint } from '../../stage/stage.js';
-
-const copyOf = (element) => [...element.cloneNode(true).childNodes];
 
 export function startShowcase() {
   const section = find('[data-showcase]');
@@ -39,11 +37,7 @@ export function startShowcase() {
   };
   for (const button of [...screens, ...points]) button.addEventListener('click', () => select(button));
 
-  const first = readPoint(current);
-  stage.show({ screen: first.screen }, { instantly: true });
-  setTimeout(() => {
-    if (current === points[0]) stage.show(first);
-  }, 850);
+  stage.introduce(readPoint(current), 850);
 
   find('[data-enlarge]', section).addEventListener('click', () => {
     const { screen, scene } = readPoint(current);

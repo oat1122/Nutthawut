@@ -137,37 +137,12 @@ svg {
   font-size: 16px;
   line-height: 1.5;
 }
-.page code,
-.page .mono {
+.page code {
   font-family: var(--mono);
   font-size: 1em;
 }
-.web {
-  display: grid;
-  place-items: center;
-}
-.web main {
-  text-align: center;
-}
-.web main > * + * {
-  margin-top: 16px;
-}
-.web h1 {
-  font-size: 36px;
-  line-height: 40px;
-  font-weight: 700;
-}
-.web p,
 .adm p {
   color: var(--s400);
-}
-.web a {
-  display: inline-block;
-  border-radius: 4px;
-  background: var(--sky5);
-  padding: 8px 16px;
-  font-weight: 500;
-  color: var(--s950);
 }
 .adm nav {
   display: flex;
@@ -240,18 +215,6 @@ pre {
 }
 .cy {
   color: #5fc3cf;
-}
-.mg {
-  color: #e08ae0;
-  font-weight: 600;
-}
-.gr {
-  color: #7ddc84;
-  font-weight: 600;
-}
-.bl {
-  color: #82aaff;
-  font-weight: 600;
 }
 .g {
   color: #84c98a;

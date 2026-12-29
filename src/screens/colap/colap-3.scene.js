@@ -1,8 +1,7 @@
 // colap: แชทที่ทำหน้าเว็บให้ แล้วเปิดดูข้าง ๆ
 import { html } from '../../js/core/html.js';
 
-const narrow = (ui) => ui.isSmall(),
-  esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /* the end of welcome/index.html, lines 83 to 126: the first 22 are there already, the rest is being
    written */
 const man = (x) => [
@@ -140,7 +139,7 @@ export default {
             </div>
           `,
         );
-        ui.camera.look(narrow(ui) ? [67.9, 62.6, 32, 36.2] : [67.9, 37.4, 32, 61.4]);
+        ui.camera.look(ui.isSmall() ? [67.9, 62.6, 32, 36.2] : [67.9, 37.4, 32, 61.4]);
       },
       async run(ui) {
         const k = [...ui.$('.ms').children],
@@ -153,7 +152,7 @@ export default {
             `,
           );
         await ui.wait(120);
-        ui.count('.sec', 9, { from: 1, ms: 1900, fmt: (n) => `${Math.round(n)} วิ` }).catch(() => {});
+        ui.count('.sec', 9, { from: 1, ms: 1900, fmt: (n) => `${Math.round(n)} วิ` });
         for (let i = HAVE; i < CODE.length; i++) {
           const e = ui.add('.cd', line(i), cur);
           cur.style.visibility = '';
@@ -175,7 +174,7 @@ export default {
         await ui.wait(150);
         const say = k[9],
           t = say.textContent;
-        if (narrow(ui)) {
+        if (ui.isSmall()) {
           ui.css(k.slice(9), { visibility: '' });
           await ui.ring('.prep', { pad: 4, hold: 1000 });
           await ui.look([67.9, 37.4, 32, 36.2]);
@@ -195,7 +194,7 @@ export default {
       set(ui) {
         const k = [...ui.$('.ms').children],
           tray = k[2],
-          n = narrow(ui);
+          n = ui.isSmall();
         ui.gone(k.slice(3));
         ui.hide('.fp');
         ui.css(tray, { height: 'auto', flexWrap: 'wrap', rowGap: '0' });
@@ -221,10 +220,10 @@ export default {
       async run(ui) {
         const k = [...ui.$('.ms').children],
           tray = k[2],
-          n = narrow(ui),
+          n = ui.isSmall(),
           now = { gl: 'กำลังค้นเว็บ', fi: 'กำลังอ่านหน้าเว็บ', pn: 'กำลังเขียนไฟล์' };
         await ui.wait(100);
-        ui.count('.sec', 48, { from: 1, ms: 3300, fmt: (x) => `${Math.round(x)} วิ` }).catch(() => {});
+        ui.count('.sec', 48, { from: 1, ms: 3300, fmt: (x) => `${Math.round(x)} วิ` });
         for (let i = 0; i < STEPS.length; i++) {
           const [ic, c, name, what, out] = STEPS[i];
           if (!n) ui.text('.nw', now[ic]);
@@ -249,7 +248,7 @@ export default {
           );
           if (n && i === 3) ui.camera.look([25.5, 35.6, 25.6, 20]);
           await ui.run([e], { height: ['0px', '26px'], opacity: [0, 1] }, { ms: 190 });
-          if (i === 7) ui.show('.fp', { from: 'fade', ms: 320 }).catch(() => {});
+          if (i === 7) ui.show('.fp', { from: 'fade', ms: 320 });
           ui.text('.hd', sum(i + 1));
           await ui.wait(n ? 150 : 200);
         }
@@ -284,7 +283,7 @@ export default {
         k.slice(3).forEach((e) => {
           e.style.display = '';
         });
-        ui.rest().catch(() => {});
+        ui.rest();
         await Promise.all([
           ui.show(k.slice(3), { from: 'fade', ms: 260, gap: 35 }),
           n ? null : ui.look([25.3, 21.9, 41.9, 27.3]),

@@ -5,7 +5,6 @@
   --bg: #f6f6f7;
   --fg: #18181b;
   --s2: #f1f1f3;
-  --s3: #ebebed;
   --ink2: #52525b;
   --ink3: #7b7b85;
   --ink4: #a3a3ab;
@@ -16,7 +15,6 @@
   --warn-soft: #fbf1e2;
   --info: #3f3f8a;
   --info-soft: #ececf7;
-  --teal: #0f766e;
 }
 * {
   box-sizing: border-box;
@@ -285,14 +283,6 @@ header h1 {
 .amb {
   background: var(--warn-soft);
   color: var(--warn);
-}
-.blu {
-  background: var(--info-soft);
-  color: var(--info);
-}
-.grn {
-  background: var(--ok-soft);
-  color: var(--ok);
 }
 .mut {
   color: var(--ink2);

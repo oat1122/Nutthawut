@@ -5,36 +5,6 @@ const OLD = '3fa9c61',
   NEW = '7c1e90a',
   phone = () => innerWidth < 700;
 const X = '<svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>';
-/* a way that may be taken lies there faintly; it gets its colour when the work really goes along it
-   (dashes stay dashes) */
-const ways = (ui, ids) =>
-  ids.forEach((id) => {
-    const p = ui.$(id),
-      g = p.cloneNode();
-    g.removeAttribute('id');
-    g.style.opacity = 0.22;
-    p.before(g);
-    ui.hide(p);
-  });
-const go = async (ui, id, ms = 400) => {
-  const p = ui.$(id),
-    mk = (n) => document.createElementNS(p.namespaceURI, n),
-    m = mk('mask'),
-    c = mk('path'),
-    k = 'way-' + p.id;
-  Object.entries({ id: k, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 1280, height: 800 }).forEach(
-    ([a, v]) => m.setAttribute(a, v),
-  );
-  c.setAttribute('d', p.getAttribute('d'));
-  c.style.cssText = 'stroke:#fff;stroke-width:16;fill:none';
-  m.append(c);
-  p.before(m);
-  p.setAttribute('mask', `url(#${k})`);
-  ui.css(p, { visibility: '' });
-  await ui.draw(c, { ms });
-  p.removeAttribute('mask');
-  m.remove();
-};
 /* an image with its commit id on it, carried along a path */
 const carry = async (ui, id, d, { ms = 600, before, tone = '', into } = {}) => {
   const e = ui.add(
@@ -93,7 +63,7 @@ export default {
     {
       /* 1 ตัวใหม่ขึ้นแล้วไม่ตอบครบ 20 รอบ: เดินเส้นประ เอาตัวก่อนกลับมาเปิดแทน */
       set(ui) {
-        ways(ui, ['#l-swap-health', '#l-swap-keep', '#l-health-back', '#l-health-live', '#l-back-live']);
+        ui.fadeLines(['#l-swap-health', '#l-swap-keep', '#l-health-back', '#l-health-live', '#l-back-live']);
         ui.hide('#step-swap .tick');
         ui.hide('#step-health .tick');
         ui.css('.lab:not(#gate-label)', { color: '#a4a8b0' });
@@ -118,7 +88,7 @@ export default {
           t = ui.$('#step-health .tick');
         /* what runs now is kept first, then the new one takes its place */
         on(ui, '#step-swap', true);
-        log(ui, 2).catch(() => {});
+        log(ui, 2);
         await ui.wait(150);
         ui.css(lab(ui, 'เก็บตัวเดิมไว้'), { color: '' });
         const [kept] = await Promise.all([
@@ -127,21 +97,21 @@ export default {
             before: '#step-swap',
             tone: GREY + 'offset-anchor:9px 50%;',
           }),
-          go(ui, '#l-swap-keep', 620),
+          ui.drawAlong('#l-swap-keep', { ms: 620 }),
         ]);
         ui.del(kept);
         ui.css('#rollback > *', { opacity: '' });
         await ui.wait(120);
         live(ui, NEW, false);
         on(ui, '#step-swap', false);
-        log(ui, 3, 4).catch(() => {});
+        log(ui, 3, 4);
         await tick(ui, '#step-swap');
-        if (phone()) ui.look([42, 57, 26, 37]).catch(() => {});
-        await go(ui, '#l-swap-health', 260);
+        if (phone()) ui.look([42, 57, 26, 37]);
+        await ui.drawAlong('#l-swap-health', { ms: 260 });
         /* 20 questions, no answer */
         on(ui, '#step-health', true);
         ui.text(say, '  1/20  waiting');
-        log(ui, 5, 6).catch(() => {});
+        log(ui, 5, 6);
         for (let i = 1; i <= 20; i++) {
           ui.text(ask, `ถามรอบที่ ${i} จาก 20`);
           ui.text(say, `  ${i}/20  waiting`);
@@ -158,13 +128,13 @@ export default {
         await ui.wait(260);
         /* the way back */
         ui.css(lab(ui, 'ไม่ตอบ'), { color: '#b3372f', fontWeight: 500 });
-        await go(ui, '#l-health-back', 640);
+        await ui.drawAlong('#l-health-back', { ms: 640 });
         ui.css('#rollback', { borderColor: 'var(--t3)', borderStyle: 'solid' });
         ui.css(lab(ui, 'ถอยกลับ'), { color: 'var(--ink)', fontWeight: 500 });
-        log(ui, 7).catch(() => {});
+        log(ui, 7);
         const [back] = await Promise.all([
           carry(ui, OLD, 'M425 690H697', { ms: 820, tone: GREY }),
-          ui.wait(170).then(() => go(ui, '#l-back-live', 480)),
+          ui.wait(170).then(() => ui.drawAlong('#l-back-live', { ms: 480 })),
           ui.wait(280).then(() => ui.leave('#live code', { ms: 200 })),
         ]);
         ui.del(back);
@@ -173,7 +143,7 @@ export default {
         head(ui, 'ตัวใหม่ไม่ตอบ ถอยกลับตัวก่อนแล้ว', false);
         ui.css('#run-status', { color: '' });
         ui.css('#run-status .dot', { background: '' });
-        log(ui, 8).catch(() => {});
+        log(ui, 8);
         await ui.wait(160);
         await ui.ring('#live', { pad: 5, hold: 800 });
       },
@@ -181,7 +151,7 @@ export default {
     {
       /* 2 check เสร็จก่อนก็ยังไม่ขึ้น ต้องรอ build ผ่านด้วย แล้วประตูถึงเปิดให้ server ดึงไป */
       set(ui) {
-        ways(ui, [
+        ui.fadeLines([
           '#l-lint-test',
           '#l-image-push',
           '#l-check-gate',
@@ -245,17 +215,17 @@ export default {
         };
         const check = async () => {
           await work('#step-lint', 300);
-          await go(ui, '#l-lint-test', 220);
+          await ui.drawAlong('#l-lint-test', { ms: 220 });
           await work('#step-test', 750);
-          await go(ui, '#l-check-gate', 420);
+          await ui.drawAlong('#l-check-gate', { ms: 420 });
           at(1);
           await ui.ring(door, { pad: 5, hold: 700 });
         };
         const build = async () => {
           await work('#step-image', 480);
-          await go(ui, '#l-image-push', 220);
+          await ui.drawAlong('#l-image-push', { ms: 220 });
           await work('#step-push', 1700);
-          await go(ui, '#l-build-gate', 160);
+          await ui.drawAlong('#l-build-gate', { ms: 160 });
         };
         await Promise.all([check(), build()]);
         at(2);
@@ -265,22 +235,22 @@ export default {
         const cam = phone() ? [43.6, 56, 25.4, 38.5] : [1.4, 46, 97.2, 52];
         const [img] = await Promise.all([
           carry(ui, NEW, 'M1218 299V386H81V463', { ms: 1050, before: '#gate-label', into: '94%' }),
-          go(ui, '#l-gate-deploy', 1050),
+          ui.drawAlong('#l-gate-deploy', { ms: 1050 }),
           ui.wait(180).then(() => ui.look(cam)),
         ]);
         ui.del(img);
         await Promise.all([log(ui, 0, 1), tick(ui, '#step-pull')]);
-        await go(ui, '#l-pull-swap', 200);
-        await Promise.all([log(ui, 2), go(ui, '#l-swap-keep', 300)]);
+        await ui.drawAlong('#l-pull-swap', { ms: 200 });
+        await Promise.all([log(ui, 2), ui.drawAlong('#l-swap-keep', { ms: 300 })]);
         ui.css('#rollback > *', { opacity: '' });
         ui.css(lab(ui, 'เก็บตัวเดิมไว้'), { color: '' });
         live(ui, NEW, false);
         await Promise.all([log(ui, 3, 4), tick(ui, '#step-swap')]);
-        await go(ui, '#l-swap-health', 200);
+        await ui.drawAlong('#l-swap-health', { ms: 200 });
         await log(ui, 5, 6);
         await ui.wait(160);
         await Promise.all([log(ui, 7), tick(ui, '#step-health')]);
-        await go(ui, '#l-health-live', 280);
+        await ui.drawAlong('#l-health-live', { ms: 280 });
         live(ui, NEW, true);
         ui.html('#run-status', ui.$('#step-health .tick').outerHTML + 'รอบนี้ผ่านหมด ขึ้นเว็บจริงแล้ว');
         ui.css('#run-status', { color: '' });

@@ -24,7 +24,6 @@
   background: var(--color-bg);
 }
 .ability__picture svg {
-  display: block;
   width: 100%;
   height: auto;
 }

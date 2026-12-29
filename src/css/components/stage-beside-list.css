@@ -1,0 +1,29 @@
+/* A stage beside the list that chooses what it shows; on a phone it is above the list. */
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .stage--beside-list .stage__caption {
+    background: var(--color-bg);
+  }
+  .stage--beside-list .stage__view {
+    aspect-ratio: 1/0.72;
+    width: 100%;
+    max-height: max(212px, calc(100vh - 130px)); /* a phone held sideways */
+  }
+}
+
+/* phone, and small tablet, held upright: the picture stays while the list below it is read */
+@media (max-width: 899px) and (max-aspect-ratio: 5/8),
+  (max-width: 899px) and (min-width: 600px) and (max-aspect-ratio: 3/4) {
+  .stage--beside-list {
+    position: sticky;
+    top: var(--phone-menu-height);
+    z-index: 5;
+  }
+}
+
+/* small tablet */
+@media (max-width: 899px) and (min-width: 600px) {
+  .stage--beside-list .stage__view {
+    aspect-ratio: 16/10;
+  }
+}

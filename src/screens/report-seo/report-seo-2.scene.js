@@ -1,5 +1,6 @@
 // SEO Prime: รายงานที่ลูกค้าเห็น ยอดคนเข้าเว็บกับคำค้นที่ขยับ
 import { html } from '../../js/core/html.js';
+import { whole } from '../../js/stage/scene-parts.js';
 
 /* runs fn(0..1) frame by frame, or only the end when motion is off */
 const glide = async (ui, ms, fn) => {
@@ -11,7 +12,6 @@ const glide = async (ui, ms, fn) => {
   }
   fn(1);
 };
-const num = (n) => Math.round(n).toLocaleString('en-US');
 const chart = (ui) => {
   const s = ui.$('#cone > svg'),
     p = [...s.querySelectorAll('path')],
@@ -93,7 +93,7 @@ export default {
           c.line.style.clipPath = c.area.style.clipPath = t === 1 ? '' : cut;
           c.dot.setAttribute('cx', x);
           c.dot.setAttribute('cy', y(x));
-          now.textContent = num(v);
+          now.textContent = whole(v);
           since.textContent = `+${Math.max(0, Math.round((v / 2140 - 1) * 100))}%`;
         });
         ui.show(c.rule, { from: 'fade', ms: 260 });
@@ -106,7 +106,7 @@ export default {
           const cut = t === 1 ? '' : `inset(-6px ${((1 - t) * 100).toFixed(2)}% -6px 0)`,
             v = 3720 + 127 * t;
           for (const e of [c.zone, c.band, c.dash]) e.style.clipPath = cut;
-          next.textContent = `~${num(v)} (+${((v / 3720 - 1) * 100).toFixed(1)}%)`;
+          next.textContent = `~${whole(v)} (+${((v / 3720 - 1) * 100).toFixed(1)}%)`;
         });
         if (innerWidth < 700) ui.camera.look([40.8, 50, 31.5, 30]);
         await ui.to(c.s, { x: 562 / 586, y: 49 / 318, stay: 0 });

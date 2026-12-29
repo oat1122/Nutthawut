@@ -10,5 +10,5 @@ export function wayToRoot(pagePath) {
 /** `base` takes the place of the first "/" in every address of the page. */
 export const rewriteAddresses = (html, base) =>
   html
-    .replace(/(\s(?:href|src|data-src)=")\/(?!\/)/g, `$1${base}`)
+    .replace(/(\s(?:href|data-href-th|data-href-en|src|data-src)=")\/(?!\/)/g, `$1${base}`)
     .replace(/(content="0; url=)\/(?!\/)/g, `$1${base}`);

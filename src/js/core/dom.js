@@ -2,6 +2,9 @@
 export const find = (selector, parent = document) => parent.querySelector(selector);
 export const findAll = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
+/** A copy of what is inside an element or a <template>. */
+export const copyOf = (element) => [...(element.content ?? element).cloneNode(true).childNodes];
+
 /** Marks one element of a list, and tells screen readers which button is pressed. */
 export function markActive(elements, active) {
   for (const element of elements) {

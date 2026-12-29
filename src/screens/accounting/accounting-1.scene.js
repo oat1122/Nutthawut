@@ -1,12 +1,8 @@
 // ระบบบัญชี: หน้างานเข้า
 import { html } from '../../js/core/html.js';
+import { strokeIcon } from '../../js/stage/scene-parts.js';
 
-const ic = (d, s = 18, w = 2) => html`
-  <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}"
-      stroke-linecap="round" stroke-linejoin="round">
-    <path d="${d}" />
-  </svg>
-`;
+const ic = (d, size = 18, width = 2) => strokeIcon(d, { size, width });
 const OPEN = 'm6 9 6 6 6-6',
   SHUT = 'm9 18 6-6-6-6',
   CHECK = 'M20 6 9 17l-5-5',
@@ -178,7 +174,6 @@ const TOAST = html`
 `;
 
 /* on a phone the grouping switch is far outside the view, so there the queue is already grouped by age */
-const narrow = (ui) => ui.isSmall();
 
 export default {
   points: [
@@ -321,7 +316,7 @@ export default {
         ui.css('header', { position: 'relative', zIndex: 3 });
         ui.cls('.row.hot', '', 'hot');
         ui.cls('.act.on', '', 'on');
-        if (narrow(ui)) return;
+        if (ui.isSmall()) return;
         ui.cls(age, '', 'on');
         ui.cls(who, 'on');
         ui.gone(list);
