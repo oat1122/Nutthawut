@@ -1,0 +1,160 @@
+namespace bukuserver_blood
+
+pub layer LiveStore(file: str): Store, Replies needs { std.sys.Fs } fails { StoreError } {
+    let vault: std.sync.Mutex<Vault> = open_store(file)?
+    defer close_store(move vault)
+
+    fn one(id: i64) -> Option<Vec<u8>> fails { StoreError } {
+        vault.with { mut v => v.one_body(id)? }
+    }
+    fn list() -> Vec<u8> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            v.snapshot.list.view_of().to_vec()
+        }
+    }
+    fn ordered(order: Vec<str>) -> Vec<u8> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            let positions: Vec<u64> = v.snapshot.ordered(order)
+            v.snapshot.list_body(positions)
+        }
+    }
+    fn found(query: SearchQuery) -> Vec<u8> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            let positions: Vec<u64> = find_rows(mut v.snapshot, query, v.language)?
+            v.snapshot.list_body(positions)
+        }
+    }
+    fn range(first: i64, last: i64) -> Option<Vec<u8>> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            if first < 1 || first > last || last > v.snapshot.last_id() { return .None }
+            .Some(v.snapshot.range_body(first, last))
+        }
+    }
+    fn tags() -> Vec<u8> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            v.snapshot.with_tags { index => index.body.clone() }
+        }
+    }
+    fn tag_uses(name: str) -> Option<u64> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            let uses: u64 = v.snapshot.with_tags { index => index.uses.get(name) ?? 0 }
+            if uses == 0 { .None } else { .Some(uses) }
+        }
+    }
+
+    fn all(order: Vec<str>) -> Vec<Record> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            let positions: Vec<u64> = v.snapshot.ordered(order)
+            v.snapshot.pick(positions)
+        }
+    }
+    fn page(order: Vec<str>, from: u64, to: u64) -> Vec<Record> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            let positions: Vec<u64> = v.snapshot.ordered(order)
+            v.snapshot.pick(positions.slice(std.num.min(from, positions.len()), std.num.min(to, positions.len())))
+        }
+    }
+    fn count() -> u64 fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            v.snapshot.rows.len()
+        }
+    }
+    fn search(query: SearchQuery) -> Vec<Record> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            let positions: Vec<u64> = find_rows(mut v.snapshot, query, v.language)?
+            v.snapshot.pick(positions)
+        }
+    }
+    fn by_id(id: i64) -> Option<Record> fails { StoreError } {
+        vault.with { mut v => read_row(mut v.db, id) catch { e => fail sql_failed(e) } }
+    }
+    fn id_of(url: str) -> Option<i64> fails { StoreError } {
+        vault.with { mut v =>
+            read_number(mut v.db, "SELECT id FROM bookmarks WHERE URL = ? LIMIT 1", [bsqlite.OwnedVal.text(url)]) catch { e => fail sql_failed(e) }
+        }
+    }
+    fn max_id() -> i64 fails { StoreError } {
+        vault.with { mut v =>
+            let last: Option<i64> = read_number(mut v.db, "SELECT MAX(id) FROM bookmarks", []) catch { e => fail sql_failed(e) }
+            last ?? 0
+        }
+    }
+    fn tag_counts() -> Vec<(str, u64)> fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            v.snapshot.with_tags { index => index.counts.clone() }
+        }
+    }
+    fn untagged() -> u64 fails { StoreError } {
+        vault.with { mut v =>
+            v.refresh()?
+            v.snapshot.with_tags { index => index.untagged }
+        }
+    }
+
+    fn insert(url: str, title: str, tags: Vec<str>, desc: str) -> i64 fails { StoreError } {
+        let row: Record = Record { id: 0, url: url.clone(), title: .Some(title.clone()), tags: stored_tags(normal_tags(tags)), desc: desc.clone(), flags: 0 }
+        vault.with { mut v => insert_row(mut v.db, row) catch { e => fail write_failed(e) } }
+    }
+    fn update(id: i64, change: Change) -> bool fails { StoreError } {
+        vault.with { mut v => update_row(mut v.db, id, change) catch { e => fail write_failed(e) } }
+    }
+    fn delete(ids: Vec<i64>) -> u64 fails { StoreError } {
+        vault.with { mut v => delete_rows(mut v.db, ids) catch { e => fail write_failed(e) } }
+    }
+    fn clear() fails { StoreError } {
+        vault.with { mut v => clear_rows(mut v.db) catch { e => fail write_failed(e) } }
+    }
+    fn swap(first: i64, second: i64) -> bool fails { StoreError } {
+        vault.with { mut v => swap_rows(mut v.db, first, second) catch { e => fail write_failed(e) } }
+    }
+    fn reorder(order: Vec<str>) fails { StoreError } {
+        vault.with { mut v => reorder_rows(mut v.db, order) catch { e => fail write_failed(e) } }
+    }
+    fn replace_tag(old: str, new: Vec<str>) -> bool fails { StoreError } {
+        let names: Vec<str> = normal_tags(new)
+        if names.len() == 1 && names[0] == old { return false }
+        vault.with { mut v => replace_tag_rows(mut v.db, old, names) catch { e => fail write_failed(e) } }
+        true
+    }
+
+    fn path() -> str { vault.with { mut v => v.name.clone() } }
+    fn version() -> str { vault.with { mut v => std.text.show(stamp_of(v.path, v.log_path)) } }
+    fn switch(path: str) fails { StoreError } {
+        let next: Vault = Vault.open(path)?
+        let old: Vault = vault.with { mut v => std.mem.replace(mut v, move next) }
+        Vault.close(move old)
+    }
+}
+
+priv fn open_store(file: str) -> std.sync.Mutex<Vault> needs { std.sys.Fs } fails { StoreError } {
+    std.sync.Mutex.new(Vault.open(file)?)
+}
+
+priv fn close_store(move vault: std.sync.Mutex<Vault>) needs { std.sys.Fs } {
+    Vault.close(std.sync.Mutex.into_inner(move vault))
+}
+
+priv fn write_failed(error: bsqlite.Error) -> StoreError {
+    if error is .Constraint { .Duplicate } else { sql_failed(error) }
+}
+
+/// Port of BukuDb.reorder().
+priv fn reorder_rows(mut db: bsqlite.Database, order: Vec<str>) needs { std.sys.Fs } fails { bsqlite.Error } {
+    db.transaction_immediate { mut tx =>
+        let rows: Vec<Record> = read_rows(mut tx)?
+        let ids: Vec<i64> = Vec.with_capacity(rows.len())
+        for at in ordered_positions(rows, order_keys(order), mut ColumnRanks {}) { ids.push(rows[at].id) }
+        renumber_rows(mut tx, ids)?
+    }?
+}

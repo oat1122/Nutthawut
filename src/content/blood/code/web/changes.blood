@@ -1,0 +1,34 @@
+namespace bukuserver_blood
+
+/// How often the database file is looked at while a page is listening.
+pub const CHANGE_CHECK_MS: u64 = 100
+
+priv const CHANGES: str = "changes"
+/// Shorter than the idle limit of common proxies.
+priv const HEARTBEAT_MS: u64 = 25_000
+
+/// Keeps the connection open and sends an event now and whenever any program has changed the database.
+pub fn watch_changes(conn: http.ConnId) -> http.Outcome needs { http.SseHub } {
+    let _ = http.SseHub.subscribe(conn, CHANGES)
+    let _ = http.SseHub.push_to(conn, changed_event())
+    .Sse { head: http.ResponseHead {}, config: http.SseConfig { heartbeat_ms: HEARTBEAT_MS } }
+}
+
+/// Tells the open pages about changes, including those of the `buku` command.
+pub layer ChangeTicker: http.Ticker needs { Store, http.SseHub } {
+    let told: std.sync.Mutex<str> = std.sync.Mutex.new("")
+    defer forget_version(move told)
+
+    fn on_tick(_now_ms: u64) -> http.TickAction {
+        if http.SseHub.subscriber_count(CHANGES) == 0 { return .Continue }
+        let now: str = Store.version()
+        let is_news: bool = told.with { mut last => std.mem.replace(mut last, now.clone()) != now }
+        if is_news { let _ = http.SseHub.publish(CHANGES, changed_event()) }
+        .Continue
+    }
+}
+
+priv fn forget_version(move told: std.sync.Mutex<str>) { let _ = std.sync.Mutex.into_inner(move told) }
+
+/// An event without data would be dropped by the browser.
+priv fn changed_event() -> http.SseFrame { http.SseFrame { event: "changed", data: "1" } }

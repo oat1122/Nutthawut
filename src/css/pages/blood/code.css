@@ -1,0 +1,246 @@
+.blood-code {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  border: 1px solid var(--color-line-strong);
+}
+.blood-code__list {
+  border-right: 1px solid var(--color-line-strong);
+  background: var(--color-panel);
+}
+.blood-code__list button {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 1px 11px;
+  width: 100%;
+  padding: 12px 16px 12px 15px;
+  border-bottom: 1px solid var(--color-line);
+}
+.blood-code__list .icon {
+  margin-top: 4px;
+  color: var(--blood-bright);
+}
+.blood-code__list b {
+  font: 500 14px/1.6 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.blood-code__list button > span {
+  grid-column: 2;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+.blood-code__list button:hover {
+  background: var(--color-hover);
+}
+.blood-code__list button[aria-pressed='true'] {
+  background: var(--color-bg);
+  box-shadow: inset 4px 0 0 var(--color-accent);
+}
+.blood-code__list button[aria-pressed='true'] .icon {
+  fill: var(--color-accent);
+}
+.blood-code__list button[aria-pressed='true'] b {
+  font-weight: 600;
+}
+.blood-code__files {
+  min-width: 0;
+}
+.blood-code__file header {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-left: 18px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 14px;
+  line-height: 1;
+}
+.blood-code__file header b {
+  margin-right: auto;
+  font: 600 14px/1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.blood-code__file header :is(button, a) {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  border-left: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.blood-code__file header :is(button, a):hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.blood-code__points {
+  padding: 13px 18px 15px;
+  border-bottom: 1px solid var(--color-line);
+}
+.blood-code__points h3 {
+  font: 600 14px/1.5 var(--font-text);
+  color: var(--color-text-faint);
+}
+.blood-code__points button {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  margin-top: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--color-line-strong);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.blood-code__points em {
+  flex: none;
+  min-width: 108px;
+  font-style: normal;
+  color: var(--blood-bright);
+}
+.blood-code__points button:hover {
+  border-color: var(--color-text);
+}
+.blood-code__points button[aria-pressed='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.blood-code__points button[aria-pressed='true'] em {
+  color: inherit;
+}
+.blood-code__text {
+  position: relative;
+  height: 560px;
+  margin: 0;
+  padding: 12px 0;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+  background: var(--blood-ink);
+  font: 400 13.5px/1.7 var(--font-mono);
+  tab-size: 4;
+}
+.blood-code__text:focus-visible {
+  outline-offset: -2px;
+}
+.blood-code__text code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+  counter-reset: line;
+}
+.code-line {
+  display: block;
+  min-height: 1.7em;
+  padding-right: 24px;
+  counter-increment: line;
+  transition: opacity 0.2s;
+}
+.code-line::before {
+  content: counter(line);
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  width: 52px;
+  margin-right: 16px;
+  padding-right: 12px;
+  background: var(--blood-ink);
+  color: var(--color-text-faint);
+  text-align: right;
+}
+.has-marks .code-line:not(.is-marked) {
+  opacity: 0.45;
+}
+.code-line.is-marked {
+  background: var(--color-selected);
+}
+.code-line.is-marked::before {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.code-line i {
+  font-style: normal;
+}
+.code-line .code-comment {
+  color: #b98d88;
+}
+.code-line .code-string {
+  color: #ffc48a;
+}
+.code-line .code-keyword {
+  color: #ff6b79;
+}
+.code-line .code-number {
+  color: #f3dc7c;
+}
+.code-line .code-type {
+  color: #ffb3c4;
+}
+.code-line .code-call {
+  color: #fff;
+  font-weight: 500;
+}
+.code-line .code-mark {
+  color: #ff9c5b;
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .blood-code {
+    display: block;
+    margin: 0 calc(var(--page-padding) * -1);
+    border-width: 1px 0;
+  }
+  .blood-code__list {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+  .blood-code__list button {
+    padding: 11px var(--page-padding);
+  }
+  .blood-code__list b,
+  .blood-code__list button > span {
+    font-size: 15px;
+  }
+  .blood-code__file header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0;
+  }
+  .blood-code__file header b {
+    width: 100%;
+    padding: 11px var(--page-padding);
+    font-size: 15px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .blood-code__file header :is(button, a) {
+    flex: 1;
+    justify-content: center;
+    height: 46px;
+    font-size: 15px;
+  }
+  .blood-code__file header button {
+    border-left: 0;
+  }
+  .blood-code__points {
+    padding: 13px var(--page-padding) 16px;
+  }
+  .blood-code__points button {
+    display: block;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+  .blood-code__points em {
+    display: block;
+    font-size: 14px;
+  }
+  .blood-code__text {
+    height: 68vh;
+    font-size: 13px;
+  }
+  .code-line::before {
+    width: 40px;
+    margin-right: 10px;
+    padding-right: 8px;
+  }
+}

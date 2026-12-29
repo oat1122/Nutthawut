@@ -1,0 +1,70 @@
+namespace bukuserver_blood
+
+/// The open database and what was last read from it.
+pub linear struct Vault {
+    db: bsqlite.Database,
+    /// As given; `path` has symbolic links followed.
+    name: str,
+    path: str,
+    log_path: str,
+    inode: u64,
+    stamp: Stamp,
+    snapshot: Snapshot,
+    language: Language,
+    /// Rows read straight from SQLite since the snapshot went stale.
+    direct_reads: u64,
+}
+
+pub fn Vault.open(path: str) -> Vault needs { std.sys.Fs } fails { StoreError } {
+    let db: bsqlite.Database = open_database(path) catch { e => fail sql_failed(e) }
+    errdefer bsqlite.Database.close(move db)
+    let real: str = real_path(path)
+    let log_path: str = "$real-wal"
+    let .Some(stamp) = stamp_of(real, log_path) else { fail file_gone(real) }
+    let rows: Vec<Record> = read_rows(mut db) catch { e => fail sql_failed(e) }
+    Vault { db, name: path.clone(), path: real, log_path, inode: stamp.inode, stamp, snapshot: Snapshot.new(move rows), language: Language.new(), direct_reads: 0 }
+}
+
+pub fn Vault.close(move vault: Vault) needs { std.sys.Fs } {
+    let Vault { db, .. } = move vault
+    bsqlite.Database.close(move db)
+}
+
+pub fn sql_failed(error: bsqlite.Error) -> StoreError { StoreError.Database { detail: std.text.show(error) } }
+
+priv fn file_gone(path: str) -> StoreError { StoreError.Database { detail: "no database file at $path" } }
+
+/// The state of the files now, reopening the database when another file took its place.
+priv fn Vault.look(mut vault: Vault) -> Stamp needs { std.sys.Fs } fails { StoreError } {
+    let .Some(now) = stamp_of(vault.path, vault.log_path) else { fail file_gone(vault.path) }
+    if now.inode == vault.inode { return now }
+    let fresh: bsqlite.Database = open_database(vault.path) catch { e => fail sql_failed(e) }
+    let old: bsqlite.Database = std.mem.replace(mut vault.db, move fresh)
+    bsqlite.Database.close(move old)
+    vault.inode = now.inode
+    stamp_of(vault.path, vault.log_path) ?? now
+}
+
+/// Makes the snapshot current. The stamp is taken before reading, so a write that lands meanwhile
+/// only makes the next call read again.
+pub fn Vault.refresh(mut vault: Vault) needs { std.sys.Fs } fails { StoreError } {
+    let now: Stamp = vault.look()?
+    if now == vault.stamp { return }
+    let rows: Vec<Record> = read_rows(mut vault.db) catch { e => fail sql_failed(e) }
+    vault.snapshot = Snapshot.new(move rows)
+    vault.stamp = now
+    vault.direct_reads = 0
+}
+
+/// Reading one row from SQLite is cheaper than reloading the table, until it has been done often enough.
+pub fn Vault.one_body(mut vault: Vault, id: i64) -> Option<Vec<u8>> needs { std.sys.Fs } fails { StoreError } {
+    if vault.look()? != vault.stamp {
+        if vault.direct_reads * 8 < vault.snapshot.rows.len() {
+            vault.direct_reads += 1
+            let row: Option<Record> = read_row(mut vault.db, id) catch { e => fail sql_failed(e) }
+            return if row is .Some(found) { .Some(record_body(found)) } else { .None }
+        }
+        vault.refresh()?
+    }
+    if vault.snapshot.position(id) is .Some(at) { .Some(vault.snapshot.one_body(at)) } else { .None }
+}

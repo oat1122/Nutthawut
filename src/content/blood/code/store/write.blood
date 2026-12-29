@@ -1,0 +1,108 @@
+namespace bukuserver_blood
+
+pub fn insert_row(mut db: bsqlite.Database, row: Record) -> i64 needs { std.sys.Fs } fails { bsqlite.Error } {
+    let _ = db.exec_params("INSERT INTO bookmarks(URL, metadata, tags, desc, flags) VALUES (?, ?, ?, ?, ?)", [
+        bsqlite.OwnedVal.text(row.url), title_value(row.title), bsqlite.OwnedVal.text(row.tags),
+        bsqlite.OwnedVal.text(row.desc), bsqlite.OwnedVal.Int(row.flags),
+    ])?
+    db.last_insert_rowid()
+}
+
+priv fn title_value(title: Option<str>) -> bsqlite.OwnedVal {
+    if title is .Some(text) { bsqlite.OwnedVal.text(text) } else { .Null }
+}
+
+/// Applies `change` to one row; `false` when there is no such row.
+pub fn update_row(mut db: bsqlite.Database, id: i64, change: Change) -> bool needs { std.sys.Fs } fails { bsqlite.Error } {
+    db.transaction_immediate { mut tx =>
+        let .Some(row) = read_row(mut tx, id)? else { return false }
+        let next: Record = changed_record(row, change)
+        if next != row {
+            let _ = tx.exec_params("UPDATE bookmarks SET URL = ?, metadata = ?, tags = ?, desc = ? WHERE id = ?", [
+                bsqlite.OwnedVal.text(next.url), title_value(next.title), bsqlite.OwnedVal.text(next.tags),
+                bsqlite.OwnedVal.text(next.desc), bsqlite.OwnedVal.Int(id),
+            ])?
+        }
+        true
+    }?
+}
+
+priv fn changed_record(row: Record, change: Change) -> Record {
+    let next: Record = row.clone()
+    if change.url is .Some(url) { next.url = url.clone() }
+    if change.title is .Some(title) { next.title = .Some(title.clone()) }
+    if change.desc is .Some(desc) { next.desc = desc.clone() }
+    match change.tags {
+        .Keep => {}
+        .Set(names) => next.tags = stored_tags(normal_tags(names)),
+        .Append(names) => {
+            let joined: Vec<str> = split_tags(row.tags)
+            for name in names { joined.push(name.clone()) }
+            next.tags = stored_tags(normal_tags(joined))
+        }
+        .Remove(names) => {
+            let gone: Vec<str> = normal_tags(names)
+            let kept: Vec<str> = split_tags(row.tags).filter { name => !gone.contains(name) }
+            next.tags = stored_tags(normal_tags(kept))
+        }
+    }
+    next
+}
+
+/// Deletes the rows and moves every later id down, so that ids without gaps stay without gaps.
+pub fn delete_rows(mut db: bsqlite.Database, ids: Vec<i64>) -> u64 needs { std.sys.Fs } fails { bsqlite.Error } {
+    let wanted: Vec<i64> = ids.clone()
+    wanted.sort()
+    db.transaction_immediate { mut tx =>
+        let deleted: u64 = 0
+        for id in wanted { deleted += tx.exec_params("DELETE FROM bookmarks WHERE id = ?", [bsqlite.OwnedVal.Int(id)])?.to_u64() }
+        if deleted == 0 { return 0 }
+        for i in 0..wanted.len() {
+            let next: i64 = wanted.get(i + 1) ?? std.i64.MAX
+            if next - wanted[i] == 1 { continue }
+            let _ = tx.exec_params("UPDATE bookmarks SET id = id - ? WHERE id > ? AND id < ?", [
+                bsqlite.OwnedVal.Int(i.to_i64() + 1), bsqlite.OwnedVal.Int(wanted[i]), bsqlite.OwnedVal.Int(next),
+            ])?
+        }
+        deleted
+    }?
+}
+
+pub fn clear_rows(mut db: bsqlite.Database) needs { std.sys.Fs } fails { bsqlite.Error } {
+    let _ = db.exec("DELETE FROM bookmarks")?
+}
+
+/// Port of BukuDb.swap_recs().
+pub fn swap_rows(mut db: bsqlite.Database, first: i64, second: i64) -> bool needs { std.sys.Fs } fails { bsqlite.Error } {
+    db.transaction_immediate { mut tx =>
+        let last: i64 = read_number(mut tx, "SELECT MAX(id) FROM bookmarks", [])? ?? 0
+        if first == second || first < 1 || second < 1 || first > last || second > last { return false }
+        for (from, to) in [(first, last + 1), (second, first), (last + 1, second)] { move_row(mut tx, from, to)? }
+        true
+    }?
+}
+
+priv fn move_row(mut db: bsqlite.Database, from: i64, to: i64) needs { std.sys.Fs } fails { bsqlite.Error } {
+    let _ = db.exec_params("UPDATE bookmarks SET id = ? WHERE id = ?", [bsqlite.OwnedVal.Int(to), bsqlite.OwnedVal.Int(from)])?
+}
+
+/// Gives the rows the ids 1..n in the order of `ids`, which must name every row.
+pub fn renumber_rows(mut db: bsqlite.Database, ids: Vec<i64>) needs { std.sys.Fs } fails { bsqlite.Error } {
+    let _ = db.exec("UPDATE bookmarks SET id = -id")?
+    for i in 0..ids.len() { move_row(mut db, -ids[i], i.to_i64() + 1)? }
+}
+
+/// Port of BukuDb.replace_tag() after its checks: `names` are normal and may be empty.
+pub fn replace_tag_rows(mut db: bsqlite.Database, old: str, names: Vec<str>) needs { std.sys.Fs } fails { bsqlite.Error } {
+    db.transaction_immediate { mut tx =>
+        for row in read_rows(mut tx)? {
+            let tags: Vec<str> = split_tags(row.tags)
+            if !tags.contains(old) { continue }
+            let kept: Vec<str> = tags.filter { name => name != old }
+            for name in names { kept.push(name.clone()) }
+            let _ = tx.exec_params("UPDATE bookmarks SET tags = ? WHERE id = ?", [
+                bsqlite.OwnedVal.text(stored_tags(normal_tags(kept))), bsqlite.OwnedVal.Int(row.id),
+            ])?
+        }
+    }?
+}
