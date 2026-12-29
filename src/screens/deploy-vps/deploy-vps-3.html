@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>ย้าย server ทีละกลุ่ม</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./deploy-vps-3.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>ย้าย server ทีละกลุ่ม</h1>
+        <p>เว็บและ API 23 ตัว แบ่งเป็น 4 กลุ่ม ลองบนเครื่องใหม่ให้ผ่านก่อน แล้วค่อยสลับให้คนเข้าเว็บไปเครื่องนั้น</p>
+      </div>
+      <div class="cnt">
+        <div class="st ok"><i style="background: var(--ok)"></i>ย้ายแล้ว 6</div>
+        <div class="st" style="color: var(--ad)"><i style="background: var(--a)"></i>กำลังย้าย 16</div>
+        <div class="st" style="color: var(--t2)"><i style="background: var(--t3)"></i>รอคิว 1</div>
+      </div>
+    </header>
+    <section class="abs zone" id="old-server" style="left: 32px; top: 92px; width: 432px; height: 472px"></section>
+    <div class="ph" style="left: 50px; top: 107px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <rect x="3.500" y="4" width="17" height="7" rx="1.500" />
+        <rect x="3.500" y="13" width="17" height="7" rx="1.500" />
+        <path d="M7.500 7.500h.01M7.500 16.500h.01" />
+      </svg>
+      server เดิม
+      <span>ยังเปิดอยู่ระหว่างย้าย</span>
+    </div>
+    <section class="abs zone" id="new-server" style="left: 816px; top: 92px; width: 432px; height: 472px"></section>
+    <div class="ph" style="left: 834px; top: 107px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <rect x="3.500" y="4" width="17" height="7" rx="1.500" />
+        <rect x="3.500" y="13" width="17" height="7" rx="1.500" />
+        <path d="M7.500 7.500h.01M7.500 16.500h.01" />
+      </svg>
+      server ใหม่
+      <span>เครื่องใหญ่กว่าเดิม</span>
+    </div>
+    <div class="ph" id="dns" style="left: 548px; width: 184px; justify-content: center; top: 94px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <path d="M12 3v18M12 5h7l2 2.500L19 10h-7M12 12H5l-2 2.500L5 17h7" />
+      </svg>
+      DNS
+    </div>
+    <div class="lab" style="left: 490px; width: 300px; text-align: center; top: 119px">
+      ป้ายบอกทาง ว่าเว็บอยู่เครื่องไหน
+    </div>
+    <svg class="lines" viewBox="0 0 1280 800">
+      <defs>
+        <marker id="d3-arA" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="11" markerHeight="11"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#1a5fd0" />
+        </marker>
+        <marker id="d3-arG" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="11" markerHeight="11"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#1b7a48" />
+        </marker>
+        <marker id="d3-arI" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="10" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#8b8f98" />
+        </marker>
+        <marker id="d3-arT" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="10" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#6a6e76" />
+        </marker>
+      </defs>
+      <path class="ln good" id="l-dns-1" d="M732 185H831" marker-end="url(#d3-arG)" />
+      <path class="ln good" id="l-dns-2" d="M732 271H831" marker-end="url(#d3-arG)" />
+      <path class="ln alt" id="l-dns-3-old" d="M548 356H449" marker-end="url(#d3-arT)" />
+      <path class="ln main" id="l-dns-3-new" d="M732 356H831" marker-end="url(#d3-arA)" />
+      <path class="ln main" id="l-data-3" d="M448 427H831" marker-end="url(#d3-arA)" />
+      <path class="ln ink" id="l-dns-4" d="M548 509H449" marker-end="url(#d3-arI)" />
+    </svg>
+    <div class="gr old moved" id="old-g1" style="left: 48px; top: 146px; width: 400px; height: 78px">
+      <div class="nm"><b>กลุ่ม 1</b><span>เว็บเล็ก ความเสี่ยงต่ำ</span></div>
+      <div class="tiles off" style="grid-template-columns: repeat(5,32px)">
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+      </div>
+    </div>
+    <div class="gr old moved" id="old-g2" style="left: 48px; top: 232px; width: 400px; height: 78px">
+      <div class="nm"><b>กลุ่ม 2</b><span>แอปที่มีฐานข้อมูลของตัวเอง</span></div>
+      <div class="tiles off" style="grid-template-columns: repeat(1,32px)"><i class="site"><u></u></i></div>
+    </div>
+    <div class="gr old now" id="old-g3" style="left: 48px; top: 318px; width: 400px; height: 144px">
+      <div class="nm"><b>กลุ่ม 3 ระบบงานหลัก</b><span>16 ตัวใช้ฐานข้อมูลร่วมกัน เลยต้องไปพร้อมกัน</span></div>
+      <div class="tiles wait4" style="grid-template-columns: repeat(8,32px)">
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+      </div>
+    </div>
+    <div class="gr old wait" id="old-g4" style="left: 48px; top: 470px; width: 400px; height: 78px">
+      <div class="nm"><b>กลุ่ม 4</b><span>ระบบใหญ่ มีหลายส่วน</span></div>
+      <div class="tiles " style="grid-template-columns: repeat(1,32px)"><i class="site"><u></u></i></div>
+    </div>
+    <div class="gr new moved" id="new-g1" style="left: 832px; top: 146px; width: 400px; height: 78px">
+      <div class="tiles on" style="grid-template-columns: repeat(5,32px)">
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+      </div>
+      <div class="nm" style="text-align: right">
+        <b style="color: var(--ok)">เปิดครบ 5 เว็บ</b>
+        <span>คนเข้าเว็บมาที่นี่แล้ว</span>
+      </div>
+    </div>
+    <div class="gr new moved" id="new-g2" style="left: 832px; top: 232px; width: 400px; height: 78px">
+      <div class="tiles on" style="grid-template-columns: repeat(1,32px)"><i class="site"><u></u></i></div>
+      <div class="nm" style="text-align: right">
+        <b style="color: var(--ok)">เปิดครบ 1 เว็บ</b>
+        <span>คนเข้าเว็บมาที่นี่แล้ว</span>
+      </div>
+    </div>
+    <div class="gr new now" id="new-g3" style="left: 832px; top: 318px; width: 400px; height: 144px">
+      <div class="tiles go" style="grid-template-columns: repeat(8,32px)">
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+        <i class="site"><u></u></i>
+      </div>
+      <div class="nm" style="text-align: left">
+        <b style="color: var(--ad)">ลองผ่านแล้ว</b>
+        <span>คนเข้าเว็บกำลังย้ายตามมา</span>
+      </div>
+    </div>
+    <div class="gr new wait" id="new-g4" style="left: 832px; top: 470px; width: 400px; height: 78px">
+      <div class="tiles off" style="grid-template-columns: repeat(1,32px)"><i class="site"><u></u></i></div>
+      <div class="nm" style="text-align: right">
+        <b style="color: var(--t2)">รอคิว</b>
+        <span>ยังไม่เริ่มย้าย</span>
+      </div>
+    </div>
+    <div class="lab" id="back-label" style="left: 464px; width: 84px; text-align: center; top: 332px">
+      ถอยกลับได้
+    </div>
+    <div class="sw" id="sw-1" style="top: 166px"><span>เดิม</span><span class="sel">ใหม่</span></div>
+    <div class="sw" id="sw-2" style="top: 252px"><span>เดิม</span><span class="sel">ใหม่</span></div>
+    <div class="sw now" id="sw-3" style="top: 337px"><span>เดิม</span><span class="sel">ใหม่</span></div>
+    <div class="lab" id="data-label"
+        style="left: 548px; width: 184px; top: 407px; height: 40px; background: #fff; text-align: center;
+            color: var(--ink); line-height: 20px">
+      <b style="font-weight: 600">ข้อมูลรอบสุดท้าย</b><br>
+      นับแล้วเท่ากันสองฝั่ง
+    </div>
+    <div class="sw" id="sw-4" style="top: 490px"><span class="sel">เดิม</span><span>ใหม่</span></div>
+    <section class="abs card steps" id="steps" style="left: 32px; top: 582px; width: 1216px; height: 190px">
+      <div class="hd">กลุ่ม 3 อยู่ขั้นที่ 5 จาก 7<span>ทุกกลุ่มทำตามลำดับนี้เหมือนกัน</span></div>
+      <div style="position: relative">
+        <div class="stp done" id="stp-1" style="left: 0.0px">
+          <div class="n">
+            <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          </div>
+          <i class="sl"></i>
+          <b>คัดลอกไปก่อน</b>
+          <p>โค้ด ค่าตั้ง รูป<br>และ Docker image</p>
+        </div>
+        <div class="stp done" id="stp-2" style="left: 173.5px">
+          <div class="n">
+            <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          </div>
+          <i class="sl"></i>
+          <b>เปิดบน server ใหม่</b>
+          <p>เปิดให้ครบทุกตัว<br>ยังไม่มีคนเข้า</p>
+        </div>
+        <div class="stp done" id="stp-3" style="left: 347.0px">
+          <div class="n">
+            <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          </div>
+          <i class="sl"></i>
+          <b>ลองก่อนแตะ DNS</b>
+          <p>เข้าไปลองเองก่อน<br>ให้ผ่านทุกเว็บ</p>
+        </div>
+        <div class="stp done" id="stp-4" style="left: 520.5px">
+          <div class="n">
+            <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          </div>
+          <i class="sl"></i>
+          <b>ข้อมูลรอบสุดท้าย</b>
+          <p>หยุดรับข้อมูลครู่เดียว<br>แล้วนับให้เท่ากันสองฝั่ง</p>
+        </div>
+        <div class="stp cur" id="stp-5" style="left: 694.0px">
+          <div class="n">5</div>
+          <i class="sl"></i>
+          <b>สลับ DNS</b>
+          <p>คนเข้าเว็บเริ่มไป<br>server ใหม่</p>
+        </div>
+        <div class="stp " id="stp-6" style="left: 867.5px">
+          <div class="n">6</div>
+          <i class="sl"></i>
+          <b>เช็กทุกเว็บ</b>
+          <p>เทียบก่อนกับหลังย้าย<br>ต้องได้เหมือนเดิม</p>
+        </div>
+        <div class="stp " id="stp-7" style="left: 1041.0px">
+          <div class="n">7</div>
+          <b>เปิดเครื่องเดิมไว้ก่อน</b>
+          <p>ถ้ามีปัญหา ย้ายข้อมูลกลับ<br>แล้วชี้ DNS คืนได้</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

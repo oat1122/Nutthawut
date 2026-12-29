@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" fill="none"
+    stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path fill="none" d="M4 58.500H60" />
+    <path fill="none" d="M12 28V58M52 28V58" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <circle cx="21" cy="37.5" r="3.7" fill="var(--color-selected)" />
+    <circle cx="28.6" cy="37.5" r="3.7" fill="var(--color-bg)" />
+    <circle cx="24.8" cy="31.5" r="3.7" fill="var(--color-bg)" />
+    <path fill="var(--color-selected)" d="M36 33h12v8.2h-12z" />
+    <path d="M42 33v3.500" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path d="M7 41.2h50v4h-50z" />
+    <path d="M12 45.2h40v13.3h-40z" />
+    <path d="M22 45.500V58M32 45.500V58M42 45.500V58" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path fill="var(--drawing-accent)" d="M13 7h7.600L17 22a5 5 0 0 1-10 0z" />
+    <path fill="var(--color-bg)" d="M20.6 7h7.600L27 22a5 5 0 0 1-10 0z" />
+    <path fill="var(--drawing-accent)" d="M28.2 7h7.600L37 22a5 5 0 0 1-10 0z" />
+    <path fill="var(--color-bg)" d="M35.8 7h7.600L47 22a5 5 0 0 1-10 0z" />
+    <path fill="var(--drawing-accent)" d="M43.4 7h7.600L57 22a5 5 0 0 1-10 0z" />
+  </g>
+</svg>

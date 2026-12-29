@@ -1,0 +1,361 @@
+:root {
+  --ink: #1f1f1f;
+  --t2: #55585f;
+  --t3: #6a6e76;
+  --l: #e2e4e8;
+  --l2: #c9ccd3;
+  --p: #f7f8f9;
+  --a: #1a5fd0;
+  --ad: #154da9;
+  --a1: #eef4fd;
+  --a2: #b9d0f3;
+  --ok: #1b7a48;
+  --ok1: #ebf6f0;
+  --ok2: #aad8be;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+code,
+.m {
+  font-family: 'IBM Plex Mono', 'IBM Plex Sans Thai', monospace;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  display: block;
+}
+.abs {
+  position: absolute;
+}
+.lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 800px;
+  pointer-events: none;
+  fill: none;
+  overflow: visible;
+}
+.lines .ln {
+  stroke: var(--l2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.lines .main {
+  stroke: var(--a);
+  stroke-width: 2;
+}
+.lines .good {
+  stroke: var(--ok);
+  stroke-width: 2;
+}
+.lines .alt {
+  stroke: var(--t3);
+  stroke-dasharray: 5 5;
+}
+.lines .ink {
+  stroke: #8b8f98;
+}
+header {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+h1 {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+header p {
+  color: var(--t2);
+  font-size: 15px;
+  margin-top: 1px;
+}
+.st {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.st.ok {
+  color: var(--ok);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex: none;
+  display: inline-block;
+}
+.tick {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ok1);
+  color: var(--ok);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.tick .ic {
+  stroke-width: 2.4;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--l);
+  border-radius: 5px;
+}
+.zone {
+  background: var(--p);
+  border: 1px solid var(--l);
+  border-radius: 6px;
+}
+.zt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.zt span {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--t2);
+}
+.lab {
+  position: absolute;
+  font-size: 14px;
+  color: var(--t2);
+  white-space: nowrap;
+  line-height: 20px;
+}
+.nb {
+  white-space: nowrap;
+}
+
+.commit {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.commit .who {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--t2);
+  font-size: 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--a2);
+  background: var(--a1);
+  color: var(--ad);
+  border-radius: 4px;
+  padding: 1px 8px 1px 6px;
+}
+.commit .msg {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 20px 0 8px;
+}
+.commit .sha {
+  color: var(--t2);
+}
+.commit .pr {
+  border-top: 1px solid var(--l);
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 14px;
+  color: var(--t2);
+  line-height: 1.6;
+}
+.job {
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.job b {
+  font:
+    600 16px 'IBM Plex Mono',
+    monospace;
+}
+.job span {
+  color: var(--t2);
+  font-size: 14px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 13px 0 14px;
+}
+.step > .ic {
+  color: var(--a);
+}
+.step div {
+  flex: 1;
+  min-width: 0;
+}
+.step b {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.step code {
+  color: var(--t2);
+  white-space: nowrap;
+  display: block;
+}
+.job.box {
+  padding: 0;
+}
+.srv .zt {
+  padding: 14px 20px 0 70px;
+}
+.srv .jobn {
+  position: absolute;
+  right: 24px;
+  top: 14px;
+  font:
+    600 16px/24px 'IBM Plex Mono',
+    monospace;
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+}
+.srv .jobn span {
+  font:
+    400 14px 'IBM Plex Sans Thai',
+    sans-serif;
+  color: var(--t2);
+}
+.keep,
+.live {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 16px;
+  gap: 1px;
+}
+.keep b,
+.live b {
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.keep .ic {
+  color: var(--t3);
+}
+.keep code {
+  color: var(--t2);
+}
+.keep span,
+.live span {
+  font-size: 14px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+.keep {
+  border-style: dashed;
+  border-color: var(--l2);
+}
+.live {
+  border-color: var(--ok);
+  background: var(--ok1);
+}
+.live .st {
+  position: static;
+  color: var(--ok);
+}
+.note {
+  border-top: 1px solid var(--l2);
+  padding-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--t2);
+}
+.note b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.logp {
+  overflow: hidden;
+}
+.logp h2 {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--l);
+}
+.logp h2 .ic {
+  color: var(--t3);
+}
+.logp h2 span {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--t2);
+}
+.logl {
+  padding: 14px 16px 0;
+}
+.logl code {
+  display: block;
+  line-height: 26px;
+  white-space: pre;
+  color: var(--t2);
+}
+.logl .cmd {
+  color: var(--ink);
+  font-weight: 500;
+}
+.logl .cmd:not(:first-child) {
+  margin-top: 9px;
+}
+.logl .pass {
+  color: var(--ok);
+  font-weight: 600;
+}

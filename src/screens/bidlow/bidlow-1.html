@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>BidLow Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./bidlow-1.css" />
+  </head>
+  <body>
+    <header>
+      <b>BidLow Admin</b>
+      <span class="bd sec">ผู้ดูแลสูงสุด</span>
+      <div class="r">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+          <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+        </svg>
+        <span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+            <path d="m16 17 5-5-5-5" />
+            <path d="M21 12H9" />
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          </svg>
+          ออกจากระบบ
+        </span>
+      </div>
+    </header>
+    <div class="wrap">
+      <nav>
+        <div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          จัดการผู้ใช้
+        </div>
+      </nav>
+      <main>
+        <div class="h">
+          <div><h1>จัดการผู้ใช้</h1><p>สร้าง แก้ไข และกำหนดบทบาทของบัญชีผู้ใช้ · ทั้งหมด 53 บัญชี</p></div>
+          <div class="add">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M19 8v6" />
+              <path d="M22 11h-6" />
+            </svg>
+            เพิ่มผู้ใช้
+          </div>
+        </div>
+        <table class="num">
+          <colgroup>
+            <col style="width: 27%">
+            <col style="width: 22%">
+            <col style="width: 15%">
+            <col style="width: 15%">
+            <col style="width: 13%">
+            <col style="width: 8%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>อีเมล</th>
+              <th>ชื่อที่แสดง</th>
+              <th>บทบาท</th>
+              <th>ยืนยันอีเมล</th>
+              <th>สร้างเมื่อ</th>
+              <th style="text-align: right">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="m">nalinee.k@example.com</td>
+              <td class="g">นลินี แก้วมณีกุล</td>
+              <td><span class="bd out">นายทุน</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">21 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">somphop.r@example.com</td>
+              <td class="g">สมภพ เรืองทรัพย์</td>
+              <td><span class="bd out">ลูกหนี้</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">20 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">pimlada.s@example.com</td>
+              <td class="g">พิมพ์ลดา สุขสว่าง</td>
+              <td><span class="bd out">ลูกหนี้</span></td>
+              <td><span class="bd out">ยังไม่ยืนยัน</span></td>
+              <td class="g">20 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr class="on">
+              <td class="m">thawat.b@example.com</td>
+              <td class="g">ธวัช บุญประเสริฐ</td>
+              <td><span class="bd out">ผู้ประเมิน</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">18 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">kanda.w@example.com</td>
+              <td class="g">กานดา วงศ์ไพศาล</td>
+              <td><span class="bd out">นายทุน</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">17 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">anuwat.t@example.com</td>
+              <td class="g">อนุวัฒน์ ทองคำดี</td>
+              <td><span class="bd out">ลูกหนี้</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">15 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">rungnapa.c@example.com</td>
+              <td class="g">รุ่งนภา ชัยมงคล</td>
+              <td><span class="bd out">ผู้ประเมิน</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">14 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">wichai.p@example.com</td>
+              <td class="g">วิชัย พูลสมบัติ</td>
+              <td><span class="bd out">ลูกหนี้</span></td>
+              <td><span class="bd out">ยังไม่ยืนยัน</span></td>
+              <td class="g">13 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">suda.m@example.com</td>
+              <td class="g">สุดา มีชัยพร</td>
+              <td><span class="bd out">นายทุน</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">11 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">kittipong.n@example.com</td>
+              <td class="g">กิตติพงษ์ นาคสกุล</td>
+              <td><span class="bd out">ผู้ประเมิน</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">9 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">support.may@example.com</td>
+              <td class="g">เมย์ ทีมซัพพอร์ต</td>
+              <td><span class="bd sec">ซัพพอร์ต</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">6 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">support.ton@example.com</td>
+              <td class="g">ต้น ทีมซัพพอร์ต</td>
+              <td><span class="bd sec">ซัพพอร์ต</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">6 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td class="m">admin@example.com</td>
+              <td class="g">ผู้ดูแลระบบ</td>
+              <td><span class="bd blk">ผู้ดูแลสูงสุด</span></td>
+              <td><span class="bd sec">ยืนยันแล้ว</span></td>
+              <td class="g">4 พ.ค. 2569</td>
+              <td style="text-align: right">
+                <span class="dot">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                  </svg>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pg num">
+          <span>หน้า 3 / 3</span>
+          <div>
+            <span class="pb">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              ก่อนหน้า
+            </span>
+            <span class="pb dis">
+              ถัดไป
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div class="menu" style="top: 294px">
+          <div class="hv">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+              <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+              <path d="m15 5 4 4" />
+            </svg>
+            แก้ไข
+          </div>
+          <div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+              <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+              <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+            </svg>
+            รีเซ็ตรหัสผ่าน
+          </div>
+          <hr>
+          <div class="del">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" style="flex: none;">
+              <path d="M3 6h18" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+            ลบ
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

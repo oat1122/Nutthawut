@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>accounting-2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./accounting-2.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="logo">
+        <span><i></i>ThanaPlus</span>
+        <em class="v" style="font-style: normal">v2</em>
+      </div>
+      <nav>
+        <div>
+          <div class="g">ภาพรวม</div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="9" x="3" y="3" rx="1" />
+              <rect width="7" height="5" x="14" y="3" rx="1" />
+              <rect width="7" height="9" x="14" y="12" rx="1" />
+              <rect width="7" height="5" x="3" y="16" rx="1" />
+            </svg>
+            หน้าหลัก
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+              <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+            </svg>
+            งานเข้า
+          </div>
+        </div>
+        <div>
+          <div class="g">เอกสาร</div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 7h-3a2 2 0 0 1-2-2V2" />
+              <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" />
+              <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" />
+            </svg>
+            เอกสารทั้งหมด
+          </div>
+          <div class="ni on">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" />
+            </svg>
+            ใบเสนอราคา
+          </div>
+          <div class="sub"><span>ได้งาน</span></div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+              <path d="M14 8H8M16 12H8M13 16H8" />
+            </svg>
+            ใบแจ้งหนี้
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            ใบเสร็จรับเงิน
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 19.5v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8.5L18 5.5" />
+              <path d="M8 18h1" />
+              <path d="M18.42 9.61a2.1 2.1 0 1 1 2.97 2.97L16.95 17 13 18l.99-3.95Z" />
+            </svg>
+            ใบกำกับภาษี
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+              <circle cx="17" cy="18" r="2" />
+              <circle cx="7" cy="18" r="2" />
+            </svg>
+            ใบส่งของ
+          </div>
+        </div>
+        <div>
+          <div class="g">รายจ่าย</div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+            </svg>
+            ใบเบิก
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2ZM8 10v4M12 10v2M16 10v6" />
+            </svg>
+            โปรเจค
+          </div>
+        </div>
+        <div>
+          <div class="g">รายงาน</div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3" />
+            </svg>
+            รายงานยอดขาย
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="m16 16-1.9-1.9" />
+            </svg>
+            ตรวจความสอดคล้อง
+          </div>
+        </div>
+        <div>
+          <div class="g">ข้อมูล</div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            ลูกค้า
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18ZM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4" />
+            </svg>
+            บริษัท
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z" />
+            </svg>
+            บัญชีธนาคาร
+          </div>
+          <div class="ni">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12l9.17 4.18a2 2 0 0 0 1.66 0L22 12M2 17l9.17 4.18a2 2 0 0 0 1.66 0L22 17" />
+            </svg>
+            งานคิดราคา (PR)
+          </div>
+        </div>
+      </nav>
+    </aside>
+    <div class="r">
+      <header>
+        <div>
+          <span class="ib">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+          </span>
+          <b style="font-size: 17px">สร้างใบเสนอราคา</b>
+        </div>
+        <div>
+          <span class="ib">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
+          <span class="pri">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5v14" />
+            </svg>
+            สร้างใบเสนอราคา
+          </span>
+          <span style="width: 38px; height: 38px; border-radius: 50%; background: #0f766e; color: #fff;
+                  display: grid; place-items: center; font-weight: 700; font-size: 15px">
+            มส
+          </span>
+        </div>
+      </header>
+      <div class="sc">
+        <div class="w">
+          <section class="c se" id="pick">
+            <div class="sh">
+              <span class="no num">1</span>
+              <h2>เลือกงานที่คิดราคาไว้<span> · 3 งานของลูกค้านี้</span></h2>
+            </div>
+            <div class="pl">
+              <div class="pr on">
+                <span class="cb on">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <span class="mono t3" style="font-size: 13px; width: 104px">PR-2612-041</span>
+                <span style="flex: 1; font-weight: 600">เสื้อโปโลพนักงาน</span>
+                <span class="t3 num" style="width: 62px; text-align: right; font-size: 13px">150 ชิ้น</span>
+                <span class="ob" style="height: 32px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  ดูที่ขอ
+                </span>
+              </div>
+              <div class="pr">
+                <span class="cb"></span>
+                <span class="mono t3" style="font-size: 13px; width: 104px">PR-2612-044</span>
+                <span style="flex: 1; font-weight: 400">ผ้ากันเปื้อนบาริสต้า</span>
+                <span class="t3 num" style="width: 62px; text-align: right; font-size: 13px">40 ชิ้น</span>
+                <span class="ob" style="height: 32px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  ดูที่ขอ
+                </span>
+              </div>
+              <div class="pr used">
+                <span class="cb"></span>
+                <span class="mono t3" style="font-size: 13px; width: 104px">PR-2611-018</span>
+                <span style="flex: 1; font-weight: 400">หมวกแก๊ปปักโลโก้</span>
+                <span class="pill" style="background: #fff; color: #3f3f8a; border-color: #d4d4ee">
+                  มีใบเสนอราคาแล้ว
+                </span>
+                <span class="t3 num" style="width: 62px; text-align: right; font-size: 13px">80 ชิ้น</span>
+                <span class="ob" style="height: 32px">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  ดูที่ขอ
+                </span>
+              </div>
+            </div>
+          </section>
+          <section class="c se" id="items">
+            <div class="sh">
+              <span class="no num">2</span>
+              <h2>ใส่ราคา<span> · 2 รายการ</span></h2>
+              <span class="ob">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+                เพิ่มรายการเอง
+              </span>
+            </div>
+            <div class="it ih">
+              <span style="padding-left: 76px">รายการ</span>
+              <span style="text-align: right; padding-right: 9px">จำนวน</span>
+              <span style="padding-left: 9px">หน่วย</span>
+              <span style="text-align: right; padding-right: 10px">ราคา/หน่วย</span>
+              <span style="text-align: right">รวม</span>
+              <span></span>
+            </div>
+            <div class="it ir">
+              <div style="display: flex; gap: 4px">
+                <span style="width: 32px; height: 35px; display: grid; place-items: center; color: #a1a1aa">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="12" r="1" />
+                    <circle cx="9" cy="5" r="1" />
+                    <circle cx="9" cy="19" r="1" />
+                    <circle cx="15" cy="12" r="1" />
+                    <circle cx="15" cy="5" r="1" />
+                    <circle cx="15" cy="19" r="1" />
+                  </svg>
+                </span>
+                <span class="mono t3" style="width: 28px; text-align: center; line-height: 35px">1</span>
+                <div style="padding-left: 8px; min-width: 0">
+                  <div class="f" style="font-weight: 600">เสื้อโปโลพนักงาน</div>
+                  <div class="t3" style="font-size: 13px; line-height: 1.5">
+                    ผ้าจูติ สีกรมท่า ปกสีครีม · ปักโลโก้อกซ้าย 1 จุด
+                  </div>
+                </div>
+              </div>
+              <span class="f m">150</span>
+              <span class="f" style="padding-left: 9px">ตัว</span>
+              <span class="f m pi">290</span>
+              <span class="f m" style="font-weight: 600; padding: 0">฿43,500.00</span>
+              <span class="f" style="justify-content: center; color: #71717a">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+              </span>
+            </div>
+            <div class="it ir">
+              <div style="display: flex; gap: 4px">
+                <span style="width: 32px; height: 35px; display: grid; place-items: center; color: #a1a1aa">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="12" r="1" />
+                    <circle cx="9" cy="5" r="1" />
+                    <circle cx="9" cy="19" r="1" />
+                    <circle cx="15" cy="12" r="1" />
+                    <circle cx="15" cy="5" r="1" />
+                    <circle cx="15" cy="19" r="1" />
+                  </svg>
+                </span>
+                <span class="mono t3" style="width: 28px; text-align: center; line-height: 35px">2</span>
+                <div style="padding-left: 8px; min-width: 0">
+                  <div class="f" style="font-weight: 600">ค่าบล็อกปักโลโก้</div>
+                  <div class="t3" style="font-size: 13px; line-height: 1.5">คิดครั้งเดียว ใช้ซ้ำได้ทุกล็อต</div>
+                </div>
+              </div>
+              <span class="f m">1</span>
+              <span class="f" style="padding-left: 9px">งาน</span>
+              <span class="f m pi">1,500</span>
+              <span class="f m" style="font-weight: 600; padding: 0">฿1,500.00</span>
+              <span class="f" style="justify-content: center; color: #71717a">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+              </span>
+            </div>
+          </section>
+          <section class="c se" id="pay">
+            <div class="sh"><span class="no num">3</span><h2>เก็บเงินยังไง</h2></div>
+            <div class="g3" id="presets">
+              <div class="ps on">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: #e82020">
+                  <path d="M11.53 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .29.9l-3.73 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.14a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.91l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z" />
+                </svg>
+                <b>มาตรฐาน</b>
+                <span class="t3" style="font-size: 13px">VAT 7% · มัดจำ 50%</span>
+              </div>
+              <div class="ps">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: #8a8a93">
+                  <rect width="20" height="12" x="2" y="6" rx="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <path d="M6 12h.01M18 12h.01" />
+                </svg>
+                <b>เงินสด / ปลายทาง</b>
+                <span class="t3" style="font-size: 13px">VAT 7% · ไม่มัดจำ</span>
+              </div>
+              <div class="ps">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: #8a8a93">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+                <b>ส่งออก / ไม่มี VAT</b>
+                <span class="t3" style="font-size: 13px">ไม่คิด VAT · ไม่มัดจำ</span>
+              </div>
+            </div>
+            <div style="height: 60px"></div>
+          </section>
+        </div>
+      </div>
+      <div class="bar" id="total">
+        <div>
+          <div>
+            <div class="t3" style="font-size: 13px">ยอดเสนอราคา</div>
+            <div class="mono" id="sum"
+                style="font-size: 25px; line-height: 1.25; font-weight: 700; color: #e82020">
+              ฿48,150.00
+            </div>
+          </div>
+          <div style="flex: 1">
+            <div class="t3" style="font-size: 13px">มัดจำ 50%</div>
+            <div class="mono" style="font-size: 15px; font-weight: 600; line-height: 1.6">฿22,500.00</div>
+          </div>
+          <span class="big" style="border: 1px solid #d9d9de">บันทึกร่าง</span>
+          <span class="big" style="background: #e82020; color: #fff; margin-left: -14px">บันทึกแล้วส่งอนุมัติ</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+dist
+public
+# written one tag per line by hand, because spaces between tags would show on the screens
+src/screens/**/*.html
+src/images
+*.md

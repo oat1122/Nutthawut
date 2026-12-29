@@ -1,0 +1,53 @@
+.websites {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-top: 1px solid var(--color-line);
+  font-size: 16px;
+}
+.websites th,
+.websites td {
+  text-align: left;
+  padding: 13px 16px 13px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-weight: 400;
+  vertical-align: top;
+}
+.websites thead th {
+  font-size: 14px;
+  color: var(--color-text-faint);
+  padding: 9px 16px 9px 0;
+}
+.websites thead th:first-child {
+  width: 34%;
+}
+.websites thead th:nth-child(2) {
+  width: 46%;
+}
+.websites tbody th {
+  font-weight: 600;
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .websites,
+  .websites tbody,
+  .websites tr,
+  .websites th,
+  .websites td {
+    display: block;
+  }
+  .websites thead {
+    display: none;
+  }
+  .websites tr {
+    border-bottom: 1px solid var(--color-line);
+    padding: 12px 0;
+  }
+  .websites tbody :is(th, td) {
+    border: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}

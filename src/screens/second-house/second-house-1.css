@@ -1,0 +1,265 @@
+/* page colours are the Tailwind v4 defaults the source uses: slate-950/800/500/400/100, sky-400/500 */
+:root {
+  --s950: oklch(12.9% 0.042 264.695);
+  --s800: oklch(27.9% 0.041 260.031);
+  --s500: oklch(55.4% 0.046 257.417);
+  --s400: oklch(70.4% 0.04 256.788);
+  --s100: oklch(96.8% 0.007 247.896);
+  --sky4: oklch(74.6% 0.16 232.661);
+  --sky5: oklch(68.5% 0.169 237.323);
+  --sans: 'IBM Plex Sans', 'IBM Plex Sans Thai', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: #c3d1e0;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  padding: 26px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 420px 1fr;
+  gap: 22px;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  display: block;
+}
+.win {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow:
+    0 0 0 1px rgba(15, 28, 50, 0.22),
+    0 2px 5px rgba(15, 28, 50, 0.14),
+    0 18px 40px -10px rgba(15, 28, 50, 0.42);
+}
+/* browser frame */
+.tabs {
+  height: 40px;
+  flex: none;
+  background: #d9e0ea;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 14px 0 10px;
+  color: #1c2738;
+}
+.tab {
+  height: 33px;
+  min-width: 210px;
+  background: #f7f9fc;
+  border-radius: 9px 9px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.tab svg {
+  color: #5a6a80;
+}
+.tab .x {
+  margin-left: auto;
+}
+.plus {
+  height: 33px;
+  display: grid;
+  place-items: center;
+  padding: 0 11px;
+  color: #4b5a70;
+}
+.wb {
+  margin-left: auto;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: #4b5a70;
+}
+.bar {
+  height: 49px;
+  flex: none;
+  background: #f7f9fc;
+  border-bottom: 1px solid #d3dbe6;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 14px;
+  color: #44536a;
+}
+.bar .off {
+  color: #a9b5c5;
+}
+.url {
+  flex: 1;
+  height: 35px;
+  border-radius: 99px;
+  background: #e6ebf3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  font-size: 17px;
+  color: #0f1b2e;
+  letter-spacing: 0.005em;
+}
+.url svg {
+  color: #5a6a80;
+}
+.url b {
+  font-weight: 600;
+}
+/* pages, shown at browser zoom 150% */
+.page {
+  flex: 1;
+  min-height: 0;
+  background: var(--s950);
+  color: var(--s100);
+}
+.page > div {
+  zoom: 1.5;
+  height: 100%;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.page code,
+.page .mono {
+  font-family: var(--mono);
+  font-size: 1em;
+}
+.web {
+  display: grid;
+  place-items: center;
+}
+.web main {
+  text-align: center;
+}
+.web main > * + * {
+  margin-top: 16px;
+}
+.web h1 {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+}
+.web p,
+.adm p {
+  color: var(--s400);
+}
+.web a {
+  display: inline-block;
+  border-radius: 4px;
+  background: var(--sky5);
+  padding: 8px 16px;
+  font-weight: 500;
+  color: var(--s950);
+}
+.adm nav {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid var(--s800);
+  padding: 16px 24px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.adm nav .on {
+  color: var(--sky4);
+}
+.adm nav .bk {
+  margin-left: auto;
+  color: var(--s500);
+}
+.adm main {
+  padding: 24px;
+}
+.adm h1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+.adm section > * + * {
+  margin-top: 12px;
+}
+/* terminal */
+.term {
+  grid-column: 1/3;
+  background: #10151f;
+  color: #d5dce8;
+}
+.tt {
+  height: 38px;
+  flex: none;
+  background: #222a38;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #c3ccda;
+}
+.tt .wb {
+  height: 38px;
+  color: #9aa7ba;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 27.2px;
+  padding: 12.8px 20px 0;
+  white-space: pre;
+  font-variant-ligatures: none;
+}
+.p {
+  color: #8fd18a;
+}
+.d {
+  color: #7fb2f0;
+}
+.c {
+  color: #fff;
+  font-weight: 600;
+}
+.y {
+  color: #d9b45b;
+}
+.cy {
+  color: #5fc3cf;
+}
+.mg {
+  color: #e08ae0;
+  font-weight: 600;
+}
+.gr {
+  color: #7ddc84;
+  font-weight: 600;
+}
+.bl {
+  color: #82aaff;
+  font-weight: 600;
+}
+.g {
+  color: #84c98a;
+}
+.cur {
+  display: inline-block;
+  width: 9px;
+  height: 19px;
+  background: #d5dce8;
+  vertical-align: -4px;
+}

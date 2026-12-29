@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>thana-ai-3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./thana-ai-3.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="unfold" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18M14 9l3 3-3 3" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+      <symbol id="case" viewBox="0 0 24 24">
+        <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        <rect width="20" height="14" x="2" y="6" rx="2" />
+      </symbol>
+      <symbol id="msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0zM20 3v4M22 5h-4" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </symbol>
+      <symbol id="more" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </symbol>
+      <symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="user" viewBox="0 0 24 24">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </symbol>
+      <symbol id="fold" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18M16 15l-3-3 3-3" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9z" />
+      </symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4M12 8h.01" />
+      </symbol>
+      <symbol id="sticker" viewBox="0 0 24 24">
+        <path d="M15.500 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.500zM14 3v4a2 2 0 0 0 2 2h4M8 13h.01M16 13h.01M10 16s.8 1 2 1 2-1 2-1" />
+      </symbol>
+      <symbol id="image" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 15-3.100-3.100a2 2 0 0 0-2.800 0L6 21" />
+      </symbol>
+      <symbol id="zap" viewBox="0 0 24 24">
+        <path d="M4 14a1 1 0 0 1-.8-1.600l9.900-10.200a.5.5 0 0 1 .9.500L12.100 8.700A1 1 0 0 0 13 10h7a1 1 0 0 1 .8 1.600l-9.900 10.200a.5.5 0 0 1-.9-.500l1.900-6A1 1 0 0 0 11 14z" />
+      </symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="ext" viewBox="0 0 24 24">
+        <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8" />
+      </symbol>
+      <symbol id="pen" viewBox="0 0 24 24">
+        <path d="M12 20h9M16.400 3.600a2.100 2.100 0 0 1 3 3L7.400 18.600a2 2 0 0 1-.9.5l-2.900.8.8-2.900a2 2 0 0 1 .5-.9z" />
+      </symbol>
+      <symbol id="sqcheck" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="box" viewBox="0 0 24 24">
+        <path d="M11 21.700a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.700V8a2 2 0 0 0-1-1.700l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.700zM12 22V12M3.300 7 12 12l8.700-5M7.500 4.300l9 5.100" />
+      </symbol>
+      <symbol id="redo" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 0 1 9-9 9.8 9.8 0 0 1 6.7 2.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.8 9.8 0 0 1-6.7-2.7L3 16M8 16H3v5" />
+      </symbol>
+      <symbol id="pencil" viewBox="0 0 24 24">
+        <path d="M21.200 6.800a2.800 2.800 0 0 0-4-4L3.800 16.200a2 2 0 0 0-.5.8L2 21.400a.5.5 0 0 0 .6.6l4.400-1.300a2 2 0 0 0 .8-.5zM15 5l4 4" />
+      </symbol>
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <path d="M8 2v4M16 2v4M3 10h18" />
+        <rect width="18" height="18" x="3" y="4" rx="2" />
+      </symbol>
+      <symbol id="truck" viewBox="0 0 24 24">
+        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.700a1 1 0 0 0-.2-.6L18.300 8.400a1 1 0 0 0-.8-.4H14" />
+        <circle cx="17" cy="18" r="2" />
+        <circle cx="7" cy="18" r="2" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" />
+      </symbol>
+      <symbol id="shirt" viewBox="0 0 24 24">
+        <path d="M20.400 3.500 16 2a4 4 0 0 1-8 0L3.600 3.500a2 2 0 0 0-1.300 2.200l.6 3.500a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.200a1 1 0 0 0 1-.8l.6-3.500a2 2 0 0 0-1.400-2.200z" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M12 17v5M9 10.800a2 2 0 0 1-1.100 1.800l-1.800.9A2 2 0 0 0 5 15.200V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.100-1.800l-1.800-.9A2 2 0 0 1 15 10.800V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+      </symbol>
+      <symbol id="bell" viewBox="0 0 24 24">
+        <path d="M10.3 21a2 2 0 0 0 3.4 0M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.4 6-2.7 7.3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5" /></symbol>
+    </svg>
+    <nav class="rail">
+      <span class="tg"><svg class="i "><use href="#unfold" /></svg></span>
+      <span class="nw"><svg class="i "><use href="#plus" /></svg></span>
+      <span><svg class="i "><use href="#case" /></svg></span>
+      <span class="on"><svg class="i "><use href="#msg" /></svg><i></i></span>
+      <span><svg class="i "><use href="#phone" /></svg></span>
+      <span><svg class="i "><use href="#spark" /></svg></span>
+      <span><svg class="i "><use href="#check" /></svg><i class="w"></i></span>
+      <span><svg class="i "><use href="#grid" /></svg></span>
+      <span class="me"><u>ม</u></span>
+    </nav>
+    <main class="desk">
+      <section class="pn list">
+        <div class="lh">
+          <h1>LINE ตอบลูกค้า</h1>
+          <span class="oa"><i>OA</i>thana เสื้อทีม</span>
+          <svg class="i "><use href="#more" /></svg>
+        </div>
+        <div class="sr"><svg class="i "><use href="#search" /></svg>ค้นหาชื่อ บริษัท หรือข้อความ</div>
+        <div class="sg">
+          <span class="on">ทั้งหมด <u>46</u></span>
+          <span>ยังไม่อ่าน <u>8</u></span>
+          <span>ของฉัน <u>12</u></span>
+        </div>
+        <div class="tl">
+          <span>
+            <svg class="i "><use href="#filter" /></svg>
+            ตัวกรอง
+            <svg class="i "><use href="#down" /></svg>
+          </span>
+          <span>
+            <svg class="i "><use href="#user" /></svg>
+            ทุกคน
+            <svg class="i "><use href="#down" /></svg>
+          </span>
+          <span class="rd"><svg class="i "><use href="#fold" /></svg></span>
+        </div>
+        <div class="sec">ปักหมุด</div>
+        <div class="row on">
+          <span class="ig">
+            <span class="fc " style="background: linear-gradient(150deg,#F2994A,#E0567A)">ร</span>
+            <span class="fc own" style="background: linear-gradient(150deg,#3E5BEA,#2B42C9)">ม</span>
+          </span>
+          <span class="m">
+            <span class="l1">
+              <b>ร้านแมวส้มสปอร์ต</b>
+              <svg class="i pin"><use href="#star" /></svg>
+              <em>เช็คราคา</em>
+            </span>
+            <span class="l2">
+              <span class="pv">ส่งทันสิ้นเดือนหน้าไหม</span>
+              <span class="wh w">· รอ 6 นาที</span>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="ig">
+            <span class="fc " style="background: linear-gradient(150deg,#6FCF97,#219653)">ค</span>
+            <span class="fc own" style="background: linear-gradient(150deg,#2BC0B4,#0E7F9C)">ฝ</span>
+          </span>
+          <span class="m">
+            <span class="l1">
+              <b>ครูนิด ต้นกล้วย</b>
+              <svg class="i pin"><use href="#star" /></svg>
+              <em>กำลังผลิตสินค้า</em>
+            </span>
+            <span class="l2">
+              <span class="pv">ได้เลยค่ะ ขอบคุณค่ะ</span>
+              <span class="wh s">· งานขยับขั้น</span>
+            </span>
+          </span>
+        </div>
+        <div class="sec">แชทล่าสุด</div>
+        <div class="row nw">
+          <span class="ig">
+            <span class="fc " style="background: linear-gradient(150deg,#56CCF2,#2F80ED)">ช</span>
+            <span class="fc own" style="background: linear-gradient(150deg,#3E5BEA,#2B42C9)">ม</span>
+          </span>
+          <span class="m">
+            <span class="l1"><b>ชมรมวิ่งเมฆขาว</b><i class="gr gS">S</i><em>รอใบเสนอราคา</em></span>
+            <span class="l2">
+              <span class="pv">5 ข้อความใหม่</span>
+              <span class="wh w">· รอ 12 นาที</span>
+              <i class="dot"></i>
+            </span>
+          </span>
+        </div>
+        <div class="row nw">
+          <span class="ig">
+            <span class="fc " style="background: linear-gradient(150deg,#BB6BD9,#7148F0)">พ</span>
+            <span class="fc own" style="background: linear-gradient(150deg,#2BC0B4,#0E7F9C)">ฝ</span>
+          </span>
+          <span class="m">
+            <span class="l1"><b>คุณแพรว</b><i class="gr gB">B</i><em>แจ้งราคาแล้ว</em></span>
+            <span class="l2">
+              <span class="pv">ส่งโลโก้ให้แล้วนะคะ</span>
+              <span class="wh w">· รอ 28 นาที</span>
+              <i class="dot"></i>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="ig">
+            <span class="fc " style="background: linear-gradient(150deg,#F2C94C,#F2994A)">ค</span>
+            <span class="fc own" style="background: linear-gradient(150deg,#3E5BEA,#2B42C9)">ม</span>
+          </span>
+          <span class="m">
+            <span class="l1"><b>คาเฟ่ลุงหมี</b><i class="gr gA">A</i><em>เสนอราคาแล้ว</em></span>
+            <span class="l2">
+              <span class="pv">ขอถามหุ้นส่วนก่อนครับ</span>
+              <span class="wh a">· ถึงเวลาตาม</span>
+            </span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="ig">
+            <span class="fc " style="background: linear-gradient(150deg,#2BC0B4,#0E7F9C)">ท</span>
+            <span class="fc own" style="background: linear-gradient(150deg,#EB5757,#C0392B)">ต</span>
+          </span>
+          <span class="m">
+            <span class="l1"><b>ทีมบอลปลาทูทอง</b><i class="gr gA">A</i><em>รอใบมัดจำ</em></span>
+            <span class="l2"><span class="pv">เดี๋ยวโอนเย็นนี้ครับ</span><span class="wh ">· 11:20</span></span>
+          </span>
+        </div>
+        <div class="row">
+          <span class="ig">
+            <span class="fc " style="background: linear-gradient(150deg,#EB5757,#C0392B)">น</span>
+            <span class="fc own" style="background: linear-gradient(150deg,#3E5BEA,#2B42C9)">ม</span>
+          </span>
+          <span class="m">
+            <span class="l1"><b>คุณนนท์</b><i class="gr gB">B</i><em>จบงาน</em></span>
+            <span class="l2"><span class="pv">ได้รับเสื้อครบแล้วครับ</span><span class="wh ">· เมื่อวาน</span></span>
+          </span>
+        </div>
+      </section>
+      <section class="pn">
+        <header class="ch">
+          <span class="fc " style="background: linear-gradient(150deg,#F2994A,#E0567A)">ร</span>
+          <div class="who">
+            <b>ร้านแมวส้มสปอร์ต</b>
+            <span class="ow">
+              <span class="fc " style="background: linear-gradient(150deg,#3E5BEA,#2B42C9)">ม</span>
+              ดูแลโดย มะปราง
+              <svg class="i "><use href="#down" /></svg>
+            </span>
+          </div>
+          <div class="acts">
+            <span class="rb"><svg class="i "><use href="#search" /></svg></span>
+            <span class="rb"><svg class="i "><use href="#more" /></svg></span>
+            <span class="stg">เช็คราคา<svg class="i "><use href="#down" /></svg></span>
+            <span class="xx"><svg class="i "><use href="#x" /></svg></span>
+          </div>
+        </header>
+        <div class="bb">
+          <span class="dt">24 ก.ย. 2569 15:20</span>
+          <div class="p in lst">
+            <span class="fc " style="background: linear-gradient(150deg,#F2994A,#E0567A)">ร</span>
+            ได้รับเสื้อครบ 200 ตัวแล้วค่ะ สวยมาก
+          </div>
+          <span class="dt" style="margin-top: 12px">วันนี้ 13:02</span>
+          <p class="p ou">สวัสดีค่ะ ปีนี้อยากทำเสื้อทีมเพิ่มไหมคะ</p>
+          <span class="rdn">อ่านแล้ว</span>
+          <p class="p in a">กำลังจะทักไปพอดีเลย อยากได้ 250 ตัวค่ะ</p>
+          <div class="ph">
+            <svg viewBox="0 0 266 140">
+              <ellipse cx="78" cy="127" rx="42" ry="5" fill="#d9c6a4" />
+              <ellipse cx="190" cy="127" rx="42" ry="5" fill="#d9c6a4" />
+              <g transform="translate(26 10)">
+                <g transform="translate(0 0)">
+                  <path d="M34 14 10 26 2 58l18 5 4-14v63h56V49l4 14 18-5-8-32-24-12c-3 8-9 11-18 11s-15-3-18-11z"
+                      fill="#F08A24" />
+                  <path d="M24 74h56v13H24z" fill="#7A2E12" />
+                  <path d="M10 26 2 58l18 5 3-11z M94 26l8 32-18 5-3-11z" fill="#7A2E12" />
+                  <path d="M34 14c3 8 9 11 18 11s15-3 18-11l-5-2c-3 5-7 7-13 7s-10-2-13-7z" fill="#7A2E12" />
+                  <text x="52" y="66" text-anchor="middle" font-family="Anuphan" font-weight="700"
+                      font-size="30" fill="#fff">7</text>
+                </g>
+              </g>
+              <g transform="translate(138 10)">
+                <g transform="translate(0 0)">
+                  <path d="M34 14 10 26 2 58l18 5 4-14v63h56V49l4 14 18-5-8-32-24-12c-3 8-9 11-18 11s-15-3-18-11z"
+                      fill="#1E9E63" />
+                  <path d="M24 74h56v13H24z" fill="#0B4A33" />
+                  <path d="M10 26 2 58l18 5 3-11z M94 26l8 32-18 5-3-11z" fill="#0B4A33" />
+                  <path d="M34 14c3 8 9 11 18 11s15-3 18-11l-5-2c-3 5-7 7-13 7s-10-2-13-7z" fill="#0B4A33" />
+                  <text x="52" y="66" text-anchor="middle" font-family="Anuphan" font-weight="700"
+                      font-size="30" fill="#fff">9</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="p in z lst">
+            <span class="fc " style="background: linear-gradient(150deg,#F2994A,#E0567A)">ร</span>
+            แบบในรูปนี้ ส่งทันสิ้นเดือนหน้าไหม
+          </div>
+        </div>
+        <div class="df" id="draft">
+          <div class="dh">
+            <i><svg class="i "><use href="#spark" /></svg></i>
+            ร่างจากเลขา · ยังไม่ส่ง
+            <svg class="i "><use href="#down" /></svg>
+          </div>
+          <p>ทันค่ะ เสื้อ 250 ตัวใช้เวลาผลิตประมาณ 14 วัน ขอจำนวนแต่ละไซซ์กับแต่ละสีด้วยนะคะ จะทำใบเสนอราคาให้เลยค่ะ</p>
+          <div class="db">
+            <span class="u"><kbd>Tab</kbd>ใช้ร่าง</span>
+            <span>ร่างใหม่</span>
+            <span class="nf"><svg class="i "><use href="#info" /></svg></span>
+          </div>
+        </div>
+        <div class="cp">
+          <svg class="i "><use href="#plus" /></svg>
+          <span>พิมพ์ข้อความถึงลูกค้า</span>
+          <svg class="i "><use href="#sticker" /></svg>
+          <svg class="i "><use href="#image" /></svg>
+          <svg class="i "><use href="#zap" /></svg>
+        </div>
+      </section>
+      <aside class="pn info">
+        <span class="fo"><svg class="i "><use href="#right" /></svg></span>
+        <div class="ih">
+          <span class="pp"><svg class="i "><use href="#star" /></svg></span>
+          <span><svg class="i "><use href="#phone" /></svg></span>
+          <span><svg class="i "><use href="#ext" /></svg></span>
+          <em><svg class="i "><use href="#link" /></svg>ผูกกับ แมวส้มสปอร์ต</em>
+        </div>
+        <div class="ask">
+          <svg class="i "><use href="#spark" /></svg>
+          <div><b>รอคุณยืนยัน</b>AI อ่านแชทแล้ว ตรวจก่อนบันทึก</div>
+          <svg class="i "><use href="#right" /></svg>
+        </div>
+        <div class="tb">
+          <span class="on"><svg class="i "><use href="#pen" /></svg>สรุป</span>
+          <span><svg class="i "><use href="#sqcheck" /></svg>งานขาย<i></i></span>
+          <span><svg class="i "><use href="#user" /></svg>ลูกค้า</span>
+          <span><svg class="i "><use href="#box" /></svg>ออเดอร์</span>
+        </div>
+        <div class="bx" id="sum">
+          <div class="bh">
+            <svg class="i "><use href="#spark" /></svg>
+            AI สรุปลูกค้ารายนี้
+            <svg class="i r r1"><use href="#redo" /></svg>
+            <svg class="i r"><use href="#pencil" /></svg>
+          </div>
+          <p class="mem">ลูกค้าประจำ สั่งเสื้อกีฬาทุกปี ปีนี้ขอ 250 ตัว เพิ่มสีเขียวเข้ม จ่ายตรงเวลา ชอบคุยสั้นๆ</p>
+          <ul class="fs">
+            <li class="f d"><span><svg class="i "><use href="#clock" /></svg></span>รอจำนวนไซซ์</li>
+            <li class="f q"><span><svg class="i "><use href="#shirt" /></svg></span>เสื้อกีฬา 250 ตัว</li>
+            <li class="f t"><span><svg class="i "><use href="#truck" /></svg></span>ส่งถึงร้าน</li>
+            <li class="f c"><span><svg class="i "><use href="#file" /></svg></span>ขอใบกำกับภาษี</li>
+            <li class="fm">+2 ข้อ</li>
+          </ul>
+        </div>
+        <div class="bx nt">
+          <div class="bh">
+            <svg class="i "><use href="#file" /></svg>
+            โน้ตของทีม
+            <svg class="i r r1"><use href="#search" /></svg>
+          </div>
+          <div class="n k">
+            <span class="fc " style="background: linear-gradient(150deg,#2BC0B4,#0E7F9C)">ฝ</span>
+            <div>
+              สีส้มต้องใช้เบอร์เดิมกับปีที่แล้ว
+              <small>ฝน · เมื่อวาน<svg class="i "><use href="#pin" /></svg></small>
+            </div>
+          </div>
+          <div class="n">
+            <span class="fc " style="background: linear-gradient(150deg,#3E5BEA,#2B42C9)">✦</span>
+            <div>ปีที่แล้วสั่ง 200 ตัว รับของครบ<small>เลขา · จาก ERP</small></div>
+          </div>
+          <div class="n">
+            <span class="fc " style="background: linear-gradient(150deg,#3E5BEA,#2B42C9)">ม</span>
+            <div>ขอดูผ้าสีเขียวจริงก่อนเริ่มผลิต<small>มะปราง · 24 ธ.ค. 2569</small></div>
+          </div>
+        </div>
+        <div class="bx rm">
+          <i><svg class="i "><use href="#bell" /></svg></i>
+          <div><b>เตือน 16:00</b>โทรถามจำนวนแต่ละไซซ์</div>
+          <u>เสร็จ</u>
+        </div>
+        <div class="ad">
+          <svg class="i "><use href="#pen" /></svg>
+          จดโน้ตให้ทีม (ลูกค้าไม่เห็น)
+          <u><svg class="i "><use href="#arrow" /></svg></u>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

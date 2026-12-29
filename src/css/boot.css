@@ -1,0 +1,7 @@
+/* Written into <head> of every page, so that it is there before site.css has been downloaded.
+   Without it the browser gives up the soft change from one page to the next. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>RankPilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./rankpilot-1.css" />
+  </head>
+  <body>
+    <header>
+      <div class="hin">
+        <span class="logo"><i></i>RankPilot</span>
+        <div class="right">
+          <span class="set sm mut">
+            <svg class="s4" viewBox="0 0 24 24">
+              <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            ตั้งค่า AI
+          </span>
+          <span class="badge ok">API online</span>
+          <span class="icon">
+            <svg class="s4" viewBox="0 0 24 24">
+              <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+              <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+            </svg>
+          </span>
+          <span class="theme">
+            <span class="on">
+              <svg class="s4" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </span>
+            <span>
+              <svg class="s4" viewBox="0 0 24 24">
+                <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+              </svg>
+            </span>
+            <span>
+              <svg class="s4" viewBox="0 0 24 24">
+                <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                <path d="M8 21h8M12 17v4"></path>
+              </svg>
+            </span>
+          </span>
+          <span class="ava">
+            <svg viewBox="0 0 28 28" style="width: 100%; height: 100%; fill: currentColor; stroke: none">
+              <circle cx="14" cy="11" r="4.6"></circle>
+              <path d="M4.5 27c0-5.6 4.2-9 9.5-9s9.5 3.4 9.5 9z"></path>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="card" id="report">
+        <div style="height: 3rem"></div>
+        <div class="al" id="plan" style="width: fit-content">
+          <b class="sm">
+            <svg class="s4" viewBox="0 0 24 24" style="color: #6b7280">
+              <path d="M10 2h4M12 14l3-3"></path>
+              <circle cx="12" cy="14" r="8"></circle>
+            </svg>
+            Timeline / แผน
+          </b>
+          <pre class="sm mut">เดือนที่ 1 ถึง 2 ปรับ title, description และเนื้อหาของหน้าสั่งเค้กกับหน้าชุดของขวัญ
+เดือนที่ 3 ถึง 6 เริ่มเห็นผลกับคำค้นยาว ๆ เช่น “สั่งเค้กวันเกิด เชียงใหม่”
+ระหว่างรออันดับ ใช้ Google Ads เสริมเฉพาะคำที่ลูกค้าพร้อมซื้อ</pre>
+        </div>
+      </section>
+      <section class="tbl">
+        <div class="input sm mut" id="search">ค้นหา URL หรือ title…</div>
+        <div class="wrap" id="table">
+          <table class="sm">
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th class="r" id="hh">Health</th>
+                <th class="r">Keyword</th>
+                <th class="r">Words</th>
+                <th class="r" id="ah">Missing alt</th>
+              </tr>
+            </thead>
+            <tbody id="tb">
+              <tr>
+                <td>
+                  <span class="lk">เมนูกาแฟซิกเนเจอร์ | บ้านผากาแฟ</span>
+                  <span class="u xs mut">https://baanphakafe.example/menu/signature</span>
+                </td>
+                <td class="r num">95</td>
+                <td class="r num">80</td>
+                <td class="r num">486</td>
+                <td class="r num"><span class="w">2</span></td>
+              </tr>
+              <tr class="hover" id="low">
+                <td>
+                  <span class="lk">สั่งเค้กวันเกิด เชียงใหม่ | บ้านผากาแฟ</span>
+                  <span class="u xs mut">https://baanphakafe.example/order-cake</span>
+                </td>
+                <td class="r num">45</td>
+                <td class="r num">40</td>
+                <td class="r num">184</td>
+                <td class="r num"><span class="w">12</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="lk">โปรโมชันเดือนนี้ | บ้านผากาแฟ</span>
+                  <span class="u xs mut">https://baanphakafe.example/promotions</span>
+                </td>
+                <td class="r num">80</td>
+                <td class="r num">—</td>
+                <td class="r num">268</td>
+                <td class="r num"><span>0</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="lk">จองโต๊ะออนไลน์ | บ้านผากาแฟ</span>
+                  <span class="u xs mut">https://baanphakafe.example/reservation</span>
+                </td>
+                <td class="r num">85</td>
+                <td class="r num">60</td>
+                <td class="r num">142</td>
+                <td class="r num"><span>0</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="lk">เมล็ดกาแฟดอยคั่วสด ส่งทั่วประเทศ | บ้านผากาแฟ</span>
+                  <span class="u xs mut">https://baanphakafe.example/shop/coffee-beans</span>
+                </td>
+                <td class="r num">84</td>
+                <td class="r num">80</td>
+                <td class="r num">742</td>
+                <td class="r num"><span class="w">4</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="lk">ชุดของขวัญกาแฟดริป | บ้านผากาแฟ</span>
+                  <span class="u xs mut">https://baanphakafe.example/shop/gift-set</span>
+                </td>
+                <td class="r num">63</td>
+                <td class="r num">20</td>
+                <td class="r num">205</td>
+                <td class="r num"><span class="w">8</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="lk">เรียนลาเต้อาร์ต คลาสวันหยุด | บ้านผากาแฟ</span>
+                  <span class="u xs mut">https://baanphakafe.example/workshop/latte-art</span>
+                </td>
+                <td class="r num">100</td>
+                <td class="r num">80</td>
+                <td class="r num">905</td>
+                <td class="r num"><span>0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pg sm" id="pager">
+          <span class="mut num">26–32 จาก 32</span>
+          <div>
+            <span class="btn">
+              <svg class="s4" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+              ก่อนหน้า
+            </span>
+            <span class="btn dis">
+              ถัดไป
+              <svg class="s4" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+.rail {
+  grid-row: 2/4;
+  grid-column: 1;
+  position: sticky;
+  top: var(--topbar-height);
+  height: calc(100vh - var(--topbar-height) - var(--statusbar-height));
+  border-right: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+.rail a,
+.rail button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 62px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-text-soft);
+  text-align: center;
+}
+.rail .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.2;
+}
+.rail a:hover,
+.rail button:hover {
+  color: var(--color-text);
+  background: var(--color-hover);
+}
+.rail a[aria-current] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.rail a[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--color-accent);
+}
+.rail button {
+  margin-top: auto;
+  height: 66px;
+}
+
+/* the button that hides the list says what it will do */
+[data-sidebar='hidden'] .rail__hide,
+[data-sidebar='shown'] .rail__show {
+  display: none;
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .rail {
+    display: none;
+  }
+}

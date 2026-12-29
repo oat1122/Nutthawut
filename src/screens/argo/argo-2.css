@@ -1,0 +1,451 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --panel: #2a2b2d;
+  --panel-2: #333436;
+  --panel-3: #414246;
+  --text: #f8f8fa;
+  --text-2: #e0e1e4;
+  --muted: #bec0c5;
+  --faint: #a8abb1;
+  --line: rgb(239 242 250/0.13);
+  --line-2: rgb(239 242 250/0.23);
+  --accent: #94c4ff;
+  --working: #ff6a4f;
+  --needs: #f5b83d;
+  --done: #3ecf8e;
+  --rim: inset 0 0 0 1px rgb(241 244 250/0.18), inset 0 1px 1px rgb(249 250 255/0.31);
+  --sh: 0 10px 28px rgb(0 0 0/0.31), 0 1px 4px rgb(0 0 0/0.3);
+}
+html,
+body {
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+}
+body {
+  position: relative;
+  font:
+    500 14px/1.45 Anuphan,
+    sans-serif;
+  color: var(--text);
+  background: radial-gradient(900px 620px at 8% 0, #27303d 0, #1d2025 55%, #191a1c 100%);
+}
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#4a4d53 1px, transparent 1.2px) 0 0/22px 22px;
+  opacity: 0.38;
+}
+.abs {
+  position: absolute;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.sp {
+  flex: 1;
+}
+.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.glass {
+  position: absolute;
+  background:
+    linear-gradient(155deg, rgb(250 251 255/0.095), transparent 43%, rgb(236 239 248/0.035)),
+    rgb(45 48 54/0.94);
+  box-shadow: var(--rim), var(--sh);
+  border-radius: 22px;
+}
+.rail {
+  left: 14px;
+  top: 14px;
+  width: 52px;
+  height: 772px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 0 12px;
+  gap: 17px;
+  color: var(--text-2);
+}
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #33292b, #171418);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px #554448;
+}
+.rail hr {
+  width: 28px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.rail .on {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgb(240 242 248/0.17);
+  display: grid;
+  place-items: center;
+  margin: -9px 0;
+  box-shadow: inset 0 0 0 1px rgb(241 244 250/0.18);
+}
+.cap {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  white-space: nowrap;
+}
+.tab {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 15px;
+}
+.tab.on {
+  background: rgb(240 242 248/0.17);
+  box-shadow: inset 0 0 0 1px rgb(241 244 250/0.2);
+  font-weight: 600;
+}
+.n {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  padding: 0 6px;
+  background: rgb(148 196 255/0.2);
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  display: inline-block;
+}
+.vs {
+  width: 1px;
+  height: 18px;
+  background: var(--line-2);
+}
+.mut {
+  color: var(--muted);
+}
+.dock {
+  top: 742px;
+  height: 44px;
+  display: flex;
+  gap: 7px;
+  background: none;
+  box-shadow: none;
+}
+.dk {
+  position: static;
+  height: 44px;
+  border-radius: 22px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.dk.on {
+  box-shadow:
+    inset 0 0 0 1.6px var(--accent),
+    var(--sh);
+}
+kbd {
+  font: 600 13px/20px 'JetBrains Mono';
+  border-radius: 6px;
+  padding: 0 7px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--muted);
+}
+.card {
+  position: absolute;
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 1px rgb(241 244 250/0.18),
+    0 5px 15px rgb(0 0 0/0.26);
+  overflow: hidden;
+}
+.con {
+  background: #0f0e0c;
+}
+.ch {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px 0 11px;
+  background: #1c1c1d;
+  border-bottom: 1px solid rgb(248 248 250/0.09);
+  white-space: nowrap;
+}
+.ch b {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.pill {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+  background: rgb(248 248 250/0.06);
+}
+.pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill.w {
+  color: var(--working);
+  background: rgb(240 85 58/0.15);
+}
+.pill.q {
+  color: var(--needs);
+  background: rgb(245 184 61/0.14);
+}
+.pill.d {
+  color: var(--done);
+  background: rgb(62 207 142/0.13);
+}
+.seg {
+  display: flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgb(10 11 13/0.5);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.seg span {
+  padding: 2px 8px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.seg .on {
+  background: rgb(240 242 248/0.18);
+  color: var(--text);
+}
+pre,
+.ask {
+  font-variant-ligatures: none !important;
+}
+pre {
+  font:
+    400 13px/19.5px 'JetBrains Mono',
+    Anuphan,
+    monospace;
+  color: #ece4d8;
+  padding: 10px 13px;
+  white-space: pre;
+}
+pre b {
+  font-weight: 600;
+}
+.g {
+  color: #62d48a;
+}
+.r {
+  color: #ff6b5b;
+}
+.y {
+  color: #f5c560;
+}
+.bl {
+  color: #6aa2ff;
+}
+.c {
+  color: #5fd4d4;
+}
+.k {
+  color: #8d867d;
+}
+.or {
+  color: #d97757;
+}
+.add {
+  background: rgb(62 207 142/0.16);
+  color: #86e3a6;
+}
+.del {
+  background: rgb(255 107 91/0.15);
+  color: #ff8a7a;
+}
+.wire {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 800px;
+  overflow: visible;
+  pointer-events: none;
+}
+.wire path {
+  fill: none;
+  stroke-width: 2;
+}
+.wl {
+  position: absolute;
+  height: 26px;
+  border-radius: 13px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #2a2b2d;
+  white-space: nowrap;
+}
+
+.fc {
+  padding: 10px 12px;
+}
+.fc b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.fc small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 17px;
+}
+.gl {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--w) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--w) 40%, transparent);
+  flex: none;
+}
+.fc p {
+  font-size: 13px;
+  color: var(--text-2);
+  margin: 5px 0 5px;
+  white-space: nowrap;
+}
+.fc code {
+  display: block;
+  margin-top: 5px;
+  font:
+    400 13px/18px 'JetBrains Mono',
+    Anuphan;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.st {
+  padding: 12px 13px;
+}
+.st small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 17px;
+}
+.st b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.st .pill {
+  margin-top: 9px;
+}
+.plate {
+  position: absolute;
+  border-radius: 22px;
+  border: 1.5px solid rgb(62 207 142/0.42);
+  background: rgb(62 207 142/0.06);
+}
+.btn {
+  height: 32px;
+  border-radius: 10px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgb(236 239 247/0.105);
+  box-shadow: inset 0 0 0 1px rgb(241 244 250/0.18);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sec {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+.lg {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.lg:first-child {
+  border: 0;
+}
+.lg b {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lg p {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--text-2);
+  margin-top: 3px;
+}
+.rr {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tk {
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #8b8e95;
+  border-radius: 5px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}

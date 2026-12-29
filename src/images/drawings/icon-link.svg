@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" fill="none"
+    stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path fill="var(--color-selected)" fill-rule="evenodd"
+        d="M8 6h6a5 5 0 0 1 0 10h-6a5 5 0 0 1 0-10zM8 9.2h6a1.8 1.8 0 0 1 0 3.6h-6a1.8 1.8 0 0 1 0-3.6z" />
+    <path fill="var(--color-selected)" fill-rule="evenodd"
+        d="M29 6h6a5 5 0 0 1 0 10h-6a5 5 0 0 1 0-10zM29 9.2h6a1.8 1.8 0 0 1 0 3.6h-6a1.8 1.8 0 0 1 0-3.6z" />
+    <path fill="var(--color-selected)" fill-rule="evenodd"
+        d="M50 6h6a5 5 0 0 1 0 10h-6a5 5 0 0 1 0-10zM50 9.2h6a1.8 1.8 0 0 1 0 3.6h-6a1.8 1.8 0 0 1 0-3.6z" />
+    <path d="M15.2 9.7h11.6v2.6h-11.6z" />
+    <path d="M36.2 9.7h11.6v2.6h-11.6z" />
+  </g>
+  <g stroke="var(--color-text)" stroke-width="1.5">
+    <path d="M14 22V34.500M9.500 30.500l4.500 4.500 4.500-4.500" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path fill="var(--drawing-accent)" fill-rule="evenodd"
+        d="M10 42h8a7 7 0 0 1 0 14h-8a7 7 0 0 1 0-14zM10 46.4h8a2.6 2.6 0 0 1 0 5.2h-8a2.6 2.6 0 0 1 0-5.2z" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path d="M29.5 25h32v32h-32z" />
+    <path d="M33.4 28.9h6.3v6.3h-6.3z" />
+    <path fill="var(--color-text)" stroke="none" d="M35.2 30.7h2.600v2.600h-2.600z" />
+    <path d="M51.6 28.9h6.3v6.3h-6.3z" />
+    <path fill="var(--color-text)" stroke="none" d="M53.4 30.7h2.600v2.600h-2.600z" />
+    <path d="M33.4 47.1h6.3v6.3h-6.3z" />
+    <path fill="var(--color-text)" stroke="none" d="M35.2 48.9h2.600v2.600h-2.600z" />
+  </g>
+  <path fill="var(--color-text)"
+      d="M43 28.1h2.6v2.600h-2.6zM43 33.3h5.2v2.600h-5.2zM32.6 38.5h2.6v2.600h-2.6zM37.8 38.5h5.2v2.600h-5.2zM45.6 38.5h2.6v2.600h-2.6zM50.8 38.5h2.6v2.600h-2.6zM56 38.5h2.6v2.600h-2.6zM43 41.1h2.6v2.600h-2.6zM53.4 41.1h2.6v2.600h-2.6zM48.2 43.7h5.2v2.600h-5.2zM43 46.3h2.6v2.600h-2.6zM56 46.3h2.6v2.600h-2.6zM45.6 48.9h2.6v2.600h-2.6zM50.8 48.9h2.6v2.600h-2.6zM43 51.5h5.2v2.600h-5.2zM53.4 51.5h5.2v2.600h-5.2z" />
+</svg>

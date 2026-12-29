@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>server เครื่องเดียว หลายเว็บ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./deploy-vps-2.css" />
+  </head>
+  <body>
+    <header>
+      <div><h1>server เครื่องเดียว หลายเว็บ</h1><p>ทุกเว็บเข้าทาง Caddy ตัวเดียว แต่ละแอปรันแยกกันใน Docker</p></div>
+      <div class="st ok"><i class="dot"></i>ทำงานอยู่</div>
+    </header>
+    <section class="abs zone" id="server" style="left: 268px; top: 92px; width: 980px; height: 556px"></section>
+    <div class="abs zt" style="left: 292px; top: 104px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <rect x="3.500" y="4" width="17" height="7" rx="1.500" />
+        <rect x="3.500" y="13" width="17" height="7" rx="1.500" />
+        <path d="M7.500 7.500h.01M7.500 16.500h.01" />
+      </svg>
+      ในเครื่อง server
+      <span>ชื่อระบบในภาพเป็นชื่อสมมติ</span>
+    </div>
+    <svg class="lines" viewBox="0 0 1280 800">
+      <defs>
+        <marker id="d2-arA" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="11" markerHeight="11"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#1a5fd0" />
+        </marker>
+        <marker id="d2-arG" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="11" markerHeight="11"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#1b7a48" />
+        </marker>
+        <marker id="d2-arI" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="10" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#8b8f98" />
+        </marker>
+        <marker id="d2-arT" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="10" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#6a6e76" />
+        </marker>
+      </defs>
+      <path class="ln main" id="l-visitor" d="M204 210H236V381H291" marker-end="url(#d2-arA)" />
+      <path class="ln main" id="l-team" d="M204 381H291" marker-end="url(#d2-arA)" />
+      <path class="ln main" id="l-system" d="M204 552H236V381H291" marker-end="url(#d2-arA)" />
+      <path class="ln main" id="l-caddy-static" d="M462 210H523" marker-end="url(#d2-arA)" />
+      <path class="ln main" id="l-caddy-web" d="M462 381H523" marker-end="url(#d2-arA)" />
+      <path class="ln main" id="l-caddy-api" d="M462 552H523" marker-end="url(#d2-arA)" />
+      <path class="ln ink" id="l-booking-db" d="M864 350H947" marker-end="url(#d2-arI)" />
+      <path class="ln ink" id="l-report-db" d="M864 384H947" marker-end="url(#d2-arI)" />
+      <path class="ln ink" id="l-account-db" d="M864 418H912V538H947" marker-end="url(#d2-arI)" />
+      <path class="ln ink" id="l-sales-api" d="M864 452H888V503H865" marker-end="url(#d2-arI)" />
+      <path class="ln ink" id="l-api1-db" d="M864 540H912" />
+      <path class="ln ink" id="l-api2-db" d="M864 574H912V538" />
+      <path class="ln ink" id="l-api3-db" d="M864 608H912V538" />
+      <path class="ln main" id="l-backup" d="M1086 624V691" marker-end="url(#d2-arA)" />
+      <path class="ln main" id="l-new-site" d="M377 692V625" marker-end="url(#d2-arA)" stroke-dasharray="5 5" />
+    </svg>
+    <div class="lab"
+        style="left: 32px; top: 104px; color: var(--ink); font-weight: 600; font-size: 16px;
+            line-height: 24px; display: flex; gap: 9px; align-items: center">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3 3.8 6 3.8 9s-.8 6-3.8 9c-3-3-3.8-6-3.8-9S9 6 12 3" />
+      </svg>
+      อินเทอร์เน็ต
+    </div>
+    <div class="abs card src" id="src-visitor" style="left: 32px; top: 164px; width: 172px; height: 92px">
+      <b>
+        <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20c.4-4 3-6 6.500-6s6.100 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.800.9 2.800 2.700 3 5.400" />
+        </svg>
+        คนเข้าเว็บ
+      </b>
+      <span>เปิดดูเว็บบริษัท<br>เว็บสินค้า</span>
+    </div>
+    <div class="abs card src" id="src-team" style="left: 32px; top: 335px; width: 172px; height: 92px">
+      <b>
+        <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+          <rect x="3.500" y="4.500" width="17" height="15" rx="1.500" />
+          <path d="M3.500 9h17" />
+        </svg>
+        ทีมในบริษัท
+      </b>
+      <span>ใช้ระบบขาย<br>ระบบบัญชี</span>
+    </div>
+    <div class="abs card src" id="src-system" style="left: 32px; top: 506px; width: 172px; height: 92px">
+      <b>
+        <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+          <path d="M9 3v5M15 3v5M6 8h12v3.500a6 6 0 0 1-12 0zM12 17.500V21" />
+        </svg>
+        ระบบอื่น
+      </b>
+      <span>เรียกเข้ามาทาง API</span>
+    </div>
+    <section class="abs caddy" id="caddy" style="left: 292px; top: 140px; width: 170px; height: 484px">
+      <h2>Caddy</h2>
+      <p>ประตูเดียวของทุกเว็บ<br>ดูชื่อเว็บ แล้วส่งต่อ<br>ให้ถูกแอป</p>
+      <div class="tls" id="https">
+        <b>
+          <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="9.5" rx="1.5" />
+            <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+          </svg>
+          HTTPS
+        </b>
+        <p>ขอใบรับรองเอง<br>ต่ออายุเอง<br>ครบทุกเว็บ</p>
+      </div>
+      <div class="tls" id="per-file">
+        <b>
+          <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+            <path d="M6 3h8l4.500 4.500V21H6z" />
+            <path d="M14 3v5h4.500" />
+          </svg>
+          ไฟล์ตั้งค่า
+        </b>
+        <p>แยก 1 ไฟล์ต่อ 1 แอป<br>แก้ของใครของมัน</p>
+      </div>
+    </section>
+    <section class="abs card grp" id="g-static" style="left: 524px; top: 140px; width: 340px; height: 140px">
+      <h2>
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24">
+          <path d="M6 3h8l4.500 4.500V21H6z" />
+          <path d="M14 3v5h4.500" />
+        </svg>
+        เว็บแบบไฟล์
+        <span>Caddy เปิดไฟล์ให้เลย</span>
+      </h2>
+      <div class="row" id="s-company"><i class="dot"></i><b>เว็บบริษัท</b><code>Astro</code></div>
+      <div class="row" id="s-product"><i class="dot"></i><b>เว็บสินค้า</b><code>Astro</code></div>
+      <div class="row" id="s-article"><i class="dot"></i><b>เว็บบทความ</b><code>Astro</code></div>
+    </section>
+    <section class="abs card grp" id="g-web" style="left: 524px; top: 295px; width: 340px; height: 174px">
+      <h2>
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24">
+          <rect x="3.500" y="4.500" width="17" height="15" rx="1.500" />
+          <path d="M3.500 9h17" />
+        </svg>
+        เว็บแอป
+        <span>รันใน Docker</span>
+      </h2>
+      <div class="row" id="w-booking"><i class="dot"></i><b>ระบบจองคิว</b><code>Next.js</code></div>
+      <div class="row" id="w-report"><i class="dot"></i><b>ระบบรายงาน</b><code>Next.js</code></div>
+      <div class="row" id="w-account"><i class="dot"></i><b>ระบบบัญชี</b><code>Next.js</code></div>
+      <div class="row" id="w-sales"><i class="dot"></i><b>ระบบขาย</b><code>Next.js</code></div>
+    </section>
+    <section class="abs card grp" id="g-api" style="left: 524px; top: 484px; width: 340px; height: 140px">
+      <h2>
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24">
+          <path d="M8 4C5.500 4 6 6 6 8.500S5 12 3.500 12C5 12 6 13 6 15.500S5.500 20 8 20M16 4c2.500 0 2 2 2 4.500S19 12 20.500 12C19 12 18 13 18 15.500s.5 4.500-2 4.500" />
+        </svg>
+        API
+        <span>รันใน Docker</span>
+      </h2>
+      <div class="row" id="a-sales"><i class="dot"></i><b>API ระบบขาย</b><code>NestJS</code></div>
+      <div class="row" id="a-make"><i class="dot"></i><b>API ระบบผลิต</b><code>NestJS</code></div>
+      <div class="row" id="a-login"><i class="dot"></i><b>ระบบล็อกอินกลาง</b><code>Go</code></div>
+    </section>
+    <div class="abs nodb" id="no-db" style="left: 948px; top: 140px; width: 276px; height: 140px">
+      <b>ไม่ต้องมีฐานข้อมูล</b>
+      เป็นหน้าเว็บที่ build เสร็จแล้ว
+      <br>
+      วางไฟล์ไว้ในเครื่องก็เปิดได้เลย
+    </div>
+    <section class="abs card grp" id="db-own" style="left: 948px; top: 295px; width: 276px; height: 106px">
+      <h2>
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5.500" rx="7.500" ry="2.800" />
+          <path d="M4.500 5.500v13c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800v-13M4.500 12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800" />
+        </svg>
+        ฐานข้อมูลแยก
+        <span><code>PostgreSQL</code></span>
+      </h2>
+      <div class="row" id="db-booking"><i class="dot"></i><b>ข้อมูลจองคิว</b><code></code></div>
+      <div class="row" id="db-report"><i class="dot"></i><b>ข้อมูลรายงาน</b><code></code></div>
+    </section>
+    <section class="abs card grp main-db" id="db-main"
+        style="left: 948px; top: 424px; width: 276px; height: 200px">
+      <h2>
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5.500" rx="7.500" ry="2.800" />
+          <path d="M4.500 5.500v13c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800v-13M4.500 12c0 1.500 3.300 2.800 7.500 2.800s7.500-1.300 7.500-2.800" />
+        </svg>
+        ฐานข้อมูลหลัก
+        <code>MariaDB</code>
+      </h2>
+      <p>ระบบขาย ระบบบัญชี ระบบผลิต<br>และล็อกอินกลาง<br>ใช้ข้อมูลชุดเดียวกัน</p>
+      <div class="night" id="nightly">
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24">
+          <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z" />
+        </svg>
+        สำรองทุกคืน
+      </div>
+    </section>
+    <section class="abs card strip" id="new-site" style="left: 32px; top: 692px; width: 832px; height: 80px">
+      <svg class="ic " width="24" height="24" viewBox="0 0 24 24">
+        <path d="M6 3h8l4.500 4.500V21H6z" />
+        <path d="M14 3v5h4.500" />
+      </svg>
+      <div><b>จะเพิ่มเว็บใหม่ ก็เพิ่มไฟล์ Caddy ไฟล์เดียว</b><span>ไม่ต้องแก้ไฟล์ของเว็บอื่น HTTPS มาเอง</span></div>
+      <pre class="snip"><i>ชื่อเว็บใหม่</i> {
+    reverse_proxy <i>แอปใหม่</i>
+}</pre>
+    </section>
+    <section class="abs card strip" id="offsite" style="left: 948px; top: 692px; width: 300px; height: 80px">
+      <svg class="ic " width="26" height="26" viewBox="0 0 24 24">
+        <path d="M7 19a4.500 4.500 0 0 1-.6-9A6 6 0 0 1 18 9.200 5 5 0 0 1 17.500 19z" />
+      </svg>
+      <div><b>ที่เก็บนอก server</b><span>ส่งสำเนาไปด้วย rclone</span></div>
+    </section>
+  </body>
+</html>

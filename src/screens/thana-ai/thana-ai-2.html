@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>thana-ai: Web Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./thana-ai-2.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="mon" viewBox="0 0 24 24">
+          <rect width="20" height="14" x="2" y="3" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </symbol>
+        <symbol id="tab" viewBox="0 0 24 24">
+          <rect width="16" height="20" x="4" y="2" rx="2" />
+          <path d="M12 18h.01" />
+        </symbol>
+        <symbol id="pho" viewBox="0 0 24 24">
+          <rect width="14" height="20" x="5" y="2" rx="2" />
+          <path d="M12 18h.01" />
+        </symbol>
+        <symbol id="undo" viewBox="0 0 24 24">
+          <path d="M9 14 4 9l5-5" />
+          <path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11" />
+        </symbol>
+        <symbol id="redo" viewBox="0 0 24 24">
+          <path d="m15 14 5-5-5-5" />
+          <path d="M20 9H9.500a5.500 5.500 0 0 0 0 11H13" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+        <symbol id="msg" viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </symbol>
+        <symbol id="hist" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 9-9 9.800 9.800 0 0 0-6.700 2.700L3 8M3 3v5h5M12 7v5l4 2" />
+        </symbol>
+        <symbol id="upl" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+        </symbol>
+        <symbol id="file" viewBox="0 0 24 24">
+          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+          <path d="M14 2v5h6M16 13H8M16 17H8" />
+        </symbol>
+        <symbol id="lay" viewBox="0 0 24 24">
+          <path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="home" viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10" />
+        </symbol>
+        <symbol id="lock" viewBox="0 0 24 24">
+          <rect width="18" height="11" x="3" y="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </symbol>
+        <symbol id="key" viewBox="0 0 24 24">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+        </symbol>
+        <symbol id="zoom" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.300-4.300M11 8v6M8 11h6" />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="ext" viewBox="0 0 24 24">
+          <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </symbol>
+        <symbol id="grip" viewBox="0 0 24 24">
+          <circle cx="9" cy="5" r="1" />
+          <circle cx="9" cy="12" r="1" />
+          <circle cx="9" cy="19" r="1" />
+          <circle cx="15" cy="5" r="1" />
+          <circle cx="15" cy="12" r="1" />
+          <circle cx="15" cy="19" r="1" />
+        </symbol>
+        <symbol id="au" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5" /></symbol>
+        <symbol id="ad" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7" /></symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <rect width="14" height="14" x="8" y="8" rx="2" />
+          <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" />
+        </symbol>
+        <symbol id="eye" viewBox="0 0 24 24">
+          <path d="M10.700 5.100A10.700 10.700 0 0 1 22 12a11 11 0 0 1-1.400 2.500M14.100 14.200a3 3 0 0 1-4.200-4.200M17.500 17.500A10.700 10.700 0 0 1 2 12a10.800 10.800 0 0 1 4.400-5.100M2 2l20 20" />
+        </symbol>
+        <symbol id="bin" viewBox="0 0 24 24">
+          <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="top">
+      <span class="ib"><svg class="i"><use href="#left" /></svg></span>
+      <div class="site"><b>กาแฟแมวดริป</b><span>meawdrip.test</span></div>
+      <span class="sep"></span>
+      <div class="select">หน้าแรก /<svg class="i"><use href="#down" /></svg></div>
+      <span class="gr"></span>
+      <div class="seg dev">
+        <span class="on"><svg class="i"><use href="#mon" /></svg></span>
+        <span><svg class="i"><use href="#tab" /></svg></span>
+        <span><svg class="i"><use href="#pho" /></svg></span>
+      </div>
+      <span class="gr"></span>
+      <span class="ib"><svg class="i"><use href="#undo" /></svg></span>
+      <span class="ib" style="opacity: .5"><svg class="i"><use href="#redo" /></svg></span>
+      <span class="save"><svg class="i"><use href="#check" /></svg>บันทึกแล้ว</span>
+      <span class="chip ready">พร้อมขาย</span>
+      <span class="chip"><i class="dot"></i>build ผ่าน</span>
+      <span class="lh">Lighthouse 98</span>
+      <span class="tb on"><svg class="i"><use href="#msg" /></svg>กลับไปคุยกับ AI</span>
+      <span class="tb">SEO</span>
+      <span class="tb">ค้นหาและแทนที่</span>
+      <span class="ib"><svg class="i"><use href="#hist" /></svg></span>
+      <span class="sep"></span>
+      <span class="pub"><svg class="i"><use href="#upl" /></svg>เผยแพร่</span>
+    </header>
+    <aside class="left">
+      <div class="phead">
+        <div class="seg">
+          <span class="on"><svg class="i"><use href="#file" /></svg>หน้า</span>
+          <span><svg class="i"><use href="#lay" /></svg>Layers</span>
+          <span><svg class="i"><use href="#lay" /></svg>เพิ่ม block</span>
+        </div>
+      </div>
+      <div class="pb">
+        <div class="grp">หน้าในเว็บ · 10<b><svg class="i"><use href="#plus" /></svg>เพิ่มหน้า</b></div>
+        <div class="pg on">
+          <svg class="i"><use href="#home" /></svg>
+          <span class="n">หน้าแรก</span>
+          <span class="u">/</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">เมนู</span>
+          <span class="u">/menu</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">เมล็ดกาแฟ</span>
+          <span class="u">/beans</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">แมวประจำร้าน</span>
+          <span class="u">/cats</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">สั่งล่วงหน้า</span>
+          <span class="u">/order</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">เวิร์กช็อปดริป</span>
+          <span class="u">/workshop</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">บทความ</span>
+          <span class="u">/blog</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">รีวิวลูกค้า</span>
+          <span class="u">/reviews</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">คำถามที่พบบ่อย</span>
+          <span class="u">/faq</span>
+        </div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">ติดต่อเรา</span>
+          <span class="u">/contact</span>
+        </div>
+        <div class="grp">หน้าของระบบ</div>
+        <div class="pg">
+          <svg class="i"><use href="#file" /></svg>
+          <span class="n">ไม่พบหน้า</span>
+          <span class="u">/404.html</span>
+          <svg class="i"><use href="#lock" /></svg>
+        </div>
+      </div>
+      <div class="foot">
+        <div><svg class="i"><use href="#key" /></svg>โดเมน<span>แท็ก</span><span>ตั้งค่าเว็บ</span></div>
+        <div>เปิดใน github.dev</div>
+      </div>
+    </aside>
+    <section class="stage">
+      <div class="vp">
+        <div class="vb">
+          <svg class="i"><use href="#lock" /></svg>
+          p-meawdrip.test/
+          <em>preview · noindex</em>
+        </div>
+        <div class="web">
+          <div class="nav">
+            <b>แมวดริป</b>
+            <span>เมนู</span>
+            <span>เมล็ดกาแฟ</span>
+            <span>แมวประจำร้าน</span>
+            <span class="cta">สั่งเลย</span>
+          </div>
+          <div class="hero">
+            <div>
+              <small>คั่วเองทุกวันพุธ</small>
+              <h1>อเมริกาโน่ดี ๆ<br>กับแมวใจดี ๆ</h1>
+              <p>กาแฟคั่วสด นั่งเล่นกับแมวได้ทั้งวัน</p>
+              <span class="cta" style="padding: 8px 18px">ดูเมนูวันนี้</span>
+            </div>
+            <svg viewBox="0 0 250 190" width="250" height="190">
+              <circle cx="130" cy="100" r="86" fill="#F0DFC6" />
+              <path d="M88 24c-7 9 7 14 0 24M108 18c-7 9 7 14 0 24" stroke="#C9A27C" stroke-width="5"
+                  fill="none" stroke-linecap="round" />
+              <path d="M48 62h100l-9 88a16 16 0 0 1-16 14H73a16 16 0 0 1-16-14z" fill="#A3431F" />
+              <path d="M44 54h108a6 6 0 0 1 6 6v8H38v-8a6 6 0 0 1 6-6z" fill="#7C3015" />
+              <circle cx="98" cy="114" r="21" fill="#FBF6EF" />
+              <path d="M89 118c4 6 14 6 18 0" stroke="#7C3015" stroke-width="3.500" fill="none"
+                  stroke-linecap="round" />
+              <circle cx="91" cy="109" r="2.800" fill="#7C3015" />
+              <circle cx="105" cy="109" r="2.800" fill="#7C3015" />
+              <path d="M160 166c-9-32 2-56 28-56s38 24 30 56z" fill="#E9A23B" />
+              <path d="M160 112l3-31 17 13h17l17-13 3 31c0 17-12 26-28.500 26S160 129 160 112z" fill="#E9A23B" />
+              <path d="M184 95v11M192 95v11M176 97v8M200 97v8" stroke="#B87416" stroke-width="3"
+                  stroke-linecap="round" />
+              <circle cx="177" cy="114" r="3.500" fill="#2B1D14" />
+              <circle cx="200" cy="114" r="3.500" fill="#2B1D14" />
+              <path d="M185 121h7l-3.500 4z" fill="#A3431F" />
+              <path d="M183 128c3 3 5 2 5.500-1 .5 3 3 4 6 1" stroke="#2B1D14" stroke-width="2" fill="none"
+                  stroke-linecap="round" />
+              <path d="M214 160c22 2 28-22 16-32" stroke="#E9A23B" stroke-width="10" fill="none"
+                  stroke-linecap="round" />
+              <path d="M22 168h216" stroke="#C9A27C" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="menu">
+            <span class="lbl">เมนูและราคา</span>
+            <div class="tools">
+              <span><svg class="i"><use href="#grip" /></svg></span>
+              <span><svg class="i"><use href="#au" /></svg></span>
+              <span><svg class="i"><use href="#ad" /></svg></span>
+              <span><svg class="i"><use href="#copy" /></svg></span>
+              <span><svg class="i"><use href="#eye" /></svg></span>
+              <span><svg class="i"><use href="#bin" /></svg></span>
+            </div>
+            <h2>เมนูแนะนำ</h2>
+            <div class="mi"><b>อเมริกาโน่เย็น</b><span>คั่วกลาง หอมถั่ว</span><i>฿60</i></div>
+            <div class="mi"><b>ดริปร้อน</b><span>เมล็ดจากดอยประจำเดือน</span><i>฿90</i></div>
+            <div class="mi"><b>ลาเต้หน้าแมว</b><span>วาดหน้าแมวให้ทุกแก้ว</span><i>฿75</i></div>
+            <div class="mi" style="border: 0"><b>โกโก้เข้ม</b><span>หวานน้อยได้</span><i>฿70</i></div>
+          </div>
+          <div class="rev">
+            <h2>ลูกค้าบอกว่า</h2>
+            <div class="rv">
+              <div>กาแฟหอมมาก แมวก็น่ารัก<b>คุณฝน</b></div>
+              <div>นั่งเขียนโค้ดได้ทั้งบ่าย<b>คุณต้น</b></div>
+              <div>ลาเต้หน้าแมวต้องลอง<b>คุณเมย์</b></div>
+            </div>
+          </div>
+          <div class="ft"><span></span><span>เปิดทุกวัน 8:00 ถึง 18:00 น.</span></div>
+        </div>
+      </div>
+      <div class="zoom"><svg class="i"><use href="#zoom" /></svg>คอม 1280 · 50%</div>
+    </section>
+    <aside class="right">
+      <div class="back">กลับ</div>
+      <div class="code">
+        <h2>ให้ AI แก้โค้ด</h2>
+        <p class="note"><svg class="i"><use href="#clock" /></svg>ใช้เวลาหลายนาที และต้องกดอนุมัติก่อนขึ้นเว็บ</p>
+        <div class="steps">
+          <div><span><svg class="i"><use href="#check" /></svg></span>AI กำลังแก้โค้ด</div>
+          <div><span><svg class="i"><use href="#check" /></svg></span>กำลัง build ทดลอง</div>
+          <div class="on"><span>3</span>พร้อมให้ดู</div>
+        </div>
+        <div class="fig">
+          <p>จอคอม</p>
+          <div class="pair">
+            <div>
+              <label>ตอนนี้</label>
+              <div class="shot">
+                <svg viewBox="0 0 138 92" preserveAspectRatio="xMidYMin slice">
+                  <rect width="138" height="10" fill="#F3EADD" />
+                  <rect x="112" y="3" width="20" height="5" rx="2" fill="#A3431F" />
+                  <rect x="8" y="17" width="44" height="6" rx="2" fill="#2B1D14" />
+                  <rect x="8" y="26" width="34" height="3" rx="1.500" fill="#C9B49C" />
+                  <circle cx="106" cy="26" r="12" fill="#F0DFC6" />
+                  <rect x="101" y="21" width="10" height="11" rx="2" fill="#A3431F" />
+                  <rect x="8" y="44" width="30" height="5" rx="2" fill="#2B1D14" />
+                  <g fill="#C9B49C">
+                    <rect x="8" y="55" width="70" height="3" />
+                    <rect x="8" y="64" width="62" height="3" />
+                    <rect x="8" y="73" width="74" height="3" />
+                    <rect x="8" y="82" width="58" height="3" />
+                  </g>
+                  <g fill="#A3431F">
+                    <rect x="118" y="55" width="12" height="3" />
+                    <rect x="118" y="64" width="12" height="3" />
+                    <rect x="118" y="73" width="12" height="3" />
+                    <rect x="118" y="82" width="12" height="3" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="after">
+              <label>หลังแก้</label>
+              <div class="shot">
+                <svg viewBox="0 0 138 92" preserveAspectRatio="xMidYMin slice">
+                  <rect width="138" height="10" fill="#F3EADD" />
+                  <rect x="112" y="3" width="20" height="5" rx="2" fill="#A3431F" />
+                  <rect x="8" y="17" width="44" height="6" rx="2" fill="#2B1D14" />
+                  <rect x="8" y="26" width="34" height="3" rx="1.500" fill="#C9B49C" />
+                  <circle cx="106" cy="26" r="12" fill="#F0DFC6" />
+                  <rect x="101" y="21" width="10" height="11" rx="2" fill="#A3431F" />
+                  <rect x="54" y="42" width="30" height="5" rx="2" fill="#2B1D14" />
+                  <g fill="#fff" stroke="#E6D6C2">
+                    <rect x="8" y="52" width="28" height="36" rx="4" />
+                    <rect x="39.500" y="52" width="28" height="36" rx="4" />
+                    <rect x="71" y="52" width="28" height="36" rx="4" />
+                    <rect x="102.500" y="52" width="28" height="36" rx="4" />
+                  </g>
+                  <g>
+                    <rect x="8" y="52" width="28" height="18" rx="4" fill="#C98B5E" />
+                    <rect x="39.500" y="52" width="28" height="18" rx="4" fill="#8A5A3C" />
+                    <rect x="71" y="52" width="28" height="18" rx="4" fill="#E9A23B" />
+                    <rect x="102.500" y="52" width="28" height="18" rx="4" fill="#5C3A26" />
+                  </g>
+                  <g fill="#C9B49C">
+                    <rect x="12" y="74" width="18" height="3" />
+                    <rect x="43.500" y="74" width="18" height="3" />
+                    <rect x="75" y="74" width="18" height="3" />
+                    <rect x="106.500" y="74" width="18" height="3" />
+                  </g>
+                  <g fill="#A3431F">
+                    <rect x="12" y="81" width="10" height="3" />
+                    <rect x="43.500" y="81" width="10" height="3" />
+                    <rect x="75" y="81" width="10" height="3" />
+                    <rect x="106.500" y="81" width="10" height="3" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fig">
+          <p>มือถือ</p>
+          <div class="pair">
+            <div>
+              <label>ตอนนี้</label>
+              <div class="shot ph">
+                <svg viewBox="0 0 138 92">
+                  <rect width="138" height="92" fill="#1B2238" />
+                  <rect x="41" y="6" width="56" height="96" rx="7" fill="#FBF6EF" />
+                  <rect x="41" y="6" width="56" height="10" rx="5" fill="#F3EADD" />
+                  <rect x="47" y="21" width="32" height="5" rx="2" fill="#2B1D14" />
+                  <rect x="47" y="30" width="24" height="3" fill="#C9B49C" />
+                  <rect x="47" y="42" width="22" height="4" rx="2" fill="#2B1D14" />
+                  <g fill="#C9B49C">
+                    <rect x="47" y="52" width="26" height="3" />
+                    <rect x="47" y="61" width="22" height="3" />
+                    <rect x="47" y="70" width="28" height="3" />
+                    <rect x="47" y="79" width="20" height="3" />
+                  </g>
+                  <g fill="#A3431F">
+                    <rect x="83" y="52" width="8" height="3" />
+                    <rect x="83" y="61" width="8" height="3" />
+                    <rect x="83" y="70" width="8" height="3" />
+                    <rect x="83" y="79" width="8" height="3" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="after">
+              <label>หลังแก้</label>
+              <div class="shot ph">
+                <svg viewBox="0 0 138 92">
+                  <rect width="138" height="92" fill="#1B2238" />
+                  <rect x="41" y="6" width="56" height="96" rx="7" fill="#FBF6EF" />
+                  <rect x="41" y="6" width="56" height="10" rx="5" fill="#F3EADD" />
+                  <rect x="47" y="21" width="32" height="5" rx="2" fill="#2B1D14" />
+                  <rect x="47" y="30" width="24" height="3" fill="#C9B49C" />
+                  <rect x="47" y="40" width="22" height="4" rx="2" fill="#2B1D14" />
+                  <g>
+                    <rect x="47" y="49" width="20" height="26" rx="3" fill="#fff" />
+                    <rect x="71" y="49" width="20" height="26" rx="3" fill="#fff" />
+                    <rect x="47" y="49" width="20" height="14" rx="3" fill="#C98B5E" />
+                    <rect x="71" y="49" width="20" height="14" rx="3" fill="#8A5A3C" />
+                    <rect x="47" y="79" width="20" height="16" rx="3" fill="#E9A23B" />
+                    <rect x="71" y="79" width="20" height="16" rx="3" fill="#5C3A26" />
+                  </g>
+                  <g fill="#A3431F">
+                    <rect x="50" y="68" width="8" height="3" />
+                    <rect x="74" y="68" width="8" height="3" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="out"><svg class="i"><use href="#ext" /></svg>เปิดเว็บทดลอง</div>
+        <div class="acts"><span class="go">ใช้แบบนี้</span><span class="no">ทิ้ง</span></div>
+        <div class="files">
+          <p><svg class="i"><use href="#down" /></svg>ไฟล์ที่เปลี่ยน (2)</p>
+          <ul><li>src/blocks/menu.astro</li><li>src/styles/look.css</li></ul>
+        </div>
+      </div>
+    </aside>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>จาก push ถึงเว็บจริง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./deploy-vps-1.css" />
+  </head>
+  <body>
+    <header>
+      <div><h1>จาก push ถึงเว็บจริง</h1><p>build ข้างนอก server ถ้าไม่ผ่านก็ไม่ขึ้น เว็บเดิมยังเปิดอยู่</p></div>
+      <div class="st ok" id="run-status">
+        <span class="tick">
+          <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          </svg>
+        </span>
+        รอบนี้ผ่านหมด ขึ้นเว็บจริงแล้ว
+      </div>
+    </header>
+    <section class="abs card commit" id="commit" style="left: 32px; top: 96px; width: 232px; height: 264px">
+      <div class="who">
+        <span>push เข้า</span>
+        <code class="chip">
+          <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+            <path d="M6 3v12" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <path d="M18 9a9 9 0 0 1-9 9" />
+          </svg>
+          main
+        </code>
+      </div>
+      <div class="msg">แก้ยอดรวม<br>ในใบเสนอราคา</div>
+      <code class="sha">commit 7c1e90a</code>
+      <div class="pr">ถ้าเปิดเป็น PR จะตรวจ<br>กับ build ให้ แต่ยังไม่ขึ้น server</div>
+    </section>
+    <section class="abs zone ci" id="zone-ci" style="left: 312px; top: 96px; width: 936px; height: 264px"></section>
+    <div class="abs zt" style="left: 332px; top: 110px">
+      GitHub Actions
+      <span>ทำพร้อมกัน 2 งาน ไม่กินแรง server</span>
+    </div>
+    <div class="abs card job box" id="job-check" style="left: 332px; top: 146px; width: 856px; height: 94px">
+      <div class="job"><b>check</b><span>ตรวจโค้ด</span></div>
+    </div>
+    <div class="abs card job box" id="job-build" style="left: 332px; top: 252px; width: 856px; height: 94px">
+      <div class="job"><b>build</b><span>ทำ image ใหม่</span></div>
+    </div>
+    <section class="abs zone srv" id="zone-server" style="left: 32px; top: 412px; width: 848px; height: 356px">
+      <div class="zt">server จริง<span>ดึง image ที่ผ่านแล้วมาใช้</span></div>
+      <div class="jobn"><span>งานที่ 3</span>deploy</div>
+    </section>
+    <svg class="lines" viewBox="0 0 1280 800">
+      <defs>
+        <marker id="d1-arA" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="11" markerHeight="11"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#1a5fd0" />
+        </marker>
+        <marker id="d1-arG" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="11" markerHeight="11"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#1b7a48" />
+        </marker>
+        <marker id="d1-arI" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="10" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#8b8f98" />
+        </marker>
+        <marker id="d1-arT" viewBox="0 0 10 10" refX="8.500" refY="5" markerWidth="10" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 9 5 1 9z" fill="#6a6e76" />
+        </marker>
+      </defs>
+      <path class="ln main" id="l-commit-check" d="M264 228H298V193H331" marker-end="url(#d1-arA)" />
+      <path class="ln main" id="l-commit-build" d="M264 228H298V299H331" marker-end="url(#d1-arA)" />
+      <path class="ln main" id="l-lint-test" d="M808 193H855" marker-end="url(#d1-arA)" />
+      <path class="ln main" id="l-image-push" d="M808 299H855" marker-end="url(#d1-arA)" />
+      <path class="ln main" id="l-check-gate" d="M1188 193H1218V299" />
+      <path class="ln main" id="l-build-gate" d="M1188 299H1218" />
+      <path class="ln main" id="l-gate-deploy" d="M1218 299V386H81V463" marker-end="url(#d1-arA)" />
+      <path class="ln main" id="l-pull-swap" d="M276 497H345" marker-end="url(#d1-arA)" />
+      <path class="ln main" id="l-swap-health" d="M566 497H635" marker-end="url(#d1-arA)" />
+      <path class="ln ink" id="l-swap-keep" d="M400 530V635" marker-end="url(#d1-arI)" />
+      <path class="ln alt" id="l-health-back" d="M680 530V584H520V635" marker-end="url(#d1-arT)" />
+      <path class="ln good" id="l-health-live" d="M790 530V635" marker-end="url(#d1-arG)" />
+      <path class="ln alt" id="l-back-live" d="M566 690H635" marker-end="url(#d1-arT)" />
+      <circle id="gate" cx="1218" cy="299" r="5" fill="#fff" stroke="#1a5fd0" stroke-width="2" />
+    </svg>
+    <div class="abs card step" id="step-lint" style="left: 508px; top: 160px; width: 300px; height: 66px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" /></svg>
+      <div><b>ตรวจรูปแบบโค้ด</b><code>pnpm lint</code></div>
+      <span class="tick">
+        <svg class="ic " width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+    </div>
+    <div class="abs card step" id="step-test" style="left: 856px; top: 160px; width: 316px; height: 66px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9" />
+      </svg>
+      <div><b>รันเทสต์</b><code>pnpm test</code></div>
+      <span class="tick">
+        <svg class="ic " width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+    </div>
+    <div class="abs card step" id="step-image" style="left: 508px; top: 266px; width: 300px; height: 66px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <path d="M12 3 4 7v10l8 4 8-4V7z" />
+        <path d="m4 7 8 4 8-4M12 11v10" />
+      </svg>
+      <div><b>ทำเป็น Docker image</b><code>docker build</code></div>
+      <span class="tick">
+        <svg class="ic " width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+    </div>
+    <div class="abs card step" id="step-push" style="left: 856px; top: 266px; width: 316px; height: 66px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v4.5h16V15" />
+      </svg>
+      <div><b>ส่งขึ้นไปเก็บที่ GHCR</b><code>docker push app:7c1e90a</code></div>
+      <span class="tick">
+        <svg class="ic " width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+    </div>
+    <div class="lab" id="gate-label"
+        style="left: 560px; top: 376px; background: #fff; padding: 0 12px; color: var(--ink); font-weight: 500">
+      ผ่านครบทั้ง 2 งาน ถึงจะให้ server ดึงไปใช้
+    </div>
+    <div class="abs card step" id="step-pull" style="left: 56px; top: 464px; width: 220px; height: 66px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v4.5h16V15" />
+      </svg>
+      <div><b>ดึง image มา</b><code>docker pull</code></div>
+      <span class="tick">
+        <svg class="ic " width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+    </div>
+    <div class="abs card step" id="step-swap" style="left: 346px; top: 464px; width: 220px; height: 66px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24">
+        <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" />
+      </svg>
+      <div><b>สลับเป็นตัวใหม่</b><code>compose up -d</code></div>
+      <span class="tick">
+        <svg class="ic " width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+    </div>
+    <div class="abs card step" id="step-health" style="left: 636px; top: 464px; width: 220px; height: 66px">
+      <svg class="ic " width="20" height="20" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4" /></svg>
+      <div><b>เช็กว่าแอปตอบไหม</b><code>health check</code></div>
+      <span class="tick">
+        <svg class="ic " width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      </span>
+    </div>
+    <div class="lab" style="right: 890px; top: 572px; text-align: right">เก็บตัวเดิมไว้</div>
+    <div class="lab" style="left: 570px; top: 574px; background: var(--p); padding: 0 8px">ไม่ตอบ</div>
+    <div class="lab" style="left: 800px; top: 572px; color: var(--ok); font-weight: 500">ตอบปกติ</div>
+    <div class="lab" style="left: 573px; top: 664px">ถอยกลับ</div>
+    <div class="abs note" id="no-build-note" style="left: 56px; top: 636px; width: 220px; height: 108px">
+      <b>server ไม่ต้อง build เอง</b><br>
+      เว็บอื่นในเครื่องเดียวกัน<br>
+      เลยไม่ช้าตาม
+    </div>
+    <div class="abs card keep" id="rollback" style="left: 346px; top: 636px; width: 220px; height: 108px">
+      <b>
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24">
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H9M8 5 4 9l4 4" />
+        </svg>
+        image ตัวก่อน
+      </b>
+      <code>app:rollback</code>
+      <span>มีไว้ในเครื่องเสมอ 1 ตัว</span>
+    </div>
+    <div class="abs card live" id="live" style="left: 636px; top: 636px; width: 220px; height: 108px">
+      <b>เว็บจริง</b>
+      <code>app:7c1e90a</code>
+      <span class="st"><i class="dot"></i>ทำงานอยู่</span>
+    </div>
+    <section class="abs card logp" id="log" style="left: 904px; top: 412px; width: 344px; height: 356px">
+      <h2>
+        <svg class="ic " width="18" height="18" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h8" /></svg>
+        log
+        <span>ตัวอย่างหนึ่งรอบ</span>
+      </h2>
+      <div class="logl">
+        <code class="cmd">docker pull app:7c1e90a</code>
+        <code class="out">  download complete</code>
+        <code class="cmd">docker tag app:3fa9c61 app:rollback</code>
+        <code class="cmd">docker compose up -d --no-build</code>
+        <code class="out">  app started</code>
+        <code class="cmd">health check</code>
+        <code class="out">  1/20  waiting</code>
+        <code class="out">  2/20  200 OK</code>
+        <code class="pass">deploy passed</code>
+      </div>
+    </section>
+  </body>
+</html>

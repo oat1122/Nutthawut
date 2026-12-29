@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>claude-team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./claude-team-2.css" />
+  </head>
+  <body>
+    <div class="l">
+      <div class="cmd"><b>&gt;</b> /team ทำหน้าให้ลูกค้าติดตามคำสั่งซื้อเอง</div>
+      <p class="pm"><b>PM</b> เลน M · เปิดแถว T-17 ใน backlog → เรียก planner</p>
+      <div class="ag planner">
+        <div class="h">
+          <b>planner</b>
+          <span>opus · เขียน spec ไม่แตะโค้ด</span>
+          <em class="nt">spec ready</em>
+        </div>
+        <pre class="o"><i>└</i> T-17.md · 6 AC · ต้องออกแบบ UI 3 หน้าจอ</pre>
+      </div>
+      <div class="ag jev">
+        <div class="h"><b>jev ask</b><span>2 เรื่องที่ spec ยังเปิดไว้</span><em class="ask">ถามคน 1 ข้อ</em></div>
+        <pre class="o"><i>├</i> find_by → <span class="g">order_no_and_phone</span> p=0.90
+<i>└</i> late_notice → <span class="y">0.54</span> <i>ไม่ถึงเกณฑ์ 0.80</i></pre>
+      </div>
+      <div class="q">
+        <div class="t"><span>รอเจ้าของงานตอบ</span><span>T-17</span></div>
+        <h2>ถ้าของส่งช้า จะบอกลูกค้าตอนไหน?</h2>
+        <p class="on"><span>1.</span><span>บอกทันทีที่รู้ว่าช้า</span><s>0.54</s></p>
+        <p><span>2.</span><span>บอกเมื่อเลยวันนัดส่งแล้ว</span><s>0.46</s></p>
+      </div>
+      <div class="cmd"><b>&gt;</b> ข้อ 1 บอกทันทีเลย</div>
+      <p class="pm"><b>PM</b> จดคำตอบลง backlog → เปิด branch → เรียก team-ux</p>
+      <div class="ag ux">
+        <div class="h"><b>team-ux</b><span>sonnet · ออกแบบก่อน dev เริ่ม</span><em class="ok">DONE</em></div>
+        <pre class="o"><i>├</i> UI kit → components → pages 3 หน้าจอ
+<i>└</i> docs/design/T-17/index.html</pre>
+      </div>
+      <div class="ag qa">
+        <div class="h"><b>qa</b><span>mode: design · เปิดดูภาพจริง</span><em class="ok">PASS 4/4</em></div>
+        <pre class="o"><i>├</i> สีและขนาดทุกจุดมาจาก tokens.css
+<i>└</i> ครบ 3 หน้าจอตาม spec ที่ความกว้างมือถือ</pre>
+      </div>
+      <p class="pm"><b>PM</b> แบบผ่านแล้ว → ส่ง spec กับแบบหน้าจอให้ dev</p>
+      <div class="ag dev" style="margin: 0">
+        <div class="h"><b>dev</b><span>sonnet · สร้างหน้าจริงจากแบบ</span><em class="nt">running</em></div>
+        <pre class="o"><i>└</i> ใช้สีและปุ่มจาก UI kit ไม่แต่งเพิ่มเอง</pre>
+      </div>
+    </div>
+    <div class="r">
+      <div class="url">
+        <b>docs/design/T-17/index.html</b>
+        <span>#kit</span>
+        <span>#components</span>
+        <span class="on">#pages</span>
+      </div>
+      <section class="s">
+        <h3>#kit <small>สี ปุ่ม และป้ายที่ทุกหน้าใช้ร่วมกัน</small></h3>
+        <div class="kit">
+          <div class="sw">
+            <i style="background: #0F766E"></i>
+            <i style="background: #CCFBF1"></i>
+            <i style="background: #1F2937"></i>
+            <i style="background: #B45309"></i>
+            <i style="background: #FEF3C7"></i>
+            <i style="background: #DFE4EC"></i>
+          </div>
+          <i class="v"></i>
+          <span class="b">ค้นหา</span>
+          <span class="b li">ติดต่อร้าน</span>
+          <span class="b of">ปิดอยู่</span>
+          <i class="v"></i>
+          <span class="bd">กำลังส่ง</span>
+          <span class="bd w">ส่งช้า</span>
+        </div>
+      </section>
+      <section class="s">
+        <h3>#components <small>ประกอบจากของใน kit เท่านั้น</small></h3>
+        <div class="cmp">
+          <div class="hs">
+            <span class="k">
+              <i class="dt"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></i>
+              รับออเดอร์
+            </span>
+            <span class="k">
+              <i class="dt"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></i>
+              แพ็กเสร็จ
+            </span>
+            <span class="n"><i class="dt"></i>กำลังส่ง</span>
+            <span><i class="dt"></i>ถึงแล้ว</span>
+          </div>
+          <div style="padding: 7px 8px">
+            <div class="nz"><b>ของจะถึงช้ากว่าเดิม 1 วัน</b>วันใหม่ ศ. 13 พ.ย.</div>
+          </div>
+        </div>
+      </section>
+      <section class="s">
+        <h3>#pages <small>ประกอบจาก component กว้างเท่าจอมือถือ</small></h3>
+        <div class="pg">
+          <figure>
+            <figcaption>track / not found</figcaption>
+            <div class="fr">
+              <header>
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9" />
+                </svg>
+                ติดตามคำสั่งซื้อ
+              </header>
+              <div class="fb">
+                <div class="fd">
+                  เลขคำสั่งซื้อ
+                  <span class="er">SO-2611-0148</span>
+                  <small>ไม่พบเลขนี้ ลองตรวจอีกครั้ง</small>
+                </div>
+                <div class="fd">เบอร์โทรที่ใช้สั่ง<span style="color: #77808F">กรอก 10 หลัก</span></div>
+                <span class="b" style="height: 42px">ค้นหา</span>
+                <span class="b li" style="height: 42px">ติดต่อร้าน</span>
+              </div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>track / shipping</figcaption>
+            <div class="fr">
+              <header>
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9" />
+                </svg>
+                ติดตามคำสั่งซื้อ
+              </header>
+              <div class="fb">
+                <div class="no"><b>SO-2611-0184</b><span class="bd">กำลังส่ง</span></div>
+                <p class="eta">จะถึง<b>พฤ. 12 พ.ย.</b></p>
+                <div class="vs">
+                  <div class="k">
+                    <i class="dt"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></i>
+                    <span><b>รับออเดอร์</b><small>9 พ.ย. 10:20</small></span>
+                  </div>
+                  <div class="k">
+                    <i class="dt"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></i>
+                    <span><b>แพ็กเสร็จ</b><small>10 พ.ย. 15:05</small></span>
+                  </div>
+                  <div class="n">
+                    <i class="dt"></i>
+                    <span><b>กำลังส่ง</b><small>11 พ.ย. 08:40</small></span>
+                  </div>
+                  <div>
+                    <i class="dt"></i>
+                    <span><b>ถึงแล้ว</b></span>
+                  </div>
+                </div>
+                <span class="b li" style="height: 42px">ติดต่อร้าน</span>
+              </div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>track / late</figcaption>
+            <div class="fr">
+              <header>
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9" />
+                </svg>
+                ติดตามคำสั่งซื้อ
+              </header>
+              <div class="fb">
+                <div class="no"><b>SO-2611-0179</b><span class="bd w">ส่งช้า</span></div>
+                <div class="nz"><b>ของจะถึงช้ากว่าเดิม 1 วัน</b>วันใหม่ ศ. 13 พ.ย.</div>
+                <div class="vs">
+                  <div class="k">
+                    <i class="dt"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></i>
+                    <span><b>รับออเดอร์</b><small>8 พ.ย. 14:12</small></span>
+                  </div>
+                  <div class="k">
+                    <i class="dt"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></i>
+                    <span><b>แพ็กเสร็จ</b><small>10 พ.ย. 11:30</small></span>
+                  </div>
+                  <div class="n">
+                    <i class="dt"></i>
+                    <span><b>กำลังส่ง</b><small>11 พ.ย. 16:25</small></span>
+                  </div>
+                  <div>
+                    <i class="dt"></i>
+                    <span><b>ถึงแล้ว</b></span>
+                  </div>
+                </div>
+                <span class="b li" style="height: 42px">ติดต่อร้าน</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </div>
+    <div class="bar">
+      <b>claude-team</b>
+      <span>jev 1.0.0-rc1</span>
+      <span>planner → team-ux → qa → dev</span>
+      <span class="e">push / merge / deploy: รอเจ้าของงานสั่งเท่านั้น</span>
+    </div>
+  </body>
+</html>

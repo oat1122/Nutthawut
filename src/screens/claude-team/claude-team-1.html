@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>claude-team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./claude-team-1.css" />
+  </head>
+  <body>
+    <div class="l">
+      <div class="cmd"><b>&gt;</b> /team เพิ่มปุ่มส่งออก CSV ในหน้ารายการใบสั่งซื้อ</div>
+      <p class="pm"><b>PM</b> เลน M · เปิดแถว T-14 ใน backlog → เรียก planner</p>
+      <div class="ag planner">
+        <div class="h">
+          <b>planner</b>
+          <span>opus · effort high · เขียน spec ไม่แตะโค้ด</span>
+          <em class="nt">spec ready</em>
+        </div>
+        <pre class="o"><i>└</i> docs/work/specs/T-14.md · 5 AC · 3 ไฟล์ · Open decisions 1 ข้อ</pre>
+      </div>
+      <div class="ag jev">
+        <div class="h">
+          <b>jev ask</b>
+          <span>เลือกแทนเจ้าของงานเมื่อมั่นใจถึงเกณฑ์ 0.80</span>
+          <em class="nt">p=0.91</em>
+        </div>
+        <pre class="o"><i>└</i> csv_scope → <span class="y">current_filter</span> <i>(อีกตัวเลือก all_rows 0.09)</i></pre>
+      </div>
+      <p class="pm"><b>PM</b> git checkout -b task/T-14-export-csv → ส่ง spec ให้ dev</p>
+      <div class="ag dev">
+        <div class="h"><b>dev</b><span>sonnet · แก้เฉพาะไฟล์ในตารางของ spec</span><em class="ok">DONE</em></div>
+        <pre class="o"><i>├</i> แก้ 3 ไฟล์: orders/page.tsx, lib/csv.ts, lib/csv.test.ts
+<i>└</i> jev checks  <span class="g">test: PASS  lint: PASS  typecheck: PASS</span></pre>
+      </div>
+      <div class="ag qa">
+        <div class="h">
+          <b>qa</b>
+          <span>รอบ 1 · ได้แค่ spec กับ branch ไม่เห็นเหตุผลของ dev</span>
+          <em class="no">FAIL AC4</em>
+        </div>
+        <pre class="o"><i>├</i> checks: verified 8c41f0a27be93d15 <i>(ไม่ต้องรันเทสต์ซ้ำ)</i>
+<i>└</i> <span class="x">AC4 ไฟล์ไม่มี BOM</span>  head -c 3 orders.csv | xxd -p → 69642c</pre>
+      </div>
+      <p class="pm"><b>PM</b> QA รอบ 1: FAIL AC4 → dev <span class="d">(วนได้ไม่เกิน 5 รอบ)</span></p>
+      <div class="ag dev">
+        <div class="h"><b>dev</b><span>แก้ lib/csv.ts ใส่ BOM นำหน้าไฟล์</span><em class="ok">DONE</em></div>
+        <pre class="o"><i>└</i> <span class="g">checks: PASS</span> tree b7d92e3340ac18f6</pre>
+      </div>
+      <div class="ag qa">
+        <div class="h">
+          <b>qa</b>
+          <span>รอบ 2 · ตรวจ AC4 ก่อน แล้วไล่ข้อที่เหลือ</span>
+          <em class="ok">PASS 5/5</em>
+        </div>
+        <pre class="o"><i>└</i> head -c 3 orders.csv | xxd -p → <span class="g">efbbbf</span></pre>
+      </div>
+      <p class="pm"><b>PM</b> git commit -m "T-14: ส่งออก CSV ใบสั่งซื้อ"</p>
+      <div class="ag sum">
+        <div class="h"><b>T-14 ส่งออก CSV: DONE</b><span>เลน M</span></div>
+        <pre class="o">branch: task/T-14-export-csv  commit: 4e9a1c7
+AC: 5/5 PASS (QA รอบที่ 2) · Jev ตัดสินแทน: csv_scope (0.91)</pre>
+      </div>
+      <p class="pm"><span class="y">Stop hook</span> งาน T-14 จบแล้ว → เริ่มงานถัดไปในคิว: T-15</p>
+      <div class="ag planner" style="margin: 0">
+        <div class="h">
+          <b>planner</b>
+          <span>T-15 ตัวกรองวันที่ในรายงาน · กำลังอ่านโค้ด</span>
+          <em class="nt">running</em>
+        </div>
+      </div>
+    </div>
+    <div class="r">
+      <div class="sec">
+        <h3><span>docs/work/backlog.md</span><span>งาน</span></h3>
+        <table>
+          <tr><th>id</th><th>งาน</th><th>เลน</th><th>สถานะ</th><th>QA รอบ</th></tr>
+          <tr><td>T-12</td><td>แก้ยอดรวมไม่ตรงหลังลบสินค้า</td><td>S</td><td class="g">done</td><td>0</td></tr>
+          <tr><td>T-13</td><td>หน้าโปรไฟล์ร้าน</td><td>M</td><td class="g">done</td><td>2</td></tr>
+          <tr><td>T-14</td><td>ส่งออก CSV ใบสั่งซื้อ</td><td>M</td><td class="g">done</td><td>1</td></tr>
+          <tr>
+            <td>T-15</td>
+            <td>ตัวกรองวันที่ในรายงาน</td>
+            <td>M</td>
+            <td style="color: var(--blue)">planning</td>
+            <td>0</td>
+          </tr>
+          <tr><td>T-16</td><td>เขียน meta หน้าสินค้า</td><td>M</td><td class="d">todo</td><td>0</td></tr>
+        </table>
+      </div>
+      <div class="sec">
+        <h3><span>docs/work/specs/T-14.md</span><span>Acceptance criteria</span></h3>
+        <div class="ac"><b class="g">AC1</b><span>ปุ่มส่งออกอยู่ในหน้ารายการใบสั่งซื้อ</span></div>
+        <div class="ac"><b class="g">AC2</b><span>ได้เฉพาะแถวตามตัวกรองที่เปิดอยู่</span></div>
+        <div class="ac"><b class="g">AC3</b><span>หัวคอลัมน์ตรงกับในตาราง</span></div>
+        <div class="ac"><b class="g">AC4</b><span>เปิดใน Excel แล้วภาษาไทยไม่เพี้ยน (มี BOM)</span></div>
+        <div class="ac"><b class="g">AC-checks</b><span>test, lint, typecheck ผ่านด้วย jev checks</span></div>
+      </div>
+      <div class="sec">
+        <h3><span>docs/work/active.json</span><span>คิวงาน</span></h3>
+        <pre class="o">{ "task": <span class="y">"T-15"</span>, "queue": [<span class="y">"T-16"</span>] }</pre>
+      </div>
+      <div class="sec" style="border-bottom: 0">
+        <h3><span>agents/</span><span>ใครทำอะไร</span></h3>
+        <div class="role">
+          <b style="color: var(--blue)">planner</b>
+          <span>อ่านโค้ดจริงแล้วเขียน spec ที่ตรวจได้ทุกข้อ</span>
+        </div>
+        <div class="role">
+          <b style="color: var(--purple)">team-ux</b>
+          <span>ออกแบบหน้าจอเมื่อ spec มีงาน UI</span>
+        </div>
+        <div class="role">
+          <b style="color: var(--cyan)">team-seo</b>
+          <span>ทำ brief และรายงานเมื่อมีงาน SEO</span>
+        </div>
+        <div class="role">
+          <b style="color: var(--green)">dev</b>
+          <span>เขียนโค้ดตาม spec และรันเทสต์จนผ่าน</span>
+        </div>
+        <div class="role">
+          <b style="color: var(--yellow)">qa</b>
+          <span>ตรวจทีละ AC จากคำสั่งจริง แก้โค้ดไม่ได้</span>
+        </div>
+      </div>
+    </div>
+    <div class="bar">
+      <b>claude-team</b>
+      <span>jev 1.0.0-rc1</span>
+      <span>planner → dev → qa</span>
+      <span class="e">push / merge / deploy: รอเจ้าของงานสั่งเท่านั้น</span>
+    </div>
+  </body>
+</html>

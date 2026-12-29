@@ -1,0 +1,197 @@
+.topbar {
+  grid-column: 1/-1;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 306px minmax(0, 1fr) auto;
+  align-items: center;
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 14px;
+}
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 0 14px 0 16px;
+  font: 700 14px/1 var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.topbar__brand i {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: 800 13px/1 var(--font-display);
+  font-stretch: 125%;
+}
+.topbar__search {
+  justify-self: center;
+  width: min(480px, 92%);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  color: var(--color-text-soft);
+  border-radius: 3px;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+  font-size: 14px;
+  line-height: 1;
+}
+.topbar__search:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-right: 12px;
+  gap: 4px;
+}
+.language-switch {
+  display: flex;
+  height: 26px;
+  margin-right: 4px;
+}
+.language-switch button {
+  padding: 0 9px;
+  font-size: 13px;
+  line-height: 26px;
+  color: var(--color-text-soft);
+  border-bottom: 2px solid transparent;
+}
+.language-switch button:hover {
+  color: var(--color-text);
+}
+.language-switch button[aria-pressed='true'] {
+  color: var(--color-text);
+  font-weight: 600;
+  border-color: var(--color-accent);
+}
+.icon-button {
+  width: 32px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 3px;
+  color: var(--color-text-soft);
+}
+.icon-button:hover {
+  background: var(--color-selected);
+  color: var(--color-text);
+}
+.topbar__cv {
+  margin-left: 6px;
+  height: 28px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 2px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.topbar__cv:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* computer */
+@media (min-width: 900px) {
+  [data-tip] {
+    position: relative;
+  }
+  [data-tip]:hover::after,
+  [data-tip]:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    z-index: 50;
+    padding: 0 9px;
+    height: 28px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line-strong);
+    font: 400 13px/26px var(--font-text);
+    color: var(--color-text);
+    white-space: nowrap;
+    border-radius: 2px;
+    animation: fade 0.12s 0.35s linear backwards;
+  }
+}
+
+/* small computer */
+@media (max-width: 1240px) and (min-width: 900px) {
+  .topbar {
+    grid-template-columns: 262px minmax(0, 1fr) auto;
+  }
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .topbar {
+    position: relative;
+    height: 56px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .topbar__brand {
+    padding-left: var(--page-padding);
+    font-size: 15px;
+    gap: 11px;
+  }
+  .topbar__brand i {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+  }
+  .topbar__search {
+    display: none;
+  }
+  .topbar__actions {
+    padding-right: 8px;
+    gap: 0;
+  }
+  .topbar__actions .topbar__cv {
+    display: none;
+  }
+  .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+  .language-switch {
+    height: 44px;
+    margin: 0;
+  }
+  .language-switch button {
+    line-height: 42px;
+    padding: 0 10px;
+    font-size: 15px;
+    border: 0;
+  }
+  .language-switch button[aria-pressed='true'] {
+    display: none;
+  }
+}
+
+/* the button shows the theme it changes to */
+[data-theme='light'] .icon-button .icon--sun,
+[data-theme='dark'] .icon-button .icon--moon {
+  display: none;
+}

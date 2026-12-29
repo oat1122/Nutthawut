@@ -1,0 +1,27 @@
+import { projects } from '../../content/projects/index.js';
+import { aboutPage } from './about.js';
+import { contactPage } from './contact.js';
+import { homePage } from './home.js';
+import { notFoundPage } from './not-found.js';
+import { projectPage } from './project.js';
+import { toolsPage } from './tools.js';
+import { workPage } from './work.js';
+
+/**
+ * Every page of the site. A page is:
+ *   id           also the id of its tab
+ *   path         address from the root of the site; one that ends in "/" becomes a folder with index.html
+ *   title        name in the browser tab
+ *   description  { th, en }, for search engines and link previews
+ *   script       file in src/js/pages, when the page needs one
+ *   body         the HTML inside <main>
+ */
+export const pages = () => [
+  homePage(),
+  workPage(),
+  ...projects.map(projectPage),
+  toolsPage(),
+  aboutPage(),
+  contactPage(),
+  notFoundPage(),
+];

@@ -1,0 +1,50 @@
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.button {
+  height: 44px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--color-text);
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.button:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.button--dark {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.button--dark:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.button--accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.button--accent:hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .button {
+    height: 48px;
+  }
+}

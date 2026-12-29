@@ -1,0 +1,16 @@
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+}
+.tech-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.tech-list .logo {
+  width: 18px;
+  height: 18px;
+}

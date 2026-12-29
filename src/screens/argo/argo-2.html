@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>argo-2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./argo-2.css" />
+  </head>
+  <body>
+    <div class="plate" style="left: 478px; top: 108px; width: 212px; height: 300px">
+      <div class="row" style="gap: 8px; height: 36px; padding: 0 13px; font-size: 13.5px">
+        <span style="display: flex">
+          <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800" />
+          </svg>
+        </span>
+        <b style="font-weight: 600">ทีมพัฒนา</b>
+        <span class="mut" style="font-size: 13px">เอเจนต์ 2 ตัว</span>
+      </div>
+    </div>
+    <svg class="wire">
+      <path d="M230 270H268" stroke="#90adff" />
+      <path d="M446 270C470 270 466 204 490 204" stroke="#e0b563" />
+      <path d="M446 270C470 270 466 338 490 338" stroke="#e0b563" />
+      <path d="M678 204C706 204 700 270 726 270" stroke="#92b1ff" />
+      <path d="M678 338C706 338 700 270 726 270" stroke="#bfa2eb" />
+      <path d="M813 334C813 476 294 396 294 458" stroke="#94c4ff" stroke-width="2.6" />
+      <path d="M506 566H546" stroke="#81cdb4" stroke-dasharray="5 5" />
+      <path d="M712 566H744" stroke="#f3ac96" stroke-dasharray="5 5" />
+      <g fill="#1b1d21" stroke-width="2">
+        <circle cx="268" cy="270" r="4.500" stroke="#90adff" />
+        <circle cx="490" cy="204" r="4.500" stroke="#e0b563" />
+        <circle cx="490" cy="338" r="4.500" stroke="#e0b563" />
+        <circle cx="726" cy="270" r="4.500" stroke="#92b1ff" />
+        <circle cx="294" cy="458" r="4.500" stroke="#94c4ff" />
+        <circle cx="546" cy="566" r="4.500" stroke="#81cdb4" />
+        <circle cx="744" cy="566" r="4.500" stroke="#f3ac96" />
+      </g>
+    </svg>
+    <div class="wl"
+        style="left: 560px; top: 416px; box-shadow: inset 0 0 0 1px #5e7fa8; color: #cfe4ff;
+            font-family: 'JetBrains Mono'; font-weight: 400">
+      result <svg class="ic " width="13" height="13" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5l7 7-7 7" />
+      </svg> task
+    </div>
+    <div class="card st" style="left: 82px; top: 212px; width: 148px">
+      <div class="row" style="gap: 9px; align-items: flex-start">
+        <span style="color: #90adff; margin-top: 3px; display: flex">
+          <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" />
+          </svg>
+        </span>
+        <span><small>บรีฟที่จะส่ง<br>ให้เอเจนต์</small><b>โจทย์จากร้าน</b></span>
+      </div>
+      <span class="pill d"><i></i>เสร็จแล้ว</span>
+    </div>
+    <div class="abs"
+        style="left: 82px; top: 112px; width: 364px; height: 76px; padding: 12px 16px; border-radius: 3px;
+            color: #fffaf0; font-size: 15px; font-weight: 600; line-height: 25px;
+            background: linear-gradient(160deg,rgb(255 255 255/.12),transparent 50%),#b5872b;
+            box-shadow: 0 10px 20px rgb(0 0 0/.3)">
+      ส่งฟรีเริ่มที่ 1,500 บาท คิดหลังหักคูปองแล้ว<br>
+      ฝ่ายขายยืนยันเมื่อเช้า
+    </div>
+    <div class="card fc" style="left: 268px; top: 206px; width: 178px; height: 130px; --w: #e0b563;">
+      <div class="row" style="gap: 9px">
+        <span class="gl">
+          <img width="18" height="18" alt=""
+              src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==">
+        </span>
+        <span><b>Lead</b><small>Claude</small></span>
+      </div>
+      <p>แบ่งงาน กำหนดเกณฑ์</p>
+      <span class="pill d"><i></i>เสร็จแล้ว</span>
+      <code>แบ่งเป็น 2 งานแล้ว</code>
+    </div>
+    <div class="card fc" style="left: 490px; top: 144px; width: 188px; height: 126px; --w: #92b1ff;">
+      <div class="row" style="gap: 9px">
+        <span class="gl">
+          <img width="18" height="18" alt=""
+              src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==">
+        </span>
+        <span><b>Frontend</b><small>Claude</small></span>
+      </div>
+      <p>แถบยอดที่ขาดก่อนส่งฟรี</p>
+      <span class="pill d"><i></i>เสร็จแล้ว</span>
+      <code>แก้ CartBar.jsx แล้ว</code>
+    </div>
+    <div class="card fc" style="left: 490px; top: 276px; width: 188px; height: 126px; --w: #bfa2eb;">
+      <div class="row" style="gap: 9px">
+        <span class="gl">
+          <img width="18" height="18" alt=""
+              src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNvZGV4PC90aXRsZT48cGF0aCBkPSJNMTkuNTAzIDBINC40OTZBNC40OTYgNC40OTYgMCAwMDAgNC40OTZ2MTUuMDA3QTQuNDk2IDQuNDk2IDAgMDA0LjQ5NiAyNGgxNS4wMDdBNC40OTYgNC40OTYgMCAwMDI0IDE5LjUwM1Y0LjQ5NkE0LjQ5NiA0LjQ5NiAwIDAwMTkuNTAzIDB6IiBmaWxsPSIjZmZmIj48L3BhdGg+PHBhdGggZD0iTTkuMDY0IDMuMzQ0YTQuNTc4IDQuNTc4IDAgMDEyLjI4NS0uMzEyYzEgLjExNSAxLjg5MS41NCAyLjY3MyAxLjI3NS4wMS4wMS4wMjQuMDE3LjAzNy4wMjFhLjA5LjA5IDAgMDAuMDQzIDAgNC41NSA0LjU1IDAgMDEzLjA0Ni4yNzVsLjA0Ny4wMjIuMTE2LjA1N2E0LjU4MSA0LjU4MSAwIDAxMi4xODggMi4zOTljLjIwOS41MS4zMTMgMS4wNDEuMzE1IDEuNTk1YTQuMjQgNC4yNCAwIDAxLS4xMzQgMS4yMjMuMTIzLjEyMyAwIDAwLjAzLjExNWMuNTk0LjYwNy45ODggMS4zMyAxLjE4MyAyLjE3LjI4OSAxLjQyNS0uMDA3IDIuNzEtLjg4NyAzLjg1NGwtLjEzNi4xNjZhNC41NDggNC41NDggMCAwMS0yLjIwMSAxLjM4OC4xMjMuMTIzIDAgMDAtLjA4MS4wNzZjLS4xOTEuNTUxLS4zODMgMS4wMjMtLjc0IDEuNDk0LS45IDEuMTg3LTIuMjIyIDEuODQ2LTMuNzExIDEuODM4LTEuMTg3LS4wMDYtMi4yMzktLjQ0LTMuMTU3LTEuMzAyYS4xMDcuMTA3IDAgMDAtLjEwNS0uMDI0Yy0uMzg4LjEyNS0uNzguMTQzLTEuMjA0LjEzOGE0LjQ0MSA0LjQ0MSAwIDAxLTEuOTQ1LS40NjYgNC41NDQgNC41NDQgMCAwMS0xLjYxLTEuMzM1Yy0uMTUyLS4yMDItLjMwMy0uMzkyLS40MTQtLjYxN2E1LjgxIDUuODEgMCAwMS0uMzctLjk2MSA0LjU4MiA0LjU4MiAwIDAxLS4wMTQtMi4yOTguMTI0LjEyNCAwIDAwLjAwNi0uMDU2LjA4NS4wODUgMCAwMC0uMDI3LS4wNDggNC40NjcgNC40NjcgMCAwMS0xLjAzNC0xLjY1MSAzLjg5NiAzLjg5NiAwIDAxLS4yNTEtMS4xOTIgNS4xODkgNS4xODkgMCAwMS4xNDEtMS42Yy4zMzctMS4xMTIuOTgyLTEuOTg1IDEuOTMzLTIuNjE4LjIxMi0uMTQxLjQxMy0uMjUxLjYwMS0uMzMuMjE1LS4wODkuNDMtLjE2NC42NDYtLjIyN2EuMDk4LjA5OCAwIDAwLjA2NS0uMDY2IDQuNTEgNC41MSAwIDAxLjgyOS0xLjYxNSA0LjUzNSA0LjUzNSAwIDAxMS44MzctMS4zODh6bTMuNDgyIDEwLjU2NWEuNjM3LjYzNyAwIDAwMCAxLjI3MmgzLjYzNmEuNjM3LjYzNyAwIDEwMC0xLjI3MmgtMy42MzZ6TTguNDYyIDkuMjNhLjYzNy42MzcgMCAwMC0xLjEwNi42MzFsMS4yNzIgMi4yMjQtMS4yNjYgMi4xMzZhLjYzNi42MzYgMCAxMDEuMDk1LjY0OWwxLjQ1NC0yLjQ1NWEuNjM2LjYzNiAwIDAwLjAwNS0uNjRMOC40NjIgOS4yM3oiIGZpbGw9InVybCgjbG9iZS1pY29ucy1jb2RleC1fUl8wXykiPjwvcGF0aD48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLWNvZGV4LV9SXzBfIiB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIyMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0IxQTdGRiI+PC9zdG9wPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM3QTlERkYiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzOTQxRkYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48L3N2Zz4=">
+        </span>
+        <span><b>Backend</b><small>Codex</small></span>
+      </div>
+      <p>คิดค่าส่งฝั่งเซิร์ฟเวอร์</p>
+      <span class="pill d"><i></i>เสร็จแล้ว</span>
+      <code>เพิ่ม shippingFee()</code>
+    </div>
+    <div class="card fc" style="left: 726px; top: 206px; width: 174px; height: 130px; --w: #81cdb4;">
+      <div class="row" style="gap: 9px">
+        <span class="gl">
+          <img width="18" height="18" alt=""
+              src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNvZGV4PC90aXRsZT48cGF0aCBkPSJNMTkuNTAzIDBINC40OTZBNC40OTYgNC40OTYgMCAwMDAgNC40OTZ2MTUuMDA3QTQuNDk2IDQuNDk2IDAgMDA0LjQ5NiAyNGgxNS4wMDdBNC40OTYgNC40OTYgMCAwMDI0IDE5LjUwM1Y0LjQ5NkE0LjQ5NiA0LjQ5NiAwIDAwMTkuNTAzIDB6IiBmaWxsPSIjZmZmIj48L3BhdGg+PHBhdGggZD0iTTkuMDY0IDMuMzQ0YTQuNTc4IDQuNTc4IDAgMDEyLjI4NS0uMzEyYzEgLjExNSAxLjg5MS41NCAyLjY3MyAxLjI3NS4wMS4wMS4wMjQuMDE3LjAzNy4wMjFhLjA5LjA5IDAgMDAuMDQzIDAgNC41NSA0LjU1IDAgMDEzLjA0Ni4yNzVsLjA0Ny4wMjIuMTE2LjA1N2E0LjU4MSA0LjU4MSAwIDAxMi4xODggMi4zOTljLjIwOS41MS4zMTMgMS4wNDEuMzE1IDEuNTk1YTQuMjQgNC4yNCAwIDAxLS4xMzQgMS4yMjMuMTIzLjEyMyAwIDAwLjAzLjExNWMuNTk0LjYwNy45ODggMS4zMyAxLjE4MyAyLjE3LjI4OSAxLjQyNS0uMDA3IDIuNzEtLjg4NyAzLjg1NGwtLjEzNi4xNjZhNC41NDggNC41NDggMCAwMS0yLjIwMSAxLjM4OC4xMjMuMTIzIDAgMDAtLjA4MS4wNzZjLS4xOTEuNTUxLS4zODMgMS4wMjMtLjc0IDEuNDk0LS45IDEuMTg3LTIuMjIyIDEuODQ2LTMuNzExIDEuODM4LTEuMTg3LS4wMDYtMi4yMzktLjQ0LTMuMTU3LTEuMzAyYS4xMDcuMTA3IDAgMDAtLjEwNS0uMDI0Yy0uMzg4LjEyNS0uNzguMTQzLTEuMjA0LjEzOGE0LjQ0MSA0LjQ0MSAwIDAxLTEuOTQ1LS40NjYgNC41NDQgNC41NDQgMCAwMS0xLjYxLTEuMzM1Yy0uMTUyLS4yMDItLjMwMy0uMzkyLS40MTQtLjYxN2E1LjgxIDUuODEgMCAwMS0uMzctLjk2MSA0LjU4MiA0LjU4MiAwIDAxLS4wMTQtMi4yOTguMTI0LjEyNCAwIDAwLjAwNi0uMDU2LjA4NS4wODUgMCAwMC0uMDI3LS4wNDggNC40NjcgNC40NjcgMCAwMS0xLjAzNC0xLjY1MSAzLjg5NiAzLjg5NiAwIDAxLS4yNTEtMS4xOTIgNS4xODkgNS4xODkgMCAwMS4xNDEtMS42Yy4zMzctMS4xMTIuOTgyLTEuOTg1IDEuOTMzLTIuNjE4LjIxMi0uMTQxLjQxMy0uMjUxLjYwMS0uMzMuMjE1LS4wODkuNDMtLjE2NC42NDYtLjIyN2EuMDk4LjA5OCAwIDAwLjA2NS0uMDY2IDQuNTEgNC41MSAwIDAxLjgyOS0xLjYxNSA0LjUzNSA0LjUzNSAwIDAxMS44MzctMS4zODh6bTMuNDgyIDEwLjU2NWEuNjM3LjYzNyAwIDAwMCAxLjI3MmgzLjYzNmEuNjM3LjYzNyAwIDEwMC0xLjI3MmgtMy42MzZ6TTguNDYyIDkuMjNhLjYzNy42MzcgMCAwMC0xLjEwNi42MzFsMS4yNzIgMi4yMjQtMS4yNjYgMi4xMzZhLjYzNi42MzYgMCAxMDEuMDk1LjY0OWwxLjQ1NC0yLjQ1NWEuNjM2LjYzNiAwIDAwLjAwNS0uNjRMOC40NjIgOS4yM3oiIGZpbGw9InVybCgjbG9iZS1pY29ucy1jb2RleC1fUl8wXykiPjwvcGF0aD48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLWNvZGV4LV9SXzBfIiB4MT0iMTIiIHgyPSIxMiIgeTE9IjMiIHkyPSIyMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0IxQTdGRiI+PC9zdG9wPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM3QTlERkYiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzOTQxRkYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48L3N2Zz4=">
+        </span>
+        <span><b>Reviewer</b><small>Codex</small></span>
+      </div>
+      <p>ตรวจโค้ดก่อนทดสอบ</p>
+      <span class="pill d"><i></i>เสร็จแล้ว</span>
+      <code>แก้ครบแล้ว ผ่าน</code>
+    </div>
+    <div class="card con"
+        style="left: 82px; top: 458px; width: 424px; height: 270px; outline: 1.5px solid var(--working)">
+      <div class="ch">
+        <img width="17" height="17" alt=""
+            src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkdlbWluaTwvdGl0bGU+PHBhdGggZD0iTTIwLjYxNiAxMC44MzVhMTQuMTQ3IDE0LjE0NyAwIDAxLTQuNDUtMy4wMDEgMTQuMTExIDE0LjExMSAwIDAxLTMuNjc4LTYuNDUyLjUwMy41MDMgMCAwMC0uOTc1IDAgMTQuMTM0IDE0LjEzNCAwIDAxLTMuNjc5IDYuNDUyIDE0LjE1NSAxNC4xNTUgMCAwMS00LjQ1IDMuMDAxYy0uNjUuMjgtMS4zMTguNTA1LTIuMDAyLjY3OGEuNTAyLjUwMiAwIDAwMCAuOTc1Yy42ODQuMTcyIDEuMzUuMzk3IDIuMDAyLjY3N2ExNC4xNDcgMTQuMTQ3IDAgMDE0LjQ1IDMuMDAxIDE0LjExMiAxNC4xMTIgMCAwMTMuNjc5IDYuNDUzLjUwMi41MDIgMCAwMC45NzUgMGMuMTcyLS42ODUuMzk3LTEuMzUxLjY3Ny0yLjAwM2ExNC4xNDUgMTQuMTQ1IDAgMDEzLjAwMS00LjQ1IDE0LjExMyAxNC4xMTMgMCAwMTYuNDUzLTMuNjc4LjUwMy41MDMgMCAwMDAtLjk3NSAxMy4yNDUgMTMuMjQ1IDAgMDEtMi4wMDMtLjY3OHoiIGZpbGw9IiMzMTg2RkYiPjwvcGF0aD48cGF0aCBkPSJNMjAuNjE2IDEwLjgzNWExNC4xNDcgMTQuMTQ3IDAgMDEtNC40NS0zLjAwMSAxNC4xMTEgMTQuMTExIDAgMDEtMy42NzgtNi40NTIuNTAzLjUwMyAwIDAwLS45NzUgMCAxNC4xMzQgMTQuMTM0IDAgMDEtMy42NzkgNi40NTIgMTQuMTU1IDE0LjE1NSAwIDAxLTQuNDUgMy4wMDFjLS42NS4yOC0xLjMxOC41MDUtMi4wMDIuNjc4YS41MDIuNTAyIDAgMDAwIC45NzVjLjY4NC4xNzIgMS4zNS4zOTcgMi4wMDIuNjc3YTE0LjE0NyAxNC4xNDcgMCAwMTQuNDUgMy4wMDEgMTQuMTEyIDE0LjExMiAwIDAxMy42NzkgNi40NTMuNTAyLjUwMiAwIDAwLjk3NSAwYy4xNzItLjY4NS4zOTctMS4zNTEuNjc3LTIuMDAzYTE0LjE0NSAxNC4xNDUgMCAwMTMuMDAxLTQuNDUgMTQuMTEzIDE0LjExMyAwIDAxNi40NTMtMy42NzguNTAzLjUwMyAwIDAwMC0uOTc1IDEzLjI0NSAxMy4yNDUgMCAwMS0yLjAwMy0uNjc4eiIgZmlsbD0idXJsKCNsb2JlLWljb25zLWdlbWluaS0wLV9SXzBfKSI+PC9wYXRoPjxwYXRoIGQ9Ik0yMC42MTYgMTAuODM1YTE0LjE0NyAxNC4xNDcgMCAwMS00LjQ1LTMuMDAxIDE0LjExMSAxNC4xMTEgMCAwMS0zLjY3OC02LjQ1Mi41MDMuNTAzIDAgMDAtLjk3NSAwIDE0LjEzNCAxNC4xMzQgMCAwMS0zLjY3OSA2LjQ1MiAxNC4xNTUgMTQuMTU1IDAgMDEtNC40NSAzLjAwMWMtLjY1LjI4LTEuMzE4LjUwNS0yLjAwMi42NzhhLjUwMi41MDIgMCAwMDAgLjk3NWMuNjg0LjE3MiAxLjM1LjM5NyAyLjAwMi42NzdhMTQuMTQ3IDE0LjE0NyAwIDAxNC40NSAzLjAwMSAxNC4xMTIgMTQuMTEyIDAgMDEzLjY3OSA2LjQ1My41MDIuNTAyIDAgMDAuOTc1IDBjLjE3Mi0uNjg1LjM5Ny0xLjM1MS42NzctMi4wMDNhMTQuMTQ1IDE0LjE0NSAwIDAxMy4wMDEtNC40NSAxNC4xMTMgMTQuMTEzIDAgMDE2LjQ1My0zLjY3OC41MDMuNTAzIDAgMDAwLS45NzUgMTMuMjQ1IDEzLjI0NSAwIDAxLTIuMDAzLS42Nzh6IiBmaWxsPSJ1cmwoI2xvYmUtaWNvbnMtZ2VtaW5pLTEtX1JfMF8pIj48L3BhdGg+PHBhdGggZD0iTTIwLjYxNiAxMC44MzVhMTQuMTQ3IDE0LjE0NyAwIDAxLTQuNDUtMy4wMDEgMTQuMTExIDE0LjExMSAwIDAxLTMuNjc4LTYuNDUyLjUwMy41MDMgMCAwMC0uOTc1IDAgMTQuMTM0IDE0LjEzNCAwIDAxLTMuNjc5IDYuNDUyIDE0LjE1NSAxNC4xNTUgMCAwMS00LjQ1IDMuMDAxYy0uNjUuMjgtMS4zMTguNTA1LTIuMDAyLjY3OGEuNTAyLjUwMiAwIDAwMCAuOTc1Yy42ODQuMTcyIDEuMzUuMzk3IDIuMDAyLjY3N2ExNC4xNDcgMTQuMTQ3IDAgMDE0LjQ1IDMuMDAxIDE0LjExMiAxNC4xMTIgMCAwMTMuNjc5IDYuNDUzLjUwMi41MDIgMCAwMC45NzUgMGMuMTcyLS42ODUuMzk3LTEuMzUxLjY3Ny0yLjAwM2ExNC4xNDUgMTQuMTQ1IDAgMDEzLjAwMS00LjQ1IDE0LjExMyAxNC4xMTMgMCAwMTYuNDUzLTMuNjc4LjUwMy41MDMgMCAwMDAtLjk3NSAxMy4yNDUgMTMuMjQ1IDAgMDEtMi4wMDMtLjY3OHoiIGZpbGw9InVybCgjbG9iZS1pY29ucy1nZW1pbmktMi1fUl8wXykiPjwvcGF0aD48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLWdlbWluaS0wLV9SXzBfIiB4MT0iNyIgeDI9IjExIiB5MT0iMTUuNSIgeTI9IjEyIj48c3RvcCBzdG9wLWNvbG9yPSIjMDhCOTYyIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDhCOTYyIiBzdG9wLW9wYWNpdHk9IjAiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtZ2VtaW5pLTEtX1JfMF8iIHgxPSI4IiB4Mj0iMTEuNSIgeTE9IjUuNSIgeTI9IjExIj48c3RvcCBzdG9wLWNvbG9yPSIjRjk0NTQzIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjk0NTQzIiBzdG9wLW9wYWNpdHk9IjAiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtZ2VtaW5pLTItX1JfMF8iIHgxPSIzLjUiIHgyPSIxNy41IiB5MT0iMTMuNSIgeTI9IjEyIj48c3RvcCBzdG9wLWNvbG9yPSIjRkFCQzEyIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuNDYiIHN0b3AtY29sb3I9IiNGQUJDMTIiIHN0b3Atb3BhY2l0eT0iMCI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPg==">
+        <svg class="ic mut" width="12" height="12" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+        <i class="dot" style="background: #f5b83d"></i>
+        <b>Tester</b>
+        <span class="sp"></span>
+        <span class="pill w"><i></i>กำลังทำงาน</span>
+        <span class="seg"><span>แบบสนทนา</span><span class="on">เทอร์มินัล</span></span>
+      </div>
+      <div class="row"
+          style="height: 30px; padding: 0 13px; gap: 8px; font-size: 13.5px; background: #2f3948;
+              border-left: 3px solid var(--accent)">
+        <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <b style="font-weight: 600">ทดสอบหน้าชำระเงิน</b>
+        <span class="sp"></span>
+        <span class="mut" style="font-size: 13px">รอบที่ 2</span>
+      </div>
+      <pre>$ npx playwright test checkout.spec.js
+
+<b>Running 6 tests using 2 workers</b>
+  <span class="g">✓</span>  ยอด 1,499 บาท คิดค่าส่ง 60 บาท
+  <span class="g">✓</span>  ยอด 1,500 บาท ส่งฟรี
+  <span class="g">✓</span>  ใช้คูปองแล้วยอดไม่ถึง คิดค่าส่ง
+  <span class="g">✓</span>  แถบยอดที่ขาดตรงกับตะกร้า
+  <span class="k">…</span>  <span class="k">กดสั่งซื้อซ้ำบนจอ 390 px</span></pre>
+    </div>
+    <div class="card st" style="left: 546px; top: 514px; width: 166px">
+      <div class="row" style="gap: 9px; align-items: flex-start">
+        <span style="color: #f3ac96; margin-top: 3px; display: flex">
+          <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        <span><small>ตรวจสอบ</small><b>ร้านตรวจรับ</b></span>
+      </div>
+      <span class="pill"><i></i>อยู่ในคิว</span>
+    </div>
+    <div class="card st" style="left: 744px; top: 514px; width: 156px">
+      <div class="row" style="gap: 9px; align-items: flex-start">
+        <span style="color: #81cdb4; margin-top: 3px; display: flex">
+          <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+            <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+          </svg>
+        </span>
+        <span><small>ผลลัพธ์</small><b>แพตช์และเทสต์</b></span>
+      </div>
+      <span class="pill"><i></i>อยู่ในคิว</span>
+    </div>
+    <div class="card"
+        style="left: 546px; top: 634px; width: 354px; height: 94px; padding: 9px 14px; font-size: 14px">
+      <div class="row" style="gap: 8px; font-weight: 600">
+        <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+          <path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8" />
+        </svg>
+        เกณฑ์ตรวจรับ
+        <span class="sp"></span>
+        <span class="mut" style="font-size: 13px; font-weight: 500">เหลือ 1 งาน</span>
+      </div>
+      <div class="row" style="gap: 8px; margin-top: 6px; color: var(--faint); text-decoration: line-through">
+        <span class="tk" style="background: #3ecf8e; border-color: #3ecf8e; color: #10271c">
+          <svg class="ic " width="12" height="12" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
+        </span>
+        ยอดครบ 1,500 บาทต้องส่งฟรี
+      </div>
+      <div class="row" style="gap: 8px; margin-top: 4px">
+        <span class="tk"></span>
+        สั่งซื้อบนมือถือได้โดยไม่เกิดออร์เดอร์ซ้ำ
+      </div>
+    </div>
+    <div class="glass cap"
+        style="left: 80px; top: 62px; height: 36px; gap: 11px; border-radius: 18px; font-size: 13.5px">
+      <span class="row" style="gap: 7px">
+        <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+          <path d="M6 3v12" />
+          <circle cx="18" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+          <path d="M18 9a9 9 0 0 1-9 9" />
+        </svg>
+        <b style="font-weight: 600">ส่งฟรีเมื่อยอดครบ 1,500</b>
+      </span>
+      <span style="width: 62px; height: 6px; border-radius: 3px; background: #4a4d53; display: flex">
+        <i style="width: 62%; background: var(--done); border-radius: 3px"></i>
+      </span>
+      <span class="mut">5 จาก 8 ขั้น · ทำงานอยู่</span>
+      <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+      </svg>
+      <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.700 9.700 0 0 0-6.700 2.700L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+    </div>
+    <div class="glass"
+        style="right: 14px; top: 62px; width: 352px; height: 668px;
+            background: linear-gradient(155deg,rgb(250 251 255/.06),transparent 43%),#2a2b2e; overflow: hidden">
+      <div class="row" style="height: 48px; padding: 0 15px; gap: 13px">
+        <b style="font-size: 15.5px; font-weight: 600">เวิร์กโฟลว์ของทีม</b>
+        <span class="sp"></span>
+        <svg class="ic " width="17" height="17" viewBox="0 0 24 24">
+          <path d="M9.900 15.500A2 2 0 0 0 8.500 14.100l-6.100-1.600a.5.500 0 0 1 0-1L8.500 9.900A2 2 0 0 0 9.900 8.500l1.600-6.100a.5.500 0 0 1 1 0l1.600 6.100a2 2 0 0 0 1.400 1.400l6.100 1.600a.5.500 0 0 1 0 1l-6.100 1.600a2 2 0 0 0-1.400 1.400l-1.600 6.100a.5.500 0 0 1-1 0zM20 3v4M22 5h-4" />
+        </svg>
+        <svg class="ic " width="17" height="17" viewBox="0 0 24 24">
+          <path d="m16 6 4 14M12 6v14M8 8v12M4 4v16" />
+        </svg>
+        <svg class="ic " width="17" height="17" viewBox="0 0 24 24">
+          <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+          <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+        </svg>
+        <svg class="ic " width="17" height="17" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </div>
+      <div class="sec">
+        <div class="mut" style="font-size: 13px">ทำงานอยู่</div>
+        <div style="font-size: 16.5px; font-weight: 600; line-height: 24px">ส่งฟรีเมื่อยอดครบ 1,500 บาท</div>
+        <div class="seg" style="margin-top: 9px">
+          <span class="on" style="flex: 1; justify-content: center; padding: 4px 6px">
+            <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+            ภาพรวมเวิร์กโฟลว์
+          </span>
+          <span style="flex: 1; justify-content: center; padding: 4px 6px">
+            <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="m7 11 2-2-2-2M11 13h4" />
+            </svg>
+            เทอร์มินัลเต็ม
+          </span>
+        </div>
+        <div class="row" style="gap: 7px; margin-top: 9px">
+          <span class="btn">
+            <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+            </svg>
+            พักการรัน
+          </span>
+          <span class="btn">
+            <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+              <path d="M21.200 6.800a2.800 2.800 0 0 0-4-4L3.800 16.200a2 2 0 0 0-.5.8L2 21.400a.5.500 0 0 0 .6.600l4.400-1.300a2 2 0 0 0 .8-.5zM15 5l4 4" />
+            </svg>
+          </span>
+          <span class="btn">
+            <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+              <path d="M9.900 15.500A2 2 0 0 0 8.500 14.100l-6.100-1.600a.5.500 0 0 1 0-1L8.500 9.900A2 2 0 0 0 9.900 8.500l1.600-6.100a.5.500 0 0 1 1 0l1.600 6.100a2 2 0 0 0 1.400 1.400l6.100 1.600a.5.500 0 0 1 0 1l-6.100 1.600a2 2 0 0 0-1.400 1.400l-1.600 6.100a.5.500 0 0 1-1 0zM20 3v4M22 5h-4" />
+            </svg>
+          </span>
+          <span class="btn">
+            <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="mut" style="font-size: 13px">เส้นทางการส่งงาน</div>
+        <div class="row" style="gap: 7px; font-weight: 600; font-size: 14.500px; white-space: nowrap">
+          ตรวจโค้ด <svg class="ic " width="14" height="14" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg> ทดสอบหน้าชำระเงิน
+        </div>
+        <div class="row" style="gap: 8px; margin-top: 4px; font-size: 13.5px">
+          <span class="mut">สถานะขั้นที่รับงาน</span>
+          <span style="color: var(--working)" class="row">
+            <i class="dot" style="background: var(--working); margin-right: 6px"></i>
+            กำลังทำงาน
+          </span>
+        </div>
+      </div>
+      <div class="sec row" style="gap: 9px; padding: 9px 16px">
+        <svg class="ic " width="17" height="17" viewBox="0 0 24 24">
+          <path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+        <b style="font-weight: 600">การทำงานสด</b>
+        <span class="btn" style="height: 27px; font-size: 13px; padding: 0 9px">ดูทุกขั้น</span>
+        <span class="sp"></span>
+        <span style="font-size: 13.5px">ดูสด</span>
+        <span style="width: 36px; height: 21px; border-radius: 11px; background: var(--accent);
+                position: relative">
+          <i style="position: absolute; right: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50%;
+                  background: #fff"></i>
+        </span>
+      </div>
+      <div style="padding: 0 16px; border-top: 1px solid var(--line)">
+        <div class="lg">
+          <div class="row" style="gap: 7px">
+            <span style="color: var(--accent); display: flex">
+              <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+            <b>Reviewer → Tester</b>
+            <span class="sp"></span>
+            <span class="mut" style="font: 400 13px 'JetBrains Mono'">14:32</span>
+          </div>
+          <p>คูปองถูกแล้ว ช่วยลองกดสั่งซื้อซ้ำบนมือถือ</p>
+        </div>
+        <div class="lg">
+          <div class="row" style="gap: 7px">
+            <span style="color: var(--accent); display: flex">
+              <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+            <b>Backend → Reviewer</b>
+            <span class="sp"></span>
+            <span class="mut" style="font: 400 13px 'JetBrains Mono'">14:29</span>
+          </div>
+          <p>ย้ายการคิดส่วนลดมาก่อนค่าส่ง เทสต์ผ่าน 9 เคส</p>
+        </div>
+        <div class="lg">
+          <div class="row" style="gap: 7px">
+            <span style="color: var(--accent); display: flex">
+              <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+            <b>Reviewer → Backend</b>
+            <span class="sp"></span>
+            <span class="mut" style="font: 400 13px 'JetBrains Mono'">14:21</span>
+          </div>
+          <p>หักคูปองแล้วเหลือ 1,420 บาท แต่ยังได้ส่งฟรี</p>
+        </div>
+        <div class="lg">
+          <div class="row" style="gap: 7px">
+            <span style="color: var(--accent); display: flex">
+              <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+            <b>Frontend → Reviewer</b>
+            <span class="sp"></span>
+            <span class="mut" style="font: 400 13px 'JetBrains Mono'">14:16</span>
+          </div>
+          <p>แถบยอดที่ขาดเสร็จแล้ว ลองกับตะกร้า 3 แบบ</p>
+        </div>
+        <div class="lg">
+          <div class="row" style="gap: 7px">
+            <span style="color: var(--accent); display: flex">
+              <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+            <b>Lead → Frontend</b>
+            <span class="sp"></span>
+            <span class="mut" style="font: 400 13px 'JetBrains Mono'">14:08</span>
+          </div>
+          <p>เพิ่มแถบบอกยอดที่ขาดก่อนได้ส่งฟรี</p>
+        </div>
+      </div>
+    </div>
+    <div class="glass cap" style="left: 80px; top: 14px">
+      <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      </svg>
+      <b style="font-weight: 600">ร้านริมน้ำ</b>
+      <svg class="ic mut" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      <span class="tab on">
+        ชำระเงิน
+        <span class="n">5</span>
+        <svg class="ic mut" width="14" height="14" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </span>
+      <span class="tab mut">หลังร้าน<span class="n">2</span></span>
+      <span class="mut" style="display: flex; margin: 0 2px 0 4px">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+      </span>
+    </div>
+    <div class="glass cap" style="right: 14px; top: 14px">
+      <span class="row mut" style="gap: 7px">
+        <i class="dot" style="background: var(--done)"></i>
+        ทำงานอยู่ 7 ตัว
+      </span>
+      <span class="row" style="gap: 7px">
+        <svg class="ic mut" width="16" height="16" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4M12 8h.01" />
+        </svg>
+        <img width="15" height="15" alt=""
+            src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==">
+        <span class="mut">วันนี้</span> 8.4M
+      </span>
+      <span class="vs"></span>
+      <svg class="ic " width="17" height="17" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8" />
+        <path d="M3 3v5h5M12 7v5l4 2" />
+      </svg>
+      <span class="vs"></span>
+      <span class="row" style="gap: 7px">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+          <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+        </svg>
+        English
+      </span>
+      <svg class="ic " width="17" height="17" viewBox="0 0 24 24">
+        <path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.8l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    </div>
+    <div class="glass rail">
+      <span class="logo">
+        <svg width="32" height="32" viewBox="0 0 256 256">
+          <path fill="#ff8966" fill-opacity=".25" d="M128 52L182 138L128 146Z" />
+          <path fill="#d2bfd2" fill-opacity=".22" d="M128 52L78 132L128 146Z" />
+          <g fill="none" stroke-width="5" stroke-linejoin="round">
+            <path stroke="#ff8966" d="M128 52L182 138L128 146" />
+            <path stroke="#d2bfd2" d="M128 52L78 132L128 146" />
+            <path stroke="#fff0d7" d="M128 52V160" />
+          </g>
+          <g stroke-width="10" stroke-linecap="round">
+            <path stroke="#efe1d8" d="M54 166H102M138 182H184" />
+            <path stroke="#ff8966" d="M116 166H166M94 198H138" />
+            <path stroke="#d2bfd2" d="M180 166H202M72 182H124" />
+          </g>
+          <circle cx="128" cy="50" r="9" fill="#fff0d7" />
+        </svg>
+      </span>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <hr>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5" />
+        <circle cx="12" cy="12" r="2" />
+      </svg>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <rect x="8" y="2" width="8" height="4" rx="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+        <path d="m9 14 2 2 4-4" />
+      </svg>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M8 2v4M16 2v4M3 10h18" />
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <path d="m9 16 2 2 4-4" />
+      </svg>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+        <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+      </svg>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24"><path d="M6 5v11M12 5v6M18 5v14" /></svg>
+      <hr>
+      <span class="on">
+        <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+          <path d="M12 8V4H8" />
+          <rect x="4" y="8" width="16" height="12" rx="2" />
+          <path d="M2 14h2M20 14h2M15 13v2M9 13v2" />
+        </svg>
+      </span>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M8.3 10a.7.7 0 0 1-.6-1.1L11.4 3a.7.7 0 0 1 1.2 0l3.7 5.9a.7.7 0 0 1-.6 1.1z" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <circle cx="17.5" cy="17.5" r="3.5" />
+      </svg>
+      <hr>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      </svg>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z" />
+        <path d="M15 3v4a2 2 0 0 0 2 2h4" />
+      </svg>
+      <span class="sp"></span>
+      <hr>
+      <svg width="24" height="24" viewBox="0 0 22 22" fill="none" stroke-width="3"
+          style="transform: rotate(-90deg)">
+        <circle cx="11" cy="11" r="8" stroke="#55585e" />
+        <circle cx="11" cy="11" r="8" stroke="#94c4ff" stroke-linecap="round" stroke-dasharray="50.3"
+            stroke-dashoffset="29" />
+      </svg>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+      <svg class="ic " width="19" height="19" viewBox="0 0 24 24">
+        <path d="M6 3v12" />
+        <circle cx="18" cy="6" r="3" />
+        <circle cx="6" cy="18" r="3" />
+        <path d="M18 9a9 9 0 0 1-9 9" />
+      </svg>
+    </div>
+    <div class="abs dock" style="left: 250px">
+      <span class="glass dk">
+        <svg width="26" height="26" viewBox="0 0 256 256">
+          <path fill="#ff8966" fill-opacity=".25" d="M128 52L182 138L128 146Z" />
+          <path fill="#d2bfd2" fill-opacity=".22" d="M128 52L78 132L128 146Z" />
+          <g fill="none" stroke-width="5" stroke-linejoin="round">
+            <path stroke="#ff8966" d="M128 52L182 138L128 146" />
+            <path stroke="#d2bfd2" d="M128 52L78 132L128 146" />
+            <path stroke="#fff0d7" d="M128 52V160" />
+          </g>
+          <g stroke-width="10" stroke-linecap="round">
+            <path stroke="#efe1d8" d="M54 166H102M138 182H184" />
+            <path stroke="#ff8966" d="M116 166H166M94 198H138" />
+            <path stroke="#d2bfd2" d="M180 166H202M72 182H124" />
+          </g>
+          <circle cx="128" cy="50" r="9" fill="#fff0d7" />
+        </svg>
+        แชตบนบอร์ด
+        <kbd>/</kbd>
+      </span>
+      <span class="glass dk on">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+          <path d="m4 4 7.1 17 2.5-7.4L21 11.1z" />
+        </svg>
+        เลือก
+      </span>
+      <span class="glass dk">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="m7 11 2-2-2-2M11 13h4" />
+        </svg>
+        คอนโซล
+      </span>
+      <span class="glass dk">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+          <path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z" />
+          <path d="M15 3v4a2 2 0 0 0 2 2h4" />
+        </svg>
+        โน้ต
+      </span>
+      <span class="glass dk">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+          <path d="M15.7 21.3a1 1 0 0 1-1.4 0l-1.6-1.6a1 1 0 0 1 0-1.4l5.6-5.6a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4z" />
+          <path d="m18 13-1.4-6.9a1 1 0 0 0-.7-.7L3.2 2a1 1 0 0 0-1.2 1.2L5.500 15.900a1 1 0 0 0 .7.7L13 18M2.300 2.300l7.300 7.300" />
+          <circle cx="11" cy="11" r="2" />
+        </svg>
+        วาด
+      </span>
+      <span class="glass dk">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+        แทรก
+      </span>
+      <span class="glass dk">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" />
+          <rect x="7" y="7" width="7" height="5" rx="1" />
+          <rect x="10" y="12" width="7" height="5" rx="1" />
+        </svg>
+        จัดกลุ่ม
+      </span>
+      <span class="glass dk">
+        <svg class="ic " width="16" height="16" viewBox="0 0 24 24">
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+        </svg>
+        พักทั้งหมด
+      </span>
+    </div>
+    <div class="glass cap" style="right: 14px; top: 744px">
+      <svg class="ic " width="15" height="15" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+      <b style="font-weight: 600">87%</b>
+      <svg class="ic " width="15" height="15" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+      <span class="vs"></span>
+      <svg class="ic " width="15" height="15" viewBox="0 0 24 24">
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+      </svg>
+    </div>
+  </body>
+</html>

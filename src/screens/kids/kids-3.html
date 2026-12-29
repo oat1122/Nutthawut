@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kids Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@400;500&family=Noto+Music&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./kids-3.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFD965" />
+          <stop offset="1" stop-color="#FFAE12" />
+        </linearGradient>
+        <linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFE27A" />
+          <stop offset="1" stop-color="#FFC02E" />
+        </linearGradient>
+        <linearGradient id="gPur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9A6BF5" />
+          <stop offset="1" stop-color="#5B21B6" />
+        </linearGradient>
+        <linearGradient id="gBlu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6C9BFF" />
+          <stop offset="1" stop-color="#2457D6" />
+        </linearGradient>
+        <linearGradient id="gPink" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFB3CD" />
+          <stop offset="1" stop-color="#F0709D" />
+        </linearGradient>
+        <linearGradient id="gInd" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8B8DF8" />
+          <stop offset="1" stop-color="#4338CA" />
+        </linearGradient>
+        <linearGradient id="gFur" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#B98355" />
+          <stop offset="1" stop-color="#94623B" />
+        </linearGradient>
+        <symbol id="home" viewBox="0 0 24 24">
+          <path d="M5 10.4h14V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#FFE6BF" />
+          <path d="M12 2.8 2.6 10.6c-.8.7-.3 1.9.7 1.9h17.4c1 0 1.5-1.2.7-1.900z" fill="#F4794A" />
+          <path d="M12 2.8 2.6 10.600c-.3.250-.42.560-.4.860L12 5.200l9.8 6.260c.02-.3-.1-.61-.4-.86z"
+              fill="#D85A2B" />
+          <path d="M9.6 21v-4.600a2.4 2.4 0 0 1 4.8 0V21z" fill="#A9622F" />
+        </symbol>
+        <symbol id="calendar" viewBox="0 0 24 24">
+          <rect x="3" y="4.2" width="18" height="17" rx="3.6" fill="#fff" />
+          <rect x="3" y="4.2" width="18" height="17" rx="3.6" fill="none" stroke="#2F66E3" stroke-width="1.5" />
+          <path d="M3 9.600V7.800a3.6 3.6 0 0 1 3.6-3.600h10.800A3.6 3.6 0 0 1 21 7.800v1.800z" fill="#2F66E3" />
+          <path d="M8 2.600v3.200M16 2.600v3.2" stroke="#173E9E" stroke-width="1.9" stroke-linecap="round" />
+          <circle cx="8" cy="13.4" r="1.3" fill="#9DBBFF" />
+          <circle cx="12" cy="13.4" r="1.3" fill="#9DBBFF" />
+          <circle cx="16" cy="13.4" r="1.3" fill="#F4794A" />
+          <circle cx="8" cy="17.4" r="1.3" fill="#9DBBFF" />
+          <circle cx="12" cy="17.4" r="1.3" fill="#9DBBFF" />
+        </symbol>
+        <symbol id="music" viewBox="0 0 24 24">
+          <path d="M8.7 18V6.400L19.6 4v11.8" fill="none" stroke="url(#gPur)" stroke-width="2.3"
+              stroke-linejoin="round" stroke-linecap="round" />
+          <path d="M8.7 9.4 19.6 7V4L8.7 6.400z" fill="#5B21B6" />
+          <ellipse cx="6" cy="18.2" rx="3.7" ry="2.9" fill="url(#gPur)" />
+          <ellipse cx="16.9" cy="16" rx="3.7" ry="2.9" fill="url(#gPur)" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 24 24">
+          <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.3l-5.8 3.1 1.1-6.4L2.6 9.4l6.5-.9z"
+              fill="url(#gGold)" stroke="#E08E00" stroke-width="1" stroke-linejoin="round" />
+          <path d="M12 5.200l1.7 3.6-5.2 1z" fill="#fff" opacity=".55" />
+        </symbol>
+        <symbol id="piano" viewBox="0 0 24 24">
+          <path d="M3.2 9.2 5 4.600A2.4 2.4 0 0 1 7.2 3h9.600A2.4 2.4 0 0 1 19 4.600l1.8 4.600z"
+              fill="#7C4DE0" />
+          <path d="M6.6 5.200h10.800l1 2.800H5.600z" fill="#B79BF6" />
+          <rect x="2.2" y="8.8" width="19.6" height="11.8" rx="2.6" fill="url(#gPur)" />
+          <rect x="4" y="10.8" width="16" height="7.6" rx="1.2" fill="#fff" />
+          <path d="M8 10.800v7.600M12 10.800v7.600M16 10.800v7.6" stroke="#C9B8F2" stroke-width=".7" />
+          <path d="M7.1 10.800h1.800v4.200H7.100zM11.1 10.800h1.800v4.200h-1.800zM15.1 10.800h1.800v4.200h-1.800z"
+              fill="#2B1457" />
+        </symbol>
+        <symbol id="gift" viewBox="0 0 24 24">
+          <rect x="4" y="10.6" width="16" height="10.4" rx="2" fill="#F0587E" />
+          <rect x="2.8" y="7" width="18.4" height="4.6" rx="1.6" fill="#FF7C9C" />
+          <path d="M10.4 7h3.200v14h-3.200z" fill="#FFC93C" />
+          <path d="M12 7C9.8 3 5.6 2.8 6 5.5 6.2 7 9.5 7 12 7zM12 7c2.2-4 6.4-4.2 6-1.500C17.8 7 14.5 7 12 7z"
+              fill="#FFC93C" stroke="#E08E00" stroke-width=".7" />
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 24 24">
+          <path d="M12 2.600a7 7 0 0 0-4.3 12.500c.8.7 1.2 1.4 1.3 2.300h6c.1-.9.5-1.6 1.3-2.300A7 7 0 0 0 12 2.600z"
+              fill="url(#gSun)" stroke="#E08E00" stroke-width=".9" />
+          <path d="M9.2 18.600h5.600M10 20.800h4" stroke="#7A5A2B" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M9 6.600c.7-.9 1.6-1.4 2.7-1.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"
+              fill="none" />
+        </symbol>
+        <symbol id="speaker" viewBox="0 0 24 24">
+          <path d="M3 9.400A1.4 1.4 0 0 1 4.4 8H7l4.4-3.500c.7-.5 1.6 0 1.6.8v13.400c0 .8-.9 1.3-1.6.8L7 16H4.400A1.4 1.4 0 0 1 3 14.600z"
+              fill="url(#gBlu)" />
+          <path d="M16 8.600a5 5 0 0 1 0 6.800M18.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="#F4794A"
+              stroke-width="1.9" stroke-linecap="round" />
+        </symbol>
+        <symbol id="clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" fill="#F4794A" />
+          <circle cx="12" cy="12" r="7.3" fill="#fff" />
+          <path d="M12 7.600V12l3 1.9" fill="none" stroke="#173E9E" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round" />
+          <circle cx="12" cy="12" r="1.1" fill="#F4794A" />
+        </symbol>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path d="M4 5.200A2.6 2.6 0 0 1 6.6 2.600H19a1 1 0 0 1 1 1v13.600H6.600A2.6 2.6 0 0 0 4 19.800z"
+              fill="url(#gBlu)" />
+          <path d="M4 19.600a2.4 2.4 0 0 1 2.4-2.400H20v3.400a.8.8 0 0 1-.8.800H6.400A2.4 2.4 0 0 1 4 19.600z"
+              fill="#173E9E" />
+          <path d="M6 19.300a1 1 0 0 1 1-1h13v2H7a1 1 0 0 1-1-1z" fill="#fff" />
+          <path d="M12.3 6l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="#FFD965" />
+        </symbol>
+        <symbol id="game" viewBox="0 0 24 24">
+          <path d="M17.3 5H6.700a4 4 0 0 0-4 3.600C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.400a2 2 0 0 1 1.4-.6h4.400a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.300A4 4 0 0 0 17.3 5z"
+              fill="url(#gInd)" />
+          <path d="M8 8.700v4.600M5.7 11h4.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="15" cy="12.2" r="1.3" fill="#FFC93C" />
+          <circle cx="18" cy="9.7" r="1.3" fill="#FF8FB0" />
+        </symbol>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <rect x="3.5" y="3.5" width="7.6" height="7.6" rx="2.2" fill="#6366F1" />
+          <rect x="12.9" y="3.5" width="7.6" height="7.6" rx="2.2" fill="#FFC02E" />
+          <rect x="3.5" y="12.9" width="7.6" height="7.6" rx="2.2" fill="#F0709D" />
+          <rect x="12.9" y="12.9" width="7.6" height="7.6" rx="2.2" fill="#34B27B" />
+        </symbol>
+        <symbol id="flag" viewBox="0 0 24 24">
+          <path d="M6 21.500V3" stroke="#7A5A2B" stroke-width="2" stroke-linecap="round" />
+          <path d="M7 3.600c4.5-2.6 7.5 2.2 12.6.300v9.400c-5.1 2-8.1-2.7-12.6-.200z" fill="#EF4F5F" />
+          <path d="M12.7 5.500l.8 1.7 1.9.200-1.4 1.3.4 1.9-1.7-.9-1.6.900.3-1.9-1.4-1.3 1.9-.200z"
+              fill="#fff" />
+        </symbol>
+        <symbol id="fun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.6" fill="url(#gSun)" />
+          <circle cx="12" cy="12" r="9.6" fill="none" stroke="#E59A12" stroke-width=".9" />
+          <ellipse cx="8.6" cy="6.6" rx="3.2" ry="1.7" fill="#fff" opacity=".5"
+              transform="rotate(-24 8.6 6.6)" />
+          <circle cx="8.3" cy="10" r="1.2" fill="#4A2F22" />
+          <circle cx="15.7" cy="10" r="1.2" fill="#4A2F22" />
+          <path d="M7 13.200h10a5 5 0 0 1-10 0z" fill="#8C2F39" />
+          <path d="M8.9 16.700a4.6 4.6 0 0 1 6.2 0 5 5 0 0 1-6.2 0z" fill="#FF8FA3" />
+        </symbol>
+        <symbol id="okay" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.6" fill="url(#gSun)" />
+          <circle cx="12" cy="12" r="9.6" fill="none" stroke="#E59A12" stroke-width=".9" />
+          <ellipse cx="8.6" cy="6.6" rx="3.2" ry="1.7" fill="#fff" opacity=".5"
+              transform="rotate(-24 8.6 6.6)" />
+          <circle cx="8.6" cy="10" r="1.2" fill="#4A2F22" />
+          <circle cx="15.4" cy="10" r="1.2" fill="#4A2F22" />
+          <path d="M8.3 14.600q3.7 3 7.4 0" fill="none" stroke="#4A2F22" stroke-width="1.5"
+              stroke-linecap="round" />
+        </symbol>
+        <symbol id="tired" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.6" fill="url(#gSun)" />
+          <circle cx="12" cy="12" r="9.6" fill="none" stroke="#E59A12" stroke-width=".9" />
+          <ellipse cx="8.6" cy="6.6" rx="3.2" ry="1.7" fill="#fff" opacity=".5"
+              transform="rotate(-24 8.6 6.6)" />
+          <path d="M6.6 10.400h3.600M13.8 10.400h3.600M9.8 15.600h4.4" stroke="#4A2F22" stroke-width="1.5"
+              stroke-linecap="round" />
+          <path d="M18.9 12.800c1.3 1.9 1.3 3.3 0 3.5-1.3-.2-1.3-1.6 0-3.500z" fill="#5FB3F5" />
+        </symbol>
+        <symbol id="upset" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.6" fill="url(#gSun)" />
+          <circle cx="12" cy="12" r="9.6" fill="none" stroke="#E59A12" stroke-width=".9" />
+          <ellipse cx="8.6" cy="6.6" rx="3.2" ry="1.7" fill="#fff" opacity=".5"
+              transform="rotate(-24 8.6 6.6)" />
+          <path d="M6.6 8.600l3.5 1.600M17.4 8.600l-3.5 1.600M8.6 16.400q3.4-3 6.8 0" fill="none"
+              stroke="#4A2F22" stroke-width="1.5" stroke-linecap="round" />
+        </symbol>
+        <symbol id="ice" viewBox="0 0 96 96">
+          <path d="M50 14c-5-9 12-14 14-4" fill="none" stroke="#7DB54A" stroke-width="3"
+              stroke-linecap="round" />
+          <rect x="66" y="6" width="9" height="44" rx="4.5" fill="#C98A4B" transform="rotate(18 70 28)" />
+          <circle cx="34" cy="42" r="20" fill="#FFE8B5" />
+          <circle cx="62" cy="42" r="20" fill="#A9693F" />
+          <circle cx="48" cy="29" r="20" fill="url(#gPink)" />
+          <path d="M29 33c3 7 8 2 10 7s8 3 10-1 7 4 11-1c3-3 6-2 8-6" fill="#F48FB1" />
+          <circle cx="50" cy="12" r="7" fill="#E53950" />
+          <circle cx="47.5" cy="10" r="2" fill="#fff" opacity=".8" />
+          <path d="M38 24l4-2M54 21l4 2M46 34l3 1M60 31l2-3" stroke="#fff" stroke-width="2.4"
+              stroke-linecap="round" />
+          <path d="M10 52h76c0 20-14 34-38 34S10 72 10 52z" fill="#6FA8FF" />
+          <path d="M10 52h76c0 3-.3 6-1 8.500H11c-.7-2.5-1-5.5-1-8.500z" fill="#A9CBFF" />
+          <path d="M34 86h28l3 6H31z" fill="#4C84E0" />
+        </symbol>
+        <symbol id="books" viewBox="0 0 96 96">
+          <rect x="12" y="62" width="70" height="20" rx="5" fill="#2F66E3" />
+          <rect x="18" y="66" width="60" height="12" rx="2" fill="#fff" />
+          <rect x="12" y="62" width="12" height="20" rx="5" fill="#173E9E" />
+          <rect x="18" y="42" width="62" height="20" rx="5" fill="#F0587E" />
+          <rect x="24" y="46" width="52" height="12" rx="2" fill="#fff" />
+          <rect x="18" y="42" width="12" height="20" rx="5" fill="#B9305A" />
+          <path d="M48 40C38 30 24 30 16 33V8c8-3 22-3 32 6 10-9 24-9 32-6v25c-8-3-22-3-32 7z" fill="#FFE6BF"
+              stroke="#D9A55B" stroke-width="2" />
+          <path d="M48 14v26" stroke="#D9A55B" stroke-width="2" />
+          <path d="M23 16c7-1 13 0 18 3M23 23c7-1 13 0 18 3M73 16c-7-1-13 0-18 3" stroke="#C48A3D"
+              stroke-width="2" stroke-linecap="round" fill="none" />
+          <path d="M66 20l2 4 4.5.6-3.3 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.3-3 4.5-.6z" fill="#FFAE12" />
+        </symbol>
+        <symbol id="trip" viewBox="0 0 96 96">
+          <circle cx="74" cy="18" r="10" fill="url(#gSun)" />
+          <path d="M6 78c14-8 26 6 42-1s26 5 42-1v14H6z" fill="#6FC6F2" />
+          <path d="M16 76V46h60v30z" fill="#FFE6BF" />
+          <path d="M46 16 8 47h76z" fill="#F4794A" />
+          <path d="M46 16 8 47h9l29-23 29 23h9z" fill="#D85A2B" />
+          <path d="M38 76V62a8 8 0 0 1 16 0v14z" fill="#A9622F" />
+          <rect x="22" y="52" width="11" height="11" rx="2" fill="#8EC9FF" />
+          <rect x="59" y="52" width="11" height="11" rx="2" fill="#8EC9FF" />
+          <path d="M46 45c-7-5-7-11-3-11 2 0 3 2 3 2s1-2 3-2c4 0 4 6-3 11z" fill="#fff" />
+          <path d="M6 80c14-8 26 6 42-1s26 5 42-1v14H6z" fill="#49A9DE" />
+        </symbol>
+        <g id="chuckHead">
+          <circle cx="33" cy="30" r="10" fill="#94623B" />
+          <circle cx="87" cy="30" r="10" fill="#94623B" />
+          <circle cx="33" cy="31" r="5.5" fill="#E9B9A0" />
+          <circle cx="87" cy="31" r="5.5" fill="#E9B9A0" />
+          <path d="M60 14c22 0 34 14 34 32S82 80 60 80 26 64 26 46s12-32 34-32z" fill="url(#gFur)" />
+          <path d="M60 15c4 5 3 11 0 16-3-5-4-11 0-16z" fill="#7C4F2D" />
+          <ellipse cx="60" cy="60" rx="23" ry="17" fill="#F7E3C6" />
+          <ellipse cx="38" cy="56" rx="6" ry="4" fill="#F29C7E" opacity=".75" />
+          <ellipse cx="82" cy="56" rx="6" ry="4" fill="#F29C7E" opacity=".75" />
+          <ellipse cx="60" cy="51" rx="6.5" ry="4.6" fill="#4A2F22" />
+          <ellipse cx="58" cy="49.6" rx="2" ry="1.2" fill="#fff" opacity=".7" />
+        </g>
+        <g id="eyesOpen">
+          <ellipse cx="45" cy="42" rx="5" ry="6.2" fill="#33211A" />
+          <ellipse cx="75" cy="42" rx="5" ry="6.2" fill="#33211A" />
+          <circle cx="46.8" cy="39.6" r="1.9" fill="#fff" />
+          <circle cx="76.8" cy="39.6" r="1.9" fill="#fff" />
+        </g>
+        <g id="eyesHappy" fill="none" stroke="#33211A" stroke-width="3.4" stroke-linecap="round">
+          <path d="M39 43c2-6 10-6 12 0M69 43c2-6 10-6 12 0" />
+        </g>
+        <g id="smile">
+          <path d="M49 60c3 9 19 9 22 0-4 2-18 2-22 0z" fill="#8C2F39" />
+          <path d="M56 61h8v5.500h-8z" fill="#fff" />
+          <path d="M60 61v5.5" stroke="#D9C7B5" stroke-width=".8" />
+        </g>
+        <g id="body">
+          <path d="M60 72c24 0 34 18 34 50H26c0-32 10-50 34-50z" fill="url(#gFur)" />
+          <path d="M60 82c14 0 20 14 20 40H40c0-26 6-40 20-40z" fill="#F7E3C6" />
+        </g>
+        <g id="scarf">
+          <path d="M32 72c14 12 42 12 56 0 4 4 4 9 1 12-16 12-42 12-58 0-3-3-3-8 1-12z" fill="#79D3BB" />
+          <path d="M76 86l14 3-3 21-14-3z" fill="#5FC0A6" />
+          <path d="M80 101v-8l5-1v8" fill="none" stroke="#1F7A66" stroke-width="1.7" />
+          <circle cx="78.8" cy="101.2" r="1.9" fill="#1F7A66" />
+          <circle cx="83.8" cy="100.2" r="1.9" fill="#1F7A66" />
+          <path d="M44 80v6M58 83v6" stroke="#1F7A66" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="42.5" cy="86" r="2" fill="#1F7A66" />
+          <circle cx="56.5" cy="89" r="2" fill="#1F7A66" />
+        </g>
+        <symbol id="chuckWave" viewBox="4 6 112 112">
+          <path d="M90 96c12-6 20-20 18-36 0-5-9-6-10 0-1 9-6 15-15 19z" fill="#94623B" />
+          <circle cx="103" cy="59" r="7" fill="#B98355" />
+          <use href="#body" />
+          <path d="M32 92c-8 6-12 14-12 28h14z" fill="#94623B" />
+          <use href="#chuckHead" />
+          <use href="#eyesOpen" />
+          <use href="#smile" />
+          <use href="#scarf" />
+        </symbol>
+        <symbol id="chuckCheer" viewBox="4 6 112 112">
+          <path d="M88 92c14-6 22-24 20-46 0-6-10-6-11 0-1 13-7 24-18 28z" fill="#94623B" />
+          <path d="M32 92C18 86 10 68 12 46c0-6 10-6 11 0 1 13 7 24 18 28z" fill="#94623B" />
+          <circle cx="102.5" cy="45" r="7.5" fill="#B98355" />
+          <circle cx="17.5" cy="45" r="7.5" fill="#B98355" />
+          <use href="#body" />
+          <use href="#chuckHead" />
+          <use href="#eyesHappy" />
+          <use href="#smile" />
+          <use href="#scarf" />
+        </symbol>
+        <symbol id="chuckPiano" viewBox="4 6 112 112">
+          <use href="#body" />
+          <use href="#chuckHead" />
+          <use href="#eyesHappy" />
+          <use href="#smile" />
+          <use href="#scarf" />
+          <path d="M4 98h112v22H4z" fill="#5B21B6" />
+          <path d="M8 102h104v16H8z" fill="#fff" />
+          <path d="M21 102v16M34 102v16M47 102v16M60 102v16M73 102v16M86 102v16M99 102v16" stroke="#C9B8F2"
+              stroke-width="1.4" />
+          <path d="M18 102h6v9h-6zM31 102h6v9h-6zM57 102h6v9h-6zM70 102h6v9h-6zM83 102h6v9h-6z" fill="#2B1457" />
+          <path d="M28 84c-6 4-9 9-9 16 0 6 11 7 13 1 1-5 2-7 5-10zM92 84c6 4 9 9 9 16 0 6-11 7-13 1-1-5-2-7-5-10z"
+              fill="#94623B" />
+          <circle cx="25.5" cy="102" r="6.5" fill="#B98355" />
+          <circle cx="94.5" cy="102" r="6.5" fill="#B98355" />
+        </symbol>
+      </defs>
+    </svg>
+    <section class="app qz">
+      <header class="qh">
+        <span class="qr"><svg class="i " viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></span>
+        <h1>อ่านโน้ตกุญแจซอล</h1>
+      </header>
+      <main class="scroll qb">
+        <div class="qp"><b>ข้อ 4 จาก 6</b><span>สะพาน 4/6 แผ่น</span></div>
+        <div class="br">
+          <span class="cl" style="left: 60px; top: 14px; width: 44px; height: 12px"></span>
+          <span class="cl" style="left: 74px; top: 8px; width: 20px; height: 14px"></span>
+          <span class="cl" style="left: 252px; top: 22px; width: 36px; height: 10px"></span>
+          <div class="pk">
+            <i class="d"></i>
+            <i class="d"></i>
+            <i class="d"></i>
+            <i class="d"></i>
+            <i class=""></i>
+            <i class=""></i>
+          </div>
+          <span class="mas"><svg class="a "><use href="#chuckWave" /></svg></span>
+          <svg class="a fl"><use href="#flag" /></svg>
+        </div>
+        <div class="qq">
+          <h2>โน้ตตัวนี้คือโน้ตอะไร?</h2>
+          <span class="qr"><svg class="a "><use href="#speaker" /></svg></span>
+        </div>
+        <div class="vis">
+          <svg viewBox="0 -8 300 112" style="width: 100%; height: 132px">
+            <path d="M16 24H284M16 36H284M16 48H284M16 60H284M16 72H284" stroke="#334155" stroke-width="1.5" />
+            <text x="22" y="72" font-family="Noto Music" font-size="50" fill="#172033">𝄞</text>
+            <ellipse cx="170" cy="60" rx="11" ry="8" transform="rotate(-20 170 60)" fill="#2457D6" />
+            <path d="M180 58V18" stroke="#2457D6" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="op"><span>โด</span><span>มี</span><span class="on">ซอล</span><span>ที</span></div>
+        <div class="fb">
+          <span class="mas"><svg class="a "><use href="#chuckWave" /></svg></span>
+          <b>รับคำตอบแล้ว</b>
+        </div>
+        <span class="go">ไปต่อ</span>
+      </main>
+    </section>
+    <section class="app">
+      <header class="ah">
+        <span class="qr" style="color: var(--ink)">
+          <svg class="i " viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+        </span>
+        <h1>เล่นเกมอยู่</h1>
+      </header>
+      <div class="gb">
+        <div><small>เหลือประมาณ</small><strong>24:15</strong></div>
+        <span class="btn">พักเกม</span>
+      </div>
+      <main class="scroll gs">
+        <section class="pc">
+          <div class="ph">
+            <span><svg class="a "><use href="#game" /></svg></span>
+            <div><h2>มุมเกมของ Chuck</h2><p>เลือกเกมที่อยากลองกัน</p></div>
+          </div>
+          <div class="pt">
+            <span class="on"><svg class="a "><use href="#grid" /></svg>จับคู่ภาพ</span>
+            <span class=""><svg class="a "><use href="#music" /></svg>จำลำดับ</span>
+            <span class=""><svg class="a "><use href="#clock" /></svg>ทายเวลา</span>
+          </div>
+          <p class="pp">เปิดทีละ 2 ใบ แล้วหาภาพที่เหมือนกันให้ครบทุกคู่</p>
+          <div class="po"><span>3 คู่</span><span>4 คู่</span><span class="on">6 คู่</span></div>
+          <div class="pm">
+            <span>จับคู่แล้ว <b>2/6</b></span>
+            <span>เปิดไป <b>5 ครั้ง</b></span>
+          </div>
+          <div class="mem">
+            <span class="cd m"><svg class="a "><use href="#piano" /></svg><small>เปียโน</small></span>
+            <span class="cd"><b>?</b><small>ใบที่ 2</small></span>
+            <span class="cd m"><svg class="a "><use href="#book" /></svg><small>หนังสือ</small></span>
+            <span class="cd"><b>?</b><small>ใบที่ 4</small></span>
+            <span class="cd o"><svg class="a "><use href="#game" /></svg><small>จอยเกม</small></span>
+            <span class="cd m"><svg class="a "><use href="#piano" /></svg><small>เปียโน</small></span>
+            <span class="cd"><b>?</b><small>ใบที่ 7</small></span>
+            <span class="cd m"><svg class="a "><use href="#book" /></svg><small>หนังสือ</small></span>
+            <span class="cd"><b>?</b><small>ใบที่ 9</small></span>
+            <span class="cd"><b>?</b><small>ใบที่ 10</small></span>
+            <span class="cd"><b>?</b><small>ใบที่ 11</small></span>
+            <span class="cd"><b>?</b><small>ใบที่ 12</small></span>
+          </div>
+          <p class="pf">เปิดอีกใบให้เหมือนกัน</p>
+        </section>
+      </main>
+      <nav class="tabs">
+        <a class="h on"><svg class="a "><use href="#home" /></svg>หน้าแรก</a>
+        <a class="c"><svg class="a "><use href="#calendar" /></svg>ตาราง</a>
+        <a class="p"><svg class="a "><use href="#music" /></svg>ซ้อม</a>
+        <a class="r"><svg class="a "><use href="#star" /></svg>รางวัล</a>
+      </nav>
+    </section>
+    <section class="app">
+      <header class="ah">
+        <span class="qr" style="color: var(--ink)">
+          <svg class="i " viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+        </span>
+        <h1>เล่นเกมอยู่</h1>
+      </header>
+      <div class="gb">
+        <div><small>เหลือประมาณ</small><strong>17:40</strong></div>
+        <span class="btn">พักเกม</span>
+      </div>
+      <main class="scroll gs" style="padding-top: 0">
+        <section class="pc cont">
+          <div class="pt">
+            <span class=""><svg class="a "><use href="#grid" /></svg>จับคู่ภาพ</span>
+            <span class=""><svg class="a "><use href="#music" /></svg>จำลำดับ</span>
+            <span class="on"><svg class="a "><use href="#clock" /></svg>ทายเวลา</span>
+          </div>
+          <p class="pp">ช่วย Chuck คิดเวลาเสร็จจากเวลาเริ่ม<br>กับเวลาที่ใช้ ลองรอบละ 5 ข้อ</p>
+          <div class="pm">
+            <span>ข้อที่ <b>3/5</b></span>
+            <span>ถูกครั้งแรก <b>3 ข้อ</b></span>
+          </div>
+          <div class="cq">
+            <svg viewBox="0 0 180 180">
+              <circle cx="90" cy="90" r="82" fill="#fff" stroke="#a5b4fc" stroke-width="5" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(0 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(30 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(60 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(90 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(120 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(150 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(180 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(210 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(240 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(270 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(300 90 90)" />
+              <path d="M90 16V23" stroke="#64748b" stroke-width="3" transform="rotate(330 90 90)" />
+              <text x="90" y="43" text-anchor="middle" fill="#334155" font-size="20" font-weight="600"
+                  font-family="Anuphan">12</text>
+              <text x="146" y="97" text-anchor="middle" fill="#334155" font-size="20" font-weight="600"
+                  font-family="Anuphan">3</text>
+              <text x="90" y="152" text-anchor="middle" fill="#334155" font-size="20" font-weight="600"
+                  font-family="Anuphan">6</text>
+              <text x="34" y="97" text-anchor="middle" fill="#334155" font-size="20" font-weight="600"
+                  font-family="Anuphan">9</text>
+              <path d="M90 90V48" stroke="#312e81" stroke-width="7" stroke-linecap="round"
+                  transform="rotate(120 90 90)" />
+              <path d="M90 90V30" stroke="#2457d6" stroke-width="4" stroke-linecap="round"
+                  transform="rotate(0 90 90)" />
+              <circle cx="90" cy="90" r="6" fill="#312e81" />
+            </svg>
+            <div>
+              <h3>Chuck เริ่มวาดรูป</h3>
+              <p>เวลา <b>16:00</b><br>ใช้เวลาอีก <b>15 นาที</b></p>
+              <strong>จะเสร็จกี่โมง?</strong>
+            </div>
+          </div>
+          <div class="ca">
+            <span>16:10</span>
+            <span class="ok">16:15</span>
+            <span>16:20</span>
+            <span>16:25</span>
+          </div>
+          <p class="pf ok">ใช่เลย! 16:00 บวก 15 นาที เป็น 16:15</p>
+          <span class="btn primary">ไปข้อต่อไป</span>
+        </section>
+      </main>
+      <nav class="tabs">
+        <a class="h on"><svg class="a "><use href="#home" /></svg>หน้าแรก</a>
+        <a class="c"><svg class="a "><use href="#calendar" /></svg>ตาราง</a>
+        <a class="p"><svg class="a "><use href="#music" /></svg>ซ้อม</a>
+        <a class="r"><svg class="a "><use href="#star" /></svg>รางวัล</a>
+      </nav>
+    </section>
+  </body>
+</html>

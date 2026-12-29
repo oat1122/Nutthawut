@@ -1,0 +1,47 @@
+.project-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 88px;
+  border: 1px solid var(--color-line);
+}
+.project-pager a {
+  padding: 18px 22px;
+  display: block;
+  min-width: 0;
+}
+.project-pager a + a {
+  border-left: 1px solid var(--color-line);
+  text-align: right;
+}
+.project-pager a:hover {
+  background: var(--color-hover);
+}
+.project-pager i {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--color-text-faint);
+  display: block;
+  line-height: 1.5;
+}
+.project-pager b {
+  font: 700 19px/1.5 var(--font-display);
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .project-pager {
+    margin: 56px calc(var(--page-padding) * -1) 0;
+    border-width: 1px 0;
+  }
+  .project-pager a {
+    padding: 15px 20px;
+  }
+  .project-pager b {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    display: block;
+  }
+}

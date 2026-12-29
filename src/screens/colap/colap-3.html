@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>colap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./colap-3.css" />
+  </head>
+  <body>
+    <svg style="display: none">
+      <symbol id="cpu" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <rect x="8" y="8" width="8" height="8" rx="1" />
+        <path d="M12 2v2M7 2v2M17 2v2M12 20v2M7 20v2M17 20v2M2 12h2M2 7h2M2 17h2M20 12h2M20 7h2M20 17h2" />
+      </symbol>
+      <symbol id="dash" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="9" rx="1" />
+        <rect x="14" y="3" width="7" height="5" rx="1" />
+        <rect x="14" y="12" width="7" height="9" rx="1" />
+        <rect x="3" y="16" width="7" height="5" rx="1" />
+      </symbol>
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" />
+        <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
+      </symbol>
+      <symbol id="cal" viewBox="0 0 24 24">
+        <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M16 2v4M8 2v4M3 10h5" />
+        <circle cx="16" cy="16" r="6" />
+        <path d="M16 14v2.2l1.6 1" />
+      </symbol>
+      <symbol id="key" viewBox="0 0 24 24">
+        <path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z" />
+        <circle cx="16.5" cy="7.5" r=".6" fill="currentColor" />
+      </symbol>
+      <symbol id="srv" viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="8" rx="2" />
+        <rect x="2" y="14" width="20" height="8" rx="2" />
+        <path d="M6 6h.01M6 18h.01" />
+      </symbol>
+      <symbol id="box" viewBox="0 0 24 24">
+        <path d="M7 13l5 3v5l-5 1-5-3v-5zM17 13l5 3v5l-5 1-5-3v-5zM12 2l5 3v5l-5 3-5-3V5zM7 5l5 3 5-3M12 8v5M2 14l5 3 5-1M7 17v5M12 16l5 1 5-1M17 17v5" />
+      </symbol>
+      <symbol id="usr" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+      </symbol>
+      <symbol id="way" viewBox="0 0 24 24">
+        <circle cx="12" cy="4.5" r="2.5" />
+        <path d="m10.2 6.3-3.9 3.9" />
+        <circle cx="4.5" cy="12" r="2.5" />
+        <path d="M7 12h10" />
+        <circle cx="19.5" cy="12" r="2.5" />
+        <path d="m13.8 17.7 3.9-3.9" />
+        <circle cx="12" cy="19.5" r="2.5" />
+      </symbol>
+      <symbol id="log" viewBox="0 0 24 24">
+        <path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4" />
+        <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+      </symbol>
+      <symbol id="bell" viewBox="0 0 24 24">
+        <path d="M10.3 21a2 2 0 0 0 3.4 0M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.500 18 8A6 6 0 0 0 6 8c0 4.500-1.400 6-2.700 7.300" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4M12 8h.01" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="14" height="14" rx="2" />
+        <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" />
+      </symbol>
+      <symbol id="plug" viewBox="0 0 24 24">
+        <path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z" />
+      </symbol>
+      <symbol id="ol" viewBox="0 0 24 24">
+        <path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.500-2-1" />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24">
+        <path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3" />
+      </symbol>
+      <symbol id="coin" viewBox="0 0 24 24">
+        <circle cx="8" cy="8" r="6" />
+        <path d="M18.100 10.400A6 6 0 1 1 10.300 18M7 6h1v4M16.700 13.900l.7.7-2.800 2.800" />
+      </symbol>
+      <symbol id="time" viewBox="0 0 24 24">
+        <path d="M10 2h4M12 14l3-3" />
+        <circle cx="12" cy="14" r="8" />
+      </symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="m22 7-8.500 8.500-5-5L2 17M16 7h6v6" /></symbol>
+      <symbol id="dl" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M6.300 17.700l-1.400 1.400M19.100 4.900l-1.400 1.400" />
+      </symbol>
+      <symbol id="ud" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5" /></symbol>
+      <symbol id="dn" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="sh" viewBox="0 0 24 24">
+        <path d="M20 13c0 5-3.500 7.500-7.700 9a1 1 0 0 1-.7 0C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.500 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="me" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="5" />
+        <path d="M20 21a8 8 0 0 0-16 0" />
+      </symbol>
+      <symbol id="img" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="9" cy="9" r="2" />
+        <path d="m21 15-3.100-3.100a2 2 0 0 0-2.800 0L6 21" />
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></symbol>
+      <symbol id="msg" viewBox="0 0 24 24">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM13 8H7M17 12H7" />
+      </symbol>
+      <symbol id="pen" viewBox="0 0 24 24">
+        <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.400 2.600a2.100 2.100 0 0 1 3 3L12 15l-4 1 1-4z" />
+      </symbol>
+      <symbol id="se" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.300-4.300" />
+      </symbol>
+      <symbol id="fk" viewBox="0 0 24 24">
+        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.700-.900l-.800-1.200A2 2 0 0 0 7.900 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2zM8 10v4M12 10v2M16 10v6" />
+      </symbol>
+      <symbol id="lib" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16" /></symbol>
+      <symbol id="bk" viewBox="0 0 24 24">
+        <path d="M4 19.500v-15A2.500 2.500 0 0 1 6.500 2H20v20H6.500a2.500 2.500 0 0 1 0-5H20M8 7h8M8 11h6" />
+      </symbol>
+      <symbol id="po" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M9 3v18M14 9l3 3-3 3" />
+      </symbol>
+      <symbol id="pn" viewBox="0 0 24 24">
+        <path d="M21.200 6.800a2.800 2.800 0 0 0-4-4L3.800 16.200a2 2 0 0 0-.500.800L2 21.400a.5.500 0 0 0 .600.600l4.400-1.300a2 2 0 0 0 .800-.500zM15 5l4 4" />
+      </symbol>
+      <symbol id="ft" viewBox="0 0 24 24">
+        <path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.500a1 1 0 0 1-.800-.400l-.900-1.200A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1zM20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.900a1 1 0 0 1-.900-.600l-.400-.900a1 1 0 0 0-.900-.500H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1zM3 5a2 2 0 0 0 2 2h3M3 3v13a2 2 0 0 0 2 2h3" />
+      </symbol>
+      <symbol id="el" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1" />
+        <circle cx="19" cy="12" r="1" />
+        <circle cx="5" cy="12" r="1" />
+      </symbol>
+      <symbol id="tr" viewBox="0 0 24 24">
+        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" />
+      </symbol>
+      <symbol id="gl" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.500 14.500 0 0 0 0 20 14.500 14.500 0 0 0 0-20M2 12h20" />
+      </symbol>
+      <symbol id="rf" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 0 0-9-9 9.700 9.700 0 0 0-6.700 2.700L3 8M3 3v5h5M3 12a9 9 0 0 0 9 9 9.700 9.700 0 0 0 6.700-2.700L21 16M16 16h5v5" />
+      </symbol>
+      <symbol id="gb" viewBox="0 0 24 24">
+        <path d="M6 3v12" />
+        <circle cx="18" cy="6" r="3" />
+        <circle cx="6" cy="18" r="3" />
+        <path d="M18 9a9 9 0 0 1-9 9" />
+      </symbol>
+      <symbol id="tu" viewBox="0 0 24 24">
+        <path d="M7 10v12M15 5.900 14 10h5.800a2 2 0 0 1 2 2.600l-2.400 8a2 2 0 0 1-1.900 1.400H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.800a2 2 0 0 0 1.800-1.100L12 2a3.100 3.100 0 0 1 3 3.900z" />
+      </symbol>
+      <symbol id="td" viewBox="0 0 24 24">
+        <path d="M17 14V2M9 18.100 10 14H4.200a2 2 0 0 1-2-2.600l2.400-8A2 2 0 0 1 6.500 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.800a2 2 0 0 0-1.800 1.100L12 22a3.100 3.100 0 0 1-3-3.900z" />
+      </symbol>
+      <symbol id="ac" viewBox="0 0 24 24">
+        <path d="M22 12h-2.500a2 2 0 0 0-1.900 1.500l-2.400 8.300a.250.250 0 0 1-.500 0L9.200 2.200a.250.250 0 0 0-.500 0l-2.300 8.300A2 2 0 0 1 4.500 12H2" />
+      </symbol>
+      <symbol id="pc" viewBox="0 0 24 24">
+        <path d="m16 6-8.400 8.600a2 2 0 0 0 2.800 2.800l8.400-8.600a4 4 0 1 0-5.700-5.700l-8.400 8.600a6 6 0 1 0 8.500 8.500l8.400-8.600" />
+      </symbol>
+      <symbol id="sl" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="m9 15 6-6" />
+      </symbol>
+      <symbol id="en" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4M9 10l-5 5 5 5" /></symbol>
+      <symbol id="mx" viewBox="0 0 24 24"><path d="M15 3h6v6M21 3l-7 7M3 21l7-7M9 21H3v-6" /></symbol>
+      <symbol id="xx" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="ey" viewBox="0 0 24 24">
+        <path d="M2 12.300a1 1 0 0 1 0-.700 10.800 10.800 0 0 1 20 0 1 1 0 0 1 0 .700 10.800 10.800 0 0 1-20 0" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="fi" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      </symbol>
+      <symbol id="fs" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+        <path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h2M14 13h2M8 17h2M14 17h2" />
+      </symbol>
+      <symbol id="ck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="fo" viewBox="0 0 24 24">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      </symbol>
+      <symbol id="ri" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+      <symbol id="bu" viewBox="0 0 24 24">
+        <path d="M15 13a3 3 0 1 0-6 0M4 19.500v-15A2.500 2.500 0 0 1 6.500 2H20v20H6.500a2.500 2.500 0 0 1 0-5H20" />
+        <circle cx="12" cy="8" r="2" />
+      </symbol>
+      <symbol id="up2" viewBox="0 0 24 24">
+        <path d="M14 19a6 6 0 0 0-12 0" />
+        <circle cx="8" cy="9" r="4" />
+        <path d="M19 8v6M22 11h-6" />
+      </symbol>
+    </svg>
+    <div class="rail">
+      <div class="lg"><span><svg><use href="#cpu" /></svg></span></div>
+      <nav>
+        <a><svg style="color: var(--mfg)"><use href="#po" /></svg></a>
+        <a><svg style="color: var(--violet)"><use href="#dash" /></svg></a>
+        <a class="on">
+          <svg style="color: var(--magenta)"><use href="#chat" /></svg>
+          <b style="background: var(--magentaf)">3</b>
+        </a>
+        <a><svg style="color: var(--violet)"><use href="#cal" /></svg></a>
+        <a><svg style="color: var(--orange)"><use href="#key" /></svg></a>
+        <hr>
+        <a><svg style="color: var(--blue)"><use href="#srv" /></svg></a>
+        <a><svg style="color: var(--magenta)"><use href="#box" /></svg></a>
+        <a><svg style="color: var(--aqua)"><use href="#usr" /></svg></a>
+        <a><svg style="color: var(--violet)"><use href="#way" /></svg></a>
+        <a><svg style="color: var(--green)"><use href="#log" /></svg></a>
+        <a>
+          <svg style="color: var(--red)"><use href="#bell" /></svg>
+          <b style="background: var(--warn)">2</b>
+        </a>
+      </nav>
+      <div class="ft">
+        <span class="av"><svg><use href="#me" /></svg><i></i></span>
+        <svg><use href="#sun" /></svg>
+      </div>
+    </div>
+    <div class="cs">
+      <a><svg><use href="#pen" /></svg><span>แชทใหม่</span></a>
+      <a><svg><use href="#se" /></svg><span>ค้นหา</span><span class="r">Ctrl+K</span></a>
+      <a><svg><use href="#fk" /></svg><span>โปรเจกต์</span></a>
+      <a>
+        <i class="pi" style="background: #0f8f74"><svg><use href="#up2" /></svg></i>
+        <span style="font-weight: 500">รับพนักงานใหม่ 2570</span>
+      </a>
+      <a class="sub on"><span>หน้าต้อนรับพนักงานใหม่</span></a>
+      <a class="sub"><span>คำถามที่พนักงานใหม่ถามบ่อย</span></a>
+      <a>
+        <i class="pi" style="background: #1c74d4"><svg><use href="#bars" /></svg></i>
+        <span style="font-weight: 500">รายงานประจำเดือน</span>
+      </a>
+      <a class="sub" style="font-weight: 600"><span>สรุปยอดธันวาคม</span><i class="dot"></i></a>
+      <a><svg><use href="#lib" /></svg><span>คลังไฟล์</span></a>
+      <a><svg><use href="#bk" /></svg><span>คลังคำสั่ง</span></a>
+      <p>ปักหมุด <svg><use href="#dn" /></svg></p>
+      <a><span>แปลคู่มือเครื่องตัดไม้</span></a>
+      <a><span>แบบฟอร์มขอเบิกอุปกรณ์</span></a>
+      <p>ล่าสุด <svg><use href="#dn" /></svg></p>
+      <a style="font-weight: 600"><span>ร่างอีเมลเชิญประชุมปีใหม่</span><i class="dot"></i></a>
+      <a style="font-weight: 600"><span>เทียบใบเสนอราคา 3 เจ้า</span><i class="dot"></i></a>
+      <a><span>สูตรคิดค่าล่วงเวลาใน Excel</span></a>
+      <a><span>ไอเดียโพสต์วันเด็ก</span></a>
+      <a><span>สรุปประชุมทีมช่าง 25 ธ.ค.</span></a>
+    </div>
+    <div class="room">
+      <div class="rh">
+        <i class="pi" style="background: #0f8f74; color: #fff">
+          <svg style="width: 12px; height: 12px"><use href="#up2" /></svg>
+        </i>
+        <b>หน้าต้อนรับพนักงานใหม่</b>
+        <span class="ib"><svg style="width: 14px; height: 14px"><use href="#pn" /></svg></span>
+        <span style="margin-left: auto"></span>
+        <span class="fb"><svg><use href="#ft" /></svg>ไฟล์ 4</span>
+        <span class="ib"><svg><use href="#el" /></svg></span>
+        <span class="ib"><svg><use href="#tr" /></svg></span>
+      </div>
+      <div class="ms">
+        <span class="at"><svg><use href="#fs" /></svg><code>ตารางอบรม.csv</code></span>
+        <div class="um">
+          ช่วยทำหน้าเว็บต้อนรับพนักงานใหม่ที่เริ่มงาน 4 ม.ค. เอาตารางสัปดาห์แรกจากไฟล์นี้ ขออบอุ่น อ่านง่ายบนมือถือ
+        </div>
+        <div class="pt">
+          <svg style="color: var(--blue)"><use href="#gl" /></svg>
+          ค้นเว็บ 2 ครั้ง · อ่าน 3 หน้า · เขียน 3 ไฟล์
+          <span class="r num">48 วิ <svg><use href="#dn" /></svg></span>
+        </div>
+        <div class="an">
+          ทำหน้าต้อนรับให้แล้ว เปิดดูได้ทางขวา
+          <ul>
+            <li><span><b>ส่วนบน</b> ทักทายและบอกวันเริ่มงาน</span></li>
+            <li><span><b>สัปดาห์แรกของคุณ</b> ดึงวันและหัวข้อจากไฟล์ที่แนบ</span></li>
+          </ul>
+          ถ้าตารางเปลี่ยน แก้ที่ <code>schedule.js</code> ไฟล์เดียว หน้าเว็บจะเปลี่ยนตาม
+        </div>
+        <span class="src">
+          <svg style="width: 13px; height: 13px; color: var(--blue)"><use href="#gl" /></svg>
+          ใช้ข้อมูลจาก 3 แหล่ง
+        </span>
+        <div class="ta2">
+          <svg><use href="#copy" /></svg>
+          <svg><use href="#rf" /></svg>
+          <svg><use href="#gb" /></svg>
+          <svg><use href="#tu" /></svg>
+          <svg><use href="#td" /></svg>
+          <svg><use href="#ac" /></svg>
+        </div>
+        <div class="stt num">typhoon-30b · คำแรก 1.2 วิ · 58 tok/s · 742 tokens</div>
+        <div class="um" style="margin-top: 12px">เพิ่มกล่องบอกของที่ต้องเตรียมวันแรกด้วย</div>
+        <div class="pt" style="margin-top: 11px">
+          <svg style="color: var(--magenta)"><use href="#pn" /></svg>
+          เขียน 1 ไฟล์
+          <span class="r num">9 วิ <svg><use href="#dn" /></svg></span>
+        </div>
+        <div class="an" style="margin-top: 10px">เพิ่มแล้ว อยู่ล่างสุดของหน้า มี 3 อย่างที่ต้องเตรียม</div>
+        <div class="ta2" style="margin-top: 9px">
+          <svg><use href="#copy" /></svg>
+          <svg><use href="#rf" /></svg>
+          <svg><use href="#gb" /></svg>
+          <svg><use href="#tu" /></svg>
+          <svg><use href="#td" /></svg>
+          <svg><use href="#ac" /></svg>
+        </div>
+        <div class="stt num">typhoon-30b · คำแรก 0.8 วิ · 61 tok/s · 118 tokens</div>
+      </div>
+      <div class="cmp">
+        <div class="box">
+          <span class="ib"><svg><use href="#pc" /></svg></span>
+          <span class="ib"><svg><use href="#sl" /></svg></span>
+          ถามต่อได้เลย (พิมพ์ / ใช้คำสั่ง)
+          <span class="snd"><svg><use href="#en" /></svg></span>
+        </div>
+        <div class="cb">
+          <span class="k" style="color: var(--fg)"><i></i>typhoon-30b <svg><use href="#dn" /></svg></span>
+          <span class="k on"><svg><use href="#gl" /></svg>ค้นเว็บ</span>
+          <span class="k"><svg><use href="#bu" /></svg>จำ</span>
+          <span class="k num" style="margin-left: auto; padding-right: 2px">
+            <svg viewBox="0 0 24 24" style="stroke-width: 3.500">
+              <circle cx="12" cy="12" r="9" stroke="oklch(0.900 0 0)" />
+              <path d="M12 3a9 9 0 0 1 6.300 2.600" stroke="#0aac23" />
+            </svg>
+            12.4%
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="fp">
+      <div class="fh">
+        <div style="flex: 1">
+          <b><svg style="color: #d9541e"><use href="#code" /></svg>index.html</b>
+          <small>4 ไฟล์ (3 จาก AI · 1 แนบ) · welcome/index.html</small>
+        </div>
+        <span class="ib"><svg><use href="#mx" /></svg></span>
+        <span class="ib"><svg><use href="#dl" /></svg></span>
+        <span class="ib"><svg><use href="#xx" /></svg></span>
+      </div>
+      <div class="tb"><span class="on">ไฟล์ 4</span><span>ประวัติการแก้</span></div>
+      <div class="fl">
+        <p><svg><use href="#dn" /></svg>รายการไฟล์ (4)</p>
+        <div class="fr">
+          <svg style="width: 13px; height: 13px; color: var(--mfg)"><use href="#dn" /></svg>
+          <svg style="color: var(--warn)"><use href="#fo" /></svg>
+          <code>welcome</code>
+        </div>
+        <div class="fr on in">
+          <svg style="color: #d9541e"><use href="#code" /></svg>
+          <code>index.html</code>
+          <span class="r num">126 บรรทัด</span>
+        </div>
+        <div class="fr in">
+          <svg style="color: var(--blue)"><use href="#fi" /></svg>
+          <code>style.css</code>
+          <span class="r num">88 บรรทัด</span>
+        </div>
+        <div class="fr in">
+          <svg style="color: var(--orange)"><use href="#fi" /></svg>
+          <code>schedule.js</code>
+          <span class="r num">31 บรรทัด</span>
+        </div>
+        <div class="fr">
+          <i style="width: 13px"></i>
+          <svg style="color: var(--green)"><use href="#fs" /></svg>
+          <code>ตารางอบรม.csv</code>
+          <span class="r num">11 บรรทัด</span>
+        </div>
+      </div>
+      <div class="pv">
+        <code>index.html</code>
+        <span class="tabs">
+          <span class="on"><svg><use href="#ey" /></svg>ตัวอย่าง</span>
+          <span><svg><use href="#code" /></svg>โค้ด</span>
+        </span>
+      </div>
+      <div class="pg">
+        <div class="hero">
+          <div class="co">ลานไม้ สตูดิโอ</div>
+          <h2>ยินดีต้อนรับ<br>เข้าทีมของเรา</h2>
+          <svg class="art" viewBox="0 0 384 126">
+            <circle cx="312" cy="62" r="70" fill="#2b7360" />
+            <path d="M0 126V104q90-26 190-10t194-14v46z" fill="#17483a" />
+            <g transform="translate(218 30)">
+              <path d="M0 96V66a26 26 0 0 1 52 0v30z" fill="#f4c65b" />
+              <rect x="20" y="30" width="12" height="16" rx="5" fill="#f0c09a" />
+              <circle cx="26" cy="21" r="15" fill="#f0c09a" />
+              <path d="M10 22a16 16 0 0 1 32 0q-4-9-14-9T10 22z" fill="#2a211c" />
+            </g>
+            <g transform="translate(268 30)">
+              <path d="M0 96V66a26 26 0 0 1 52 0v30z" fill="#f0a37c" />
+              <rect x="20" y="30" width="12" height="16" rx="5" fill="#e2a77d" />
+              <circle cx="26" cy="21" r="15" fill="#e2a77d" />
+              <path d="M9 40V20a17 17 0 0 1 34 0v20h-6V21q-12 0-18-7-1 7-4 8v18z" fill="#2a211c" />
+            </g>
+            <g transform="translate(318 30)">
+              <path d="M0 96V66a26 26 0 0 1 52 0v30z" fill="#e9efe4" />
+              <rect x="20" y="30" width="12" height="16" rx="5" fill="#f3caa8" />
+              <circle cx="26" cy="21" r="15" fill="#f3caa8" />
+              <path d="M11 19q1-15 16-14 14 1 14 14-6-6-15-6t-15 6z" fill="#2a211c" />
+            </g>
+            <path d="M24 126V84M24 98q-15-3-17-17 15 1 17 17M24 90q3-15 18-16-1 15-18 16" stroke="#7fb79d"
+                stroke-width="3" fill="#7fb79d" />
+          </svg>
+        </div>
+        <div class="wk">
+          <h3>สัปดาห์แรกของคุณ</h3>
+          <div class="d">
+            <span class="dt">จ.<b>4</b></span>
+            <span><strong>ปฐมนิเทศและพาชมสตูดิโอ</strong><small>09:30 น. ห้องประชุมใหญ่</small></span>
+          </div>
+          <div class="d">
+            <span class="dt">อ.<b>5</b></span>
+            <span><strong>รู้จักทีมและเครื่องมือ</strong><small>10:00 น. กับพี่เลี้ยงของคุณ</small></span>
+          </div>
+          <div class="d">
+            <span class="dt">พ.<b>6</b></span>
+            <span><strong>ความปลอดภัยในโรงงาน</strong><small>13:00 น. โรงไม้ ชั้น 1</small></span>
+          </div>
+        </div>
+        <div class="prep">
+          <b>เตรียมมาในวันแรก</b>
+          <span><svg><use href="#ck" /></svg>บัตรประชาชน</span>
+          <span><svg><use href="#ck" /></svg>สมุดบัญชี</span>
+          <span><svg><use href="#ck" /></svg>รูปถ่าย</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

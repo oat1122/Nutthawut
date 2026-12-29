@@ -1,0 +1,391 @@
+:root {
+  --ink: #1f1f1f;
+  --t2: #55585f;
+  --t3: #6a6e76;
+  --l: #e2e4e8;
+  --l2: #c9ccd3;
+  --p: #f7f8f9;
+  --a: #1a5fd0;
+  --ad: #154da9;
+  --a1: #eef4fd;
+  --a2: #b9d0f3;
+  --ok: #1b7a48;
+  --ok1: #ebf6f0;
+  --ok2: #aad8be;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+code,
+.m {
+  font-family: 'IBM Plex Mono', 'IBM Plex Sans Thai', monospace;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+.ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  display: block;
+}
+.abs {
+  position: absolute;
+}
+.lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 800px;
+  pointer-events: none;
+  fill: none;
+  overflow: visible;
+}
+.lines .ln {
+  stroke: var(--l2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.lines .main {
+  stroke: var(--a);
+  stroke-width: 2;
+}
+.lines .good {
+  stroke: var(--ok);
+  stroke-width: 2;
+}
+.lines .alt {
+  stroke: var(--t3);
+  stroke-dasharray: 5 5;
+}
+.lines .ink {
+  stroke: #8b8f98;
+}
+header {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  top: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+h1 {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+header p {
+  color: var(--t2);
+  font-size: 15px;
+  margin-top: 1px;
+}
+.st {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.st.ok {
+  color: var(--ok);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex: none;
+  display: inline-block;
+}
+.tick {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ok1);
+  color: var(--ok);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.tick .ic {
+  stroke-width: 2.4;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--l);
+  border-radius: 5px;
+}
+.zone {
+  background: var(--p);
+  border: 1px solid var(--l);
+  border-radius: 6px;
+}
+.zt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.zt span {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--t2);
+}
+.lab {
+  position: absolute;
+  font-size: 14px;
+  color: var(--t2);
+  white-space: nowrap;
+  line-height: 20px;
+}
+.nb {
+  white-space: nowrap;
+}
+
+.ph {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ph span {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--t2);
+}
+.gr {
+  position: absolute;
+  background: #fff;
+  border: 1px solid var(--l);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+}
+.gr .nm {
+  flex: 1;
+  min-width: 0;
+}
+.gr b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.gr .nm span {
+  font-size: 14px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+.gr.now {
+  border-color: var(--a);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+}
+.gr.now .nm {
+  flex: none;
+}
+.new.now {
+  flex-direction: column-reverse;
+}
+.new.now {
+  background: var(--a1);
+}
+.new.wait {
+  background: none;
+  border-style: dashed;
+  border-color: var(--l2);
+}
+.old.moved {
+  background: none;
+}
+.tiles {
+  display: grid;
+  gap: 7px;
+}
+.gr.now .tiles {
+  column-gap: 16px;
+}
+.site {
+  width: 32px;
+  height: 24px;
+  border: 1.5px solid var(--t3);
+  border-radius: 3px;
+  background: #fff;
+  display: block;
+}
+.site u {
+  display: block;
+  height: 5px;
+  border-bottom: 1.5px solid var(--t3);
+}
+.off .site {
+  border-color: var(--l2);
+  border-style: dashed;
+  background: none;
+}
+.off .site u {
+  border-color: transparent;
+}
+.on .site {
+  border-color: var(--ok);
+  background: var(--ok1);
+}
+.on .site u {
+  border-color: var(--ok);
+}
+.go .site,
+.go .site u {
+  border-color: var(--a);
+}
+.sw {
+  position: absolute;
+  left: 548px;
+  width: 184px;
+  height: 38px;
+  border: 1px solid var(--l2);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  font-size: 15px;
+  color: var(--t3);
+  overflow: hidden;
+}
+.sw span {
+  display: grid;
+  place-items: center;
+}
+.sw .sel {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+}
+.sw.now {
+  border-color: var(--a);
+}
+.sw.now .sel {
+  background: var(--a);
+}
+.steps {
+  overflow: hidden;
+}
+.steps .hd {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--l);
+  font-weight: 600;
+  font-size: 16px;
+}
+.steps .hd span {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--t2);
+  margin-left: auto;
+}
+.stp {
+  position: absolute;
+  top: 0;
+  height: 145px;
+  width: 173.5px;
+  padding: 16px 8px 0 16px;
+}
+.stp .sl {
+  position: absolute;
+  left: 50px;
+  top: 28px;
+  width: 131px;
+  height: 2px;
+  background: var(--l2);
+}
+.stp.done .sl {
+  background: var(--ok2);
+}
+.stp .n {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--l2);
+  display: grid;
+  place-items: center;
+  font:
+    500 14px 'IBM Plex Mono',
+    monospace;
+  color: var(--t2);
+  background: #fff;
+}
+.stp b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 9px 0 2px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.stp p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--t2);
+  white-space: nowrap;
+}
+.stp.done .n {
+  background: var(--ok1);
+  border-color: var(--ok2);
+  color: var(--ok);
+}
+.stp.done .n .ic {
+  stroke-width: 2.4;
+}
+.stp.cur {
+  background: var(--a1);
+}
+.stp.cur .n {
+  background: var(--a);
+  border-color: var(--a);
+  color: #fff;
+}
+.stp.cur b {
+  color: var(--ad);
+}
+.cnt {
+  display: flex;
+  gap: 22px;
+}
+.cnt .st i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}

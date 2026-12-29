@@ -1,0 +1,49 @@
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.logo {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  color: var(--logo-light, var(--color-text));
+}
+[data-theme='dark'] .logo {
+  color: var(--logo-dark, var(--logo-light, var(--color-text)));
+}
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.icon--chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s var(--ease-out);
+  transform: rotate(-90deg);
+}
+.is-open > .icon--chevron {
+  transform: none;
+}
+.status-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--status-color, #999);
+  flex: none;
+}
+.status-dot--production {
+  --status-color: #2ea043;
+}
+.status-dot--internal {
+  --status-color: #0969da;
+}
+.status-dot--prototype {
+  --status-color: #b35900;
+}
+.status-dot--learning {
+  --status-color: #8250df;
+}

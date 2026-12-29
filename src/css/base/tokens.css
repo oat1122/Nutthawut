@@ -1,0 +1,77 @@
+/* The values everything else is made of: colours, type, motion and the sizes of the frame around a page. */
+:root {
+  --color-bg: #fff;
+  --color-panel: #f8f8f8;
+  --color-line: #e3e3e3;
+  --color-line-strong: #cfcfcf;
+  --color-text: #1f1f1f;
+  --color-text-soft: #555;
+  --color-text-faint: #6f6f6f;
+  --color-hover: #f0f0f0;
+  --color-selected: #e8e8e8;
+  --color-accent: #f5b83d;
+  --color-on-accent: #1f1f1f;
+  --color-shade: rgba(24, 24, 24, 0.46);
+
+  --font-display: 'Mona Sans', 'IBM Plex Sans Thai', sans-serif;
+  --font-text: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Thai', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-move: cubic-bezier(0.6, 0, 0.1, 1);
+
+  --topbar-height: 44px;
+  --tabs-height: 38px;
+  --statusbar-height: 28px;
+  --rail-width: 76px;
+  --sidebar-width: 232px;
+  --page-padding: 56px;
+
+  /* the menu above and the buttons below a page on a phone */
+  --phone-menu-height: 46px;
+  --dock-height: calc(56px + env(safe-area-inset-bottom));
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #1f1f1f;
+  --color-panel: #181818;
+  --color-line: #303030;
+  --color-line-strong: #454545;
+  --color-text: #ececec;
+  --color-text-soft: #b4b4b4;
+  --color-text-faint: #969696;
+  --color-hover: #2a2a2a;
+  --color-selected: #37373a;
+  --color-shade: rgba(0, 0, 0, 0.58);
+}
+
+/* small computer */
+@media (max-width: 1240px) and (min-width: 900px) {
+  :root {
+    --rail-width: 68px;
+    --sidebar-width: 224px;
+    --page-padding: 32px;
+  }
+}
+
+/* computer */
+@media (min-width: 900px) {
+  :root[data-sidebar='hidden'] {
+    --sidebar-width: 0px;
+  }
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  :root {
+    --statusbar-height: 0px;
+    --page-padding: 20px;
+  }
+}
+
+/* small tablet */
+@media (max-width: 899px) and (min-width: 600px) {
+  :root {
+    --page-padding: 40px;
+  }
+}

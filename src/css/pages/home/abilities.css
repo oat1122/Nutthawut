@@ -1,0 +1,113 @@
+.abilities {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--color-line);
+}
+.ability {
+  --drawing-accent: var(--color-selected);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-line);
+  margin: -1px 0 0 -1px;
+}
+.ability.is-active {
+  --drawing-accent: var(--color-accent);
+}
+.ability__picture {
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-line);
+  transition: background 0.2s;
+}
+.ability.is-active .ability__picture {
+  background: var(--color-bg);
+}
+.ability__picture svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ability__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+}
+.ability h3 {
+  font: 600 17px/1.5 var(--font-text);
+}
+.ability p {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+}
+.ability ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 10px 0 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.ability li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.ability li .logo {
+  width: 14px;
+  height: 14px;
+}
+.ability .link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 15px;
+}
+
+/* small computer */
+@media (max-width: 1240px) and (min-width: 900px) {
+  .abilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .abilities {
+    grid-template-columns: 1fr 1fr;
+    margin: 0 calc(var(--page-padding) * -1);
+    border-width: 1px 0;
+  }
+  .ability:nth-child(odd) {
+    margin-left: 0;
+    border-left: 0;
+  }
+  .ability__text {
+    padding: 12px 14px 12px;
+  }
+  .ability:nth-child(odd) .ability__text {
+    padding-left: 20px;
+  }
+  .ability h3 {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .ability ul {
+    gap: 2px 10px;
+    margin: 8px 0 4px;
+  }
+  .ability .link {
+    padding: 9px 0;
+  }
+}
+
+/* small tablet */
+@media (max-width: 899px) and (min-width: 600px) {
+  .abilities {
+    margin: 0;
+    border-width: 1px;
+  }
+}

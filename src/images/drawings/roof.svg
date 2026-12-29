@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 52" preserveAspectRatio="xMidYMax meet"
+    aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="var(--color-line-strong)" stroke-width="1.4">
+    <path fill="none"
+        d="M58 51V34H70V26H82V40H96V30H104V22H108V14V22H112V30H122V38H138V28H152V36H168V44M322 51V30H332V22H346V34H356M396 30H404V18H412V36M474 34H480V24H494V32H502V40H510" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="var(--color-bg)" d="M1 52V13H51V52" />
+    <path fill="var(--color-selected)" d="M-1 9h54v4h-54z" />
+    <path fill="var(--color-selected)" d="M5 45h20v7h-20z" />
+    <circle cx="16.500" cy="34" r="9.500" fill="var(--color-selected)" />
+    <circle cx="16.500" cy="34" r="2.400" fill="var(--color-text)" />
+    <path fill="none" d="M16.500 27v3M16.500 38v3M9.500 34h3M20.500 34h3M26 34V52M36 20h9v8h-9zM40.500 20v8" />
+  </g>
+  <g stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="var(--color-bg)" d="M62 52V44V18L114 44V18L166 44V18L218 44V18L270 44V18L322 44V52z" />
+  </g>
+  <g stroke="var(--color-line-strong)" stroke-width="1.4">
+    <path d="M66.5 48H108M77 30.500V48M90 37V48M66.5 48L77 30.500M77 48L90 37M90 48L100 42M118.5 48H160M129 30.500V48M142 37V48M118.5 48L129 30.500M129 48L142 37M142 48L152 42M170.5 48H212M181 30.500V48M194 37V48M170.5 48L181 30.500M181 48L194 37M194 48L204 42M222.5 48H264M233 30.500V48M246 37V48M222.5 48L233 30.500M233 48L246 37M246 48L256 42M274.5 48H316M285 30.500V48M298 37V48M274.5 48L285 30.500M285 48L298 37M298 48L308 42" />
+  </g>
+  <g stroke="var(--color-text)" stroke-width="1.4">
+    <path d="M66.5 48V25.500L109 48.800M118.5 48V25.500L161 48.800M170.5 48V25.500L213 48.800M222.5 48V25.500L265 48.800M274.5 48V25.500L317 48.800M62 24h4.500M62 31h4.500M62 38h4.500M114 24h4.500M114 31h4.500M114 38h4.500M166 24h4.500M166 31h4.500M166 38h4.500M218 24h4.500M218 31h4.500M218 38h4.500M270 24h4.500M270 31h4.500M270 38h4.500" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="none" d="M352 52V38M384 52V38M352 50L384 39M384 50L352 39" />
+    <path d="M349 35h38v3h-38z" />
+    <path d="M352 35V17C352 13 384 13 384 17V35z" />
+    <path fill="none" d="M352 23.500H384M352 29.500H384M368 14V9.500M364 9.500h8M384 27h6V52" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="none" d="M412 52V40M460 52V40M412 52L404 44M460 52L468 44" />
+    <path d="M402 8h68v32h-68z" />
+    <path fill="var(--color-selected)"
+        d="M417 13.5Q420 15.9 423 13.5L427.5 15l4.8 4.5 -3 2.1 -1.8 -1.8V33.5H412.5V19.8l-1.8 1.8 -3 -2.1z" />
+    <path stroke-width="2.200" d="M438 19h24M438 25h24M438 31h15" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path d="M484 26h13v26h-13z" />
+    <path fill="var(--color-selected)" d="M481.5 21.5h18v4.5h-18z" />
+    <path d="M484 33h13M484 40h13" />
+  </g>
+</svg>

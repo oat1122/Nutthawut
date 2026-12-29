@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" fill="none"
+    stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path fill="var(--color-selected)" d="M28 11h5v11h-5z" />
+    <path d="M7.5 29h28v29.5h-28z" />
+    <path fill="var(--color-selected)" d="M3 31L21.500 9.500 40 31z" />
+    <path d="M11.5 36h9v9h-9z" />
+    <path d="M16 36v9M11.500 40.500h9" />
+    <path fill="var(--color-selected)" d="M24.5 40h8v18.5h-8z" />
+    <path stroke-width="2.200" d="M30 49.500v.1" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path fill="none" d="M43.500 58V28M43.500 31.500H60M49 31.500V35M58 31.500V35" />
+    <path d="M3 58.500H61" />
+  </g>
+  <path fill="var(--drawing-accent)" stroke="var(--color-text)" stroke-width="1.5"
+      d="M46.500 35H61v15H46.500z" />
+  <g stroke="var(--color-on-accent)" stroke-width="1.5">
+    <path d="M51 38.7v8h3.2c2.9 0 2.9 -4.1 0 -4.1h-3.2h2.8c2.6 0 2.6 -3.9 0 -3.9zM53.3 36.9v11.6" />
+  </g>
+</svg>

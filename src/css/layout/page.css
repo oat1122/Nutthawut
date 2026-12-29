@@ -1,0 +1,55 @@
+/* The frame of every page: rail, project list, tabs and the page itself. On a phone they are under each other. */
+.site {
+  display: grid;
+  grid-template-columns: var(--rail-width) var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: var(--topbar-height) var(--tabs-height) auto;
+  min-height: 100vh;
+  padding-bottom: var(--statusbar-height);
+}
+
+.page {
+  grid-column: 3;
+  min-width: 0;
+  padding: 0 var(--page-padding) 88px;
+}
+
+.page:focus {
+  outline: 0;
+}
+
+/* What is scrolled to, or reached with Tab, stops between the bars and not under them. */
+html {
+  scroll-padding: calc(var(--topbar-height) + var(--tabs-height) + 8px) 0 calc(var(--statusbar-height) + 8px);
+}
+
+/* computer */
+@media (min-width: 900px) {
+  /* the colour of the rail and the list goes on to the end of a long page */
+  .site {
+    background-image: linear-gradient(
+      to right,
+      var(--color-panel) calc(var(--rail-width) + var(--sidebar-width)),
+      transparent 0
+    );
+  }
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .site {
+    display: block;
+    padding-bottom: calc(var(--dock-height) + 4px);
+  }
+
+  html {
+    scroll-padding: calc(var(--phone-menu-height) + 8px) 0 calc(var(--dock-height) + 8px);
+  }
+
+  .page {
+    padding-bottom: 56px;
+  }
+
+  .page--contact {
+    padding-bottom: 0;
+  }
+}

@@ -1,0 +1,15 @@
+.skip-link {
+  position: fixed;
+  left: 8px;
+  top: -60px;
+  z-index: 99;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--color-text) !important;
+  color: var(--color-bg) !important;
+  font-weight: 600;
+  line-height: 1;
+}
+.skip-link:focus-visible {
+  top: 6px;
+}

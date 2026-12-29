@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>erp-4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./erp-4.css" />
+  </head>
+  <body>
+    <div class="nav">
+      <svg width="31" height="31" viewBox="0 0 24 24" fill="currentColor">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"
+            d="M3 11.2 12 3.2l9 8V21h-6v-6.2H9V21H3z" />
+      </svg>
+      <div class="sp"></div>
+      <div class="bell">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.500v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+        </svg>
+        <b>5</b>
+      </div>
+      <span class="who">MANAGER</span>
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+        <path fill="none" stroke="currentColor" stroke-width="1.7"
+            d="M4.5 3h15A1.5 1.5 0 0 1 21 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-15A1.5 1.5 0 0 1 4.5 3z" />
+        <circle cx="12" cy="9.6" r="3.4" />
+        <path d="M5.2 20.3c.5-3.9 3.3-5.9 6.8-5.9s6.3 2 6.8 5.9z" />
+      </svg>
+      <i class="vr"></i>
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="h">
+        <h1>จัดสรรลูกค้า | Allocation Hub</h1>
+        <span style="color: #1976d2; padding: 8px">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.650 6.350C16.200 4.900 14.210 4 12 4c-4.420 0-7.990 3.580-7.990 8s3.570 8 7.990 8c3.730 0 6.840-2.550 7.730-6h-2.080c-.82 2.330-3.040 4-5.650 4-3.310 0-6-2.690-6-6s2.690-6 6-6c1.660 0 3.140.69 4.220 1.780L13 11h7V4l-2.350 2.350z" />
+          </svg>
+        </span>
+      </div>
+      <div class="paper tabs">
+        <div class="on">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.010 15.380c-1.230 0-2.420-.2-3.530-.56-.35-.12-.74-.03-1.010.24l-1.570 1.970c-2.830-1.350-5.480-3.900-6.890-6.830l1.950-1.660c.27-.28.35-.67.24-1.020-.37-1.110-.56-2.300-.56-3.530 0-.54-.45-.99-.99-.99H4.190C3.650 3 3 3.240 3 3.990 3 13.280 10.730 21 20.010 21c.71 0 .99-.63.99-1.180v-3.450c0-.54-.45-.99-.99-.99z" />
+          </svg>
+          ลูกค้าจาก Telesales (7)
+        </div>
+        <div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6.990 11L3 15l3.990 4v-3H14v-2H6.990v-3zM21 9l-3.990-4v3H10v2h7.010v3L21 9z" />
+          </svg>
+          ลูกค้าที่ถูกโยน (3)
+        </div>
+      </div>
+      <div class="paper tbl">
+        <div class="r th">
+          <span style="justify-self: center; color: #fff">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="#fff"
+                  d="M19 3H5c-1.100 0-2 .9-2 2v14c0 1.100.9 2 2 2h14c1.100 0 2-.9 2-2V5c0-1.100-.9-2-2-2zm-2 10H7v-2h10v2z" />
+            </svg>
+          </span>
+          <span>รหัส</span>
+          <span>ชื่อ</span>
+          <span>เบอร์</span>
+          <span>ที่มา</span>
+          <span>Note</span>
+          <span>วันที่สร้าง</span>
+        </div>
+        <div class="r tr on">
+          <span class="cb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="#1976d2"
+                  d="M19 3H5c-1.110 0-2 .9-2 2v14c0 1.100.89 2 2 2h14c1.110 0 2-.9 2-2V5c0-1.100-.89-2-2-2zm-9 14l-5-5 1.410-1.410L10 14.170l7.590-7.590L19 8l-9 9z" />
+            </svg>
+          </span>
+          <span class="num">000418</span>
+          <span><b>มะลิ</b><small>ร้านกาแฟแมวตื่นเช้า</small></span>
+          <span class="num">08x-xxx-0412</span>
+          <span>แพรวา (Tele)</span>
+          <span class="n">ขอใบเสนอราคา</span>
+          <span class="num">16/12/2026 10:42</span>
+        </div>
+        <div class="r tr on">
+          <span class="cb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="#1976d2"
+                  d="M19 3H5c-1.110 0-2 .9-2 2v14c0 1.100.89 2 2 2h14c1.110 0 2-.9 2-2V5c0-1.100-.89-2-2-2zm-9 14l-5-5 1.410-1.410L10 14.170l7.590-7.590L19 8l-9 9z" />
+            </svg>
+          </span>
+          <span class="num">000417</span>
+          <span><b>ธีรเดช</b><small>ชมรมวิ่งลมหนาว</small></span>
+          <span class="num">08x-xxx-0398</span>
+          <span>แพรวา (Tele)</span>
+          <span class="n">ต้องการตัวอย่างสินค้า</span>
+          <span class="num">16/12/2026 10:15</span>
+        </div>
+        <div class="r tr">
+          <span class="cb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="rgba(0,0,0,.6)"
+                  d="M19 5v14H5V5h14m0-2H5c-1.100 0-2 .9-2 2v14c0 1.100.9 2 2 2h14c1.100 0 2-.9 2-2V5c0-1.100-.9-2-2-2z" />
+            </svg>
+          </span>
+          <span class="num">000416</span>
+          <span><b>อรทัย</b><small>ไร่องุ่นภูตะวัน</small></span>
+          <span class="num">08x-xxx-0377</span>
+          <span>ก้องภพ (Tele)</span>
+          <span class="n">รออนุมัติงบประมาณ</span>
+          <span class="num">16/12/2026 09:58</span>
+        </div>
+        <div class="r tr on">
+          <span class="cb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="#1976d2"
+                  d="M19 3H5c-1.110 0-2 .9-2 2v14c0 1.100.89 2 2 2h14c1.110 0 2-.9 2-2V5c0-1.100-.89-2-2-2zm-9 14l-5-5 1.410-1.410L10 14.170l7.590-7.590L19 8l-9 9z" />
+            </svg>
+          </span>
+          <span class="num">000415</span>
+          <span><b>ปกรณ์</b><small>ร้านจักรยานล้อหมุน</small></span>
+          <span class="num">08x-xxx-0364</span>
+          <span>ก้องภพ (Tele)</span>
+          <span class="n">ขอใบเสนอราคา</span>
+          <span class="num">16/12/2026 09:31</span>
+        </div>
+        <div class="r tr on">
+          <span class="cb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="#1976d2"
+                  d="M19 3H5c-1.110 0-2 .9-2 2v14c0 1.100.89 2 2 2h14c1.110 0 2-.9 2-2V5c0-1.100-.89-2-2-2zm-9 14l-5-5 1.410-1.410L10 14.170l7.590-7.590L19 8l-9 9z" />
+            </svg>
+          </span>
+          <span class="num">000414</span>
+          <span><b>จันทร์เพ็ญ</b><small>โรงเรียนบ้านสวนฝัน</small></span>
+          <span class="num">08x-xxx-0351</span>
+          <span>แพรวา (Tele)</span>
+          <span class="n">นัดหมายพบลูกค้า</span>
+          <span class="num">15/12/2026 17:20</span>
+        </div>
+        <div class="r tr">
+          <span class="cb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="rgba(0,0,0,.6)"
+                  d="M19 5v14H5V5h14m0-2H5c-1.100 0-2 .9-2 2v14c0 1.100.9 2 2 2h14c1.100 0 2-.9 2-2V5c0-1.100-.9-2-2-2z" />
+            </svg>
+          </span>
+          <span class="num">000413</span>
+          <span><b>สุรชัย</b><small>บริษัท ฟ้าใสขนส่ง</small></span>
+          <span class="num">08x-xxx-0340</span>
+          <span>ก้องภพ (Tele)</span>
+          <span class="n">โทรกลับวันพรุ่งนี้</span>
+          <span class="num">15/12/2026 16:47</span>
+        </div>
+        <div class="r tr">
+          <span class="cb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path fill="rgba(0,0,0,.6)"
+                  d="M19 5v14H5V5h14m0-2H5c-1.100 0-2 .9-2 2v14c0 1.100.9 2 2 2h14c1.100 0 2-.9 2-2V5c0-1.100-.9-2-2-2z" />
+            </svg>
+          </span>
+          <span class="num">000412</span>
+          <span><b>ลดา</b><small>คลินิกยิ้มสดใส</small></span>
+          <span class="num">08x-xxx-0329</span>
+          <span>แพรวา (Tele)</span>
+          <span class="n">ต้องการข้อมูลเพิ่มเติม</span>
+          <span class="num">15/12/2026 15:05</span>
+        </div>
+        <div class="foot">
+          แถวต่อหน้า: &nbsp;30 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 10l5 5 5-5z" />
+          </svg>
+          <span style="margin-left: 26px">1-7 จาก 7</span>
+        </div>
+      </div>
+    </div>
+    <div class="fab">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M15 12c2.210 0 4-1.790 4-4s-1.790-4-4-4-4 1.790-4 4 1.790 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.670 0-8 1.340-8 4v2h16v-2c0-2.660-5.330-4-8-4z" />
+      </svg>
+      <b>4</b>
+    </div>
+    <div class="dim"></div>
+    <div class="dlg">
+      <h2>เลือกเซลล์ผู้รับผิดชอบ <span class="chip">4 รายการ</span></h2>
+      <div class="fld">
+        <label>เลือกเซลล์ผู้รับผิดชอบ *</label>
+        <span style="flex: 1">พิมพ์ชนก ทองสุข (พิมพ์)</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z" /></svg>
+      </div>
+      <div class="act"><span class="btn">ยกเลิก</span><span class="btn c">ยืนยันการจัดสรร</span></div>
+    </div>
+  </body>
+</html>

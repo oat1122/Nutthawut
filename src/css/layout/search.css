@@ -1,0 +1,135 @@
+.search-overlay[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  animation: fade 0.14s linear;
+}
+.search {
+  width: min(640px, calc(100vw - 32px));
+  margin-top: 6px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  animation: search-open 0.22s var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  max-height: min(560px, calc(100vh - 60px));
+  overflow: hidden;
+}
+.search__box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px;
+  padding: 0 12px;
+  height: 42px;
+  border: 1px solid var(--color-text);
+  border-radius: 2px;
+}
+.search input:focus-visible {
+  outline: 0;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 16px;
+  outline: 0;
+}
+.search__box button {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 14px;
+  color: var(--color-text-soft);
+  line-height: 1;
+}
+.search__box button:hover {
+  color: var(--color-text);
+}
+.search ul {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px 8px;
+  scrollbar-width: thin;
+}
+.search li a {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 9px 12px;
+  border-radius: 2px;
+  align-items: start;
+}
+.search li a .logo,
+.search li a .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+}
+.search li a b {
+  font-weight: 600;
+  line-height: 1.6;
+  font-size: 16px;
+}
+.search li a i {
+  grid-column: 2;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+.search li a:hover {
+  background: var(--color-hover);
+}
+.search li.is-active a {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.search li.is-active a i,
+.search li.is-active a .logo {
+  color: var(--color-on-accent);
+}
+.search__count {
+  padding: 6px 20px 8px;
+  font-size: 14px;
+  color: var(--color-text-faint);
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .search-overlay[open] {
+    background: var(--color-bg);
+    display: block;
+  }
+  .search {
+    width: auto;
+    margin: 0;
+    border: 0;
+    max-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .search__box {
+    margin: 8px 12px;
+    height: 50px;
+  }
+  .search__box button {
+    height: 44px;
+    font-size: 16px;
+  }
+  .search li a {
+    padding: 12px;
+  }
+}
+
+@keyframes search-open {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}

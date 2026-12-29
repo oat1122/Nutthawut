@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 120" preserveAspectRatio="xMidYMax meet"
+    aria-hidden="true" style="overflow: visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="var(--color-line-strong)" stroke-width="1.4">
+    <path d="M-50-46V120M-4.500-46V120M-53 24h3M-53 96h3M-4.500 24h3M-4.500 96h3" />
+  </g>
+  <g stroke="var(--color-line-strong)" stroke-width="1.4">
+    <path d="M30 -46V3M104 -46V3M176 -46V3M240 -46V3" />
+    <path d="M-2 3H267M-2 7.4H267" />
+  </g>
+  <g stroke="var(--color-line-strong)" stroke-width="1.4">
+    <path fill="var(--color-bg)" d="M12 12h80v26h-80z" />
+    <path d="M32 12v26M52 12v26M72 12v26M9 40.6h86" />
+  </g>
+  <g stroke="var(--color-text-faint)" stroke-width="1.4">
+    <path fill="var(--color-bg)" d="M108 14h56v38h-56z" />
+    <path fill="var(--color-selected)" d="M112 18h11v12l-1.800 2-1.900-2-1.800 2-1.800-2-1.900 2-1.800-2z" />
+    <path fill="var(--color-bg)" d="M126 18h11v12l-1.800 2-1.900-2-1.800 2-1.800-2-1.900 2-1.800-2z" />
+    <path fill="var(--color-text-faint)" d="M140 18h11v12l-1.800 2-1.900-2-1.800 2-1.800-2-1.900 2-1.800-2z" />
+    <path fill="var(--color-bg)" d="M112 35h11v12l-1.800 2-1.900-2-1.800 2-1.800-2-1.900 2-1.800-2z" />
+    <path fill="var(--color-selected)" d="M126 35h11v12l-1.800 2-1.900-2-1.800 2-1.800-2-1.900 2-1.800-2z" />
+    <path fill="var(--color-bg)" d="M140 35h11v12l-1.800 2-1.900-2-1.800 2-1.800-2-1.900 2-1.800-2z" />
+    <path d="M129.600 18v12M133.400 18v12M112 39h11M112 43h11M143.600 35v12M147.400 35v12M140 41h11M156 19v28" />
+  </g>
+  <g stroke="var(--color-text-faint)" stroke-width="1.4">
+    <path fill="var(--color-bg)" d="M212 45h48v2.4h-48z" />
+    <path d="M218 47.400v5M254 47.400v5" />
+    <path fill="var(--color-bg)" d="M219.6 27h4v3.200h-4z" />
+    <path fill="var(--color-selected)" d="M223 23.8H250V33.4H223z" />
+    <ellipse cx="250" cy="28.6" rx="2.800" ry="4.8" fill="var(--color-bg)" />
+    <path d="M250 28.6h.1" />
+    <path fill="var(--color-bg)" d="M214.6 37.8h4v3.200h-4z" />
+    <path fill="var(--color-bg)" d="M218 34H254V44.8H218z" />
+    <path fill="var(--color-bg)" d="M223 42V56l1.6 2 1.6 -2l1.6 2 1.6 -2l1.6 2 1.6 -2l1.6 2 1.6 -2V42" />
+    <path d="M227.300 43v13.500M231.500 43v13.500" />
+    <ellipse cx="254" cy="39.4" rx="2.800" ry="5.4" fill="var(--color-bg)" />
+    <path d="M254 39.4h.1" />
+  </g>
+  <g stroke="var(--color-text-faint)" stroke-width="1.4">
+    <path fill="var(--color-bg)" stroke="none" d="M267-46h8V120h-8z" />
+    <path d="M267-46V120M275-46V120M271-46V120" />
+    <path fill="var(--color-selected)" d="M264.4 66h13.2v13h-13.2z" />
+    <path d="M268 70.5h6M268 74.5h3" />
+    <path fill="none" d="M264.4 72H257V92" />
+  </g>
+  <g stroke="var(--color-text-faint)" stroke-width="1.4">
+    <path fill="none" d="M6 47V118.600M86 47V118.600M2 119h8M82 119h8M3 50H89" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="none" d="M25 55V52C25.4 49.6 28.4 50 27.6 48M19 58.6L25 55 31 58.6" />
+    <path fill="var(--color-selected)"
+        d="M21.6 57Q25 59.7 28.4 57L33.5 58.7l5.4 5.1 -3.4 2.4 -2 -2V94H16.5V64.1l-2 2 -3.4 -2.4z" />
+    <path fill="none" d="M67 55V52C67.4 49.6 70.4 50 69.6 48M61 58.6L67 55 73 58.6" />
+    <path fill="var(--color-text-faint)"
+        d="M63.6 57Q67 59.7 70.4 57L75.5 58.7l5.4 5.1 -3.4 2.4 -2 -2V89H58.5V64.1l-2 2 -3.4 -2.4z" />
+    <path fill="none" d="M46 55V52C46.4 49.6 49.4 50 48.6 48M40 58.6L46 55 52 58.6" />
+    <path d="M42.6 57Q46 59.7 49.4 57L54.5 58.7l5.4 5.1 -3.4 2.4 -2 -2V84H37.5V64.1l-2 2 -3.4 -2.4z" />
+    <path d="M42 73a4.1 4.1 0 0 1 8.1 0zM40 76.3h12M42.3 79.5h7.5" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="var(--color-bg)" d="M72 81h11v12l-1.800 2-1.900-2-1.800 2-1.800-2-1.900 2-1.800-2z" />
+    <path d="M75.700 81v13M79.300 81v13" />
+    <g>
+      <path d="M-1-1.5L2-1.8C4.4-1.5 5.6-.6 5.4 .3 5.2 1.2 1.8 2 -1 1.5"
+          transform="translate(83.8 68.7)rotate(204)scale(1)" />
+      <path d="M101.8 69.9L95.1 72.6Q92.1 73.8 89.7 71.7L85.1 67.5L82.6 69.9L88.7 77Q90.8 79.4 93.9 78.4L103.8 75.3" />
+      <path fill="var(--color-bg)" d="M101.7 69.6L93.5 72.2L95.8 78.8L103.9 75.6" />
+    </g>
+    <path fill="var(--color-text)" d="M-1.9-1.4L1.9-1.6C2.6 .4 6 .6 6.4 2.9H-2.3z"
+        transform="translate(111 117)scale(-1 1)" />
+    <path fill="var(--color-text-soft)"
+        d="M101 90.1L102 101.6Q102.2 104.8 103.7 107.6L108.9 117.9L113.1 116.1L109.8 106.4Q108.8 103.3 108.9 100.2L109.4 89.9" />
+    <path fill="var(--color-text)" d="M-1.9-1.4L1.9-1.6C2.6 .4 6 .6 6.4 2.9H-2.3z"
+        transform="translate(102 117)scale(-1 1)" />
+    <path fill="var(--color-text-soft)"
+        d="M102.5 88.6L99.2 99.5Q98.3 102.5 98.6 105.7L99.7 117.1L104.3 116.9L104.8 106.8Q104.9 103.6 106.2 100.7L110.3 91.4" />
+    <path d="M106.5 71L104.8 63.7L100.9 64.6L102.6 71.9" />
+    <path fill="var(--color-bg)"
+        d="M102.3 69.2C102.2 69.7 102.3 70.6 101.7 72.2C101.1 73.7 99.2 75.3 99.1 77.6C99.1 79.9 101 82 101.4 84.7C101.8 87.3 101.3 90.6 101.3 91.9L111.2 91C110.8 89.8 109.6 87 109.3 84.4C109 81.8 109.9 79.1 109.7 76.7C109.5 74.3 108.9 72.8 108.2 71.3C107.5 69.9 106.3 69.3 105.9 68.8z" />
+    <g transform="translate(102.2 61.4)rotate(10)scale(-1.04 1.04)">
+      <path d="M-3.6-3.2C-2-5.6 3.6-5.6 4.4-1.6L4.5-.6 5.9 1.5 4.7 2.1 4.7 3.6C4.6 5.2 3.4 5.8 1.9 5.6L-1 4.4" />
+      <path fill="var(--color-text)"
+          d="M4.5-1.8C4.4-6.6-1.6-7.6-4.4-4.8-7-1.8-6 3-6.4 6.4L.2 6 .4 .2 1.8-2.6z" />
+    </g>
+    <g>
+      <path d="M-1-1.5C.6-2.5 3.4-2.4 3.6-.6 4 1.4 2.4 2.4 .6 2.2L-1 1.6"
+          transform="translate(85.4 85.5)rotate(149.9)scale(1)" />
+      <path d="M102.6 70.3L96 75.9Q93.6 77.9 90.9 79.7L84.5 84L86.2 86.9L93.4 83.4Q96.2 81.9 98.9 80.1L106.2 74.9" />
+      <path fill="var(--color-bg)" d="M102.4 70.1L95.4 75.1L99.7 80.7L106.4 75.1" />
+    </g>
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="none" d="M158 104V114M151 118.6L158 114 165 118.6M151 118.8h.1M165 118.8h.1" />
+    <path fill="var(--color-selected)" d="M150 104h16v2.6h-16z" />
+    <path fill="var(--color-selected)" d="M149.4 98L147.4 80l-2.4 .3L147 99z" />
+    <path fill="none" d="M148.2 98Q148.4 105 152 105.4" />
+    <g>
+      <path d="M-1-1.5C.6-2.5 3.4-2.4 3.6-.6 4 1.4 2.4 2.4 .6 2.2L-1 1.6"
+          transform="translate(182 70.1)rotate(-68.5)scale(1)" />
+      <path d="M166.8 85.6L176.7 83.3Q179.8 82.6 180.8 79.5L183.7 70.8L180.4 69.5L177.6 75.3Q176.2 78.2 173 78.6L165.6 79.6" />
+      <path fill="var(--color-selected)" d="M166.8 85.9L175.4 84.6L174 77.4L165.6 79.3" />
+    </g>
+    <path fill="var(--color-text)" d="M-1.9-1.4L1.9-1.6C2.6 .4 6 .6 6.4 2.9H-2.3z"
+        transform="translate(180 117)scale(1)" />
+    <path fill="var(--color-bg)"
+        d="M157.7 103.9L166.4 107.9Q169.3 109.2 171.5 111.5L178.1 118.5L181.9 115.5L175.7 106.5Q173.8 103.8 171.1 102.1L161.9 96.1" />
+    <path fill="var(--color-text)" d="M-1.9-1.4L1.9-1.6C2.6 .4 6 .6 6.4 2.9H-2.3z"
+        transform="translate(173 117)scale(1)" />
+    <path fill="var(--color-bg)"
+        d="M157.9 104.4L166.3 105.1Q169.5 105.3 169.8 108.5L170.6 117L175.4 117L176.3 102.7Q176.5 99.5 173.3 98.8L159.3 95.6" />
+    <path d="M166.5 81.8L167.8 74.4L163.9 73.7L162.6 81.1" />
+    <path fill="var(--color-selected)"
+        d="M166.6 79.4C166.7 80 166.7 81 166.9 82.6C167 84.3 167.9 86 167.5 88.3C167.2 90.7 165.7 92.7 165 95.4C164.3 98 164 101.4 163.8 102.8L153.7 100.1C154.3 98.9 156.1 96.3 156.8 93.7C157.6 91.1 157.1 88.1 157.8 85.7C158.4 83.3 159.2 81.9 160.2 80.6C161.2 79.3 162.6 78.9 163.2 78.5z" />
+    <g transform="translate(166.3 71.4)rotate(-8)scale(1.04 1.04)">
+      <path d="M-3.6-3.2C-2-5.6 3.6-5.6 4.4-1.6L4.5-.6 5.9 1.5 4.7 2.1 4.7 3.6C4.6 5.2 3.4 5.8 1.9 5.6L-1 4.4" />
+      <path fill="var(--color-text)" d="M-5 1.6C-5.4 0-5.2-1.4-4.6-2.4L-2.6-1.4-2 .4-2.4 3-4 3.4z" />
+      <path fill="none" d="M4.9-.4H2.2V1.8H4.7M2.2 .4L-1.6 .2" />
+    </g>
+  </g>
+  <g transform="rotate(5 190 58)">
+    <path fill="var(--drawing-accent)" stroke="var(--color-text)" stroke-width="1.4" d="M180 34h26v36h-26z" />
+    <g class="a-on" stroke="var(--color-on-accent)" stroke-width="1.6">
+      <path stroke-width="2.200" d="M184 39.500h9" />
+      <path d="M184.5 58.5v7.6h3c2.8 0 2.8 -3.9 0 -3.9h-3h2.7c2.5 0 2.5 -3.7 0 -3.7zM186.7 56.8v11" />
+      <path stroke-width="2.400" d="M192.500 62.500h9.500" />
+    </g>
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path d="M-1-1.5C.6-2.5 3.4-2.4 3.6-.6 4 1.4 2.4 2.4 .6 2.2L-1 1.6"
+        transform="translate(180.5 70.5)rotate(-30)scale(1)" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <path fill="var(--color-selected)" d="M236 94.4h16v22h-16z" />
+    <path d="M242 99h4M242 110h4M236 105h16" />
+    <path fill="none" d="M177 92V119.6M252 92V119.6" />
+    <path fill="var(--color-bg)" d="M174 92h80v2.6h-80z" />
+    <path fill="var(--color-selected)" d="M218 88h20v4h-20z" />
+    <path fill="var(--color-bg)" d="M220 84h18v4h-18z" />
+    <path fill="none" d="M244 91.500V72L232 66M244 91.500h-5M244 91.500h5" />
+    <path d="M233.500 62l-7 6.500 8.500 3z" />
+    <path fill="var(--color-selected)" d="M187 91.300L189.500 80H205.500L208 91.300z" />
+    <path fill="none" stroke-width="2.400" d="M193 83H202" />
+    <path fill="none" stroke-width="1.900"
+        d="M193 86.500h.1M197.500 86.500h.1M202 86.500h.1M192.400 89.200h.1M197.500 89.200h.1M202.600 89.200h.1" />
+  </g>
+  <g transform="rotate(5 190 58)">
+    <g class="a-2lines a-on" stroke="var(--color-on-accent)" stroke-width="1.6">
+      <path pathLength="1" d="M184 44.500h18" />
+      <path pathLength="1" d="M184 48.800h18" />
+      <path pathLength="1" d="M184 53.100h12" />
+    </g>
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.4">
+    <g class="a-2tap">
+      <path d="M-1-1.6L2-1.7 5.6-1C6.4-.7 6.3 .3 5.6 .3L3 .5C3.2 1.8 1.6 2.3 0 2.1L-1.2 1.6"
+          transform="translate(187.5 84.5)rotate(20)scale(1)" />
+      <path d="M164.2 85.5L173.1 86.4Q176.3 86.7 179.5 86.6L187.5 86.2L187.5 82.8L179.9 82.2Q176.7 81.9 173.5 81.3L165 79.7" />
+      <path fill="var(--color-selected)" d="M164.1 85.8L172.6 87.3L173.7 80.4L165.1 79.4" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+/*
+  Every style of the site, in the order in which it is loaded. The build joins the files into one,
+  assets/site.css. In every file the wide layout comes first and the phone layout last.
+*/
+@import './base/tokens.css';
+@import './base/reset.css';
+@import './base/typography.css';
+@import './base/language.css';
+@import './base/motion.css';
+
+/* the frame around every page */
+@import './layout/page.css';
+@import './layout/skip-link.css';
+@import './layout/topbar.css';
+@import './layout/rail.css';
+@import './layout/sidebar.css';
+@import './layout/tabs.css';
+@import './layout/statusbar.css';
+@import './layout/phone-navigation.css';
+@import './layout/toast.css';
+@import './layout/search.css';
+@import './layout/viewer.css';
+
+/* parts that more than one page uses */
+@import './components/icons.css';
+@import './components/breadcrumb.css';
+@import './components/buttons.css';
+@import './components/sections.css';
+@import './components/stats.css';
+@import './components/jobs.css';
+@import './components/tech-list.css';
+@import './components/stage.css';
+@import './components/scene.css';
+
+/* one page each */
+@import './pages/home/hero.css';
+@import './pages/home/factory.css';
+@import './pages/home/abilities.css';
+@import './pages/home/strengths.css';
+@import './pages/home/project-wall.css';
+@import './pages/home/side-projects.css';
+@import './pages/work/filters.css';
+@import './pages/work/project-browser.css';
+@import './pages/work/websites.css';
+@import './pages/project/header.css';
+@import './pages/project/showcase.css';
+@import './pages/project/story.css';
+@import './pages/project/data-flow.css';
+@import './pages/project/folder-explorer.css';
+@import './pages/project/pager.css';
+@import './pages/tools.css';
+@import './pages/about.css';
+@import './pages/contact.css';
+
+/* the moving drawings on the home page */
+@import './drawings/factory.css';
+@import './drawings/abilities.css';

@@ -1,0 +1,42 @@
+// Words of the interface itself: menus, buttons, labels for screen readers and short messages.
+export const words = {
+  mainMenu: { th: 'เมนูหลัก', en: 'Main menu' },
+  breadcrumb: { th: 'ตำแหน่งในเว็บ', en: 'Breadcrumb' },
+  allPagesAndProjects: { th: 'หน้าและโปรเจกต์ทั้งหมด', en: 'All pages and projects' },
+  openPages: { th: 'หน้าที่เปิดไว้', en: 'Open pages' },
+  skipToContent: { th: 'ข้ามไปเนื้อหา', en: 'Skip to content' },
+  switchTheme: { th: 'สลับสว่างกับมืด', en: 'Switch light and dark' },
+  hideList: { th: 'ซ่อนรายการ', en: 'Hide list' },
+  showList: { th: 'เปิดรายการ', en: 'Show list' },
+  projects: { th: 'โปรเจกต์', en: 'Projects' },
+  allProjects: (count) => ({ th: `โปรเจกต์ทั้งหมด ${count}`, en: `All ${count} projects` }),
+  openCv: { th: 'เปิด CV', en: 'Open CV' },
+  contactMe: { th: 'ติดต่อผม', en: 'Contact me' },
+  seeMyWork: { th: 'ดูผลงาน', en: 'See my work' },
+  close: { th: 'ปิด', en: 'Close' },
+  copy: { th: 'คัดลอก', en: 'Copy' },
+  copyEmail: { th: 'คัดลอกอีเมล', en: 'Copy email' },
+  emailCopied: { th: 'คัดลอกอีเมลแล้ว', en: 'Email address copied' },
+  sidebarHint: { th: 'ไอคอนคือเทคโนโลยีเด่นของแต่ละงาน', en: 'Each icon is the main technology used.' },
+
+  search: { th: 'ค้นหา', en: 'Search' },
+  searchProjectsOrTools: { th: 'ค้นหาโปรเจกต์หรือเครื่องมือ', en: 'Search projects or tools' },
+  searchExample: { th: 'เช่น Rust, ERP, ใบเสนอราคา', en: 'Try Rust, ERP or invoice' },
+  searchFound: { th: 'เจอ # รายการ', en: '# found' },
+  searchNothing: {
+    th: 'ไม่เจอคำนี้ ลองคำอื่น เช่น บัญชี, LINE หรือ Next.js',
+    en: 'Nothing matches. Try accounting, LINE or Next.js.',
+  },
+
+  playOrStop: { th: 'เล่นหรือหยุดภาพเคลื่อนไหว', en: 'Play or stop the animation' },
+  fullPicture: { th: 'ดูเต็มภาพ', en: 'Full picture' },
+  viewFullSize: { th: 'ดูเต็มภาพ', en: 'View full size' },
+  closePicture: { th: 'ปิดภาพ', en: 'Close' },
+  zoomIn: { th: 'กดที่ภาพเพื่อซูม', en: 'Press the picture to zoom in' },
+  zoomOut: { th: 'กดอีกครั้งเพื่อดูทั้งภาพ', en: 'Press again to see all of it' },
+  screensAreRedrawn: {
+    th: 'วาดใหม่ตามระบบจริง ชื่อและตัวเลขเป็นข้อมูลสมมติ',
+    en: 'Redrawn from the real system with made-up data.',
+  },
+  namesAreMadeUp: { th: 'ชื่อและตัวเลขเป็นข้อมูลสมมติ', en: 'Names and figures are made up.' },
+};

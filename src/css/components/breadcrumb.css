@@ -1,0 +1,31 @@
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  margin: 0 calc(var(--page-padding) * -1);
+  padding: 0 var(--page-padding);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--color-text-faint);
+  border-bottom: 1px solid var(--color-line);
+}
+.breadcrumb a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.breadcrumb b {
+  font-weight: 400;
+}
+.breadcrumb b:last-child {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .breadcrumb {
+    display: none;
+  }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" fill="none"
+    stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path d="M5 12h46.8v46.8h-46.8z" />
+    <path fill="var(--color-text-faint)"
+        d="M24.500 43V30.500l7 4.200c3-1 6.500-1 9.500 0l7-4.200V43c0 7.500-5 12.500-11.700 12.500S24.500 50.500 24.500 43z" />
+    <path stroke="var(--color-bg)" stroke-width="3.200" d="M31.200 40.500v.1M41.300 40.500v.1" />
+    <path fill="var(--color-bg)" stroke="var(--color-bg)" d="M36.200 45.500l-2 .2 2 2.300" />
+    <path d="M24.500 46l-2.200-.4M25.500 49.500l-2.600 1" />
+  </g>
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path fill="var(--color-selected)" d="M5 12h15.6v15.6h-15.6z" />
+    <path fill="var(--color-selected)" d="M20.6 12h15.6v15.6h-15.6z" />
+    <path fill="var(--color-selected)" d="M5 27.6h15.6v15.6h-15.6z" />
+    <path fill="var(--color-selected)" d="M5 43.2h15.6v15.6h-15.6z" />
+    <path fill="var(--color-selected)" d="M36.2 43.2h15.6v15.6h-15.6z" />
+  </g>
+  <g transform="rotate(14 50 14)">
+    <path fill="var(--drawing-accent)" stroke="var(--color-text)" stroke-width="1.5" d="M42 6h16v16H42z" />
+    <g stroke="var(--color-on-accent)" stroke-width="2">
+      <path d="M47 11.700c0-4 6-4 6 0 0 2.300-3 2.300-3 4.300M50 18.900v.1" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+.jobs {
+  border-top: 1px solid var(--color-line);
+}
+.jobs li {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 4px 32px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.jobs__years {
+  font: 400 15px/1.75 var(--font-mono);
+  color: var(--color-text-soft);
+}
+.jobs b {
+  font-weight: 600;
+  font-size: 17px;
+}
+.jobs p {
+  color: var(--color-text-soft);
+  max-width: 760px;
+}
+.jobs__years em {
+  display: block;
+  font: 400 14px/1.6 var(--font-text);
+}
+.jobs ul {
+  margin-top: 8px;
+  max-width: 760px;
+}
+.jobs ul li {
+  display: block;
+  position: relative;
+  border: 0;
+  padding: 3px 0 3px 20px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.jobs ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  background: var(--color-line-strong);
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .jobs li {
+    grid-template-columns: 1fr;
+  }
+  .jobs ul li {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" fill="none"
+    stroke-linecap="round" stroke-linejoin="round">
+  <g fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5">
+    <path d="M23 2V6" />
+    <path d="M8 6h30v42H8z" />
+    <path fill="var(--color-selected)" d="M12.5 10h21v6h-21z" />
+    <path d="M16.500 13h.1M20.500 13h9" />
+  </g>
+  <path fill="var(--drawing-accent)" stroke="var(--color-text)" stroke-width="1.5"
+      d="M12.500 20.500h21v23h-21z" />
+  <g stroke="var(--color-on-accent)" stroke-width="1.6">
+    <path d="M16.500 36V31a6.500 6.500 0 0 1 13 0V34M19.800 39.500V31a3.200 3.200 0 0 1 6.400 0V40M23 31V40" />
+  </g>
+  <g transform="translate(31 31.500)rotate(-24)scale(.7)">
+    <path fill="var(--color-selected)" stroke="var(--color-text)" stroke-width="2.150"
+        d="M-3 40.500H16.500V47H-3z" />
+    <path fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="2.150"
+        d="M-4.500 4.500A4.500 4.500 0 0 1 4.500 4.500V17c0-3.500 7-3.500 7 0V19c0-3.200 6.500-3.200 6.500 0V21c0-3 6-3 6 0V30c0 5-3 7-4 11H-1c-1-4-4-6-7-10L-12.500 23.500c-2-3 2-5.500 4.200-3.400L-4.500 24z" />
+  </g>
+</svg>

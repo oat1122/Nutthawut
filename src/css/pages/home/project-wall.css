@@ -1,0 +1,121 @@
+.project-wall {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--color-line);
+}
+.project-wall li {
+  border-left: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-line);
+  margin: -1px 0 0 -1px;
+  min-width: 0;
+}
+.project-wall a {
+  display: block;
+  height: 100%;
+  padding-bottom: 10px;
+  transition: background 0.15s;
+}
+.project-wall__picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-selected);
+}
+.project-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.5s var(--ease-move);
+}
+.project-wall b {
+  display: block;
+  padding: 9px 12px 0;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-wall em {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 1px 12px 0;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+.project-wall em .status-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  flex: none;
+}
+.project-wall a:hover {
+  background: var(--color-hover);
+}
+.project-wall a:hover img {
+  transform: scale(1.06);
+}
+.project-wall__more a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-panel);
+}
+.project-wall__more b {
+  padding: 0;
+  white-space: normal;
+}
+.project-wall__more .icon {
+  width: 16px;
+  height: 16px;
+  transform: rotate(-90deg);
+  flex: none;
+}
+
+/* small computer */
+@media (max-width: 1240px) and (min-width: 900px) {
+  .project-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .project-wall {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 176px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(var(--page-padding) * -1);
+    border-width: 1px 0;
+    padding-left: 0;
+    scroll-snap-type: x proximity;
+  }
+  .project-wall li {
+    scroll-snap-align: start;
+  }
+  .project-wall li:nth-child(-n + 2) {
+    margin-left: 0;
+    border-left: 0;
+  }
+  .project-wall b {
+    font-size: 15px;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* small tablet */
+@media (max-width: 899px) and (min-width: 600px) {
+  .project-wall {
+    grid-auto-columns: 230px;
+  }
+}

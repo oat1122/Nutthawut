@@ -1,0 +1,21 @@
+/* Every sentence is in the page twice. The language of <html> decides which one is seen. */
+:root[lang='th'] span[lang='en'],
+:root[lang='en'] span[lang='th'] {
+  display: none !important;
+}
+
+/* Thai has no spaces, so words that must stay whole are marked. A mark never changes how a word looks. */
+.nowrap.nowrap.nowrap {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+
+/* a part of a sentence that goes to the next line as one piece */
+.phrase {
+  display: inline-block;
+}

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>accounting-3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./accounting-3.css" />
+  </head>
+  <body>
+    <div class="r">
+      <header>
+        <div>
+          <span class="ib">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M9 3v18" />
+            </svg>
+          </span>
+          <b style="font-size: 17px">ใบแจ้งหนี้</b>
+        </div>
+        <div>
+          <span class="ib">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
+          <span class="pri">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5v14" />
+            </svg>
+            สร้างใบเสนอราคา
+          </span>
+          <span style="width: 38px; height: 38px; border-radius: 50%; background: #0f766e; color: #fff;
+                  display: grid; place-items: center; font-weight: 700; font-size: 15px">
+            มส
+          </span>
+        </div>
+      </header>
+      <div class="pg">
+        <div class="in3">
+          <span class="back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 19-7-7 7-7M19 12H5" />
+            </svg>
+            กลับไปรายการใบแจ้งหนี้
+          </span>
+          <div class="hd">
+            <span style="width: 42px; height: 42px; border-radius: 9px; border: 1px solid #e5e5e8;
+                    background: #f1f1f3; display: grid; place-items: center; color: #b45309; flex: none">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+                <path d="M14 8H8M16 12H8M13 16H8" />
+              </svg>
+            </span>
+            <div style="flex: 1; min-width: 0">
+              <div class="mono" style="font-size: 18px; font-weight: 700; line-height: 1.3">
+                INVB202612-0012
+              </div>
+              <div style="margin: 4px 0 3px">
+                <span class="pill" style="color: #b45309; background: #fbf1e2; border-color: #f0dcb8">
+                  <i style="background: #b45309"></i>
+                  รอออกเอกสารส่วนที่เหลือ
+                </span>
+              </div>
+              <div style="color: #52525b">ยอด ฿96,300.00 บาท · ครบกำหนด 24/01/2027</div>
+            </div>
+            <div style="display: flex; gap: 8px; position: relative">
+              <span class="ob" style="border-color: #e5e5e8; color: #3f3f46; font-weight: 500">
+                สร้างเอกสารถัดไป
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+              <span id="rel" style="position: relative; display: block">
+                <span class="ob" style="border-color: #d9d9de; background: #f1f1f3">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2M8 12h8" />
+                  </svg>
+                  เอกสารที่เกี่ยวข้อง
+                  <span class="num"
+                      style="background: #fff; border-radius: 5px; padding: 0 6px; font-size: 13px">
+                    3
+                  </span>
+                </span>
+                <div class="pop" id="pop" style="right: 0; top: 39px">
+                  <div class="x">
+                    <span style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid #e5e5e8;
+                            background: #f1f1f3; display: grid; place-items: center; color: #3f3f8a;
+                            flex: none">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                        <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="t3" style="display: block; font-size: 13px; line-height: 1.35">
+                        ใบเสนอราคา
+                      </span>
+                      <span class="mono" style="font-size: 14px; font-weight: 600">QT202612-0038</span>
+                    </span>
+                  </div>
+                  <div class="x h">
+                    <span style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid #e5e5e8;
+                            background: #f1f1f3; display: grid; place-items: center; color: #15803d;
+                            flex: none">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                        <path d="m9 12 2 2 4-4" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="t3" style="display: block; font-size: 13px; line-height: 1.35">
+                        ใบเสร็จ / ใบกำกับภาษี
+                      </span>
+                      <span class="mono" style="font-size: 14px; font-weight: 600">FTAXB202612-0016</span>
+                    </span>
+                  </div>
+                  <div class="x">
+                    <span style="width: 34px; height: 34px; border-radius: 9px; border: 1px solid #e5e5e8;
+                            background: #f1f1f3; display: grid; place-items: center; color: #0f766e;
+                            flex: none">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                        <circle cx="17" cy="18" r="2" />
+                        <circle cx="7" cy="18" r="2" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="t3" style="display: block; font-size: 13px; line-height: 1.35">
+                        ใบส่งของ
+                      </span>
+                      <span class="mono" style="font-size: 14px; font-weight: 600">DN202612-0009</span>
+                    </span>
+                  </div>
+                </div>
+              </span>
+              <span class="ob" style="border-color: #e5e5e8; color: #3f3f46; font-weight: 500">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z" />
+                  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                </svg>
+                งานคิดราคา
+                <span class="num"
+                    style="background: #f1f1f3; border-radius: 5px; padding: 0 6px; font-size: 13px;
+                        font-weight: 600; color: #52525b">
+                  2
+                </span>
+              </span>
+              <span class="ob" style="border-color: #e5e5e8; color: #3f3f46; font-weight: 500">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m4.9 4.9 14.2 14.2" />
+                </svg>
+                ใบที่ยกเลิก
+                <span class="num"
+                    style="background: #f1f1f3; border-radius: 5px; padding: 0 6px; font-size: 13px;
+                        font-weight: 600; color: #52525b">
+                  1
+                </span>
+              </span>
+              <span class="ob" style="box-shadow: 0 1px 2px rgba(15,15,20,.08)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" />
+                </svg>
+                PDF
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="col">
+              <section class="c" style="padding: 15px 20px 16px">
+                <div style="font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #62626b">
+                  ลูกค้า
+                </div>
+                <div style="font-weight: 600; font-size: 15.5px; margin-top: 7px">ชมรมวิ่งริมน้ำ</div>
+                <div class="ln">ผู้ติดต่อ:<b>คุณเมษา ชวนวิ่ง</b></div>
+                <div class="ln">อีเมล:<b>hello@rimnamrun.example</b></div>
+                <div class="ln">สำนักงาน:<b>สำนักงานใหญ่</b></div>
+              </section>
+              <section class="c" id="inva" style="overflow: hidden">
+                <div style="display: flex; align-items: center; gap: 8px; height: 43px; padding: 0 16px;
+                        font-weight: 600; color: #3f3f46; border-bottom: 1px solid #e5e5e8">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                  ใบส่วนที่เหลือ (INVA)
+                </div>
+                <table>
+                  <tr>
+                    <th style="width: 44px; text-align: center">#</th>
+                    <th class="l">รายการ</th>
+                    <th style="width: 112px">จำนวน</th>
+                    <th style="width: 120px">ราคา/หน่วย</th>
+                    <th style="width: 138px">จำนวนเงิน</th>
+                  </tr>
+                  <tr>
+                    <td class="mono t3" style="text-align: center">1</td>
+                    <td class="l">
+                      <div style="font-weight: 500">เสื้อวิ่งคอกลม แขนสั้น</div>
+                      <div class="t3" style="font-size: 13px">ผ้าไมโคร พิมพ์ลายทั้งตัว · สีฟ้าน้ำทะเล</div>
+                    </td>
+                    <td class="mono">300 ตัว</td>
+                    <td class="mono">฿210.00</td>
+                    <td class="mono" style="font-weight: 600">฿63,000.00</td>
+                  </tr>
+                  <tr>
+                    <td class="mono t3" style="text-align: center">2</td>
+                    <td class="l">
+                      <div style="font-weight: 500">เสื้อทีมงาน แขนยาว</div>
+                      <div class="t3" style="font-size: 13px">ผ้าไมโคร สกรีนหลังคำว่า STAFF · สีส้ม</div>
+                    </td>
+                    <td class="mono">60 ตัว</td>
+                    <td class="mono">฿250.00</td>
+                    <td class="mono" style="font-weight: 600">฿15,000.00</td>
+                  </tr>
+                  <tr>
+                    <td class="mono t3" style="text-align: center">3</td>
+                    <td class="l"><div style="font-weight: 500">ผ้าบัฟพิมพ์ลายงานวิ่ง</div></td>
+                    <td class="mono">400 ผืน</td>
+                    <td class="mono">฿30.00</td>
+                    <td class="mono" style="font-weight: 600">฿12,000.00</td>
+                  </tr>
+                </table>
+                <div style="background: #f1f1f3; padding: 9px 16px 10px; margin-top: -1px;
+                        border-top: 1px solid #e5e5e8">
+                  <div id="cut" style="width: 350px; margin-left: auto">
+                    <div class="kv"><span>รวมเป็นเงิน</span><i class="mono">฿90,000.00</i></div>
+                    <div class="kv">
+                      <span>หักเงินมัดจำ INVB202612-0012</span>
+                      <i class="mono">- ฿45,000.00</i>
+                    </div>
+                    <div class="kv"><span>จำนวนเงินหลังหักมัดจำ</span><i class="mono">฿45,000.00</i></div>
+                    <div class="kv"><span>ภาษีมูลค่าเพิ่ม 7%</span><i class="mono">฿3,150.00</i></div>
+                  </div>
+                </div>
+              </section>
+              <section class="c" style="padding: 11px 20px 60px">
+                <div style="font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #62626b">
+                  หลักฐาน
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 9px">
+                  <span style="white-space: nowrap">
+                    <b style="font-weight: 600">ใบมัดจำ (INVB)</b> <span class="mono t3"
+                        style="font-size: 13px; margin-left: 4px">INVB202612-0012</span>
+                  </span>
+                  <span>
+                    <b style="font-weight: 600">ใบส่วนที่เหลือ (INVA)</b> <span class="t3"
+                        style="font-size: 13px; margin-left: 4px">ยังไม่ออกเลข</span>
+                  </span>
+                </div>
+              </section>
+            </div>
+            <div class="col">
+              <section class="c" id="split" style="padding: 15px 18px 17px">
+                <div style="font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #62626b">
+                  แยกเก็บเงิน 2 ใบ
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 11px; margin-top: 10px">
+                  <div class="sb">
+                    <div style="display: flex; justify-content: space-between; align-items: center">
+                      <b style="font-weight: 600">ใบมัดจำ (INVB)</b>
+                      <span class="pill" style="color: #3f3f8a; background: #ececf7; border-color: #d4d4ee">
+                        <i style="background: #3f3f8a"></i>
+                        อนุมัติแล้ว
+                      </span>
+                    </div>
+                    <div class="mono t3" style="font-size: 13px; margin: 3px 0 5px">INVB202612-0012</div>
+                    <div class="kv"><span>ฐานก่อน VAT</span><i class="mono">฿45,000.00</i></div>
+                    <div class="kv"><span>VAT</span><i class="mono">฿3,150.00</i></div>
+                    <div class="kv tot">
+                      <b>รวม</b>
+                      <b class="mono" style="color: #e82020; font-size: 15.5px; font-weight: 700">
+                        ฿48,150.00
+                      </b>
+                    </div>
+                  </div>
+                  <div class="sb">
+                    <div style="display: flex; justify-content: space-between; align-items: center">
+                      <b style="font-weight: 600">ใบส่วนที่เหลือ (INVA)</b>
+                      <span class="pill" style="color: #52525b; background: #f1f1f3; border-color: #d9d9de">
+                        <i style="background: #52525b"></i>
+                        ร่าง
+                      </span>
+                    </div>
+                    <div class="t3" style="font-size: 13px; margin: 3px 0 5px">ยังไม่ออกเลข</div>
+                    <div class="kv"><span>ฐานก่อน VAT</span><i class="mono">฿45,000.00</i></div>
+                    <div class="kv"><span>VAT</span><i class="mono">฿3,150.00</i></div>
+                    <div class="kv tot">
+                      <b>รวม</b>
+                      <b class="mono" style="color: #e82020; font-size: 15.5px; font-weight: 700">
+                        ฿48,150.00
+                      </b>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="c" id="act" style="padding: 15px 18px 17px">
+                <div style="font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #62626b">
+                  ดำเนินการ
+                </div>
+                <div style="height: 42px; border-radius: 10px; background: #e82020; color: #fff;
+                        font-weight: 600; display: flex; align-items: center; justify-content: center;
+                        gap: 7px; margin: 11px 0 10px; font-size: 14px">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  อนุมัติใบส่วนที่เหลือ · ออกเลข INVA
+                </div>
+                <div class="t3" style="font-size: 13px; line-height: 1.5">
+                  มีใบเสร็จ/ใบส่งของที่ใช้งานอยู่ — ใช้ปุ่ม “ย้อนกลับไปใบเสนอราคา” ด้านล่างแทน
+                </div>
+                <div class="ob" style="width: 100%; justify-content: center; height: 40px; margin-top: 10px">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 14 4 9l5-5" />
+                    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+                  </svg>
+                  ย้อนกลับเป็นใบเสนอราคา
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
