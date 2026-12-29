@@ -42,7 +42,7 @@ ${searchDialog()}
 ${viewer()}`;
 
   return `<!doctype html>
-<html lang="th" data-theme="light" data-sidebar="shown">
+<html lang="th" data-theme="light" data-sidebar="shown"${page.skin ? ` data-skin="${page.skin}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

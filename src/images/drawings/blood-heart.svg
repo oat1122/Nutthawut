@@ -1,0 +1,46 @@
+<svg viewBox="0 0 640 590" aria-hidden="true">
+<g class="vessels">
+<path d="M196 92 H262 L306 136"/>
+<path d="M288 236 L250 198 H196"/>
+<path d="M424 296 L510 382 V424"/>
+<path d="M472 424 V398 L392 318"/>
+<path d="M226 500 H432"/>
+</g>
+<g class="pulses">
+<path class="pulse pulse--ask" pathLength="100" d="M196 92 H262 L306 136"/>
+<path class="pulse pulse--answer" pathLength="100" d="M288 236 L250 198 H196"/>
+<path class="pulse pulse--save" pathLength="100" d="M424 296 L510 382 V424"/>
+<path class="pulse pulse--notice" pathLength="100" d="M472 424 V398 L392 318"/>
+<path class="pulse pulse--command" pathLength="100" d="M226 500 H432"/>
+</g>
+<g class="shock">
+<path d="M560 96 L618 66 M578 158 H634 M560 220 L618 250"/>
+<path d="M330 34 L306 4 M508 34 L532 4"/>
+</g>
+<g class="heart">
+<path class="heart__tube" d="M366 104 L352 28 L392 20 L404 74 L424 74 L432 14 L474 20 L466 96 L500 60 L526 86 L486 132 Z"/>
+<path class="heart__body" d="M396 116 L440 92 L506 104 L552 158 L544 226 L496 292 L398 366 L330 300 L288 224 L294 150 L338 104 Z"/>
+<path class="heart__dark" d="M552 158 L544 226 L496 292 L398 366 L418 290 L474 238 L500 166 L506 104 Z"/>
+<path class="heart__light" d="M294 150 L338 104 L372 110 L330 146 L318 208 Z"/>
+<path class="heart__cut" d="M396 116 L412 176 L376 226 L398 366"/>
+<path class="heart__cut" d="M412 176 L462 206 M376 226 L336 238 M462 206 L484 250 M390 300 L430 272"/>
+</g>
+<g class="nodes">
+<g class="node node--page">
+<path class="node__box" d="M20 44 H184 L196 56 V224 H20 Z"/>
+<path class="node__line" d="M20 80 H196 M34 62 H42 M52 62 H60 M70 62 H78"/>
+<path class="node__ink" d="M38 108 H150 M38 134 H172 M38 160 H128 M38 186 H160"/>
+</g>
+<g class="node node--command">
+<path class="node__box" d="M20 446 H214 L226 458 V554 H20 Z"/>
+<text x="40" y="510">$ buku -a</text>
+</g>
+<g class="node node--file">
+<path class="node__box" d="M432 424 H568 L580 436 V462 H432 Z"/>
+<path class="node__box" d="M432 470 H580 V508 H432 Z"/>
+<path class="node__box" d="M432 516 H580 V554 H432 Z"/>
+<path class="node__ink" d="M448 444 H462 M448 489 H462 M448 535 H462"/>
+<text x="426" y="584">bookmarks.db</text>
+</g>
+</g>
+</svg>

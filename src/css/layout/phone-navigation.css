@@ -66,3 +66,14 @@
     color: var(--color-bg);
   }
 }
+
+/* the narrowest phones: six names still fit */
+@media (max-width: 359px) {
+  .phone-nav {
+    padding: 0 4px;
+  }
+  .phone-nav a {
+    padding: 0 3px;
+    font-size: 14px;
+  }
+}

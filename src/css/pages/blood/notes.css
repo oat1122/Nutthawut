@@ -1,0 +1,172 @@
+.blood-notes {
+  border: 1px solid var(--color-line-strong);
+}
+.blood-note + .blood-note {
+  border-top: 1px solid var(--color-line);
+}
+.blood-note summary {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 0.8fr) 12px;
+  align-items: center;
+  gap: 18px;
+  min-height: 58px;
+  padding: 10px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.blood-note summary::-webkit-details-marker {
+  display: none;
+}
+.blood-note summary:hover {
+  background: var(--color-hover);
+}
+.blood-note summary:focus-visible {
+  outline-offset: -2px;
+}
+.blood-note summary em {
+  font: 600 14px/1 var(--font-mono);
+  color: var(--blood-bright);
+}
+.blood-note summary b {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.blood-note summary code {
+  font: 400 13.5px/1.6 var(--font-mono);
+  color: var(--color-text-faint);
+  overflow-wrap: anywhere;
+}
+.blood-note[open] summary {
+  background: var(--color-panel);
+  box-shadow: inset 4px 0 0 var(--color-accent);
+}
+.blood-note[open] .icon--chevron {
+  transform: none;
+}
+.blood-note__body {
+  padding: 14px 20px 26px 66px;
+}
+
+/* symptom, cause and fix hang on one vessel, which fills when the note opens */
+.blood-note dl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 26px;
+}
+.blood-note dl::before {
+  content: '';
+  position: absolute;
+  inset: 5px 0 auto;
+  height: 6px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%);
+  transform-origin: 0 0;
+}
+.blood-note dl > div {
+  position: relative;
+}
+.blood-note dl > div::before {
+  content: '';
+  position: absolute;
+  top: -26px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--blood-bright);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.blood-note[open] dl::before {
+  animation: grow 0.6s var(--ease-move);
+}
+.blood-note[open] dl > div {
+  animation: rise 0.4s calc(var(--at) * 0.17s) var(--ease-out) backwards;
+}
+.blood-note dt {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--blood-bright);
+}
+.blood-note dd {
+  color: var(--color-text-soft);
+}
+.blood-note dl > div:last-child dd {
+  color: var(--color-text);
+}
+.blood-note__more {
+  margin-top: 20px;
+  border-top: 1px solid var(--color-line);
+}
+.blood-note__more li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 28px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 15px;
+}
+.blood-note__more code {
+  font: 400 14px/1.85 var(--font-mono);
+  color: var(--color-text-faint);
+  overflow-wrap: anywhere;
+}
+.blood-note__body > .link {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .blood-notes {
+    margin: 0 calc(var(--page-padding) * -1);
+    border-width: 1px 0;
+  }
+  .blood-note summary {
+    grid-template-columns: 24px minmax(0, 1fr) 12px;
+    gap: 2px 12px;
+    padding: 12px var(--page-padding);
+  }
+  .blood-note summary code {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .blood-note summary .icon {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .blood-note__body {
+    padding: 18px var(--page-padding) 24px;
+  }
+  .blood-note dl {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 0 0 30px;
+  }
+  .blood-note dl::before {
+    inset: 8px auto 0 5px;
+    width: 6px;
+    height: auto;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 50% 100%, 0 calc(100% - 26px));
+  }
+  .blood-note[open] dl::before {
+    animation-name: blood-vessel-down;
+  }
+  .blood-note dl > div::before {
+    top: 6px;
+    left: -30px;
+  }
+  .blood-note__more li {
+    grid-template-columns: 1fr;
+    gap: 0;
+    font-size: 16px;
+  }
+}
+
+@keyframes blood-vessel-down {
+  from {
+    transform: scaleY(0);
+  }
+}

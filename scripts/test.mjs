@@ -35,6 +35,7 @@ describe('pages', () => {
       'index.html',
       '404.html',
       'work',
+      'blood',
       'tools',
       'about',
       'contact',

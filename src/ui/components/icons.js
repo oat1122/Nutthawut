@@ -3,6 +3,7 @@ import { html } from '../html.js';
 const PATHS = {
   home: 'M2.5 7.2L8 2.5l5.5 4.7M4 6.5v7h8v-7',
   work: 'M2.5 3.5h11v9h-11zM2.5 6.5h11M6.5 6.5v6',
+  blood: 'M8 1.5l4.5 7.8-2 4.7h-5l-2-4.7zM8 6v5',
   tools: 'M2 5h7M12 5h2M2 11h2M7 11h7M9 3.3h3v3.4H9zM4 9.3h3v3.4H4z',
   about: 'M8 8.2a2.7 2.7 0 1 0 0-5.4 2.7 2.7 0 0 0 0 5.4zM3 13.7c.3-2.4 2.3-3.5 5-3.5s4.7 1.1 5 3.5',
   contact: 'M2.5 3.5h11v9h-11zM2.8 4l5.2 4.5L13.2 4',

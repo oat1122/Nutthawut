@@ -1,0 +1,147 @@
+namespace bukuserver_blood
+
+pub const SUCCESS: str = "{\"status\":0,\"message\":\"Success.\",";
+
+/// The whole table in id order, with its JSON written once.
+/// `list` is the body of `GET /api/bookmarks`; the object of row `i` is `list[starts[i]..stops[i]]`.
+pub struct Snapshot {
+    rows: Vec<Record>,
+    list: std.bytes.Bytes,
+    starts: Vec<u64>,
+    stops: Vec<u64>,
+    /// Built on first use.
+    texts: Option<SearchTexts> = .None,
+    tags: Option<TagIndex> = .None,
+    ranks: ColumnRanks = ColumnRanks {},
+}
+
+pub fn Snapshot.new(move rows: Vec<Record>) -> Snapshot {
+    let list: std.bytes.Bytes = std.bytes.Bytes.with_capacity(rows.len() * 256 + 64)
+    let starts: Vec<u64> = Vec.with_capacity(rows.len())
+    let stops: Vec<u64> = Vec.with_capacity(rows.len())
+    list.push_str(SUCCESS)
+    list.push_str("\"bookmarks\":[")
+    for i in 0..rows.len() {
+        if i > 0 { list.push_byte(',') }
+        starts.push(list.len())
+        push_record(mut list, rows[i])
+        stops.push(list.len())
+    }
+    list.push_str("]}")
+    Snapshot { rows: move rows, list, starts, stops }
+}
+
+/// The position of `id` in `rows`. Ids are usually 1..n, so the first guess is almost always right.
+pub fn Snapshot.position(snapshot: Snapshot, id: i64) -> Option<u64> {
+    if id < 1 { return .None }
+    let guess: u64 = id.to_u64() - 1
+    if snapshot.rows.get_view(guess) is .Some(row) && row.id == id { return .Some(guess) }
+    let low: u64 = 0
+    let high: u64 = snapshot.rows.len()
+    while low < high {
+        let middle: u64 = low + (high - low) / 2
+        if snapshot.rows[middle].id < id { low = middle + 1 } else { high = middle }
+    }
+    if low < snapshot.rows.len() && snapshot.rows[low].id == id { .Some(low) } else { .None }
+}
+
+/// Body of `GET /api/bookmarks/<id>` for the row at `at`.
+pub fn Snapshot.one_body(snapshot: Snapshot, at: u64) -> Vec<u8> {
+    let start: u64 = snapshot.starts[at]
+    let stop: u64 = snapshot.stops[at]
+    let out: std.bytes.Bytes = std.bytes.Bytes.with_capacity(SUCCESS.len() + stop - start)
+    out.push_str(SUCCESS)
+    out.push_bytes(snapshot.list.view_range(start + 1, stop))
+    out.into_vec()
+}
+
+/// Body with these rows as a list, each with its "index".
+pub fn Snapshot.list_body(snapshot: Snapshot, positions: Vec<u64>) -> Vec<u8> {
+    let size: u64 = SUCCESS.len() + 32
+    for at in positions { size += snapshot.stops[at] - snapshot.starts[at] + 32 }
+    let out: std.bytes.Bytes = std.bytes.Bytes.with_capacity(size)
+    out.push_str(SUCCESS)
+    out.push_str("\"bookmarks\":[")
+    for i in 0..positions.len() {
+        if i > 0 { out.push_byte(',') }
+        let at: u64 = positions[i]
+        out.push_str("{\"index\":")
+        out.push_i64(snapshot.rows[at].id)
+        out.push_byte(',')
+        out.push_bytes(snapshot.list.view_range(snapshot.starts[at] + 1, snapshot.stops[at]))
+    }
+    out.push_str("]}")
+    out.into_vec()
+}
+
+/// Body with the rows from id `first` to `last` as an object keyed by id.
+pub fn Snapshot.range_body(snapshot: Snapshot, first: i64, last: i64) -> Vec<u8> {
+    let out: std.bytes.Bytes = std.bytes.Bytes.new()
+    out.push_str(SUCCESS)
+    out.push_str("\"bookmarks\":{")
+    let written: u64 = 0
+    for id in first..=last {
+        let .Some(at) = snapshot.position(id) else { continue }
+        if written > 0 { out.push_byte(',') }
+        written += 1
+        out.push_byte('"')
+        out.push_i64(id)
+        out.push_str("\":")
+        out.push_bytes(snapshot.list.view_range(snapshot.starts[at], snapshot.stops[at]))
+    }
+    out.push_str("}}")
+    out.into_vec()
+}
+
+/// The JSON object of entity() in bukuserver/api.py, without its "index".
+pub fn push_record(mut out: std.bytes.Bytes, row: Record) {
+    out.push_str("{\"url\":")
+    std.json.push_str(mut out, row.url)
+    out.push_str(",\"title\":")
+    if row.title is .Some(title) { std.json.push_str(mut out, title) } else { out.push_str("null") }
+    out.push_str(",\"tags\":[")
+    let count: u64 = 0
+    for tag in row.tags.split(",") {
+        if tag.is_empty() { continue }
+        if count > 0 { out.push_byte(',') }
+        count += 1
+        std.json.push_str(mut out, tag)
+    }
+    out.push_str("],\"description\":")
+    std.json.push_str(mut out, row.desc)
+    out.push_byte('}')
+}
+
+/// Body of `GET /api/bookmarks/<id>` for a row that is not in a snapshot.
+pub fn record_body(row: Record) -> Vec<u8> {
+    let object: std.bytes.Bytes = std.bytes.Bytes.new()
+    push_record(mut object, row)
+    let out: std.bytes.Bytes = std.bytes.Bytes.with_capacity(SUCCESS.len() + object.len())
+    out.push_str(SUCCESS)
+    out.push_bytes(object.view_range(1, object.len()))
+    out.into_vec()
+}
+
+pub fn Snapshot.last_id(snapshot: Snapshot) -> i64 {
+    if snapshot.rows.is_empty() { 0 } else { snapshot.rows[snapshot.rows.len() - 1].id }
+}
+
+/// Positions in `rows` in the order that these field names ask for.
+pub fn Snapshot.ordered(mut snapshot: Snapshot, order: Vec<str>) -> Vec<u64> {
+    ordered_positions(snapshot.rows, order_keys(order), mut snapshot.ranks)
+}
+
+pub fn Snapshot.pick(snapshot: Snapshot, positions: Vec<u64>) -> Vec<Record> {
+    let rows: Vec<Record> = Vec.with_capacity(positions.len())
+    for at in positions { rows.push(snapshot.rows[at].clone()) }
+    rows
+}
+
+/// Runs `read` on the tag index, which is built on first use.
+pub fn Snapshot.with_tags<R>(mut snapshot: Snapshot, read: |TagIndex| -> R) -> R {
+    if snapshot.tags is .Some(index) { return read(index) }
+    let index: TagIndex = TagIndex.new(snapshot.rows)
+    let result: R = read(index)
+    snapshot.tags = .Some(move index)
+    result
+}

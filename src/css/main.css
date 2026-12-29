@@ -3,6 +3,7 @@
   assets/site.css. In every file the wide layout comes first and the phone layout last.
 */
 @import './base/tokens.css';
+@import './base/skin-blood.css';
 @import './base/reset.css';
 @import './base/typography.css';
 @import './base/language.css';
@@ -48,10 +49,16 @@
 @import './pages/project/data-flow.css';
 @import './pages/project/folder-explorer.css';
 @import './pages/project/pager.css';
+@import './pages/blood/hero.css';
+@import './pages/blood/race.css';
+@import './pages/blood/code.css';
+@import './pages/blood/notes.css';
+@import './pages/blood/proof.css';
 @import './pages/tools.css';
 @import './pages/about.css';
 @import './pages/contact.css';
 
-/* the moving drawings on the home page */
+/* the moving drawings */
 @import './drawings/factory.css';
 @import './drawings/abilities.css';
+@import './drawings/blood-heart.css';

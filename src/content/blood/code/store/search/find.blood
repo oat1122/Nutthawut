@@ -1,0 +1,89 @@
+namespace bukuserver_blood
+
+/// What Python takes for a word, a digit, a space and equal letters.
+pub struct Language { words: WordTable, regex: regex.Unicode }
+
+pub fn Language.new() -> Language {
+    let words: WordTable = WordTable.new()
+    let regex: regex.Unicode = python_unicode(words)
+    Language { words, regex }
+}
+
+/// Port of BukuDb.searchdb(): positions of the matching rows, best score first.
+pub fn find_rows(mut snapshot: Snapshot, query: SearchQuery, language: Language) -> Vec<u64> fails { StoreError } {
+    let clauses: Vec<Clause> = []
+    for keyword in query.keywords {
+        if clause_of(keyword, query) is .Some(clause) {
+            // A comma separates tag names, so the reference refuses it in an expression.
+            if query.regex && clause.tags.len() > 1 { fail StoreError.BadPattern { pattern: keyword.clone() } }
+            clauses.push(clause)
+        }
+    }
+    if clauses.is_empty() { return [] }
+    let order: Vec<u64> = snapshot.ordered(query.order)
+    let strict: bool = query.all_keywords && !query.regex
+    if strict && query.keywords.len() == 1 {
+        if query.keywords[0] == "blank" { return order.filter { at => is_blank(snapshot.rows[at]) } }
+        if query.keywords[0] == "immutable" { return order.filter { at => snapshot.rows[at].flags & 1 == 1 } }
+    }
+    let scores: Vec<u64> = Vec.filled(snapshot.rows.len(), 0)
+    if !query.regex && snapshot.texts is .None { snapshot.texts = .Some(SearchTexts.new(snapshot.rows)) }
+    for clause in clauses {
+        let hits: Vec<bool> = if query.regex {
+            regex_hits(snapshot.rows, clause, language.regex)? ?? return []
+        } else {
+            let .Some(texts) = snapshot.texts else { return [] }
+            text_hits(snapshot.rows, texts, clause, language.words)
+        }
+        for i in 0..hits.len() { if hits[i] { scores[i] += 1 } }
+    }
+    let ranked: Vec<Vec<u64>> = []
+    for _ in 0..=clauses.len() { ranked.push([]) }
+    for at in order { ranked[scores[at]].push(at) }
+    let found: Vec<u64> = []
+    let least: u64 = if strict { clauses.len() } else { 1 }
+    let score: u64 = clauses.len()
+    while score >= least {
+        for at in ranked[score] { found.push(at) }
+        score -= 1
+    }
+    found
+}
+
+priv fn is_blank(row: Record) -> bool {
+    row.tags == "," || (row.title.clone() ?? "-").is_empty()
+}
+
+priv fn text_hits(rows: Vec<Record>, texts: SearchTexts, clause: Clause, words: WordTable) -> Vec<bool> {
+    let hits: Vec<bool> = Vec.filled(rows.len(), false)
+    let fit: Fit = if clause.deep { .Part } else { .Word }
+    if clause.title is .Some(text) { mark_rows(texts.title, { at => rows[at].title.clone() ?? "" }, text, fit, words, mut hits) }
+    if clause.url is .Some(text) { mark_rows(texts.url, { at => rows[at].url.clone() }, text, fit, words, mut hits) }
+    if clause.desc is .Some(text) { mark_rows(texts.desc, { at => rows[at].desc.clone() }, text, fit, words, mut hits) }
+    if clause.tags.is_empty() { return hits }
+    let missing: Vec<u64> = Vec.filled(rows.len(), clause.tags.len())
+    for tag in clause.tags {
+        let tagged: Vec<bool> = Vec.filled(rows.len(), false)
+        mark_rows(texts.tags, { at => rows[at].tags.clone() }, tag, if clause.deep_tags { .Part } else { .Tag }, words, mut tagged)
+        for i in 0..tagged.len() { if tagged[i] { missing[i] -= 1 } }
+    }
+    for i in 0..missing.len() { if missing[i] == 0 { hits[i] = true } }
+    hits
+}
+
+/// `.None` when the expression is malformed.
+priv fn regex_hits(rows: Vec<Record>, clause: Clause, tables: regex.Unicode) -> Option<Vec<bool>> fails { StoreError } {
+    let source: str = clause.title.clone() ?? clause.url.clone() ?? clause.desc.clone() ?? ""
+    let .Some(field_pattern) = compile_pattern(source, tables)? else { return .None }
+    let .Some(tag_pattern) = compile_pattern(clause.tags.get(0) ?? "", tables)? else { return .None }
+    let hits: Vec<bool> = Vec.with_capacity(rows.len())
+    for i in 0..rows.len() {
+        let row = rows[i]
+        let hit: bool = (clause.title is .Some(_) && row.title is .Some(title) && field_pattern.matches(title))
+            || (clause.url is .Some(_) && field_pattern.matches(row.url))
+            || (clause.desc is .Some(_) && field_pattern.matches(row.desc))
+            || (!clause.tags.is_empty() && tag_pattern.matches(row.tags))
+        hits.push(hit)
+    }
+    .Some(hits)
+}

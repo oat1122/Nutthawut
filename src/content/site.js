@@ -18,6 +18,12 @@ export const sections = [
     name: { th: 'ผลงาน', en: 'Work' },
     keywords: 'projects portfolio website เว็บ โปรเจกต์',
   },
+  {
+    id: 'blood',
+    path: '/blood/',
+    name: { th: 'Blood', en: 'Blood' },
+    keywords: 'blood lang buku bookmark python sqlite rest api benchmark code knowless โค้ด บุ๊กมาร์ก ความรู้ โน้ต',
+  },
   { id: 'tools', path: '/tools/', name: { th: 'เครื่องมือ', en: 'Tools' }, keywords: 'skills stack ทักษะ' },
   {
     id: 'about',

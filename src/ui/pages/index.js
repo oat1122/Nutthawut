@@ -1,5 +1,6 @@
 import { projects } from '../../content/projects/index.js';
 import { aboutPage } from './about.js';
+import { bloodPage } from './blood.js';
 import { contactPage } from './contact.js';
 import { homePage } from './home.js';
 import { notFoundPage } from './not-found.js';
@@ -14,12 +15,14 @@ import { workPage } from './work.js';
  *   title        name in the browser tab
  *   description  { th, en }, for search engines and link previews
  *   script       file in src/js/pages, when the page needs one
+ *   skin         name of its own colours, when the page has them (src/css/base/skin-<name>.css)
  *   body         the HTML inside <main>
  */
 export const pages = () => [
   homePage(),
   workPage(),
   ...projects.map(projectPage),
+  bloodPage(),
   toolsPage(),
   aboutPage(),
   contactPage(),
