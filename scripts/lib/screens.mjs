@@ -25,7 +25,7 @@ function scopeSelector(selector) {
     );
 }
 
-export function scopeStyles(css) {
+function scopeStyles(css) {
   const fontSize = Number(css.match(/html\s*\{[^}]*font-size:\s*([\d.]+)px/)?.[1] ?? 16);
   const isKeyframes = []; // for every open block
   return css

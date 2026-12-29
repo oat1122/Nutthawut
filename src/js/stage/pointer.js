@@ -1,5 +1,4 @@
 // The mouse pointer that a scene moves over the screen. On a phone app it looks like a finger.
-import { find } from '../core/dom.js';
 
 const MARKUP =
   '<svg viewBox="0 0 26 30" aria-hidden="true"><path d="M3 2v20.5l5.4-5 3.5 8.3 4-1.7-3.5-8.2h7.4z"/></svg><b></b><i></i>';

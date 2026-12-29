@@ -1,13 +1,11 @@
 // 3D viewer with the finished lamp. The lamp is drawn live by the graphics card, so it can really be turned
 // and taken apart.
 import { html } from '../../js/core/html.js';
+import { clamp, pointerCurve, smooth, smoother } from '../../js/stage/scene-parts.js';
 
 const { sin, cos, sqrt, max, min, hypot, tan } = Math,
   PI = Math.PI,
-  TAU = PI * 2,
-  clamp = (v) => min(1, max(0, v)),
-  smooth = (t) => t * t * (3 - 2 * t),
-  smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+  TAU = PI * 2;
 const sub = (a, b) => a.map((v, i) => v - b[i]),
   mixv = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t),
   dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
@@ -818,17 +816,6 @@ const drive = async (ui, ms, fn) => {
   }
   fn(1);
 };
-/* the same curve the pointer moves on, so the lamp stays under the hand */
-const hand = (p) => {
-  const f = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t * t * b + t ** 3;
-  let lo = 0,
-    hi = 1;
-  for (let i = 0; i < 22; i++) {
-    const m = (lo + hi) / 2;
-    f(m, 0.45, 0.2) < p ? (lo = m) : (hi = m);
-  }
-  return f(lo, 0.05, 1);
-};
 
 const viewer = (ui) => {
   const g = gpu();
@@ -971,7 +958,7 @@ const orbit = (v) => {
     await Promise.all([
       ui.to('screen-body', { x: to[0], y: to[1], ms, stay: 0 }),
       drive(ui, ms, (p) => {
-        const q = hand(p);
+        const q = pointerCurve(p);
         s.az = a - (((to[0] - from[0]) * W * TAU) / H) * q;
         s.up = u + (to[1] - from[1]) * TAU * q;
         s.step(ui.isInstant);

@@ -1,12 +1,8 @@
 // BidLow Admin: กล่องเพิ่มผู้ใช้ใหม่
 import { html } from '../../js/core/html.js';
+import { strokeIcon } from '../../js/stage/scene-parts.js';
 
-const ico = (d, s = 17) => html`
-  <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block">
-    ${d}
-  </svg>
-`;
+const ico = (d, size = 17) => strokeIcon(d, { size, style: 'flex: none; display: block' });
 const KEY = html`
   <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
   <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />

@@ -1,9 +1,9 @@
 // ย้าย server ทีละกลุ่ม: กลุ่ม 3
 import { html } from '../../js/core/html.js';
+import { whole } from '../../js/stage/scene-parts.js';
 
 const phone = () => innerWidth < 700,
-  ROWS = 48250,
-  num = (n) => Math.round(n).toLocaleString('en-US');
+  ROWS = 48250;
 const TICK =
     '<svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   SMALL = html`
@@ -12,35 +12,6 @@ const TICK =
       <path d="m5 12.5 4.5 4.5L19 7.5" />
     </svg>
   `;
-/* the line lies there faintly first and gets its colour when something really goes along it */
-const ways = (ui, ids) =>
-  ids.forEach((id) => {
-    const p = ui.$(id),
-      g = p.cloneNode();
-    g.removeAttribute('id');
-    g.style.opacity = 0.22;
-    p.before(g);
-    ui.hide(p);
-  });
-const go = async (ui, id, ms = 400) => {
-  const p = ui.$(id),
-    mk = (n) => document.createElementNS(p.namespaceURI, n),
-    m = mk('mask'),
-    c = mk('path'),
-    k = 'way-' + p.id;
-  Object.entries({ id: k, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 1280, height: 800 }).forEach(
-    ([a, v]) => m.setAttribute(a, v),
-  );
-  c.setAttribute('d', p.getAttribute('d'));
-  c.style.cssText = 'stroke:#fff;stroke-width:16;fill:none';
-  m.append(c);
-  p.before(m);
-  p.setAttribute('mask', `url(#${k})`);
-  ui.css(p, { visibility: '' });
-  await ui.draw(c, { ms });
-  p.removeAttribute('mask');
-  ui.del(m);
-};
 /* small things that go along a straight line one after the other: people (round) or data (square) */
 const flow = async (ui, x0, x1, y, { n = 3, gap = 260, ms = 620, square } = {}) => {
   const l = Array.from({ length: n }, () =>
@@ -82,7 +53,7 @@ const side = (ui, b, s) => {
 };
 /* people still go to the old server */
 const before = (ui) => {
-  ways(ui, ['#l-dns-3-new', '#l-data-3']);
+  ui.fadeLines(['#l-dns-3-new', '#l-data-3']);
   ui.hide('#back-label');
   const [a, b] = ui.$$('#sw-3 span');
   ui.cls(a, 'sel');
@@ -129,12 +100,12 @@ export default {
           ui.tween('#old-g3 .tiles', { opacity: '0.4' }, { ms: 300 }),
         ]);
         await Promise.all([
-          go(ui, '#l-data-3', 420),
+          ui.drawAlong('#l-data-3', { ms: 420 }),
           flow(ui, 452, 828, 427, { n: 8, gap: 185, ms: 720, square: true }),
-          ui.wait(380).then(() => ui.count(n, ROWS, { ms: 1500, fmt: (x) => `ส่งแล้ว ${num(x)} แถว` })),
+          ui.wait(380).then(() => ui.count(n, ROWS, { ms: 1500, fmt: (x) => `ส่งแล้ว ${whole(x)} แถว` })),
         ]);
-        ui.html(n, `<span style="color:var(--ok);font-weight:600">${num(ROWS)} = ${num(ROWS)}</span>`);
-        ui.leave('.hint', { ms: 200 }).catch(() => {});
+        ui.html(n, `<span style="color:var(--ok);font-weight:600">${whole(ROWS)} = ${whole(ROWS)}</span>`);
+        ui.leave('.hint', { ms: 200 });
         await ui.ring('#data-label', { pad: 3, hold: 780 });
         /* equal on both sides: now the sign may turn */
         step(ui, 5);
@@ -156,7 +127,7 @@ export default {
         ui.css(old, { stroke: '', strokeWidth: '', strokeDasharray: '' });
         old.setAttribute('marker-end', 'url(#d3-arT)');
         ui.text(back, 'ถอยกลับได้');
-        await go(ui, '#l-dns-3-new', 320);
+        await ui.drawAlong('#l-dns-3-new', { ms: 320 });
         side(ui, 'ลองผ่านแล้ว', 'คนเข้าเว็บกำลังย้ายตามมา');
         await Promise.all([
           flow(ui, 734, 828, 356, { n: 5, gap: 230, ms: 480 }),
@@ -188,7 +159,7 @@ export default {
         const people = flow(ui, 546, 452, 356, { n: 11, gap: 480, ms: 560 });
         const work = async () => {
           await ui.wait(260);
-          ui.look(small ? [64.6, 39.2, 32.2, 19.2] : [1.6, 38.4, 96.8, 60]).catch(() => {});
+          ui.look(small ? [64.6, 39.2, 32.2, 19.2] : [1.6, 38.4, 96.8, 60]);
           await ui.wait(small ? 640 : 480);
           for (const e of t) {
             ui.css(e, { borderStyle: '', borderColor: '', background: '' });
@@ -200,7 +171,7 @@ export default {
           await ui.wait(420);
           for (let i = 0; i < 16; i++) {
             ui.text('#new-g3 .nm b', `ลองผ่าน ${i + 1} จาก 16`);
-            ui.show(v[i], { from: 'scale', ms: 160 }).catch(() => {});
+            ui.show(v[i], { from: 'scale', ms: 160 });
             await ui.wait(i < 3 ? 220 : 95);
           }
           await ui.wait(260);

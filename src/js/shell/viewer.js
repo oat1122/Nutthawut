@@ -38,11 +38,7 @@ export function openViewer({ picture, scene = 0, title, note }) {
 
   const { screen } = copy.dataset;
   stage = new Stage(stageElement, { controls: viewer });
-  stage.show({ screen }, { instantly: true });
-  const opened = stage;
-  setTimeout(() => {
-    if (stage === opened) opened.show({ screen, scene });
-  }, 350);
+  stage.introduce({ screen, scene }, 350);
 }
 
 /** Zooms in on the place that was pressed, or out again. */

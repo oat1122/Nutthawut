@@ -11,7 +11,6 @@
   --a2: #b9d0f3;
   --ok: #1b7a48;
   --ok1: #ebf6f0;
-  --ok2: #aad8be;
 }
 * {
   box-sizing: border-box;
@@ -159,9 +158,6 @@ header p {
   color: var(--t2);
   white-space: nowrap;
   line-height: 20px;
-}
-.nb {
-  white-space: nowrap;
 }
 
 .commit {

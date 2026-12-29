@@ -1,12 +1,8 @@
 // ระบบบัญชี: ใบแจ้งหนี้แบบแยกมัดจำ
 import { html } from '../../js/core/html.js';
+import { baht, strokeIcon } from '../../js/stage/scene-parts.js';
 
-const ic = (d, s = 16, w = 2) => html`
-  <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}"
-      stroke-linecap="round" stroke-linejoin="round">
-    ${d.startsWith('<') ? d : `<path d="${d}" />`}
-  </svg>
-`;
+const ic = (d, size = 16, width = 2) => strokeIcon(d, { size, width });
 const I = {
   back: 'm12 19-7-7 7-7M19 12H5',
   go: 'M5 12h14M12 5l7 7-7 7',
@@ -128,7 +124,6 @@ const shut = (ui) => {
   ui.css('#rel > .ob', { background: '#fff' });
   ui.cls('#pop .x.h', '', 'h');
 };
-const baht = (n) => '฿' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default {
   points: [
@@ -222,10 +217,7 @@ export default {
             },
             { ms: 900, ease: 'cubic-bezier(.5,.05,.3,1)', keep: true },
           );
-          ui.run([chip], { opacity: [1, 0] }, { ms: 240, keep: true }).then(
-            () => ui.del(chip),
-            () => {},
-          );
+          ui.run([chip], { opacity: [1, 0] }, { ms: 240, keep: true }).then(() => ui.del(chip));
         }
         await ui.show(cut, { from: 'fade', ms: 160 });
         await ui.wait(140);

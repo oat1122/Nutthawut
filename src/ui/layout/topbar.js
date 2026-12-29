@@ -2,7 +2,7 @@ import { words } from '../../content/interface.js';
 import { profile } from '../../content/profile.js';
 import { icon } from '../components/icons.js';
 import { html, newTab } from '../html.js';
-import { text, translated } from '../text.js';
+import { hrefTo, text, translated } from '../text.js';
 
 export const topbar = () => html`
   <header class="topbar">
@@ -25,7 +25,7 @@ export const topbar = () => html`
         ${icon('sun')}
         ${icon('moon')}
       </button>
-      <a class="topbar__cv" href="${profile.cv}" ${newTab}>${text(words.openCv)}</a>
+      <a class="topbar__cv" ${hrefTo(profile.cv)} ${newTab}>${text(words.openCv)}</a>
     </div>
   </header>
 `;

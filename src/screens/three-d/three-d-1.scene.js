@@ -1,5 +1,6 @@
 // 3D viewer.
 import { html } from '../../js/core/html.js';
+import { clamp, pointerCurve, smooth, smoother } from '../../js/stage/scene-parts.js';
 
 const PLAY_MS = 2350,
   LABELS_AT = 0.97,
@@ -55,9 +56,6 @@ const TRAVEL = {
     [0.94, 0, 0],
   ],
 };
-const clamp = (v) => Math.min(1, Math.max(0, v)),
-  smooth = (t) => t * t * (3 - 2 * t),
-  smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const at = (way, a) => {
   let was = way[0];
   if (a <= was[0]) return [was[1], was[2]];
@@ -69,17 +67,6 @@ const at = (way, a) => {
     was = next;
   }
   return [was[1], was[2]];
-};
-/* the same curve the pointer moves on, so the slider stays under it */
-const hand = (p) => {
-  const f = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t * t * b + t ** 3;
-  let lo = 0,
-    hi = 1;
-  for (let i = 0; i < 22; i++) {
-    const m = (lo + hi) / 2;
-    f(m, 0.45, 0.2) < p ? (lo = m) : (hi = m);
-  }
-  return f(lo, 0.05, 1);
 };
 const drive = async (ui, ms, fn) => {
   ui.live();
@@ -142,7 +129,7 @@ const lamp = (ui) => {
     return Promise.all([
       ui.to('#explode-amount', { x: 0.04 + 0.92 * to, y: 0.5, ms, stay: 0 }),
       drive(ui, ms, (p) => {
-        s.a = a0 + (to - a0) * hand(p);
+        s.a = a0 + (to - a0) * pointerCurve(p);
         if (start < 1) s.g = Math.max(start, smoother(p));
         s.control(s.a);
         s.paint();
@@ -392,7 +379,7 @@ export default {
         await Promise.all([
           ui.to('screen-body', { x: 0.62, y: 0.53, ms: 1150, stay: 0 }),
           drive(ui, 1150, (p) => {
-            yaw = from + by * hand(p);
+            yaw = from + by * pointerCurve(p);
             paint(yaw);
           }),
         ]);

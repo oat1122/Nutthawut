@@ -1,17 +1,8 @@
 // Superlist: หน้าตรวจงานตีกลับ
 import { html } from '../../js/core/html.js';
+import { strokeIcon } from '../../js/stage/scene-parts.js';
 
-const tiny = (ui) => ui.isSmall();
-const go = (ui, r) => {
-  if (tiny(ui)) ui.camera.look(null);
-  return ui.look(r);
-};
-const ico = (d, s = 16, w = 2) => html`
-  <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}"
-      stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-    ${d}
-  </svg>
-`;
+const ico = (d, size = 16, width = 2) => strokeIcon(d, { size, width, style: 'flex: none' });
 const BACK = '<path d="M20 20v-7a4 4 0 0 0-4-4H4"/><path d="M9 14 4 9l5-5"/>',
   LEFT = '<path d="m15 18-6-6 6-6"/>',
   PEN = `<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8L2 21.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z" />`,
@@ -226,7 +217,7 @@ export default {
         wrap(ui).forEach(({ n }) => ui.hide(n));
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           rows = wrap(ui),
           bad = rows[3],
           ok = ui.$('.ok2');
@@ -247,7 +238,7 @@ export default {
         /* ถอยออกให้เห็นว่างานใหม่เป็นสินค้าตัวไหน และถูกตีกลับเพราะอะไร */
         await Promise.all([
           ui.show(t, { from: 'down', ms: 240 }),
-          go(ui, small ? [24.3, 13.6, 44.6, 20.4] : [17.4, 0.6, 82.3, 75.8]),
+          ui.look(small ? [24.3, 13.6, 44.6, 20.4] : [17.4, 0.6, 82.3, 75.8], { exact: true }),
           ui.run(cards, { opacity: [0.2, 1] }, { ms: 420 }),
         ]);
         await ui.wait(900);
@@ -268,12 +259,12 @@ export default {
         ui.add('screen-body', DIALOG);
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           why = ui.$$('.why')[1],
           send = ui.$('.send'),
           dlg = ui.$('.dlg');
         await Promise.all([
-          go(ui, small ? [31.1, 5.8, 37.8, 44.8] : [31.1, 5.8, 37.8, 44.8]),
+          ui.look(small ? [31.1, 5.8, 37.8, 44.8] : [31.1, 5.8, 37.8, 44.8], { exact: true }),
           ui.wait(small ? 450 : 150).then(() => ui.click(why)),
         ]);
         ui.css(why, { background: '#fbf1e2', borderColor: '#f0dcb8', color: '#b45309', fontWeight: '600' });
@@ -302,7 +293,7 @@ export default {
         ui.del('.rb');
         await Promise.all([
           ui.leave([dlg, ui.$('.veil')], { ms: 160 }),
-          go(ui, small ? [17.7, 12.2, 32, 21] : [17.7, 12.2, 51.2, 21.2]),
+          ui.look(small ? [17.7, 12.2, 32, 21] : [17.7, 12.2, 51.2, 21.2], { exact: true }),
           ui
             .wait(small ? 500 : 200)
             .then(() => ui.click(bar.querySelector('b'), { still: true, after: 0, x: 0.9, y: 0.7 })),
@@ -329,7 +320,7 @@ export default {
         ui.pointer.hide();
         await Promise.all([
           ui.show(ui.$$('.cd'), { ms: 300, gap: 50 }),
-          go(ui, small ? [25.1, 24.5, 28, 9] : [24.8, 14.6, 44, 19.2]),
+          ui.look(small ? [25.1, 24.5, 28, 9] : [24.8, 14.6, 44, 19.2], { exact: true }),
         ]);
         if (small) await ui.wait(500);
         else await ui.ring('.warn > span', { pad: 4, hold: 950 });

@@ -16,6 +16,7 @@ import { workPage } from './work.js';
  *   description  { th, en }, for search engines and link previews
  *   script       file in src/js/pages, when the page needs one
  *   skin         name of its own colours, when the page has them (src/css/base/skin-<name>.css)
+ *   isListed     false for a page that search engines should not show
  *   body         the HTML inside <main>
  */
 export const pages = () => [

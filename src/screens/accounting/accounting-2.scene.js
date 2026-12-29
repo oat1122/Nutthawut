@@ -1,5 +1,6 @@
 // ระบบบัญชี: สร้างใบเสนอราคา
 import { html } from '../../js/core/html.js';
+import { baht } from '../../js/stage/scene-parts.js';
 
 const CHECK = html`
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"
@@ -7,7 +8,6 @@ const CHECK = html`
     <path d="M20 6 9 17l-5-5" />
   </svg>
 `;
-const baht = (n) => '฿' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const total = (ui) => {
   const [a, b, draft, send] = ui.$('#total').firstElementChild.children;
   return {
@@ -124,10 +124,7 @@ export default {
             ),
           ]);
           ui.show(row, { from: 'fade', ms: 220 });
-          ui.run([fly], { opacity: [1, 0] }, { ms: 220, keep: true }).then(
-            () => ui.del(fly),
-            () => {},
-          );
+          ui.run([fly], { opacity: [1, 0] }, { ms: 220, keep: true }).then(() => ui.del(fly));
         } else ui.css(row, { visibility: '' });
         ui.text('#items h2 span', ' · 3 รายการ');
         ui.text(t.label, 'ยอดเสนอราคา · ยังขาดราคา 1 รายการ');

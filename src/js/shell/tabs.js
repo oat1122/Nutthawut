@@ -66,7 +66,7 @@ function closeTab(button) {
       .map((item) => item.dataset.tab)
       .filter((item) => item !== id),
   );
-  const neighbour = tab.previousElementSibling ?? tab.nextElementSibling;
+  const neighbour = tab.previousElementSibling; // home is the first tab and cannot be closed
   if (id === here) {
     find('a', neighbour).click();
   } else {

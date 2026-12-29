@@ -1,7 +1,6 @@
 // BIC Back Office: สิทธิ์ตามบทบาท และช่องที่นโยบายล็อกไว้
 import { html } from '../../js/core/html.js';
 
-const tiny = (ui) => ui.isSmall();
 const row = (ui, name) => ui.$$('.mx tbody tr').find((r) => r.querySelector('b').textContent === name);
 /* สวิตช์เลื่อนจริง ไม่ใช่เปลี่ยนรูปทันที */
 const soft = (ui) => ui.cls('screen-body', 'has-sliding-switches');
@@ -42,7 +41,7 @@ export default {
         ui.css(ui.$$('.mx .ch3 .bt').slice(1), { opacity: '.5' });
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           mk = row(ui, 'การตลาด'),
           rc = row(ui, 'เจ้าหน้าที่ต้อนรับ'),
           dirty = ui.$('.mx .dot'),
@@ -105,7 +104,7 @@ export default {
         soft(ui);
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           me = row(ui, 'ผู้ดูแลระบบ'),
           [view, lab, cure] = me.querySelectorAll('.sw'),
           a = ui.box(lab.parentElement),

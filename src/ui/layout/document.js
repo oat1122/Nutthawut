@@ -23,7 +23,7 @@ const ICON =
 export function renderDocument(page, { bootScript, bootStyle, modules }) {
   const title = page.title === site.title ? site.title : `${page.title} | ${site.owner}`;
   const description = plain(page.description.en);
-  const isListed = page.id !== 'not-found';
+  const { isListed = true } = page;
   const address = site.url + page.path.slice(1);
   const body = `
 <a class="skip-link" href="#content">${text(words.skipToContent)}</a>

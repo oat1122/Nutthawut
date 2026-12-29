@@ -1,12 +1,8 @@
 // BidLow Admin: จัดการผู้ใช้และบทบาท
 import { html } from '../../js/core/html.js';
+import { strokeIcon } from '../../js/stage/scene-parts.js';
 
-const ico = (d, s = 16) => html`
-  <svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-    ${d}
-  </svg>
-`;
+const ico = (d, size = 16) => strokeIcon(d, { size, style: 'flex: none' });
 const X = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   DOWN = '<path d="m6 9 6 6 6-6"/>',
   TICK = '<path d="M20 6 9 17l-5-5"/>',
@@ -54,8 +50,7 @@ const toast = (t) => html`
     </div>
   </div>
 `;
-const tiny = (ui) => ui.isSmall(),
-  row = (ui, name) => ui.$$('tbody tr').find((r) => r.textContent.includes(name));
+const row = (ui, name) => ui.$$('tbody tr').find((r) => r.textContent.includes(name));
 
 export default {
   points: [
@@ -84,7 +79,7 @@ export default {
         );
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           sel = ui.$('.sel'),
           r = row(ui, 'รุ่งนภา'),
           badge = r.children[2].firstElementChild,
@@ -144,7 +139,7 @@ export default {
         ui.cls('.menu .hv', '', 'hv');
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           r = row(ui, 'ธวัช'),
           [edit, key, bin] = ui.$$('.menu > div'),
           rows = ui.$$('tbody tr');

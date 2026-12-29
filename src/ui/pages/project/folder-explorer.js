@@ -51,9 +51,8 @@ const jumpList = (title, items, className = '') => html`
   </ul>
 `;
 
-function description(item, paths) {
+function description(item) {
   const reason = reasonFor(item);
-  const partners = (item.worksWith ?? []).filter((path) => paths.has(path));
   return html`
     <h3 class="folder-detail__title">${item.logo ? logo(item.logo) : ''}${escapeHtml(item.name)}</h3>
     <p class="folder-detail__note">${text(item.note)}</p>
@@ -67,10 +66,10 @@ function description(item, paths) {
         : ''
     }
     ${
-      partners.length
+      item.worksWith
         ? jumpList(
             folderWords.worksWith,
-            partners.map((path) => ({ label: path, path })),
+            item.worksWith.map((path) => ({ label: path, path })),
             ' folder-links--pairs',
           )
         : ''
@@ -84,7 +83,7 @@ const folderIcon = (item) => {
 };
 
 /** One row, and under it the description that a phone shows in place. Folders at the top start open. */
-function row(item, paths) {
+function row(item) {
   const isOpen = Boolean(item.children && !item.parent);
   const isVisible = !item.parent || !item.parent.parent;
   const lines = item.lines.map((goesOn) => guide(goesOn ? 'line' : ''));
@@ -106,7 +105,7 @@ function row(item, paths) {
       ${lines.join('')}
       ${guide(item.isLast ? '' : 'line')}
       <i class="guide" data-guide-inside></i>
-      <div data-description>${description(item, paths)}</div>
+      <div data-description>${description(item)}</div>
     </div>
   `;
 }
@@ -119,13 +118,7 @@ const reasonList = (reasons) => html`
         <li>
           <h3 class="heading-3">${text(reason.title)}</h3>
           <p>${text(reason.why)}</p>
-          ${
-            reason.price
-              ? html`
-                <p class="layout-reasons__price"><b>${text(folderWords.price)}</b> ${text(reason.price)}</p>
-              `
-              : ''
-          }
+          <p class="layout-reasons__price"><b>${text(folderWords.price)}</b> ${text(reason.price)}</p>
         </li>
       `,
     )}
@@ -134,7 +127,6 @@ const reasonList = (reasons) => html`
 
 export function folderExplorer({ root, summary, reasons, tree }) {
   const items = flatten(tree);
-  const paths = new Set(items.map((item) => item.path));
   const rootName = escapeHtml(root);
 
   return html`
@@ -162,7 +154,7 @@ export function folderExplorer({ root, summary, reasons, tree }) {
                 <span class="folder-row__label">${rootName}</span>
               </span>
             </button>
-            ${each(items, (item) => row(item, paths))}
+            ${each(items, row)}
           </div>
         </div>
         <div class="folder-explorer__detail">

@@ -1,7 +1,6 @@
 :root {
   --primary: #e82020;
   --brand-soft: #fdecec;
-  --brand-ring: rgba(232, 32, 32, 0.3);
   --bg: #f6f6f7;
   --fg: #18181b;
   --s2: #f1f1f3;
@@ -16,7 +15,6 @@
   --warn-soft: #fbf1e2;
   --info: #3f3f8a;
   --info-soft: #ececf7;
-  --teal: #0f766e;
 }
 * {
   box-sizing: border-box;
@@ -289,10 +287,6 @@ header h1 {
 .blu {
   background: var(--info-soft);
   color: var(--info);
-}
-.grn {
-  background: var(--ok-soft);
-  color: var(--ok);
 }
 .mut {
   color: var(--ink2);

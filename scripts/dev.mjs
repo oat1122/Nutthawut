@@ -39,11 +39,15 @@ const build = () =>
   });
 
 let building = build(); // a request that comes during a build waits for its end
+let isQueued = false; // the next build takes in everything that is saved until it begins
 let timer;
 function buildSoon() {
   clearTimeout(timer);
   timer = setTimeout(async () => {
+    if (isQueued) return;
+    isQueued = true;
     await building;
+    isQueued = false;
     building = build();
     if ((await building) === 0) for (const page of openPages) page.write('data: changed\n\n');
   }, 150);
@@ -71,12 +75,12 @@ async function answer(request, response) {
     return;
   }
   await building;
-  if (!pathname.endsWith('/') && fileFor(pathname)?.endsWith('index.html') && !pathname.endsWith('.html')) {
+  const found = fileFor(pathname);
+  if (!pathname.endsWith('/') && found?.endsWith('index.html') && !pathname.endsWith('.html')) {
     // as GitHub Pages does, because the addresses in a page start from its folder
     response.writeHead(301, { location: `${pathname}/` }).end();
     return;
   }
-  const found = fileFor(pathname);
   const file = found ?? join(output, '404.html');
   const type = extname(file);
   const content = await readFile(file);

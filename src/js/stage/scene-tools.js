@@ -7,6 +7,7 @@
 // the next step throws STOPPED and the scene ends there. For visitors who want less motion every step is
 // instant, and only the end of the scene is seen.
 import { parseHtml } from '../core/html.js';
+import { letters, POINTER_EASE, whole } from './scene-parts.js';
 
 export const STOPPED = Symbol('scene stopped');
 
@@ -27,14 +28,6 @@ const STARTS = {
 
 const SCREEN_WIDTH = 1280;
 const SCREEN_HEIGHT = 800;
-
-/** The letters of a text, each with the marks above and below it. */
-function letters(text) {
-  if (!Intl.Segmenter) return [...text];
-  return [...new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(text)].map(
-    ({ segment }) => segment,
-  );
-}
 
 /** The last frame of an animation as plain styles. */
 function lastFrame(frames) {
@@ -172,6 +165,25 @@ export class SceneTools {
     this.css(target, { display: 'none' });
   }
 
+  /** Makes every line of a <pre> an element of its own, so that they can come one by one. */
+  lines(target) {
+    const element = this.$(target);
+    const parts = element.innerHTML.split(/(?<=\n)/);
+    this.html(element, parts.map((line) => `<span>${line}</span>`).join(''));
+    return [...element.children];
+  }
+
+  /** Leaves only a faint copy of lines of an SVG, until drawAlong() draws the lines themselves. */
+  fadeLines(selectors) {
+    for (const line of this.$$(selectors)) {
+      const copy = line.cloneNode();
+      copy.removeAttribute('id');
+      copy.style.opacity = 0.22;
+      line.before(copy);
+      this.hide(line);
+    }
+  }
+
   // ---- moving something ----
 
   /** Waits as long as the animations last. On a slow device they begin late, so also until they have ended. */
@@ -221,19 +233,16 @@ export class SceneTools {
     this.hide(elements);
   }
 
-  grow(target, { axis = 'x', origin, ms = 620, gap = 60, ...options } = {}) {
+  /** Bars that rise from their foot. */
+  grow(target, { ms = 620, gap = 60, ...options } = {}) {
     this.live();
     const elements = this.$$(target);
     for (const element of elements) {
       element.style.visibility = '';
-      element.style.transformOrigin = origin || (axis === 'x' ? 'left' : 'bottom');
+      element.style.transformOrigin = 'bottom';
       if (element instanceof SVGElement) element.style.transformBox = 'fill-box';
     }
-    return this.run(
-      elements,
-      { transform: [`scale${axis.toUpperCase()}(0)`, 'none'] },
-      { ms, gap, ...options },
-    );
+    return this.run(elements, { transform: ['scaleY(0)', 'none'] }, { ms, gap, ...options });
   }
 
   /** Draws lines of an SVG from their beginning to their end. A dashed line fades in. */
@@ -257,6 +266,27 @@ export class SceneTools {
       );
     });
     await this.wait(ms + gap * (lines.length - 1));
+  }
+
+  /** Draws one line from its beginning to its end behind a mask, so that a dashed line keeps its dashes. */
+  async drawAlong(target, { ms = 400 } = {}) {
+    const line = this.$(target);
+    const create = (name) => document.createElementNS(line.namespaceURI, name);
+    const mask = create('mask');
+    const way = create('path');
+    mask.id = `way-${line.id}`;
+    mask.setAttribute('maskUnits', 'userSpaceOnUse');
+    mask.setAttribute('width', SCREEN_WIDTH);
+    mask.setAttribute('height', SCREEN_HEIGHT);
+    way.setAttribute('d', line.getAttribute('d'));
+    way.style.cssText = 'stroke:#fff;stroke-width:16;fill:none';
+    mask.append(way);
+    line.before(mask);
+    line.setAttribute('mask', `url(#${mask.id})`);
+    this.css(line, { visibility: '' });
+    await this.draw(way, { ms });
+    line.removeAttribute('mask');
+    mask.remove();
   }
 
   /** From the styles it has now to `styles`, which stay. */
@@ -290,7 +320,7 @@ export class SceneTools {
     await this.#lasting(ms, animations);
   }
 
-  async count(target, to, { from = 0, ms = 900, fmt = (n) => Math.round(n).toLocaleString('en-US') } = {}) {
+  async count(target, to, { from = 0, ms = 900, fmt = whole } = {}) {
     this.live();
     const element = this.$(target);
     const steps = this.isInstant ? 0 : Math.max(1, Math.round(ms / 33));
@@ -365,7 +395,7 @@ export class SceneTools {
     const distance = Math.hypot((place[0] - left) * 1.6, place[1] - top);
     const duration = ms || Math.min(900, Math.max(320, 260 + distance * 11));
     pointer.show();
-    pointer.moveTo(place, duration, 'cubic-bezier(.45,.05,.2,1)');
+    pointer.moveTo(place, duration, POINTER_EASE);
     await this.wait(duration);
     pointer.stay(place);
     await this.wait(stay);
@@ -393,7 +423,7 @@ export class SceneTools {
    * Takes hold of an element and carries it to another place.
    * It stays there until the scene puts it into the page with flip().
    */
-  async drag(target, to, { x = 0.5, y = 0.5, tx = 0.5, ty = 0.5, ms = 900, lift = 'rotate(1.5deg)' } = {}) {
+  async drag(target, to, { x = 0.5, y = 0.5, tx = 0.5, ty = 0.5, ms = 900 } = {}) {
     await this.to(target, { x, y });
     await this.tap();
     const element = this.$(target);
@@ -411,7 +441,7 @@ export class SceneTools {
       const easing = 'cubic-bezier(.5,.05,.2,1)';
       this.pointer.moveTo(place, ms, easing);
       const carry = element.animate(
-        { transform: ['none', `${moved} ${lift}`] },
+        { transform: ['none', `${moved} rotate(1.5deg)`] },
         { duration: ms, easing, fill: 'forwards' },
       );
       await this.wait(ms);
@@ -457,15 +487,18 @@ export class SceneTools {
     }
   }
 
-  /** Moves the camera to an element, or to [left, top, width, height] in percent, and waits until it is there. */
-  async look(target, { pad = 1.5 } = {}) {
+  /**
+   * Moves the camera to an element, or to [left, top, width, height] in percent, and waits until it is there.
+   * On a phone it stays as far away as in the point's own phoneArea; with `exact` it goes as close as asked.
+   */
+  async look(target, { pad = 1.5, exact = false } = {}) {
     this.live();
     let area = target;
     if (typeof target === 'string' || target instanceof Node) {
       const box = this.box(target);
       area = [box.x - pad, box.y - pad * 1.6, box.w + pad * 2, box.h + pad * 3.2];
     }
-    this.camera.look(area);
+    this.camera.look(area, { exact });
     await this.wait(780);
   }
 

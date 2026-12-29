@@ -39,6 +39,8 @@ export const sections = [
   },
 ];
 
+export const sectionById = (id) => sections.find((section) => section.id === id);
+
 // The order here is the order of the groups in the project list.
 export const statuses = [
   { id: 'production', name: { th: 'ใช้งานจริงแล้ว', en: 'Live and in use' } },

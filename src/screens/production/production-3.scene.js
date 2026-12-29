@@ -1,11 +1,6 @@
 // Superlist: หน้าสินค้าของฝ่ายผลิต
 import { html } from '../../js/core/html.js';
 
-const tiny = (ui) => ui.isSmall();
-const go = (ui, r) => {
-  if (tiny(ui)) ui.camera.look(null);
-  return ui.look(r);
-};
 /* สำเนาของตัวเลขลอยจากที่หนึ่งไปอีกที่ เพื่อบอกว่าค่านี้มาจากไหน */
 const fly = async (ui, from, to, { ms = 620, x = 0 } = {}) => {
   if (ui.isInstant) return;
@@ -53,7 +48,7 @@ export default {
         );
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           r = ui.$$('.tr.r'),
           at = (i) => ({
             price: r[i].querySelector('b span'),
@@ -98,12 +93,12 @@ export default {
         ui.hide([a, b].flatMap((c) => [...c.children].slice(1)));
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           [a, b] = ui.$$('.cp'),
           td = ui.$$('.sc tbody tr').map((r) => [...r.children]),
           win = [td[2][1], td[1][2], td[1][3]],
           lead = td[2][5];
-        if (small) await go(ui, [41, 59, 38, 34.5]);
+        if (small) await ui.look([41, 59, 38, 34.5], { exact: true });
         else await ui.wait(150);
         for (const c of win) {
           ui.cls(c, 'bst');
@@ -121,13 +116,13 @@ export default {
           ui.show([...a.children].slice(1), { ms: 280, gap: 60 }),
         ]);
         await ui.wait(small ? 450 : 350);
-        if (small) await go(ui, [54.2, 59, 38, 34.5]);
+        if (small) await ui.look([54.2, 59, 38, 34.5], { exact: true });
         /* ระยะผลิต: สั้นสุดคือทองกวาว */
         await ui.ring(lead, { pad: 1, hold: 480 });
         await fly(ui, lead, b.children[2]);
         await ui.show([...b.children].slice(1), { ms: 280, gap: 60 });
         if (small) {
-          await go(ui, [41, 58.9, 26.2, 10.4]);
+          await ui.look([41, 58.9, 26.2, 10.4], { exact: true });
           await ui.wait(400);
         } else await ui.ring(b, { pad: 2, hold: 900 });
       },

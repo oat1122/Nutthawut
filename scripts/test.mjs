@@ -80,15 +80,17 @@ describe('pages', () => {
 });
 
 describe('links', () => {
+  const idsIn = new Map(pages.map(({ file, html }) => [file, new Set(idsOf(html))]));
+
   for (const { file, html } of pages) {
     test(file, () => {
-      for (const address of all(html, /\s(?:href|src|data-src)="([^"]+)"/g)) {
+      for (const address of all(html, /\s(?:href|data-href-th|data-href-en|src|data-src)="([^"]+)"/g)) {
         if (/^(data|mailto):/.test(address)) continue;
         const target = fileBehind(address, file);
         if (!target) continue;
         assert.ok(existsSync(join(output, target)), `${address} leads to nothing`);
         const id = address.split('#')[1];
-        if (id) assert.ok(idsOf(read(join(output, target))).includes(id), `${address}: there is no #${id}`);
+        if (id) assert.ok(idsIn.get(target)?.has(id), `${address}: there is no #${id}`);
       }
     });
   }

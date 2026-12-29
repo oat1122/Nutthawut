@@ -1,17 +1,18 @@
 import { workWords } from '../../content/pages/work.js';
 import { projects } from '../../content/projects/index.js';
-import { sections, statuses } from '../../content/site.js';
+import { sectionById, statuses } from '../../content/site.js';
 import { mainTools } from '../../content/tools.js';
 import { websites } from '../../content/websites.js';
-import { breadcrumb } from '../components/breadcrumb.js';
+import { sectionBreadcrumb } from '../components/breadcrumb.js';
 import { buttonLink } from '../components/buttons.js';
 import { logo, logoKey, technology } from '../components/logos.js';
+import { pageHeader } from '../components/page-header.js';
 import { pointData, screenPicture, stageView } from '../components/stage.js';
 import { inListOrder, statusDot } from '../components/status.js';
 import { each, escapeHtml, html, newTab } from '../html.js';
 import { text, translated } from '../text.js';
 
-const [home, work] = sections;
+const work = sectionById('work');
 const list = inListOrder(projects);
 
 const filters = () => {
@@ -62,9 +63,7 @@ const preview = (project) => html`
   <div class="project-preview__text" data-preview="${project.id}"
       ${pointData({ screen: project.screens[0].id, scene: 0, ...project.screens[0].points[0] })}
       ${project === list[0] ? '' : ' hidden'}>
-    <p class="small">${escapeHtml(project.name)}</p>
     <h2 class="heading-2">${text(project.question)}</h2>
-    <p>${text(project.answer)}</p>
     <ul class="tech-list">
       ${each(project.stack.filter(logoKey).slice(0, 6), (name) => `<li>${technology(name)}</li>`)}
     </ul>
@@ -104,20 +103,12 @@ const publicWebsites = () => html`
 export const workPage = () => ({
   id: work.id,
   path: work.path,
-  title: 'Work',
+  title: work.name.en,
   description: workWords.description(projects.length),
   script: 'work',
   body: html`
-    ${breadcrumb([{ label: text(home.name), href: home.path }, { label: text(work.name) }])}
-    <header class="page-header">
-      <div>
-        <h1 class="heading-1 heading-1--text">${text(work.name)}</h1>
-        <p class="muted">
-          ${text(workWords.note(projects.length))}
-        </p>
-      </div>
-      ${filters()}
-    </header>
+    ${sectionBreadcrumb(work)}
+    ${pageHeader(work.name, workWords.note(projects.length), { noteClass: 'muted', beside: filters() })}
     <div class="project-browser" data-project-browser>
       <div class="project-browser__list">${each(statuses, group)}</div>
       <aside class="project-preview" aria-hidden="true">

@@ -6,7 +6,6 @@
 :root {
   --panel: #2a2b2d;
   --panel-2: #333436;
-  --panel-3: #414246;
   --text: #f8f8fa;
   --text-2: #e0e1e4;
   --muted: #bec0c5;
@@ -235,10 +234,6 @@ kbd {
 .pill.q {
   color: var(--needs);
   background: rgb(245 184 61/0.14);
-}
-.pill.d {
-  color: var(--done);
-  background: rgb(62 207 142/0.13);
 }
 .seg {
   display: flex;

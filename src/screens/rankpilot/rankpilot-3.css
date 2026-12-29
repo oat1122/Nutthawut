@@ -9,18 +9,15 @@
   --muted: #16241e;
   --muted-foreground: #9ca3af;
   --border: #1f2a25;
-  --link: #6ee7b7;
   --hd: rgba(10, 15, 13, 0.86);
   --ob: rgba(31, 42, 37, 0.3);
   --m40: rgba(22, 36, 30, 0.4);
-  --m50: rgba(22, 36, 30, 0.5);
   --ava: #16241e;
   --avf: #6ee7b7;
   --destructive: #ef4444;
   --success: #22c55e;
   --warning: #f59e0b;
   --info: #3b82f6;
-  --radius: 0.625rem;
 }
 * {
   box-sizing: border-box;
@@ -59,9 +56,6 @@ body {
 }
 .num {
   font-variant-numeric: tabular-nums;
-}
-.med {
-  font-weight: 500;
 }
 header {
   position: absolute;
@@ -124,17 +118,6 @@ header {
 .bsec {
   background: var(--secondary);
   color: var(--secondary-foreground);
-}
-.binf {
-  background: var(--info);
-  color: #fff;
-}
-.bout {
-  border-color: var(--border);
-}
-.bwarn {
-  background: var(--warning);
-  color: #111827;
 }
 .icon {
   width: 2.25rem;
@@ -216,10 +199,6 @@ main {
 .bo {
   background: var(--ob);
   border-color: var(--border);
-}
-.bd {
-  background: var(--destructive);
-  color: #fff;
 }
 .row {
   display: flex;

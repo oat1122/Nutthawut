@@ -8,8 +8,7 @@ const NOT_FOUND = 9;
 const SHORT_LATIN_WORD = /^[a-z0-9#+]{1,3}$/;
 
 let index = [];
-let hasWholeIndex = false;
-let isLoading = false;
+let loading = null; // the request for search.json, once it was made
 
 /** Short words such as Go or AI count only as whole words, or in a name also as the beginning of one. */
 function contains(text, word, { atStart = false } = {}) {
@@ -86,24 +85,19 @@ export function startSearch() {
     choose(shown[0]);
   };
 
-  const loadIndex = async () => {
-    if (hasWholeIndex || isLoading) return;
-    isLoading = true;
+  const fetchIndex = async () => {
     try {
       const response = await fetch(new URL('../../search.json', import.meta.url));
-      if (response.ok) {
-        index = await response.json();
-        hasWholeIndex = true;
-      }
+      if (!response.ok) throw new Error(`search.json: ${response.status}`);
+      index = await response.json();
+      if (input.value) update();
     } catch {
-      // offline: the names can still be found, and the next opening tries again
+      loading = null; // the names can still be found, and the next opening tries again
     }
-    isLoading = false;
-    if (input.value) update();
   };
 
   const open = () => {
-    loadIndex();
+    loading ??= fetchIndex();
     input.value = '';
     update();
     openOverlay(dialog);

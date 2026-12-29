@@ -1,11 +1,9 @@
 :root {
   --primary: #e82020;
   --brand-soft: #fdecec;
-  --brand-ring: rgba(232, 32, 32, 0.3);
   --bg: #f6f6f7;
   --fg: #18181b;
   --s2: #f1f1f3;
-  --s3: #ebebed;
   --ink2: #52525b;
   --ink3: #7b7b85;
   --ink4: #a3a3ab;
@@ -16,7 +14,6 @@
   --warn-soft: #fbf1e2;
   --info: #3f3f8a;
   --info-soft: #ececf7;
-  --teal: #0f766e;
 }
 * {
   box-sizing: border-box;
@@ -257,16 +254,6 @@ header h1 {
   color: var(--ink3);
   line-height: 1.2;
 }
-.card {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-}
-.ct {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
-}
 .bdg {
   display: inline-flex;
   align-items: center;
@@ -278,14 +265,6 @@ header h1 {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.red {
-  background: var(--brand-soft);
-  color: var(--primary);
-}
-.amb {
-  background: var(--warn-soft);
-  color: var(--warn);
-}
 .blu {
   background: var(--info-soft);
   color: var(--info);
@@ -293,10 +272,6 @@ header h1 {
 .grn {
   background: var(--ok-soft);
   color: var(--ok);
-}
-.mut {
-  color: var(--ink2);
-  font-size: 13px;
 }
 
 main {

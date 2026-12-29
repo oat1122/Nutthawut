@@ -35,11 +35,6 @@ const fold = (ui, rows, o) => {
   ui.css(rows, { overflow: 'hidden' });
   return ui.tween(rows, { height: '0px', opacity: '0', borderBottomWidth: '0px' }, { ms: 460, ...o });
 };
-/* กล้องบนมือถือ: ล้างกรอบเดิมก่อน จะได้ซูมออกกว้างกว่ากรอบของจุดนั้นได้ */
-const see = (ui, rc) => {
-  ui.camera.look(null);
-  ui.camera.look(rc);
-};
 const clear = (ui) => {
   ui.$$('.cb.on').forEach((e) => {
     e.classList.remove('on');
@@ -92,9 +87,9 @@ export default {
           rows = ui.$$('.rw'),
           pick = rows.slice(2, 5),
           n = ui.$('.bk b').firstChild,
-          phone = m.getRootNode().host.parentElement.clientWidth < 600;
+          phone = ui.isSmall();
         if (phone) {
-          see(ui, [19, 57, 31, 33]);
+          ui.look([19, 57, 31, 33], { exact: true });
           await ui.wait(380);
         }
         for (const [i, r] of pick.entries()) {
@@ -109,7 +104,7 @@ export default {
             ui.show('.bk > div', { from: 'up', ms: 300 });
           }
         }
-        if (phone) see(ui, [35, 65.5, 30, 33]);
+        if (phone) ui.look([35, 65.5, 30, 33], { exact: true });
         await ui.click('.bk .btn', { ms: 480, stay: 90, after: 0 });
         const who = [
             ['มินตรา ใจดี', 4],
@@ -169,7 +164,7 @@ export default {
         );
         const op = box.querySelectorAll('.op')[3];
         const b = ui.box(box);
-        see(ui, [b.x - 0.6, b.y - 1, b.w + 1.2, b.h + 2]);
+        ui.look([b.x - 0.6, b.y - 1, b.w + 1.2, b.h + 2], { exact: true });
         await Promise.all([
           ui.wait(780),
           ui.run([veil], { opacity: [0, 1] }, { ms: 160 }),
@@ -185,7 +180,7 @@ export default {
         ui.text(ui.$$('.ss b')[5], '3');
         ui.text('.ft b', '4');
         const t = toast(ui, 'มอบหมาย 3 รายการแล้ว', phone ? 'left:424px;top:572px' : 'left:560px;top:600px');
-        see(ui, phone ? [19.4, 42.8, 31, 35] : [19, 42.4, 45.9, 39]);
+        ui.look(phone ? [19.4, 42.8, 31, 35] : [19, 42.4, 45.9, 39], { exact: true });
         await Promise.all([
           ui.leave([veil, box], { ms: 160 }),
           ui.rest(),

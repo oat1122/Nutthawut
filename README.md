@@ -59,7 +59,7 @@ dist/           ผลลัพธ์ สร้างใหม่ได้เส
 | ข้อความและตัวเลขของหน้า Blood | `src/content/pages/blood.js` |
 | โค้ดและโน้ต Knowless ของหน้า Blood | `src/content/blood/` |
 | สีของหน้า Blood | `src/css/base/skin-blood.css` |
-| CV | วางไฟล์ใหม่ทับ `public/cv/resumeV3.pdf` |
+| CV | วางไฟล์ใหม่ทับ `public/cv/resumeV3-th.pdf` (ไทย) และ `resumeV3.pdf` (อังกฤษ) |
 
 ## รูปแบบโค้ด
 

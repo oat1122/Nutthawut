@@ -24,6 +24,10 @@ export const translated = (attribute, { th, en }) => {
   return `${attribute}="${escapeHtml(th)}" data-${name}-th="${escapeHtml(th)}" data-${name}-en="${escapeHtml(en)}"`;
 };
 
+/** The address of a link. One that is not the same in both languages is { th, en }. */
+export const hrefTo = (address) =>
+  typeof address === 'string' ? `href="${escapeHtml(address)}"` : translated('href', address);
+
 /** The same sentence without marks, for places that take no HTML. */
 export const plain = (value) => String(value ?? '').replace(/\|/g, ' ');
 

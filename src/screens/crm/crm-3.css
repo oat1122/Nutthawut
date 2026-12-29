@@ -1,11 +1,9 @@
 :root {
   --primary: #e82020;
   --brand-soft: #fdecec;
-  --brand-ring: rgba(232, 32, 32, 0.3);
   --bg: #f6f6f7;
   --fg: #18181b;
   --s2: #f1f1f3;
-  --s3: #ebebed;
   --ink2: #52525b;
   --ink3: #7b7b85;
   --ink4: #a3a3ab;
@@ -162,12 +160,6 @@ header .c {
   color: var(--ink2);
   line-height: 1.2;
 }
-header h1 {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.2px;
-}
 .search {
   width: 286px;
   height: 40px;
@@ -261,42 +253,6 @@ header h1 {
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 18px;
-}
-.ct {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-.bdg {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  border-radius: 99px;
-  padding: 0 10px;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.red {
-  background: var(--brand-soft);
-  color: var(--primary);
-}
-.amb {
-  background: var(--warn-soft);
-  color: var(--warn);
-}
-.blu {
-  background: var(--info-soft);
-  color: var(--info);
-}
-.grn {
-  background: var(--ok-soft);
-  color: var(--ok);
-}
-.mut {
-  color: var(--ink2);
-  font-size: 13px;
 }
 
 main {

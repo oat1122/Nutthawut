@@ -1,12 +1,7 @@
 // Siam City Chem: หน้าทำใบเสนอราคา
 import { html } from '../../js/core/html.js';
+import { money } from '../../js/stage/scene-parts.js';
 
-const tiny = (ui) => ui.isSmall();
-const go = (ui, r) => {
-  if (tiny(ui)) ui.camera.look(null);
-  return ui.look(r);
-};
-const baht = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const WARN = html`
   <svg width="13" height="13" viewBox="0 0 24 24">
     <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 8v5M12 16.5v.1" />
@@ -42,17 +37,17 @@ const sheet = (ui, first) => {
       vat = sum * 0.07;
     L.forEach((l, i) => {
       cell[i].qty.textContent = l.qty;
-      cell[i].net.textContent = '฿' + baht(net(l));
+      cell[i].net.textContent = '฿' + money(net(l));
       const [, q, n] = pv[i].children;
       q.textContent = l.qty.toLocaleString('en-US');
-      n.textContent = baht(net(l));
+      n.textContent = money(net(l));
     });
-    dd[0].textContent = '฿' + baht(gross);
-    dd[1].textContent = '−฿' + baht(gross - sum);
-    dd[2].textContent = '฿' + baht(vat);
-    dd[3].textContent = '฿' + baht(sum + vat);
-    vatP.textContent = 'VAT 7% ฿' + baht(vat);
-    sumP.textContent = 'รวม ฿' + baht(sum + vat);
+    dd[0].textContent = '฿' + money(gross);
+    dd[1].textContent = '−฿' + money(gross - sum);
+    dd[2].textContent = '฿' + money(vat);
+    dd[3].textContent = '฿' + money(sum + vat);
+    vatP.textContent = 'VAT 7% ฿' + money(vat);
+    sumP.textContent = 'รวม ฿' + money(sum + vat);
   };
   const put = (el, v, caret) => {
     el.innerHTML =
@@ -105,10 +100,10 @@ export default {
         sheet(ui, { 0: { qty: 400, disc: 0 } });
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           q = sheet(ui, { 0: { qty: 400, disc: 0 } }),
           c = q.cell[0];
-        if (small) await go(ui, [37, 38.5, 29.5, 23]);
+        if (small) await ui.look([37, 38.5, 29.5, 23], { exact: true });
         await ui.click(c.plus, { still: true, after: 0 });
         q.set(0, { qty: 450 });
         await ui.wait(480);
@@ -118,7 +113,7 @@ export default {
         await ui.click(c.disc, { still: true, x: 0.72, y: 0.72, after: 0 });
         q.focus(0, 'disc');
         await ui.wait(260);
-        const totals = small ? go(ui, [47.3, 65, 22.8, 15.6]) : null;
+        const totals = small ? ui.look([47.3, 65, 22.8, 15.6], { exact: true }) : null;
         if (small) {
           await totals;
           await ui.wait(250);
@@ -146,11 +141,11 @@ export default {
         );
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           q = sheet(ui, { 2: { price: 0 } }),
           line = q.pv[2],
           price = q.cell[2].price;
-        if (small) await go(ui, [44.2, 56, 27, 24.6]);
+        if (small) await ui.look([44.2, 56, 27, 24.6], { exact: true });
         else await ui.look([22.2, 28.2, 75.6, 54]);
         await ui.click(price, { still: true, x: 0.78, y: 0.72, after: 0 });
         q.focus(2, 'price');
@@ -165,7 +160,7 @@ export default {
         };
         add('1');
         await ui.wait(small ? 380 : 260);
-        if (small) await go(ui, [71.4, 37.3, 26.1, 31.6]);
+        if (small) await ui.look([71.4, 37.3, 26.1, 31.6], { exact: true });
         const eyes = ui.ring(line, { pad: 3, hold: 1500 });
         await ui.wait(420);
         add('1');

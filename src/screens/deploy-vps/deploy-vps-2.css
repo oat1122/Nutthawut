@@ -8,7 +8,6 @@
   --a: #1a5fd0;
   --ad: #154da9;
   --a1: #eef4fd;
-  --a2: #b9d0f3;
   --ok: #1b7a48;
   --ok1: #ebf6f0;
   --ok2: #aad8be;
@@ -68,14 +67,6 @@ pre,
   stroke: var(--a);
   stroke-width: 2;
 }
-.lines .good {
-  stroke: var(--ok);
-  stroke-width: 2;
-}
-.lines .alt {
-  stroke: var(--t3);
-  stroke-dasharray: 5 5;
-}
 .lines .ink {
   stroke: #8b8f98;
 }
@@ -118,19 +109,6 @@ header p {
   flex: none;
   display: inline-block;
 }
-.tick {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--ok1);
-  color: var(--ok);
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-}
-.tick .ic {
-  stroke-width: 2.4;
-}
 .card {
   background: #fff;
   border: 1px solid var(--l);
@@ -160,9 +138,6 @@ header p {
   color: var(--t2);
   white-space: nowrap;
   line-height: 20px;
-}
-.nb {
-  white-space: nowrap;
 }
 
 .src {

@@ -33,7 +33,7 @@ for (const page of allPages) {
   const entries = ['main.js', page.script && `pages/${page.script}.js`].filter(Boolean);
   const html = renderDocument(page, { bootScript, bootStyle, modules: modulesFor(entries) });
   // the page for wrong addresses is shown at any address, so its links must be complete
-  const base = page.id === 'not-found' ? new URL(site.url).pathname : wayToRoot(page.path);
+  const base = page.path === '/404.html' ? new URL(site.url).pathname : wayToRoot(page.path);
   writeOutput(page.path.endsWith('/') ? `${page.path}index.html` : page.path, rewriteAddresses(html, base));
 }
 for (const [from, to] of Object.entries(redirects)) {
@@ -53,7 +53,7 @@ for (const screen of screens) {
 // for the search box and for search engines
 writeOutput('assets/search.json', JSON.stringify(searchIndex()));
 const addresses = allPages
-  .filter((page) => page.id !== 'not-found')
+  .filter((page) => page.isListed !== false)
   .map((page) => site.url + page.path.slice(1));
 writeOutput(
   'sitemap.xml',

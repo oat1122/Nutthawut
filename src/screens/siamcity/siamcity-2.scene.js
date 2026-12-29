@@ -1,11 +1,6 @@
 // Siam City Chem: ตารางธาตุส่วนผสม
 import { html } from '../../js/core/html.js';
 
-const tiny = (ui) => ui.isSmall();
-const go = (ui, r) => {
-  if (tiny(ui)) ui.camera.look(null);
-  return ui.look(r);
-};
 /* หน้าจริงเลื่อนลงไปดูได้จนครบ 84 ช่อง จอที่วาดไว้เห็นแค่ห้าแถวแรก: ช่อง 041 ถึง 084 ตามจำนวนในแถบหมวด */
 const REST = [
   [
@@ -144,7 +139,7 @@ export default {
         );
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           sc = ui.$('.scr'),
           tiles = ui.$$('.t'),
           chips = ui.$$('.lg > span');
@@ -172,7 +167,7 @@ export default {
     {
       /* 2 กดเพิ่มสารที่เปิดอยู่ ตัวเลขบนไอคอนใบขอราคาขึ้นทันที เลือกอีกช่องแล้วเพิ่มต่อได้เลย */
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           t = ui.$$('.t'),
           su = t[37];
         await ui.wait(150);
@@ -180,7 +175,10 @@ export default {
         await button(ui, true);
         await ui.wait(120);
         if (small) {
-          await Promise.all([go(ui, [79.8, 0.6, 18.6, 9.4]), ui.wait(480).then(() => badge(ui, '3'))]);
+          await Promise.all([
+            ui.look([79.8, 0.6, 18.6, 9.4], { exact: true }),
+            ui.wait(480).then(() => badge(ui, '3')),
+          ]);
           await ui.ring('.ct', { pad: 9, hold: 1100 });
           await ui.rest();
           return;

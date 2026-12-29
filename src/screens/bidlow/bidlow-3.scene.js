@@ -1,7 +1,6 @@
 // BidLow บนมือถือ: เข้าสู่ระบบ สมัครสมาชิก และหน้าจัดการผู้ใช้
 import { html } from '../../js/core/html.js';
 
-const tiny = (ui) => ui.isSmall();
 /* บัญชีถัดไปในรายการ ต่อจากห้าคนที่เห็นบนจอ */
 const MORE = [
   ['theerapat.w', 'ธีรภัทร วัฒนชัย', 'นายทุน', 1, '9 มิ.ย. 2569'],
@@ -35,7 +34,7 @@ export default {
         ui.html('.h p', ui.$('.h p').innerHTML.replace('53', '52'));
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           [loan, fund] = ui.$('#role .two').children,
           li = ui.$$('#list li'),
           badge = li[0].querySelector('.bd');
@@ -136,7 +135,7 @@ export default {
         );
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           ad = ui.$('#ad'),
           li = ui.$$('#list li'),
           tr = ui.$$('#ad tbody tr'),

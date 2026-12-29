@@ -12,7 +12,6 @@
   --link: #047857;
   --hd: rgba(255, 255, 255, 0.86);
   --ob: #fff;
-  --m40: rgba(236, 253, 245, 0.4);
   --m50: rgba(236, 253, 245, 0.5);
   --ava: #d1fae5;
   --avf: #047857;
@@ -20,7 +19,6 @@
   --success: #22c55e;
   --warning: #f59e0b;
   --info: #3b82f6;
-  --radius: 0.625rem;
 }
 * {
   box-sizing: border-box;
@@ -132,10 +130,6 @@ header {
 .bout {
   border-color: var(--border);
 }
-.bwarn {
-  background: var(--warning);
-  color: #111827;
-}
 .icon {
   width: 2.25rem;
   height: 2.25rem;
@@ -208,10 +202,6 @@ main {
 .bp {
   background: var(--primary);
   color: var(--primary-foreground);
-}
-.bs {
-  background: var(--secondary);
-  color: var(--secondary-foreground);
 }
 .bo {
   background: var(--ob);

@@ -1,7 +1,7 @@
 // The drawings of what I can do: one moves at a time, and the one under the pointer goes first.
 import { find, markActive } from '../../core/dom.js';
 import { prefersCalm } from '../../core/media.js';
-import { isStill } from './stillness.js';
+import { isStill, restOutOfView } from './stillness.js';
 
 const TIME_ON_DRAWING = 4200;
 const TIME_AFTER_POINTER = 2500;
@@ -63,5 +63,7 @@ export function startAbilities() {
     },
     { threshold: 0.55 },
   );
-  for (const ability of abilities) observer.observe(find('.ability__picture', ability));
+  const pictures = abilities.map((ability) => find('.ability__picture', ability));
+  for (const picture of pictures) observer.observe(picture);
+  restOutOfView(pictures);
 }

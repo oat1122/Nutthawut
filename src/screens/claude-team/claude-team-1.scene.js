@@ -11,11 +11,6 @@ const badge = (ui, a, t, c) => {
   ui.text(e, t);
 };
 const quick = (ui, l, gap = 90) => ui.show(l, { from: 'fade', ms: 120, gap });
-const lines = (ui, o) => {
-  const a = o.innerHTML.split('\n');
-  ui.html(o, a.map((x, i) => `<span>${x}${i < a.length - 1 ? '\n' : ''}</span>`).join(''));
-  return [...o.children];
-};
 /* the files on the right say the same as the transcript: status and QA round of T-14, and which criteria
    have passed */
 const files = (ui, st, rounds, ac) => {
@@ -50,7 +45,7 @@ export default {
       set(ui) {
         const L = log(ui),
           qa = L[6],
-          l = lines(ui, qa.querySelector('.o')),
+          l = ui.lines(qa.querySelector('.o')),
           dev = L[8];
         files(ui, 'in-qa', 0, '.....');
         ui.hide(L.slice(7));

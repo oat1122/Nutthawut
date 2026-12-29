@@ -62,34 +62,45 @@
   align-self: start;
   height: calc(100vh - var(--topbar-height) - var(--tabs-height) - var(--statusbar-height));
   max-height: 860px;
-  display: flex;
-  flex-direction: column;
+  padding: 28px;
   overflow: hidden;
 }
-.project-preview .stage {
-  border: 0;
-  border-bottom: 1px solid var(--color-line);
+/* The text below always has room, so that the panel never needs a scrollbar of its own. */
+.project-preview .stage__view {
+  width: 100%;
+  max-height: calc(100vh - var(--topbar-height) - var(--tabs-height) - var(--statusbar-height) - 260px);
+  min-height: 180px;
+}
+/* The shade and the frame would look like one more window on top of the page. */
+.project-preview .stage__frame,
+.project-preview .stage__camera::after {
+  display: none;
 }
 .project-preview__text {
-  padding: 20px 28px 24px;
-  overflow: auto;
+  padding-top: 18px;
 }
 .project-preview__text .heading-2 {
-  margin: 2px 0 4px;
   line-height: 1.5;
 }
-.project-preview__text p {
-  color: var(--color-text-soft);
-}
 .project-preview__text .button-row {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 .project-preview__text .tech-list {
-  margin-top: 16px;
+  margin-top: 8px;
   gap: 2px 20px;
 }
 .project-preview__text .tech-list li {
   font-size: 15px;
+}
+
+/* computer: this page is the project list, so the same list is not shown a second time beside it */
+@media (min-width: 900px) {
+  [data-page='work'] {
+    --sidebar-width: 0px;
+  }
+  [data-page='work'] :is(.sidebar, .rail button) {
+    display: none;
+  }
 }
 
 /* small computer */

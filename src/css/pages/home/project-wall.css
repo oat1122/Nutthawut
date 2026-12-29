@@ -23,7 +23,6 @@
   background: var(--color-selected);
 }
 .project-wall img {
-  display: block;
   width: 100%;
   height: auto;
   transition: transform 0.5s var(--ease-move);
@@ -97,7 +96,6 @@
     scrollbar-width: none;
     margin: 0 calc(var(--page-padding) * -1);
     border-width: 1px 0;
-    padding-left: 0;
     scroll-snap-type: x proximity;
   }
   .project-wall li {
@@ -108,7 +106,6 @@
     border-left: 0;
   }
   .project-wall b {
-    font-size: 15px;
     letter-spacing: -0.015em;
   }
 }

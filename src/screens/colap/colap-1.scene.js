@@ -1,8 +1,7 @@
 // Colap: หน้าภาพรวมของคนในทีม
 import { html } from '../../js/core/html.js';
 
-const narrow = (ui) => ui.isSmall(),
-  pct = (n) => Math.round(n) + '%';
+const pct = (n) => Math.round(n) + '%';
 const use = (id, css = '') => `<svg style="${css}"><use href="#${id}"/></svg>`,
   CHECK =
     '<svg viewBox="0 0 24 24" style="color:var(--good);stroke-width:2.6"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -215,7 +214,7 @@ export default {
         };
         await ui.wait(250);
         await up([1284, 6.8, 8.4]);
-        if (narrow(ui)) await ui.look([58.7, 76.5, 39.9, 22.1]);
+        if (ui.isSmall()) await ui.look([58.7, 76.5, 39.9, 22.1]);
         await ui.click(tabs[2]);
         ui.cls(tabs[1], '', 'on');
         ui.cls(tabs[2], 'on');
@@ -231,7 +230,7 @@ export default {
           ui.tween(t, { opacity: '1' }, { ms: 220 }),
           up([5312, 27.4, 8.9], [1284, 6.8, 8.4]),
           ui.rest(),
-          narrow(ui) ? ui.look([19, 76.5, 39.9, 22.1]) : null,
+          ui.isSmall() ? ui.look([19, 76.5, 39.9, 22.1]) : null,
         ]);
         await ui.ring(t[1], { hold: 900, pad: 3 });
       },

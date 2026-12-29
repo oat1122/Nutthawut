@@ -1,24 +1,23 @@
 import { words } from '../../content/interface.js';
 import { aboutWords } from '../../content/pages/about.js';
 import { profile, sideProjects, waysOfWorking } from '../../content/profile.js';
-import { sections } from '../../content/site.js';
-import { breadcrumb } from '../components/breadcrumb.js';
+import { sectionById } from '../../content/site.js';
+import { sectionBreadcrumb } from '../components/breadcrumb.js';
 import { buttonLink } from '../components/buttons.js';
 import { closing } from '../components/closing.js';
 import { jobList } from '../components/jobs.js';
 import { each, html } from '../html.js';
 import { text } from '../text.js';
 
-const page = sections.find((section) => section.id === 'about');
-const [home] = sections;
+const page = sectionById('about');
 
 export const aboutPage = () => ({
   id: page.id,
   path: page.path,
-  title: 'About',
+  title: page.name.en,
   description: aboutWords.introduction,
   body: html`
-    ${breadcrumb([{ label: text(home.name), href: home.path }, { label: text(page.name) }])}
+    ${sectionBreadcrumb(page)}
     <section class="bio">
       <h1 class="heading-1 heading-1--text">
         ${text(aboutWords.title)}

@@ -1,13 +1,13 @@
 import { words } from '../../content/interface.js';
 import { contactWords, mailTopics } from '../../content/pages/contact.js';
 import { lookingFor, profile } from '../../content/profile.js';
-import { sections } from '../../content/site.js';
-import { breadcrumb } from '../components/breadcrumb.js';
+import { sectionById } from '../../content/site.js';
+import { sectionBreadcrumb } from '../components/breadcrumb.js';
+import { pageHeader } from '../components/page-header.js';
 import { each, escapeHtml, html, jsonForScript, newTab } from '../html.js';
-import { text, translated } from '../text.js';
+import { hrefTo, text, translated } from '../text.js';
 
-const page = sections.find((section) => section.id === 'contact');
-const [home] = sections;
+const page = sectionById('contact');
 
 const mailForm = () => html`
   <div class="mail__form" data-mail data-email="${profile.email}">
@@ -52,24 +52,17 @@ const mailForm = () => html`
 `;
 
 const contactLink = (href, name, detail) =>
-  `<a href="${href}" ${newTab}><b>${name}</b><span>${text(detail)}</span></a>`;
+  `<a ${hrefTo(href)} ${newTab}><b>${name}</b><span>${text(detail)}</span></a>`;
 
 export const contactPage = () => ({
   id: page.id,
   path: page.path,
-  title: 'Contact',
+  title: page.name.en,
   description: contactWords.description,
   script: 'contact',
   body: html`
-    ${breadcrumb([{ label: text(home.name), href: home.path }, { label: text(page.name) }])}
-    <header class="page-header">
-      <div>
-        <h1 class="heading-1 heading-1--text">${text(contactWords.title)}</h1>
-        <p class="lead">
-          ${text(contactWords.note)}
-        </p>
-      </div>
-    </header>
+    ${sectionBreadcrumb(page)}
+    ${pageHeader(contactWords.title, contactWords.note)}
     <div class="mail">
       ${mailForm()}
       <div class="contact-links">

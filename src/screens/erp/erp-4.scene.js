@@ -1,8 +1,7 @@
 // ERP โรงงานเสื้อ: จัดสรรลูกค้าให้เซลส์
 import { html } from '../../js/core/html.js';
 
-const narrow = (ui) => ui.isSmall(),
-  PAGE = [1.2, 16.4, 97.6, 82.6];
+const PAGE = [1.2, 16.4, 97.6, 82.6];
 const OFF =
     'M19 5v14H5V5h14m0-2H5c-1.100 0-2 .9-2 2v14c0 1.100.9 2 2 2h14c1.100 0 2-.9 2-2V5c0-1.100-.9-2-2-2z',
   ON =
@@ -47,7 +46,7 @@ export default {
       },
       async run(ui) {
         const rows = ui.$$('.tr'),
-          small = narrow(ui),
+          small = ui.isSmall(),
           over = (r, on) =>
             ui.css(
               r,
@@ -88,16 +87,11 @@ export default {
       },
       async run(ui) {
         const stage = ui.$('.nav').parentElement,
-          small = narrow(ui),
+          small = ui.isSmall(),
           fld = ui.$('.fld'),
           val = fld.querySelector('span'),
           lab = fld.querySelector('label'),
           arrow = fld.querySelector('svg');
-        /* จอมือถือเริ่มด้วยกรอบแคบ พอจะดูส่วนอื่นต้องล้างกรอบเดิมก่อน */
-        const near = (wide, phone) => {
-          if (small) ui.camera.look(null);
-          ui.camera.look(small ? phone : wide);
-        };
         const focus = (on) => {
           ui.css(fld, { borderColor: on ? '#1976d2' : '', boxShadow: on ? 'inset 0 0 0 1px #1976d2' : '' });
           ui.css(lab, { color: on ? '#1976d2' : '' });
@@ -132,7 +126,7 @@ export default {
             `,
           ),
           ops = [...list.children];
-        near([25.9, 34.3, 48.2, 47.5], [27, 44.5, 33, 36]);
+        ui.look(small ? [27, 44.5, 33, 36] : [25.9, 34.3, 48.2, 47.5], { exact: true });
         await Promise.all([
           ui.tween(lab, { top: '-10px', left: '10px', fontSize: '13px', lineHeight: '18px' }, { ms: 200 }),
           ui.show(list, { from: 'fade', ms: 180 }),
@@ -149,11 +143,11 @@ export default {
         ui.del(list);
         ui.css(arrow, { transform: '' });
         ui.css('.btn.c', { background: '', color: '', boxShadow: '' });
-        near([25.9, 34.3, 48.2, 30], [26.2, 35, 47.6, 28]);
+        ui.look(small ? [26.2, 35, 47.6, 28] : [25.9, 34.3, 48.2, 30], { exact: true });
         await ui.wait(150);
         await ui.click('.btn.c', { after: 0 });
         focus(false);
-        ui.rest().catch(() => {});
+        ui.rest();
         /* ฉากหลังตอนรอระบบบันทึก */
         const busy = ui.add(
           stage,
@@ -178,7 +172,7 @@ export default {
           ),
         ]);
         ui.del(busy);
-        near(PAGE, [2.2, 25.6, 33, 38]);
+        ui.look(small ? [2.2, 25.6, 33, 38] : PAGE, { exact: true });
         await ui.leave(['.dlg', '.dim'], { ms: 200 });
         const ok = ui.add(
           stage,
@@ -197,7 +191,7 @@ export default {
             </div>
           `,
         );
-        ui.show(ok, { from: 'fade', ms: 220 }).catch(() => {});
+        ui.show(ok, { from: 'fade', ms: 220 });
         await ui.wait(380);
         /* โหลดรายการใหม่: 4 รายที่แจกแล้วหายไป เหลือ 3 */
         const rows = ui.$$('.tr'),

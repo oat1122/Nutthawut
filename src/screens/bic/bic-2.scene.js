@@ -1,8 +1,6 @@
 // BIC Back Office: นัดหมาย ปฏิทินรายวัน และคำขอนัดจากเว็บไซต์กับ LINE
 import { html } from '../../js/core/html.js';
 
-const tiny = (ui) => ui.isSmall();
-
 export default {
   points: [
     {
@@ -34,7 +32,7 @@ export default {
         ui.cls(byRoom, '', 'on');
       },
       async run(ui) {
-        const small = tiny(ui),
+        const small = ui.isSmall(),
           co = ui.$$('.co'),
           hd = ui.$$('.hdr div').slice(1),
           ap = ui.$$('.ap'),

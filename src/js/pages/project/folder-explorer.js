@@ -1,6 +1,6 @@
 // The folders of a project. All rows are in the HTML; this file opens and closes them, and shows the
 // description of the chosen one: in the panel on a computer, below the row on a phone.
-import { find, findAll } from '../../core/dom.js';
+import { copyOf, find, findAll } from '../../core/dom.js';
 import { isPhone, prefersCalm } from '../../core/media.js';
 
 export function startFolderExplorer() {
@@ -61,8 +61,7 @@ export function startFolderExplorer() {
     if (chosen === root) {
       panel.replaceChildren(...rootDescription);
     } else {
-      const description = find('[data-description]', chosen.nextElementSibling);
-      panel.replaceChildren(...description.cloneNode(true).childNodes);
+      panel.replaceChildren(...copyOf(find('[data-description]', chosen.nextElementSibling)));
     }
     if (prefersCalm()) return;
     panel.animate(

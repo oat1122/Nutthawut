@@ -1,7 +1,6 @@
 // colap: ทราฟฟิก คำขอเดินทางจากโปรแกรมไปถึงเครื่องอย่างไร
 import { html } from '../../js/core/html.js';
 
-const narrow = (ui) => ui.isSmall();
 const T = (x, y) => `translate(${x}px, ${y}px)`,
   at = (ui, s) => {
     const p = ui.box('.pipe'),
@@ -78,7 +77,7 @@ export default {
         const come = (c1, i) => {
           const d = dot(ui, c1);
           d.style.transform = slot(i);
-          ui.show(d, { from: 'left', ms: 220 }).catch(() => {});
+          ui.show(d, { from: 'left', ms: 220 });
           return d;
         };
         await ui.wait(150);
@@ -131,7 +130,7 @@ export default {
       /* 2 เส้นค่อย ๆ ไหลจากโปรแกรมไปโมเดล ไปเครื่อง แล้วชี้เทียบเส้นหนากับเส้นบาง */
       set(ui) {
         const f = flow(ui),
-          n = narrow(ui);
+          n = ui.isSmall();
         ui.hide([...f.lines[1], ...f.bars[2], ...f.names[2]]);
         if (!n) {
           ui.hide([...f.lines[0], ...f.bars[1], ...f.names[1]]);
@@ -141,10 +140,9 @@ export default {
       },
       async run(ui) {
         const f = flow(ui),
-          n = narrow(ui),
+          n = ui.isSmall(),
           real = ui.first('.sk tspan'),
-          up = (l, k) =>
-            l.forEach((t, i) => ui.count(t.querySelector('tspan'), real[k + i], { ms: 760 }).catch(() => {}));
+          up = (l, k) => l.forEach((t, i) => ui.count(t.querySelector('tspan'), real[k + i], { ms: 760 }));
         const column = (i) => {
           up(f.names[i], i * 7);
           return Promise.all([

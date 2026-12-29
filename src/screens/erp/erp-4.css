@@ -62,17 +62,6 @@ svg {
   text-align: center;
   font-weight: 600;
 }
-.nav .sbox {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 280px;
-  height: 34px;
-  border: 2px solid #c55050;
-  border-radius: 6px;
-  padding: 0 10px;
-  color: #c55050;
-}
 .wrap {
   padding: 22px 24px 0;
 }
