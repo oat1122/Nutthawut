@@ -1,90 +1,12 @@
-/*
-  The colours of the Blood page, and of the frame around it. Both themes are red and black: the light one is
-  fresh blood, the dark one has dried. The page gets them from data-skin on <html>.
-*/
+/* The Blood page keeps the greys of the site and swaps the yellow for blood red. data-skin is on <html>. */
 :root[data-skin='blood'] {
-  --color-bg: #22060c;
-  --color-panel: #180408;
-  --color-line: #48131d;
-  --color-line-strong: #742433;
-  --color-text: #fff1e3;
-  --color-text-soft: #dcb9b0;
-  --color-text-faint: #b98d88;
-  --color-hover: #350b14;
-  --color-selected: #4a101c;
-  --color-accent: #d3172e;
+  --color-accent: #bf1230;
   --color-on-accent: #fff;
-  --color-shade: rgba(10, 1, 3, 0.66);
-
-  --blood-bright: #ff4d5e;
-  --blood-deep: #7d0f20;
-  --blood-ink: #120306;
-
-  color-scheme: dark;
+  /* red for words, which need more contrast than a surface does */
+  --blood-text: #ad0f2a;
 }
 
 :root[data-skin='blood'][data-theme='dark'] {
-  --color-bg: #0d0708;
-  --color-panel: #080405;
-  --color-line: #2c1318;
-  --color-line-strong: #57222c;
-  --color-hover: #1d0b0f;
-  --color-selected: #2f0f16;
-  --blood-ink: #050203;
-}
-
-/* logos are drawn for the background they stand on */
-:root[data-skin='blood'] .logo {
-  color: var(--logo-dark, var(--logo-light, var(--color-text)));
-}
-
-/* coming from another page: the new one runs down over the old one like blood */
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-skin='blood']:not(.is-changing-theme)::view-transition-group(root) {
-    animation-duration: 0.75s;
-  }
-  :root[data-skin='blood']:not(.is-changing-theme)::view-transition-old(root) {
-    animation: none;
-  }
-  :root[data-skin='blood']:not(.is-changing-theme)::view-transition-new(root) {
-    animation: blood-pour 0.75s cubic-bezier(0.5, 0, 0.3, 1) both;
-    mix-blend-mode: normal;
-  }
-}
-
-@keyframes blood-pour {
-  from {
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% -30%,
-      92% -4%,
-      84% -34%,
-      73% -10%,
-      64% -38%,
-      52% 0%,
-      41% -30%,
-      33% -12%,
-      22% -40%,
-      12% -6%,
-      0 -28%
-    );
-  }
-  to {
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% 104%,
-      92% 140%,
-      84% 102%,
-      73% 128%,
-      64% 101%,
-      52% 146%,
-      41% 104%,
-      33% 126%,
-      22% 101%,
-      12% 136%,
-      0 104%
-    );
-  }
+  --color-accent: #cf2440;
+  --blood-text: #ff7d8c;
 }

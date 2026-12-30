@@ -1,4 +1,18 @@
 .blood-code {
+  --code-comment: var(--color-text-faint);
+  --code-string: #7a4a00;
+  --code-keyword: var(--blood-text);
+  --code-number: #7a4a00;
+  --code-type: #1f4f8f;
+  --code-mark: var(--blood-text);
+}
+[data-theme='dark'] .blood-code {
+  --code-string: #e6b673;
+  --code-number: #e6b673;
+  --code-type: #9cc4f5;
+}
+
+.blood-code {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   border: 1px solid var(--color-line-strong);
@@ -8,23 +22,17 @@
   background: var(--color-panel);
 }
 .blood-code__list button {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  gap: 1px 11px;
+  display: block;
   width: 100%;
-  padding: 12px 16px 12px 15px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--color-line);
-}
-.blood-code__list .icon {
-  margin-top: 4px;
-  color: var(--blood-bright);
 }
 .blood-code__list b {
   font: 500 14px/1.6 var(--font-mono);
   overflow-wrap: anywhere;
 }
 .blood-code__list button > span {
-  grid-column: 2;
+  display: block;
   font-size: 14px;
   line-height: 1.55;
   color: var(--color-text-soft);
@@ -34,10 +42,7 @@
 }
 .blood-code__list button[aria-pressed='true'] {
   background: var(--color-bg);
-  box-shadow: inset 4px 0 0 var(--color-accent);
-}
-.blood-code__list button[aria-pressed='true'] .icon {
-  fill: var(--color-accent);
+  box-shadow: inset 3px 0 0 var(--color-accent);
 }
 .blood-code__list button[aria-pressed='true'] b {
   font-weight: 600;
@@ -72,20 +77,14 @@
   color: var(--color-on-accent);
 }
 .blood-code__points {
-  padding: 13px 18px 15px;
+  padding: 7px 0;
   border-bottom: 1px solid var(--color-line);
-}
-.blood-code__points h3 {
-  font: 600 14px/1.5 var(--font-text);
-  color: var(--color-text-faint);
 }
 .blood-code__points button {
   display: flex;
   gap: 14px;
   width: 100%;
-  margin-top: 7px;
-  padding: 7px 12px;
-  border: 1px solid var(--color-line-strong);
+  padding: 6px 18px;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -93,18 +92,13 @@
   flex: none;
   min-width: 108px;
   font-style: normal;
-  color: var(--blood-bright);
+  color: var(--blood-text);
 }
 .blood-code__points button:hover {
-  border-color: var(--color-text);
+  background: var(--color-hover);
 }
 .blood-code__points button[aria-pressed='true'] {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
-}
-.blood-code__points button[aria-pressed='true'] em {
-  color: inherit;
+  background: var(--color-selected);
 }
 .blood-code__text {
   position: relative;
@@ -115,7 +109,7 @@
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-strong) transparent;
-  background: var(--blood-ink);
+  background: var(--color-bg);
   font: 400 13.5px/1.7 var(--font-mono);
   tab-size: 4;
 }
@@ -144,7 +138,7 @@
   width: 52px;
   margin-right: 16px;
   padding-right: 12px;
-  background: var(--blood-ink);
+  background: var(--color-bg);
   color: var(--color-text-faint);
   text-align: right;
 }
@@ -162,26 +156,25 @@
   font-style: normal;
 }
 .code-line .code-comment {
-  color: #b98d88;
+  color: var(--code-comment);
 }
 .code-line .code-string {
-  color: #ffc48a;
+  color: var(--code-string);
 }
 .code-line .code-keyword {
-  color: #ff6b79;
+  color: var(--code-keyword);
 }
 .code-line .code-number {
-  color: #f3dc7c;
+  color: var(--code-number);
 }
 .code-line .code-type {
-  color: #ffb3c4;
+  color: var(--code-type);
 }
 .code-line .code-call {
-  color: #fff;
   font-weight: 500;
 }
 .code-line .code-mark {
-  color: #ff9c5b;
+  color: var(--code-mark);
 }
 
 /* phone and small tablet */
@@ -223,11 +216,11 @@
     border-left: 0;
   }
   .blood-code__points {
-    padding: 13px var(--page-padding) 16px;
+    padding: 6px 0;
   }
   .blood-code__points button {
     display: block;
-    padding: 10px 12px;
+    padding: 8px var(--page-padding);
     font-size: 16px;
   }
   .blood-code__points em {

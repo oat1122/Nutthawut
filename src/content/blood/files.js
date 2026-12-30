@@ -16,13 +16,13 @@ export const bloodFiles = [
       },
       {
         lines: [49, 56],
-        text: { th: 'ขอแถวเดียวก็แค่ตัดช่วงนั้นออกมาส่ง', en: 'One bookmark is just a slice of that text' },
+        text: { th: 'ขอแถวเดียวก็ตัดช่วงนั้นส่งไป', en: 'One bookmark is just a slice of that text' },
       },
     ],
   },
   {
     path: 'store/vault.blood',
-    about: { th: 'รู้ได้อย่างไรว่าข้อมูลเก่าแล้ว', en: 'How it knows that its data is old' },
+    about: { th: 'เช็กว่าข้อมูลในหน่วยความจำเก่าหรือยัง', en: 'How it knows that its data is old' },
     points: [
       {
         lines: [48, 57],
@@ -34,7 +34,7 @@ export const bloodFiles = [
       {
         lines: [59, 70],
         text: {
-          th: 'ข้อมูลเพิ่งเปลี่ยน อ่านแถวเดียวจากไฟล์ถูกกว่าโหลดใหม่ทั้งตาราง',
+          th: 'ถ้าข้อมูลเพิ่งเปลี่ยน อ่านแถวเดียวจากไฟล์เร็วกว่าโหลดใหม่ทั้งตาราง',
           en: 'Right after a change, reading one row is cheaper than loading the whole table again',
         },
       },
@@ -42,7 +42,7 @@ export const bloodFiles = [
   },
   {
     path: 'web/changes.blood',
-    about: { th: 'บอกทุกหน้าที่เปิดอยู่เมื่อข้อมูลเปลี่ยน', en: 'Tells every open page about a change' },
+    about: { th: 'แจ้งหน้าเว็บที่เปิดอยู่ว่าข้อมูลเปลี่ยน', en: 'Tells every open page about a change' },
     points: [
       {
         lines: [18, 29],
@@ -94,7 +94,7 @@ export const bloodFiles = [
   },
   {
     path: 'store/live.blood',
-    about: { th: 'ทางเดียวที่ทุกส่วนใช้เข้าถึงข้อมูล', en: 'The only way to the data for every other part' },
+    about: { th: 'ใครจะใช้ข้อมูลต้องผ่านไฟล์นี้', en: 'The only way to the data for every other part' },
     points: [
       {
         lines: [3, 15],
@@ -125,7 +125,7 @@ export const bloodFiles = [
       {
         lines: [59, 65],
         text: {
-          th: 'ประกอบทุกชิ้นเข้าด้วยกันที่เดียว เปลี่ยนชิ้นไหนก็แก้ตรงนี้',
+          th: 'ต่อทุกส่วนเข้าด้วยกัน อยากเปลี่ยนส่วนไหนแก้ตรงนี้',
           en: 'Every part is put together here, so this is the place to swap one',
         },
       },

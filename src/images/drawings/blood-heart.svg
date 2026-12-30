@@ -1,46 +1,42 @@
-<svg viewBox="0 0 640 590" aria-hidden="true">
-<g class="vessels">
-<path d="M196 92 H262 L306 136"/>
-<path d="M288 236 L250 198 H196"/>
-<path d="M424 296 L510 382 V424"/>
-<path d="M472 424 V398 L392 318"/>
-<path d="M226 500 H432"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" aria-hidden="true">
+<defs>
+<radialGradient id="heart-body" cx="0.4" cy="0.3" r="0.74">
+<stop offset="0" stop-color="#f0f0f0"/>
+<stop offset="0.36" stop-color="#b0b0b0"/>
+<stop offset="0.72" stop-color="#5e5e5e"/>
+<stop offset="1" stop-color="#161616"/>
+</radialGradient>
+<radialGradient id="heart-chamber" cx="0.4" cy="0.34" r="0.66">
+<stop offset="0" stop-color="#e8e8e8"/>
+<stop offset="0.55" stop-color="#828282"/>
+<stop offset="1" stop-color="#1c1c1c"/>
+</radialGradient>
+</defs>
+<g fill="none">
+<path d="M150 74 C158 130 160 180 166 260" stroke="#2c2c2c" stroke-width="62"/>
+<path d="M146 74 C154 130 156 180 162 260" stroke="#888" stroke-width="38"/>
+<path d="M140 74 C148 130 150 180 156 260" stroke="#e0e0e0" stroke-width="13"/>
+<path d="M276 110 L256 32 M326 90 L326 14 M376 104 L398 30" stroke="#343434" stroke-width="36"/>
+<path d="M272 110 L252 32 M322 90 L322 14 M372 104 L394 30" stroke="#b4b4b4" stroke-width="16"/>
+<path d="M480 268 L584 236 M490 316 L588 320" stroke="#2c2c2c" stroke-width="40"/>
+<path d="M480 263 L584 231 M490 311 L588 315" stroke="#9a9a9a" stroke-width="18"/>
+<path d="M254 340 C214 208 236 114 330 112 C414 112 440 170 436 262" stroke="#2c2c2c" stroke-width="100"/>
+<path d="M250 340 C210 204 232 106 328 104 C410 104 432 170 428 262" stroke="#8c8c8c" stroke-width="66"/>
+<path d="M240 330 C202 196 226 92 326 90 C400 92 420 160 418 250" stroke="#ececec" stroke-width="22"/>
 </g>
-<g class="pulses">
-<path class="pulse pulse--ask" pathLength="100" d="M196 92 H262 L306 136"/>
-<path class="pulse pulse--answer" pathLength="100" d="M288 236 L250 198 H196"/>
-<path class="pulse pulse--save" pathLength="100" d="M424 296 L510 382 V424"/>
-<path class="pulse pulse--notice" pathLength="100" d="M472 424 V398 L392 318"/>
-<path class="pulse pulse--command" pathLength="100" d="M226 500 H432"/>
+<path fill="url(#heart-body)" d="M140 272 C76 312 58 390 92 452 C140 532 274 588 424 634 C498 612 556 512 552 410 C548 326 500 270 420 258 C330 246 210 232 140 272 Z"/>
+<ellipse fill="url(#heart-chamber)" cx="146" cy="346" rx="82" ry="106" transform="rotate(-6 146 346)"/>
+<g fill="none">
+<path d="M302 392 C300 286 340 226 484 190" stroke="#1c1c1c" stroke-width="104"/>
+<path d="M301 390 C298 282 336 220 484 184" stroke="#8a8a8a" stroke-width="72"/>
+<path d="M290 380 C290 270 330 206 480 168" stroke="#f6f6f6" stroke-width="24"/>
 </g>
-<g class="shock">
-<path d="M560 96 L618 66 M578 158 H634 M560 220 L618 250"/>
-<path d="M330 34 L306 4 M508 34 L532 4"/>
-</g>
-<g class="heart">
-<path class="heart__tube" d="M366 104 L352 28 L392 20 L404 74 L424 74 L432 14 L474 20 L466 96 L500 60 L526 86 L486 132 Z"/>
-<path class="heart__body" d="M396 116 L440 92 L506 104 L552 158 L544 226 L496 292 L398 366 L330 300 L288 224 L294 150 L338 104 Z"/>
-<path class="heart__dark" d="M552 158 L544 226 L496 292 L398 366 L418 290 L474 238 L500 166 L506 104 Z"/>
-<path class="heart__light" d="M294 150 L338 104 L372 110 L330 146 L318 208 Z"/>
-<path class="heart__cut" d="M396 116 L412 176 L376 226 L398 366"/>
-<path class="heart__cut" d="M412 176 L462 206 M376 226 L336 238 M462 206 L484 250 M390 300 L430 272"/>
-</g>
-<g class="nodes">
-<g class="node node--page">
-<path class="node__box" d="M20 44 H184 L196 56 V224 H20 Z"/>
-<path class="node__line" d="M20 80 H196 M34 62 H42 M52 62 H60 M70 62 H78"/>
-<path class="node__ink" d="M38 108 H150 M38 134 H172 M38 160 H128 M38 186 H160"/>
-</g>
-<g class="node node--command">
-<path class="node__box" d="M20 446 H214 L226 458 V554 H20 Z"/>
-<text x="40" y="510">$ buku -a</text>
-</g>
-<g class="node node--file">
-<path class="node__box" d="M432 424 H568 L580 436 V462 H432 Z"/>
-<path class="node__box" d="M432 470 H580 V508 H432 Z"/>
-<path class="node__box" d="M432 516 H580 V554 H432 Z"/>
-<path class="node__ink" d="M448 444 H462 M448 489 H462 M448 535 H462"/>
-<text x="426" y="584">bookmarks.db</text>
-</g>
+<path fill="url(#heart-body)" d="M196 420 C230 340 330 326 420 330 C480 334 530 372 536 430 C530 520 486 598 424 626 C300 590 190 530 196 420 Z"/>
+<ellipse fill="url(#heart-chamber)" cx="470" cy="312" rx="72" ry="40" transform="rotate(26 470 312)"/>
+<g fill="none" stroke="#080808" stroke-linecap="round" stroke-linejoin="round">
+<path d="M400 336 C384 398 418 446 408 506 C404 548 428 578 426 612" stroke-width="17"/>
+<path d="M398 420 C444 432 474 466 484 516 M408 504 C436 520 452 546 458 574 M402 454 C356 464 332 496 320 540" stroke-width="11"/>
+<path d="M236 344 C196 400 180 450 214 508 C236 540 280 562 326 580" stroke-width="15"/>
+<path d="M196 440 C238 440 262 462 272 500" stroke-width="10"/>
 </g>
 </svg>
