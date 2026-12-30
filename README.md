@@ -58,6 +58,7 @@ dist/           ผลลัพธ์ สร้างใหม่ได้เส
 | สี ขนาด ตัวอักษร | `src/css/base/tokens.css` |
 | ข้อความและตัวเลขของหน้า Blood | `src/content/pages/blood.js` |
 | โค้ดและโน้ต Knowless ของหน้า Blood | `src/content/blood/` |
+| ภาพหัวใจของหน้า Blood | `src/images/drawings/blood-heart.svg` และ `src/js/pages/blood/heart.js` |
 | สีของหน้า Blood | `src/css/base/skin-blood.css` |
 | CV | วางไฟล์ใหม่ทับ `public/cv/resumeV3-th.pdf` (ไทย) และ `resumeV3.pdf` (อังกฤษ) |
 

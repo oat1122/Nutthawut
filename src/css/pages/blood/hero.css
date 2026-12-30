@@ -1,104 +1,20 @@
-.blood-title {
-  position: relative;
-  padding-left: 27px;
-}
-.blood-title::before {
-  content: '';
-  position: absolute;
-  top: 0.32em;
-  left: 0;
-  width: 13px;
-  height: 0.86em;
-  background: var(--color-accent);
-  clip-path: polygon(55% 0, 100% 0, 45% 100%, 0 100%);
-}
-
-/* the fangs along the top edge */
 .blood-hero {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 24px 40px;
-  margin: 0 calc(var(--page-padding) * -1);
-  padding: 118px var(--page-padding) 44px;
-  border-bottom: 1px solid var(--color-line);
-}
-.blood-fangs {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 160px;
-  display: flex;
-  align-items: flex-start;
-  overflow: hidden;
-  pointer-events: none;
-}
-.blood-fangs i {
-  flex: var(--width) 1 0;
-  height: var(--length);
-  /* the colour ends before the box does, or a thin line shows below the point while it moves */
-  background: linear-gradient(var(--fang, var(--color-accent)) 0 0) 0 0 / 100% calc(100% - 4px) no-repeat;
-  clip-path: polygon(0 0, 100% 0, 74% 9%, 60% 30%, 50% calc(100% - 4px), 40% 30%, 26% 9%);
-  transform-origin: 0 0;
-  animation: blood-fang var(--time) var(--ease-move) infinite alternate;
-}
-.blood-fangs i:nth-child(3n + 1) {
-  --fang: var(--blood-deep);
-}
-.blood-fangs i:nth-child(even) {
-  animation-delay: -2.6s;
-}
-
-/* the name is cut in two, and the halves slide apart */
-.blood-hero h1 {
-  font: inherit;
-}
-.blood-hero__name {
-  position: relative;
-  display: block;
-  width: max-content;
-  font: 900 clamp(76px, 8.4vw, 148px)/0.86 var(--font-display);
-  font-stretch: 125%;
-  letter-spacing: -0.05em;
-  color: transparent;
-}
-.blood-hero__name::before,
-.blood-hero__name::after {
-  content: attr(data-word);
-  position: absolute;
-  inset: 0;
-}
-.blood-hero__name::before {
-  color: var(--color-text);
-  clip-path: polygon(-5% -10%, 105% -10%, 105% 34%, -5% 66%);
-  transform: translate(7px, -3px);
-  animation: blood-cut-top 0.7s 0.35s var(--ease-out) backwards;
-}
-.blood-hero__name::after {
-  color: var(--color-accent);
-  clip-path: polygon(-5% 69%, 105% 37%, 105% 115%, -5% 115%);
-  transform: translate(-7px, 3px);
-  animation: blood-cut-bottom 0.7s 0.35s var(--ease-out) backwards;
-}
-.blood-hero__claim {
-  display: block;
-  margin-top: 22px;
-  font: 700 clamp(27px, 2.7vw, 40px)/1.4 var(--font-text);
-  letter-spacing: -0.01em;
+  gap: 24px 48px;
+  padding: 20px 0 12px;
 }
 .blood-hero .lead {
-  margin: 10px 0 24px;
-  font-size: 17px;
-  max-width: 560px;
+  margin: 16px 0 26px;
+  font-size: 18px;
+  max-width: 540px;
 }
 
 /* small computer */
 @media (max-width: 1240px) and (min-width: 900px) {
   .blood-hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .blood-heart {
-    max-width: 640px;
+    gap: 24px 28px;
   }
 }
 
@@ -106,56 +22,6 @@
 @media (max-width: 899px) {
   .blood-hero {
     display: block;
-    padding-top: 92px;
-    padding-bottom: 32px;
-  }
-  .blood-fangs {
-    height: 100px;
-  }
-  .blood-fangs i {
-    height: calc(var(--length) * 0.56);
-  }
-  .blood-fangs i:nth-child(n + 11) {
-    display: none;
-  }
-  .blood-hero__name {
-    font-size: min(22vw, 132px);
-  }
-  .blood-hero__claim {
-    margin-top: 18px;
-  }
-}
-
-@keyframes blood-fang {
-  from {
-    transform: scaleY(0.62);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@keyframes blood-cut-top {
-  from {
-    transform: none;
-  }
-}
-@keyframes blood-cut-bottom {
-  from {
-    transform: none;
-    color: var(--color-text);
-  }
-}
-
-/* the pause button beside the heart holds everything where it is */
-.has-still-blood :is(.blood-fangs i, .blood-heart *) {
-  animation-play-state: paused !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blood-fangs i,
-  .blood-hero__name::before,
-  .blood-hero__name::after,
-  .blood-heart * {
-    animation: none !important;
+    padding-top: 26px;
   }
 }

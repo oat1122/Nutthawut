@@ -1,0 +1,83 @@
+/* one row for each task: its name, a bar as long as the times, and the numbers behind it */
+.blood-speed {
+  width: 100%;
+  border-collapse: collapse;
+}
+.blood-speed :is(th, td) {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: right;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.blood-speed thead th {
+  padding: 0 0 8px;
+  font-size: 14px;
+  color: var(--color-text-soft);
+}
+.blood-speed :is(th, td):first-child {
+  text-align: left;
+  padding-right: 28px;
+}
+.blood-speed :is(th, td):nth-child(n + 3) {
+  width: 104px;
+}
+.blood-speed .blood-speed__times {
+  width: 46%;
+  text-align: left;
+}
+.blood-speed__times span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.blood-speed__times i {
+  flex: none;
+  width: calc(var(--share) * (100% - 76px));
+  height: 18px;
+  background: var(--color-accent);
+}
+.blood-words {
+  max-width: 720px;
+  margin-top: 22px;
+}
+.blood-words p + p {
+  margin-top: 10px;
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .blood-speed :is(tbody, tr) {
+    display: block;
+  }
+  .blood-speed thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .blood-speed tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .blood-speed tbody :is(th, td) {
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+  .blood-speed tbody :is(th, .blood-speed__times) {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .blood-speed tbody td:nth-child(n + 3) {
+    font-size: 15px;
+    color: var(--color-text-soft);
+  }
+  .blood-speed tbody td:nth-child(n + 3)::before {
+    content: attr(data-name) ' ';
+  }
+}
