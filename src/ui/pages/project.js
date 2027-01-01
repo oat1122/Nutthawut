@@ -1,4 +1,3 @@
-import { profile } from '../../content/profile.js';
 import { projectWords } from '../../content/pages/project.js';
 import { projects } from '../../content/projects/index.js';
 import { sectionById } from '../../content/site.js';
@@ -38,10 +37,11 @@ function showcase(project) {
     </button>
   `;
 
+  const thumbSizes = project.screens.length > 3 ? '(max-width: 899px) 112px, 72px' : '(max-width: 899px) 112px, 96px';
   const screenWithPoints = (screen, index) => html`
     <button type="button" class="showcase__screen${index ? '' : ' is-open'}"
         ${pointData({ screen: screen.id })} aria-expanded="${!index}" aria-pressed="false">
-      ${screenPicture(screen.id)}
+      ${screenPicture(screen.id, { lazy: index > 0, priority: index === 0, sizes: thumbSizes })}
       <span data-screen-title>${text(screen.title)}</span>
     </button>
     ${each(screen.points, point(screen, !index))}
@@ -57,6 +57,8 @@ function showcase(project) {
         title: `${logo(project.logo)}<b data-stage-title-here>${text(project.screens[0].title)}</b>`,
         screens: project.screens,
         note: project.screenNote,
+        loadLater: true,
+        priority: true,
       })}
     </section>
   `;
@@ -154,8 +156,8 @@ export const projectPage = (project) => ({
   project,
   path: `/work/${project.id}/`,
   title: {
-    th: `${project.name} — ${plain(project.tag.th)} | ${profile.thaiName}`,
-    en: `${project.name} — ${plain(project.tag.en)} | ${profile.name}`,
+    th: `${project.name} — ${plain(project.tag.th)} · ณัฐวุฒิ`,
+    en: `${project.name} — ${plain(project.tag.en)} · Nutthawut`,
   },
   description: {
     th: `${plain(project.tag.th)} ${plain(project.answer.th)} (${project.stack.slice(0, 4).join(', ')})`,

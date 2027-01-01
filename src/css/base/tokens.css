@@ -1,3 +1,22 @@
+/* Metric-matched fallbacks reduce webfont swap shift to near zero. */
+@font-face {
+  font-family: 'Mona Sans Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+  size-adjust: 105%;
+  ascent-override: 95%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Thai Fallback';
+  src: local('Leelawadee UI'), local('Tahoma'), local('Noto Sans Thai'), local('Arial');
+  size-adjust: 102%;
+  ascent-override: 104%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
 /* The values everything else is made of: colours, type, motion and the sizes of the frame around a page. */
 :root {
   --color-bg: #fff;
@@ -17,8 +36,8 @@
   --color-skeleton-shine: rgba(255, 255, 255, 0.72);
   --color-skeleton-accent: rgba(245, 184, 61, 0.32);
 
-  --font-display: 'Mona Sans', 'IBM Plex Sans Thai', sans-serif;
-  --font-text: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --font-display: 'Mona Sans', 'Mona Sans Fallback', 'IBM Plex Sans Thai', 'IBM Plex Sans Thai Fallback', sans-serif;
+  --font-text: 'IBM Plex Sans Thai', 'IBM Plex Sans Thai Fallback', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Thai', ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

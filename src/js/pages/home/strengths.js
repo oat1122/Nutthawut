@@ -20,15 +20,14 @@ export function startStrengths() {
     stage.show(readPoint(item));
   };
 
-  // The live screen and the other pictures are only fetched when the visitor comes near.
+  // The live screen is only fetched when the visitor scrolls near; other screens load on demand.
   new IntersectionObserver(
     (entries, observer) => {
       if (!entries.at(-1).isIntersecting) return;
       observer.disconnect();
       stage.introduce(readPoint(current), 900);
-      setTimeout(() => stage.loadAll(), 1600);
     },
-    { rootMargin: '100% 0px' },
+    { rootMargin: '200px 0px' },
   ).observe(section);
 
   /** On a phone held upright the picture stays at the top while the list goes by below it. */

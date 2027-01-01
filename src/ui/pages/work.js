@@ -38,10 +38,14 @@ const filters = () => {
   `;
 };
 
-const row = (project) => html`
+const row = (project, index) => html`
   <a class="project-row${project === list[0] ? ' is-active' : ''}" href="/work/${project.id}/"
       data-project="${project.id}" data-tools="${project.tools.join(' ')}">
-    ${screenPicture(project.screens[0].id, { className: 'project-row__picture', lazy: true })}
+    ${screenPicture(project.screens[0].id, {
+      className: 'project-row__picture',
+      lazy: index > 0,
+      priority: index === 0,
+    })}
     ${logo(project.logo)}
     <b>${escapeHtml(project.name)}</b>
     <p>${text(project.tag)}</p>
@@ -53,7 +57,7 @@ const group = (status) => html`
     <h2 class="project-browser__group">${statusDot(status.id)}<b>${text(status.name)}</b></h2>
     ${each(
       list.filter((project) => project.status === status.id),
-      row,
+      (project) => row(project, list.indexOf(project)),
     )}
   </div>
 `;
@@ -115,7 +119,7 @@ export const workPage = () => ({
         <figure class="stage">
           ${stageView(
             list.map((project) => ({ id: project.screens[0].id })),
-            { loadLater: true },
+            { loadLater: 'all' },
           )}
         </figure>
         ${each(list, preview)}

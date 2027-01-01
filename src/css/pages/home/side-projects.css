@@ -3,6 +3,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--color-line);
   --drawing-accent: var(--color-accent);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
 }
 .side-projects li {
   display: flex;

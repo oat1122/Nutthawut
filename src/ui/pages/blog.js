@@ -228,8 +228,8 @@ export const blogPostPage = (post) => {
     post,
     path: `/blog/${post.slug}/`,
     title: {
-      th: `${plain(post.title.th)} | บล็อก — ${profile.thaiName}`,
-      en: `${plain(post.title.en)} | Blog — ${profile.name}`,
+      th: `${plain(post.title.th)} · ณัฐวุฒิ`,
+      en: `${plain(post.title.en)} · Nutthawut`,
     },
     description: {
       th: plain(post.summary.th),

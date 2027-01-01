@@ -8,6 +8,7 @@ import { blogPosts } from '../src/blog/index.js';
 import { projects } from '../src/content/projects/index.js';
 import { profile } from '../src/content/profile.js';
 import { enPath, redirects, site } from '../src/content/site.js';
+import { coreCssFiles, lazyCssBundles, pageCssBundles } from '../src/css/bundles.js';
 import { filesIn, output, publicFolder, read, source } from './lib/files.mjs';
 
 const files = filesIn(output);
@@ -105,16 +106,31 @@ describe('pages', () => {
 
 describe('links', () => {
   const idsIn = new Map(pages.map(({ file, html }) => [file, new Set(idsOf(html))]));
+  const logosSvgPath = join(output, 'assets/logos.svg');
+  if (existsSync(logosSvgPath)) idsIn.set('assets/logos.svg', new Set(idsOf(read(logosSvgPath))));
 
   for (const { file, html } of pages) {
     test(file, () => {
-      for (const address of all(html, /\s(?:href|data-href-th|data-href-en|src|data-src)="([^"]+)"/g)) {
+      for (const address of all(
+        html,
+        /\s(?:href|data-href-th|data-href-en|data-skeleton-css|src|data-src)="([^"]+)"/g,
+      )) {
         if (/^(data|mailto):/.test(address)) continue;
         const target = fileBehind(address, file);
         if (!target) continue;
         assert.ok(existsSync(join(output, target)), `${address} leads to nothing`);
         const id = address.split('#')[1];
         if (id) assert.ok(idsIn.get(target)?.has(id), `${address}: there is no #${id}`);
+      }
+
+      for (const srcset of all(html, /\s(?:srcset|data-srcset)="([^"]+)"/g)) {
+        for (const candidate of srcset.split(',')) {
+          const address = candidate.trim().split(/\s+/)[0];
+          if (!address || /^(data|mailto):/.test(address)) continue;
+          const target = fileBehind(address, file);
+          if (!target) continue;
+          assert.ok(existsSync(join(output, target)), `${address} in srcset leads to nothing`);
+        }
       }
 
       // English pages must keep internal page navigation inside /en/ (except language switcher, assets and llms.txt)
@@ -125,7 +141,7 @@ describe('links', () => {
           if (/data-language-link="th"/.test(attrs) || /^(mailto:|https?:|#)/.test(address)) continue;
           const target = fileBehind(address, file);
           if (!target) continue;
-          if (/^(cv|images|assets)\//.test(target) || /^llms/.test(target)) continue;
+          if (/^(cv|images|assets|fonts)\//.test(target) || /^llms/.test(target)) continue;
           assert.ok(target.startsWith('en/'), `${file}: internal link dropped out of /en/: ${address} -> ${target}`);
         }
       }
@@ -161,6 +177,10 @@ describe('screens', () => {
       assert.ok(project.screens.length >= 2, 'a project shows two screens or more');
       for (const { id } of project.screens) {
         assert.ok(existsSync(join(publicFolder, `images/screens/${id}.webp`)), `${id} has no picture`);
+        assert.ok(
+          existsSync(join(publicFolder, `images/screens-sm/${id}.webp`)),
+          `${id} has no small thumbnail`,
+        );
         const file = join(output, 'assets/screens', project.id, id);
         assert.ok(read(`${file}.html`).includes('<screen-root data-root'), id);
 
@@ -181,7 +201,7 @@ describe('screens', () => {
 });
 
 describe('blog', () => {
-  const siteStyles = read(join(output, 'assets/site.css'));
+  const siteStyles = `${read(join(output, 'assets/site.css'))}\n${read(join(output, 'assets/css/blog.css'))}`;
   const siteDefined = new Set(all(siteStyles, /(--[\w-]+)['"]?\s*[:,]/g));
   const stripFences = (md) => md.replace(/```[\s\S]*?```/g, '');
 
@@ -253,15 +273,29 @@ describe('blog', () => {
 });
 
 describe('styles and scripts', () => {
-  const styles = read(join(output, 'assets/site.css'));
+  const allBundleCssFiles = [
+    'assets/site.css',
+    ...Object.keys(pageCssBundles).map((name) => `assets/css/${name}.css`),
+    ...Object.keys(lazyCssBundles).map((name) => `assets/${name}.css`),
+  ];
+  const styles = allBundleCssFiles.map((file) => read(join(output, file))).join('\n');
   const scripts = filesIn(join(source, 'js')).map((file) => ({ file, code: read(join(source, 'js', file)) }));
 
-  test('every CSS file is in main.css', () => {
-    const listed = all(read(join(source, 'css/main.css')), /^@import '(.+?)';$/gm).map((path) =>
+  test('every CSS file is in a bundle and main.css matches coreCssFiles', () => {
+    const listedInMain = all(read(join(source, 'css/main.css')), /^@import '(.+?)';$/gm).map((path) =>
       posix.normalize(path),
     );
-    const present = filesIn(join(source, 'css')).filter((file) => !['main.css', 'boot.css'].includes(file));
-    assert.deepEqual(listed.sort(), present.sort());
+    assert.deepEqual(listedInMain.sort(), [...coreCssFiles].sort());
+
+    const bundled = new Set([
+      ...coreCssFiles,
+      ...Object.values(pageCssBundles).flat(),
+      ...Object.values(lazyCssBundles).flat(),
+    ]);
+    const present = filesIn(join(source, 'css')).filter(
+      (file) => !['main.css', 'boot.css', 'bundles.js'].includes(file),
+    );
+    assert.deepEqual([...bundled].sort(), present.sort());
     assert.ok(!styles.includes('@import'));
   });
 
@@ -327,6 +361,12 @@ test('SEO, AIO and GEO metadata with reciprocal hreflang', () => {
     assert.ok(ogTarget && existsSync(join(output, ogTarget)), `${file}: og:image missing (${ogImage})`);
     assert.equal(count(html, /<meta name="twitter:card" content="summary_large_image">/g), 1, file);
     assert.equal(count(html, /<link rel="alternate" type="text\/plain" href="[^"]*llms\.txt"/g), 1, file);
+    assert.equal(count(html, /<meta property="og:image:type" content="image\/(?:png|webp|jpeg)">/g), 1, file);
+    assert.ok(count(html, /<meta name="theme-color" content="[^"]+"/g) >= 1, `${file}: missing theme-color`);
+    const [pageTitle] = all(html, /<title>([^<]+)<\/title>/g);
+    const [pageDesc] = all(html, /<meta name="description" content="([^"]+)">/g);
+    assert.ok(!/\s{2,}/.test(pageTitle), `${file}: repeated spaces in title: ${pageTitle}`);
+    assert.ok(!/\s{2,}/.test(pageDesc), `${file}: repeated spaces in description: ${pageDesc}`);
   }
 
   for (const name of ['robots.txt', 'llms.txt', 'llms-full.txt']) {

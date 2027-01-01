@@ -5,7 +5,18 @@
 - `dist/` มาจาก `src/` กับ `public/` ทั้งหมด ไฟล์ที่ build ไม่ได้เขียนจะถูกลบตอนท้าย จึงห้ามแก้ใน `dist/`
 - ที่อยู่ใน template เขียนจากรากเว็บ เช่น `/work/erp/` แล้ว build เปลี่ยนเป็นที่อยู่แบบ `../../work/erp/`
   เพราะ GitHub Pages วางเว็บไว้ในโฟลเดอร์ `/Nutthawut/` มีแต่หน้า 404 ที่ใช้ที่อยู่เต็ม
-- ไฟล์ CSS ใหม่ต้องเพิ่ม `@import` ใน [main.css](../../src/css/main.css) ไม่อย่างนั้น `npm test` จะแจ้ง
+- ไฟล์ CSS แบ่งโหลดผ่าน [bundles.js](../../src/css/bundles.js): CSS กลางอยู่ที่ `assets/site.css` (ตรงกับ `main.css`),
+  CSS เฉพาะหน้าอยู่ที่ `assets/css/<page>.css`, และ `assets/skeleton.css` โหลดเฉพาะตอนเปิด `?skeleton=1`
+  ไฟล์ CSS ใหม่ต้องเพิ่มใน `src/css/bundles.js` (และใน `main.css` ถ้าเป็นของกลาง) ไม่อย่างนั้น `npm test` จะแจ้ง
+- ไอคอนโลโก้ทั้งหมดถูกรวมเป็นไฟล์แคชภายนอก `dist/assets/logos.svg` (อ้างผ่าน `<use href=".../assets/logos.svg?v=...#logo-...">`)
+  แทนการฝัง `<svg class="sprite">` ซ้ำในทุกหน้า HTML และ `npm test` ตรวจ `#logo-*` กับ `assets/logos.svg` โดยตรง
+- ฟอนต์หลักทั้ง 3 ตระกูล (`Mona Sans`, `IBM Plex Sans Thai`, `IBM Plex Mono`) เก็บแบบ self-hosted `.woff2` 12 ไฟล์ไว้ใน `public/fonts/`
+  และประกาศใน `src/css/base/fonts.css` พร้อม `<link rel="preload" as="font">` ตามภาษา เพื่อลด render-blocking และกัน CLS จากการสลับฟอนต์
+  (`addresses.mjs` ยกเว้น `/fonts/` ไม่ให้เติม `/en`)
+- ภาพหน้าจอมี 2 ขนาด: `public/images/screens/*.webp` (1600×1000) และ thumbnail `public/images/screens-sm/*.webp` (800×500)
+  เชื่อมผ่าน `srcset`/`data-srcset` ใน `src/ui/components/stage.js` โดย `800w` รองรับ DPR ของมือถือได้พอดีไม่โหลดไฟล์ใหญ่เกินจำเป็น
+- `scripts/build.mjs` และ `scripts/test.mjs` ไม่ใช้ package ภายนอก เพื่อให้ CI (`.github/workflows/pages.yml`) รัน `npm test` ได้โดยไม่ต้อง `npm ci`
+  ส่วน `scripts/lighthouse.mjs` ใช้ `lighthouse` และ `chrome-launcher` จาก `devDependencies` เท่านั้น
 - `src/js/boot.js` และ `src/css/boot.css` ถูกฝังใน `<head>` ทุกหน้า เพราะต้องมีก่อนวาดภาพแรก
 - ที่อยู่ของเว็บเวอร์ชันก่อนอยู่ใน `redirects` ของ [site.js](../../src/content/site.js)
 - `npm run dev` สร้างเว็บใน process แยก เพราะ Node จำ module ที่โหลดแล้ว ถ้าแก้ไฟล์ใน `scripts/` ต้องเปิด dev ใหม่

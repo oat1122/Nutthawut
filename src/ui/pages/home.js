@@ -138,6 +138,7 @@ function myStrengths() {
           title: `<span class="stage__title" data-stage-title-here>${title(strengths[0])}</span>`,
           screens: strengths.map(screenOf),
           loadLater: true,
+          lazy: true,
         })}
         <ul class="strengths__list" ${translated('aria-label', homeWords.strengthsList)}>
           ${each(strengths, item)}

@@ -63,12 +63,35 @@ export async function startHeart() {
   const canvas = find('canvas', heart);
   const context = canvas.getContext('2d');
   const code = find('.blood-code__text').textContent;
+  // Let the initial frame paint cleanly before decoding the SVG mask and building letter textures.
+  await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
   const model = await readModel(find('svg', heart));
   await document.fonts.ready;
 
   const cells = makeCanvas(COLUMNS, ROWS);
   const cellContext = cells.getContext('2d');
   const colours = cellContext.createImageData(COLUMNS, ROWS);
+  const data = colours.data;
+  const modelData = model.data;
+  const modelWidth = model.width;
+  const modelHeight = model.height;
+  // Precompute normalized cell coordinates and wave distances once instead of 9,600 Math.hypot calls/frame.
+  const totalCells = ROWS * COLUMNS;
+  const dists = new Float32Array(totalCells);
+  const relX = new Float32Array(totalCells);
+  const relY = new Float32Array(totalCells);
+  for (let row = 0; row < ROWS; row += 1) {
+    const y = (row + 0.5) / ROWS;
+    const dy = y - START.y;
+    const rowOffset = row * COLUMNS;
+    for (let column = 0; column < COLUMNS; column += 1) {
+      const x = (column + 0.5) / COLUMNS;
+      const idx = rowOffset + column;
+      relX[idx] = x - CENTRE.x;
+      relY[idx] = y - CENTRE.y;
+      dists[idx] = Math.hypot(x - START.x, dy);
+    }
+  }
   let letters;
   let isStill = false;
   let isSeen = false;
@@ -78,24 +101,33 @@ export async function startHeart() {
 
   function paint() {
     const ramp = COLOURS[document.documentElement.dataset.theme] ?? COLOURS.light;
-    const scale = 1 - 0.05 * squeeze(part);
-    for (let row = 0; row < ROWS; row += 1) {
-      for (let column = 0; column < COLUMNS; column += 1) {
-        const x = (column + 0.5) / COLUMNS;
-        const y = (row + 0.5) / ROWS;
-        const fromX = Math.floor((CENTRE.x + (x - CENTRE.x) / scale) * model.width);
-        const fromY = Math.floor((CENTRE.y + (y - CENTRE.y) / scale) * model.height);
-        const isInside = fromX >= 0 && fromY >= 0 && fromX < model.width && fromY < model.height;
-        const from = (fromY * model.width + fromX) * 4;
-        // the wave of light that runs out from where the beat begins
-        const wave = Math.exp(-(((Math.hypot(x - START.x, y - START.y) - part * 1.5 + 0.1) / 0.07) ** 2));
-        const light = isInside ? Math.min(1, model.data[from] / 255 + 0.3 * wave * (1 - part)) * 2.999 : 0;
-        const step = Math.floor(light);
-        const to = (row * COLUMNS + column) * 4;
-        for (let channel = 0; channel < 3; channel += 1) {
-          colours.data[to + channel] = ramp[step][channel] + (ramp[step + 1][channel] - ramp[step][channel]) * (light - step);
-        }
-        colours.data[to + 3] = isInside ? model.data[from + 3] : 0;
+    const r0 = ramp[0], r1 = ramp[1], r2 = ramp[2], r3 = ramp[3];
+    const scaleInv = 1 / (1 - 0.05 * squeeze(part));
+    const waveBase = part * 1.5 - 0.1;
+    const waveAmp = 0.3 * (1 - part);
+    const invWaveWidth = 1 / 0.07;
+    const cx = CENTRE.x;
+    const cy = CENTRE.y;
+    for (let idx = 0; idx < totalCells; idx += 1) {
+      const fromX = Math.floor((cx + relX[idx] * scaleInv) * modelWidth);
+      const fromY = Math.floor((cy + relY[idx] * scaleInv) * modelHeight);
+      const to = idx * 4;
+      if (fromX >= 0 && fromY >= 0 && fromX < modelWidth && fromY < modelHeight) {
+        const from = (fromY * modelWidth + fromX) * 4;
+        const t = (dists[idx] - waveBase) * invWaveWidth;
+        const wave = Math.exp(-(t * t));
+        const raw = modelData[from] / 255 + waveAmp * wave;
+        const light = (raw < 1 ? raw : 1) * 2.999;
+        const step = light | 0;
+        const frac = light - step;
+        const a = step === 0 ? r0 : step === 1 ? r1 : r2;
+        const b = step === 0 ? r1 : step === 1 ? r2 : r3;
+        data[to] = a[0] + (b[0] - a[0]) * frac;
+        data[to + 1] = a[1] + (b[1] - a[1]) * frac;
+        data[to + 2] = a[2] + (b[2] - a[2]) * frac;
+        data[to + 3] = modelData[from + 3];
+      } else {
+        data[to + 3] = 0;
       }
     }
     cellContext.putImageData(colours, 0, 0);

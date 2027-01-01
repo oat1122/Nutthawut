@@ -54,7 +54,11 @@ export const hrefTo = (address) => {
 };
 
 /** The same sentence without marks, for places that take no HTML. */
-export const plain = (value) => String(value ?? '').replace(/\|/g, ' ');
+export const plain = (value) =>
+  String(value ?? '')
+    .replace(/\|/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 
 /** Both languages without marks, for a line that never breaks. */
 export const withoutMarks = ({ th, en }) => ({ th: plain(th), en: plain(en) });

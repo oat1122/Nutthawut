@@ -1,7 +1,19 @@
 // Drawings are written into the page, not linked, because CSS colours and moves their parts.
+// Compacted only at build time; source SVGs in src/images/drawings/ stay one tag per line.
 import { readFileSync } from 'node:fs';
-import { joinLines } from '../../js/core/html.js';
 
 const folder = new URL('../../images/drawings/', import.meta.url);
 
-export const drawing = (name) => joinLines(readFileSync(new URL(`${name}.svg`, folder), 'utf8'));
+function compactSvg(svg) {
+  return svg
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\r?\n\s*/g, ' ')
+    .replace(/>\s+</g, '><')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/(\d+\.\d*?[1-9])0+\b/g, '$1')
+    .replace(/(\d+)\.0+\b/g, '$1')
+    .replace(/\s*\/>/g, '/>')
+    .trim();
+}
+
+export const drawing = (name) => compactSvg(readFileSync(new URL(`${name}.svg`, folder), 'utf8'));

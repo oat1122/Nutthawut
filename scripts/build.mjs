@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { blogPosts } from '../src/blog/index.js';
 import { enPath, redirects, site } from '../src/content/site.js';
 import { projects } from '../src/content/projects/index.js';
+import { lazyCssBundles, pageCssBundles } from '../src/css/bundles.js';
+import { buildLogoSprite } from '../src/ui/components/logos.js';
 import { renderBlogIndexMarkdown, renderBlogPostMarkdown } from '../src/ui/layout/blog-markdown.js';
 import { renderDocument, renderRedirect } from '../src/ui/layout/document.js';
 import { renderLlmsFullTxt, renderLlmsTxt } from '../src/ui/layout/llms.js';
@@ -16,7 +18,7 @@ import { rewriteAddresses, wayToRoot } from './lib/addresses.mjs';
 import { filesIn, publicFolder, read, removeOldOutput, source, writeOutput } from './lib/files.mjs';
 import { modulesFor } from './lib/modules.mjs';
 import { buildScreen } from './lib/screens.mjs';
-import { compact, joinStyles } from './lib/styles.mjs';
+import { compact, joinStyleList, joinStyles } from './lib/styles.mjs';
 
 const started = performance.now();
 const hashOf = (content) => createHash('sha256').update(content).digest('hex').slice(0, 8);
@@ -25,10 +27,28 @@ const assetVersions = new Map();
 // pictures, the CV and everything else that needs no work
 for (const file of filesIn(publicFolder)) writeOutput(file, readFileSync(join(publicFolder, file)));
 
-// CSS and JavaScript
-const siteCss = compact(joinStyles(join(source, 'css/main.css')));
+// CSS, external logo sprite, and JavaScript
+const cssRoot = join(source, 'css');
+const siteCss = compact(joinStyles(join(cssRoot, 'main.css')));
 writeOutput('assets/site.css', siteCss);
 assetVersions.set('/assets/site.css', hashOf(siteCss));
+
+for (const [name, list] of Object.entries(pageCssBundles)) {
+  const bundle = compact(joinStyleList(cssRoot, list));
+  writeOutput(`assets/css/${name}.css`, bundle);
+  assetVersions.set(`/assets/css/${name}.css`, hashOf(bundle));
+}
+
+for (const [name, list] of Object.entries(lazyCssBundles)) {
+  const bundle = compact(joinStyleList(cssRoot, list));
+  writeOutput(`assets/${name}.css`, bundle);
+  assetVersions.set(`/assets/${name}.css`, hashOf(bundle));
+}
+
+const logosSprite = buildLogoSprite();
+writeOutput('assets/logos.svg', logosSprite);
+assetVersions.set('/assets/logos.svg', hashOf(logosSprite));
+
 for (const file of filesIn(join(source, 'js'))) {
   if (file !== 'boot.js') {
     const content = read(join(source, 'js', file));

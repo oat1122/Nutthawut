@@ -16,6 +16,9 @@ npm run dev
 | `npm run dev` | เปิดเว็บในเครื่อง และสร้างใหม่ทุกครั้งที่บันทึกไฟล์ |
 | `npm run build` | สร้างเว็บทั้งหมดไว้ใน `dist/` |
 | `npm test` | สร้างเว็บ แล้วตรวจลิงก์ รูป คำแปล และภาพหน้าจอทุกหน้า |
+| `npm run lighthouse` | สร้างเว็บ แล้วตรวจ Lighthouse ทั้งมือถือและคอม (ใช้ `lighthouse` ใน `devDependencies`) |
+| `npm run lighthouse:mobile` | ตรวจ Lighthouse เฉพาะมือถือ |
+| `npm run lighthouse:desktop` | ตรวจ Lighthouse เฉพาะคอม |
 
 ## อะไรอยู่ที่ไหน
 
@@ -41,8 +44,8 @@ src/
     pages/        เฉพาะของแต่ละหน้า
   screens/      หน้าจอ 60 ภาพที่วาดใหม่จากโค้ดจริง ภาพละ 3 ไฟล์: .html .css .scene.js
   images/       โลโก้และภาพวาดที่ฝังในหน้าเว็บ
-public/         ไฟล์ที่ส่งขึ้นเว็บตามเดิม: CV และภาพนิ่งของหน้าจอ
-scripts/        build, dev และ test
+public/         ไฟล์ที่ส่งขึ้นเว็บตามเดิม: CV, ฟอนต์ (.woff2) และภาพนิ่งของหน้าจอ (`screens/` และ `screens-sm/`)
+scripts/        build, dev, test และ lighthouse
 dist/           ผลลัพธ์ สร้างใหม่ได้เสมอ ไม่ต้องแก้ และไม่อยู่ใน git
 ```
 

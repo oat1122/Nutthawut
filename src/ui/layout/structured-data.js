@@ -185,6 +185,7 @@ const softwareAppNode = (project, lang, address, ogImage) => ({
   url: address,
   image: ogImage,
   applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
   author: { '@id': PERSON_ID },
   keywords: project.stack.join(', '),
   inLanguage: lang,
@@ -214,16 +215,24 @@ const blogListNode = (lang) => ({
   })),
 });
 
+const wordCountOf = (text, lang) => {
+  if (!text) return 0;
+  if (lang === 'th') return Math.max(1, Math.round(text.replace(/\s+/g, '').length / 5));
+  return text.trim().split(/\s+/).filter(Boolean).length;
+};
+
 const blogPostingNode = (post, lang, address, ogImage) => ({
   '@type': 'BlogPosting',
   '@id': `${address}#article`,
   headline: plain(post.title[lang]),
   description: plain(post.summary[lang]),
   url: address,
-  mainEntityOfPage: address,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': address },
   image: ogImage,
   datePublished: post.date,
   dateModified: post.updated ?? post.date,
+  timeRequired: `PT${post.readingMinutes}M`,
+  wordCount: wordCountOf(post.plainText?.[lang], lang),
   author: { '@id': PERSON_ID },
   publisher: { '@id': PERSON_ID },
   inLanguage: lang,
@@ -232,11 +241,12 @@ const blogPostingNode = (post, lang, address, ogImage) => ({
 });
 
 export function structuredDataFor(page, { lang, address, title, description, ogImage }) {
+  const pageType = pageTypeOf(page);
   const graph = [
     personNode(lang, page.id === 'home' || page.id === 'freelance'),
     websiteNode(lang),
     {
-      '@type': pageTypeOf(page),
+      '@type': pageType,
       '@id': `${address}#webpage`,
       url: address,
       name: title,
@@ -244,6 +254,7 @@ export function structuredDataFor(page, { lang, address, title, description, ogI
       inLanguage: lang,
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
+      ...(pageType === 'ProfilePage' ? { mainEntity: { '@id': PERSON_ID } } : {}),
       primaryImageOfPage: {
         '@type': 'ImageObject',
         url: ogImage,

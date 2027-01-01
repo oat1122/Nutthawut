@@ -1,5 +1,5 @@
 // Technology marks from simple-icons (CC0). A page holds each mark it uses once, in a sprite.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { escapeHtml, html } from '../html.js';
 
 // name of the file in src/images/logos: [colour on light, colour on dark]
@@ -144,7 +144,7 @@ export function logo(key) {
   return html`
     <svg class="logo" viewBox="0 0 24 24" style="--logo-light: ${onLight}; --logo-dark: ${onDark}"
         aria-hidden="true">
-      <use href="#logo-${key}"></use>
+      <use href="/assets/logos.svg#logo-${key}"></use>
     </svg>
   `;
 }
@@ -155,12 +155,17 @@ export const technology = (name) => {
   return `${key ? logo(key) : ''}${escapeHtml(name)}`;
 };
 
-/** The marks that `html` points to. */
-export function logoSprite(html) {
-  const keys = new Set([...html.matchAll(/href="#logo-([\w-]+)"/g)].map((match) => match[1]));
-  const symbols = [...keys].map((key) => {
-    const svg = readFileSync(new URL(`../../images/logos/${key}.svg`, import.meta.url), 'utf8');
-    return `<symbol id="logo-${key}" viewBox="0 0 24 24"><path d="${svg.match(/ d="([^"]+)"/)[1]}"></path></symbol>`;
+/** One cacheable external sprite containing every logo mark in src/images/logos/. */
+export function buildLogoSprite() {
+  const folder = new URL('../../images/logos/', import.meta.url);
+  const files = readdirSync(folder)
+    .filter((file) => file.endsWith('.svg'))
+    .sort();
+  const symbols = files.map((file) => {
+    const key = file.slice(0, -4);
+    const svg = readFileSync(new URL(file, folder), 'utf8');
+    const path = svg.match(/ d="([^"]+)"/)[1];
+    return `<symbol id="logo-${key}" viewBox="0 0 24 24"><path d="${path}"/></symbol>`;
   });
-  return `<svg class="sprite" aria-hidden="true">${symbols.join('')}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg">${symbols.join('')}</svg>`;
 }

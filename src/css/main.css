@@ -1,9 +1,9 @@
 /*
-  Every style of the site, in the order in which it is loaded. The build joins the files into one,
-  assets/site.css. In every file the wide layout comes first and the phone layout last.
+  Core shared styles loaded on every page (assets/site.css).
+  Page-specific CSS bundles and lazy skeleton CSS are listed in src/css/bundles.js.
 */
+@import './base/fonts.css';
 @import './base/tokens.css';
-@import './base/skin-blood.css';
 @import './base/reset.css';
 @import './base/typography.css';
 @import './base/language.css';
@@ -22,47 +22,8 @@
 @import './layout/search.css';
 @import './layout/viewer.css';
 
-/* parts that more than one page uses */
+/* parts shared across every page */
 @import './components/icons.css';
 @import './components/breadcrumb.css';
 @import './components/buttons.css';
 @import './components/sections.css';
-@import './components/stats.css';
-@import './components/jobs.css';
-@import './components/tech-list.css';
-@import './components/stage.css';
-@import './components/stage-beside-list.css';
-@import './components/scene.css';
-@import './components/skeleton.css';
-
-/* one page each */
-@import './pages/home/hero.css';
-@import './pages/home/factory.css';
-@import './pages/home/abilities.css';
-@import './pages/home/strengths.css';
-@import './pages/home/project-wall.css';
-@import './pages/home/side-projects.css';
-@import './pages/work/filters.css';
-@import './pages/work/project-browser.css';
-@import './pages/work/websites.css';
-@import './pages/freelance.css';
-@import './pages/project/header.css';
-@import './pages/project/showcase.css';
-@import './pages/project/story.css';
-@import './pages/project/data-flow.css';
-@import './pages/project/folder-explorer.css';
-@import './pages/project/pager.css';
-@import './pages/blood/hero.css';
-@import './pages/blood/speed.css';
-@import './pages/blood/code.css';
-@import './pages/blood/notes.css';
-@import './pages/blog.css';
-@import './pages/tools.css';
-@import './pages/about.css';
-@import './pages/contact.css';
-
-/* the moving drawings */
-@import './drawings/factory.css';
-@import './drawings/abilities.css';
-@import './drawings/freelance.css';
-@import './drawings/blood-heart.css';

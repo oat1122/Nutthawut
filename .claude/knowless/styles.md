@@ -16,7 +16,10 @@
 - ภาพหน้าจอที่มีรายการอยู่ข้างๆ (หน้าแรกและหน้าโปรเจกต์) ใช้กฎมือถือร่วมกันใน
   [stage-beside-list.css](../../src/css/components/stage-beside-list.css)
 - skeleton loader แบบ 1:1 อยู่ที่ `src/ui/skeletons/`, [skeleton.css](../../src/css/components/skeleton.css) และ [skeleton.js](../../src/js/shell/skeleton.js)
-  โดย [boot.js](../../src/js/boot.js) ตั้ง `data-skeleton="loading"` บน `<html>` ก่อนวาดภาพแรก (ข้ามเมื่อ `prefers-reduced-motion: reduce`)
-  และซ่อน `.page-content` ด้วย `opacity: 0` แทน `display: none` เพื่อไม่ให้สคริปต์หน้าเว็บวัดขนาดผิดพลาด
-  เติม `?skeleton=1` ท้าย URL เพื่อค้างหน้า skeleton ไว้ตรวจหน้าตาได้ (HTML ที่ build ไม่มี `data-skeleton` จึงปลอดภัยต่อ SEO และกรณีปิด JS)
+  ปัจจุบันถูกห่อไว้ใน `<template data-page-skeleton data-skeleton-css="...">` และ `boot.js` / `skeleton.js` จะเปิดใช้และโหลด `assets/skeleton.css`
+  เฉพาะเมื่อมี `?skeleton=1` ใน URL เพื่อไม่ให้หน่วง FCP/LCP และไม่เพิ่ม DOM ให้ผู้เข้าชมปกติ
   ห้ามใส่ `<h1>`, `<img>`, `<button>`, `<a>`, `id`, `data-action`, `data-screen`, `data-scene`, `data-result` หรือ `<span lang>` ในไฟล์ skeleton
+- `scripts/lib/styles.mjs` ย่อ CSS แบบรักษาช่องว่างก่อน `:` เพื่อไม่ให้ descendant pseudo-class อย่าง `.language-switch :is(...)` เสีย
+- ปุ่มปิดแท็บ `.tabs__item button` ต้องมีขนาดอย่างน้อย `24px × 24px` ตามเกณฑ์ Lighthouse `target-size` บนจอคอม
+- ใน [blog.css](../../src/css/pages/blog.css) ค่า `--color-good` โหมดสว่างใช้ `#166534` เพื่อให้ contrast บนพื้นเขียวอ่อนผ่านเกณฑ์ ≥ 4.5:1
+- ปุ่ม `.stage__enlarge` มี `<span>` ที่ซ่อนบนมือถือ จึงต้องให้ `aria-label` (`words.fullPicture`) ตรงกับข้อความที่มองเห็น (`words.viewFullSize`) ทั้งไทยและอังกฤษเพื่อผ่าน `label-content-name-mismatch`

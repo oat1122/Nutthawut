@@ -58,6 +58,7 @@ function createTab(id, { isNew }) {
 
 function render() {
   const { pages, isNew } = rememberPage();
+  if (innerWidth < 900) return; // .tabs is display:none on phones and small tablets
   find('[data-tabs]').replaceChildren(...pages.map((id) => createTab(id, { isNew })));
 }
 
@@ -80,7 +81,8 @@ function closeTab(button) {
 }
 
 export function startTabs() {
-  render();
+  // Defer reading innerWidth & building tab DOM one frame so initial paint avoids a forced reflow.
+  requestAnimationFrame(render);
   onAction('close-tab', closeTab);
   addEventListener('pageshow', (event) => {
     if (event.persisted) render();

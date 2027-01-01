@@ -12,8 +12,8 @@
   --tok-punct: #555;
   --color-bad: #b91c1c;
   --color-bad-bg: rgba(185, 28, 28, 0.09);
-  --color-good: #15803d;
-  --color-good-bg: rgba(21, 128, 61, 0.09);
+  --color-good: #166534;
+  --color-good-bg: rgba(22, 101, 52, 0.09);
 }
 
 :root[data-theme='dark'] .blog-post,

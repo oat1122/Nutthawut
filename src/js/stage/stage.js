@@ -68,6 +68,10 @@ export class Stage {
   }
 
   #loadPicture(picture) {
+    if (picture?.dataset.srcset) {
+      picture.srcset = picture.dataset.srcset;
+      delete picture.dataset.srcset;
+    }
     if (picture?.dataset.src) {
       picture.src = picture.dataset.src;
       delete picture.dataset.src;

@@ -13,9 +13,15 @@
   (`Person`, `WebSite`, `BreadcrumbList`, `ProfessionalService`, `FAQPage`, `ItemList`, `SoftwareApplication`, `SoftwareSourceCode`)
   โดยทุก URL ใน `canonical`, `og:image`, `twitter:image`, JSON-LD และ `llms.txt` ใช้ `site.url` เต็มเสมอ
 - หน้า `/en/freelance/` ใช้การ์ด OG ภาษาอังกฤษ `public/images/og-freelance-en.png` แยกจาก `og-freelance.png` ของภาษาไทย
-- `npm test` ตรวจครบทั้ง 55 หน้า: ไม่ให้มี `<span lang="en">` บนหน้าไทยและ `<span lang="th">` บนหน้าอังกฤษ,
+- `npm test` ตรวจครบทั้ง 79 หน้า: ไม่ให้มี `<span lang="en">` บนหน้าไทยและ `<span lang="th">` บนหน้าอังกฤษ,
   ห้ามมีอักษรไทยใน `<title>` / `description` / `og:*` ของหน้า `/en/`, ห้ามลิงก์ภายในของหน้า `/en/` หลุดกลับไป URL ภาษาไทย,
-  ตรวจ `hreflang` คู่กันครบ, JSON-LD, `og:image` และ `robots.txt` / `llms.txt` / `llms-full.txt`
+  ตรวจ `hreflang` คู่กันครบ, JSON-LD, `og:image`, `og:image:type`, `theme-color`, ห้ามช่องว่างซ้ำใน `<title>` / `description`,
+  และ `robots.txt` / `llms.txt` / `llms-full.txt`
+- `plain()` ใน [text.js](../../src/ui/text.js) แปลง `|` เป็นช่องว่างแล้วยุบช่องว่างซ้ำพร้อม `trim()` เพื่อกัน triple spaces ใน `<title>`
+  และ [document.js](../../src/ui/layout/document.js) มี `trimDescription()` ตัดคำอธิบายให้กระชับไม่เกิน 160 ตัวอักษร รวมถึงเพิ่ม `sitemap` link, `og:image:type` และ `theme-color`
+- ใน [structured-data.js](../../src/ui/layout/structured-data.js) เพิ่ม `mainEntity` ใน `ProfilePage`, `operatingSystem: 'Web'` ใน `SoftwareApplication`,
+  และ `mainEntityOfPage` (`WebPage`), `timeRequired`, `wordCount` ใน `BlogPosting`
+- [lighthouse.mjs](../../scripts/lighthouse.mjs) เสิร์ฟ `dist/robots.txt` ที่ path `/robots.txt` ของ local server ด้วย เพื่อให้ตรวจผ่านจริงแบบเดียวกับที่ GitHub Pages ทำ
 - `404.html` ต้องมี `<meta name="description">` ภาษาไทยยาวอย่างน้อย 20 ตัวอักษรตามเกณฑ์ใน [test.mjs](../../scripts/test.mjs)
 - เมนูหลักมี 7 รายการแล้ว `.rail` ใช้ `overflow-y: auto` และ `.phone-nav` ใช้ `overflow-x: auto` พร้อมซ่อน scrollbar
   เพื่อไม่ให้ตัดรายการบนจอคอมที่เตี้ยหรือมือถือแคบ

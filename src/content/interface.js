@@ -30,7 +30,7 @@ export const words = {
   },
 
   playOrStop: { th: 'เล่น/หยุดภาพเคลื่อนไหว', en: 'Play or pause animation' },
-  fullPicture: { th: 'ดูภาพเต็ม', en: 'Full size' },
+  fullPicture: { th: 'ดูภาพเต็ม', en: 'View full size' },
   viewFullSize: { th: 'ดูภาพเต็ม', en: 'View full size' },
   closePicture: { th: 'ปิดภาพ', en: 'Close' },
   zoomIn: { th: 'คลิกเพื่อซูม', en: 'Click to zoom in' },

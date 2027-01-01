@@ -8,7 +8,15 @@ export function wayToRoot(pagePath) {
   return depth ? '../'.repeat(depth) : './';
 }
 
-const NOT_EN_PAGE = /^\/(?:en|assets|images|cv)(?:\/|$)|^\/(?:404\.html|llms(?:-full)?\.txt|sitemap\.xml|robots\.txt)(?:[?#"]|$)/;
+const NOT_EN_PAGE =
+  /^\/(?:en|assets|images|cv|fonts)(?:\/|$)|^\/(?:404\.html|llms(?:-full)?\.txt|sitemap\.xml|robots\.txt)(?:[?#"]|$)/;
+
+/** Rewrites every root-relative candidate URL in a srcset/data-srcset attribute. */
+const rewriteSrcset = (value, base) =>
+  value
+    .split(',')
+    .map((part) => part.trim().replace(/^\/(?!\/)/, base))
+    .join(', ');
 
 /** `base` takes the place of the first "/" in every address of the page. */
 export function rewriteAddresses(html, base, { lang = 'th' } = {}) {
@@ -20,6 +28,7 @@ export function rewriteAddresses(html, base, { lang = 'th' } = {}) {
     });
   }
   return out
-    .replace(/(\s(?:href|data-href-th|data-href-en|src|data-src)=")\/(?!\/)/g, `$1${base}`)
+    .replace(/(\s(?:href|data-href-th|data-href-en|data-skeleton-css|src|data-src)=")\/(?!\/)/g, `$1${base}`)
+    .replace(/(\s(?:srcset|data-srcset)=")([^"]+)"/g, (_, prefix, value) => `${prefix}${rewriteSrcset(value, base)}"`)
     .replace(/(content="0; url=)\/(?!\/)/g, `$1${base}`);
 }
