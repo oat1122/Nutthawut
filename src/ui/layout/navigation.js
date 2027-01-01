@@ -8,10 +8,12 @@ import { logo } from '../components/logos.js';
 import { each, escapeHtml, html, newTab } from '../html.js';
 import { hrefTo, text, translated } from '../text.js';
 
-/** A project page belongs to Work, so Work is marked there too. */
+/** A project page belongs to Work and a blog post belongs to Blog, so their parent stays marked there too. */
 function currentMark(section, page) {
   if (section.id === page.id) return ' aria-current="page"';
-  return section.id === 'work' && page.isProject ? ' aria-current="true"' : '';
+  if (section.id === 'work' && page.isProject) return ' aria-current="true"';
+  if (section.id === 'blog' && page.isBlogPost) return ' aria-current="true"';
+  return '';
 }
 
 export const rail = (page) => html`

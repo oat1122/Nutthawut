@@ -1,0 +1,112 @@
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-pipe-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 112px;
+  gap: 12px;
+  align-items: center;
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-node {
+  padding: 12px 10px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  text-align: center;
+  font-size: 13px;
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-node b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-node span {
+  font: 500 11.5px/1.2 var(--font-mono);
+  color: var(--color-text-faint);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-node.is-blocked {
+  border-color: var(--color-bad);
+  background: var(--color-bad-bg);
+  color: var(--color-bad);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-node.is-blocked span {
+  color: var(--color-bad);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-tube {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 54px;
+  padding: 8px;
+  border: 2px dashed var(--color-line-strong);
+  background: var(--color-bg);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-slot {
+  width: 44px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  font: 700 11px/1 var(--font-mono);
+  color: var(--color-text-faint);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .ch-slot.is-filled {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  animation: viz-pop 200ms var(--ease-out);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .pool-lanes {
+  display: grid;
+  gap: 8px;
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .pool-lane {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .pool-lane__label {
+  font: 600 12px/1 var(--font-mono);
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .pool-lane__track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  align-items: center;
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .pool-job {
+  padding: 4px 8px;
+  font: 700 11px/1 var(--font-mono);
+  background: var(--color-good-bg);
+  border: 1px solid var(--color-good);
+  color: var(--color-good);
+  animation: viz-pop 180ms var(--ease-out);
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .pool-job.is-running {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (max-width: 899px) {
+  .blog-post[data-post='go-goroutines-channels-visual'] .ch-pipe-row {
+    grid-template-columns: 1fr;
+  }
+}

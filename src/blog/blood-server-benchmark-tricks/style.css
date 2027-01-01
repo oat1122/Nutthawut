@@ -1,0 +1,63 @@
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-bars {
+  display: grid;
+  gap: 10px;
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-row {
+  display: grid;
+  gap: 5px;
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-row__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-row__head b {
+  font: 600 12.5px/1.2 var(--font-mono);
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-track {
+  height: 18px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-fill {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 360ms var(--ease-out);
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-fill--py {
+  background: var(--color-line-strong);
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-buffer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  font: 500 12px/1.4 var(--font-mono);
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-chunk {
+  padding: 6px 8px;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-text-soft);
+  transition: all 180ms var(--ease-out);
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-chunk.is-selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  transform: translateY(-2px);
+}

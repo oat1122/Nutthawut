@@ -1,0 +1,170 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#ch-pipe">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Channel Buffer
+    </span>
+  </a>
+  <a class="viz-chip" href="#ch-pool">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Worker Pool + Cancel
+    </span>
+  </a>
+  <a class="viz-chip" href="#ch-code">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      โค้ดใช้งานจริง
+    </span>
+  </a>
+  <a class="viz-chip" href="#ch-refs">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      แหล่งอ้างอิง
+    </span>
+  </a>
+</nav>
+<section id="ch-pipe">
+  <h2 data-toc="01 · Channel Buffer">
+    1. Buffered vs Unbuffered Channel
+  </h2>
+  <p class="viz-lead">
+    buffer = 0 ผู้ส่งต้องรอผู้รับทันที แต่ถ้าตั้ง buffer ไว้ ผู้ส่งหย่อนงานลงท่อแล้วไปทำงานอื่นต่อได้จนกว่าท่อจะเต็ม
+  </p>
+  <div class="viz-box" data-ch-demo data-md-ignore data-md-summary="จำลองท่อ Channel ใน Go ปรับขนาด buffer ได้ 0, 2, หรือ 4 กด Send เพื่อหย่อนงานและ Receive เพื่อดึงงานออก เมื่อท่อเต็มจะแสดงสถานะ Sender BLOCKED ทันทีเพื่อให้เข้าใจสาเหตุของ deadlock อย่างเห็นภาพ">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="ขนาด buffer">
+        <button type="button" class="viz-seg__btn" data-ch-cap="0" aria-pressed="false">
+          cap = 0
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-ch-cap="2" aria-pressed="true">
+          cap = 2
+        </button>
+        <button type="button" class="viz-seg__btn" data-ch-cap="4" aria-pressed="false">
+          cap = 4
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-ch-send>
+          Send →
+        </button>
+        <button type="button" class="viz-btn" data-ch-recv>
+          ← Receive
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="ch-pipe-row">
+        <div class="ch-node" data-ch-sender>
+          <b>
+            Sender
+          </b>
+          <span data-ch-sender-state>
+            พร้อมส่ง
+          </span>
+        </div>
+        <div class="ch-tube" data-ch-tube></div>
+        <div class="ch-node">
+          <b>
+            Receiver
+          </b>
+          <span data-ch-recv-count>
+            รับแล้ว: 0
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note" data-ch-note>
+      ลองกด Send ติดกันหลายครั้งเพื่อดูจังหวะที่ผู้ส่งโดนบล็อกเมื่อท่อเต็ม
+    </p>
+  </div>
+</section>
+<section id="ch-pool">
+  <h2 data-toc="02 · Worker Pool">
+    2. Worker Pool + context.WithCancel
+  </h2>
+  <p class="viz-lead">
+    ปรับจำนวน worker (1–4) แล้วกดยิง 12 งาน พร้อมปุ่ม <code>cancel()</code> เพื่อหยุด goroutine ทุกตัวแบบปลอดภัย
+  </p>
+  <div class="viz-box" data-pool-demo data-md-ignore data-md-summary="จำลอง Worker Pool ใน Go เลือกจำนวน goroutine workers ได้ 1–4 ตัว กด Start 12 Jobs เพื่อดูงานกระจายทำขนานกันและเปรียบเทียบความเร็ว พร้อมปุ่ม cancel() สำหรับหยุดงานที่ค้างผ่าน context.WithCancel">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="จำนวน workers">
+        <button type="button" class="viz-seg__btn" data-pool-n="1" aria-pressed="false">
+          1W
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-pool-n="2" aria-pressed="true">
+          2W
+        </button>
+        <button type="button" class="viz-seg__btn" data-pool-n="4" aria-pressed="false">
+          4W
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-pool-start>
+          ยิง 12 งาน
+        </button>
+        <button type="button" class="viz-btn viz-btn--danger" data-pool-cancel>
+          cancel()
+        </button>
+      </div>
+      <span class="viz-badge" data-pool-stat>
+        เสร็จ 0 / 12
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="pool-lanes" data-pool-lanes></div>
+    </div>
+    <p class="viz-note" data-pool-note>
+      กฎทองของ Go: ฝั่งที่สร้าง channel เป็นคน <code>close()</code> และส่ง <code>ctx.Done()</code> ให้ทุก worker ออกได้สะอาด
+    </p>
+  </div>
+</section>
+<section id="ch-code">
+  <h2 data-toc="03 · โค้ด Go">
+    3. รูปแบบโค้ด Worker Pool ที่ปลอดภัย
+  </h2>
+  <pre data-lang="GO"><code><span class="tok-at">func</span> <span class="tok-sel">worker</span><span class="tok-punct">(</span><span class="tok-val">ctx</span> <span class="tok-sel">context.Context</span><span class="tok-punct">,</span> <span class="tok-val">jobs</span> <span class="tok-punct">&lt;-</span><span class="tok-at">chan</span> <span class="tok-sel">int</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+  <span class="tok-at">for</span> <span class="tok-punct">{</span>
+    <span class="tok-at">select</span> <span class="tok-punct">{</span>
+    <span class="tok-at">case</span> <span class="tok-punct">&lt;-</span><span class="tok-val">ctx</span><span class="tok-punct">.</span><span class="tok-prop">Done</span><span class="tok-punct">():</span>
+      <span class="tok-at">return</span>
+    <span class="tok-at">case</span> <span class="tok-val">j</span><span class="tok-punct">,</span> <span class="tok-val">ok</span> <span class="tok-punct">:=</span> <span class="tok-punct">&lt;-</span><span class="tok-val">jobs</span><span class="tok-punct">:</span>
+      <span class="tok-at">if</span> <span class="tok-punct">!</span><span class="tok-val">ok</span> <span class="tok-punct">{</span> <span class="tok-at">return</span> <span class="tok-punct">}</span>
+      <span class="tok-prop">process</span><span class="tok-punct">(</span><span class="tok-val">j</span><span class="tok-punct">)</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="ch-refs">
+  <h2 data-toc="04 · อ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://go.dev/doc/effective_go#concurrency" target="_blank" rel="noopener noreferrer">
+        Effective Go — Concurrency, Goroutines, and Channels
+      </a>
+      <span>go.dev</span>
+    </li>
+    <li>
+      <a href="https://go.dev/blog/pipelines" target="_blank" rel="noopener noreferrer">
+        Go Concurrency Patterns: Pipelines and Cancellation
+      </a>
+      <span>go.dev/blog</span>
+    </li>
+    <li>
+      <a href="https://pkg.go.dev/context" target="_blank" rel="noopener noreferrer">
+        Go Standard Library — package context
+      </a>
+      <span>pkg.go.dev</span>
+    </li>
+  </ul>
+</section>

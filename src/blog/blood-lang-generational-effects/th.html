@@ -1,0 +1,152 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#bl-gen">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Generational Refs
+    </span>
+  </a>
+  <a class="viz-chip" href="#bl-fx">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Algebraic Effects
+    </span>
+  </a>
+  <a class="viz-chip" href="#bl-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      แหล่งอ้างอิง
+    </span>
+  </a>
+</nav>
+<section id="bl-gen">
+  <h2 data-toc="01 · Generational Refs">
+    1. Generational References: กัน Use-After-Free โดยไม่ต้องเขียน Lifetime
+  </h2>
+  <p class="viz-lead">
+    Blood แนบเลขรุ่น (<code>gen</code>) ไว้กับทั้งช่องหน่วยความจำและตัวชี้ พอคืนแรมเลขรุ่นของช่องจะบวกขึ้นหนึ่ง ถ้าตัวชี้เก่ามาอ่านอีกจะถูกดักทันที
+  </p>
+  <div class="viz-box" data-bl-gen data-md-ignore data-md-summary="จำลองกลไก Generational References ของภาษา Blood: เมื่อ Allocate จะได้ ptr gen=1 และ slot gen=1 (อ่านได้ปกติ), เมื่อ Free ช่อง slot จะเพิ่มเป็น gen=2 และเมื่อ ptr เก่าพยายามอ่านซ้ำจะโดนดัก TRAP (1 != 2) ป้องกัน Use-After-Free ทันทีโดยไม่ต้องมี GC หรือ lifetime annotation">
+    <div class="viz-toolbar">
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-gen-act="alloc">
+          1. Allocate
+        </button>
+        <button type="button" class="viz-btn" data-gen-act="read">
+          2. Read
+        </button>
+        <button type="button" class="viz-btn" data-gen-act="free">
+          3. Free Slot
+        </button>
+        <button type="button" class="viz-btn viz-btn--danger" data-gen-act="dangling">
+          4. Dangling Read
+        </button>
+      </div>
+      <span class="viz-badge" data-gen-verdict>
+        กด 1. Allocate เพื่อเริ่ม
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-grid-2">
+        <div class="bl-box" data-gen-ptr-box>
+          <span class="bl-label">
+            POINTER (held by code)
+          </span>
+          <strong data-gen-ptr>
+            gen: -
+          </strong>
+        </div>
+        <div class="bl-box" data-gen-slot-box>
+          <span class="bl-label">
+            MEMORY SLOT (heap/region)
+          </span>
+          <strong data-gen-slot>
+            gen: -
+          </strong>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note" data-gen-note>
+      Blood ยังใช้ <strong>regions</strong> สำหรับจัดกลุ่มและคืนแรมเป็นก้อนทีเดียวเมื่อออกจากขอบเขตงาน
+    </p>
+  </div>
+</section>
+<section id="bl-fx">
+  <h2 data-toc="02 · Algebraic Effects">
+    2. Algebraic Effects: ระบุ side effect ชัดใน signature
+  </h2>
+  <p class="viz-lead">
+    ฟังก์ชันธุรกิจเรียก <code>Clock</code> หรือ <code>Store</code> แบบไม่ผูกติด แล้วค่อยสลับ Handler ระหว่างใช้งานจริงกับชุดทดสอบ
+  </p>
+  <div class="viz-box" data-bl-fx data-md-ignore data-md-summary="จำลอง Algebraic Effects ในภาษา Blood: ฟังก์ชันบันทึกข้อมูลเดียวกันสามารถสลับ handler ระหว่าง Production Handler (เขียน SQLite และเวลาจริง) กับ Mock Test Handler (เก็บใน memory และเวลาคงที่) ได้ทันทีโดยไม่ต้องแก้โค้ดธุรกิจ">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือก Effect Handler">
+        <button type="button" class="viz-seg__btn is-active" data-fx-mode="prod" aria-pressed="true">
+          Production Handler
+        </button>
+        <button type="button" class="viz-seg__btn" data-fx-mode="test" aria-pressed="false">
+          Mock Test Handler
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good" data-fx-badge>
+        SQLite + Real Clock
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="bl-fx-flow">
+        <div class="viz-card">
+          <h3>
+            save_bookmark(url)
+          </h3>
+          <p>
+            <code>with { Clock, Store }</code>
+          </p>
+        </div>
+        <span class="bl-fx-arrow" aria-hidden="true">
+          ⟶
+        </span>
+        <div class="viz-card bl-fx-target" data-fx-target>
+          <h3 data-fx-title>
+            Real SQLite + OS Clock
+          </h3>
+          <p data-fx-desc>
+            บันทึกลงไฟล์ bookmarks.db จริงและดึงเวลาจากระบบปฏิบัติการ
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note">
+      หมายเหตุสถานะ: Blood ยังเป็นภาษา <strong>pre-alpha</strong> (วิจัย/ทดลอง) ระบบเข้ารหัสและ TLS ยังไม่ผ่าน audit จึงยังไม่เหมาะกับ production ทั่วไป
+    </p>
+  </div>
+</section>
+<section id="bl-refs">
+  <h2 data-toc="03 · อ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">
+        Blood Programming Language — Official Website
+      </a>
+      <span>blood-lang.org</span>
+    </li>
+    <li>
+      <a href="https://github.com/oat1122/buku" target="_blank" rel="noopener noreferrer">
+        bukuserver-blood — Real-world rewrite experiment on GitHub
+      </a>
+      <span>github.com/oat1122/buku</span>
+    </li>
+    <li>
+      <a href="/blood/">
+        หน้าทดลองภาษา Blood ในพอร์ตนี้ (โค้ดจริง + Knowless)
+      </a>
+      <span>/blood/</span>
+    </li>
+  </ul>
+</section>

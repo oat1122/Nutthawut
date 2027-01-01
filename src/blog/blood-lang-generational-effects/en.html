@@ -1,0 +1,152 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#bl-gen">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Generational Refs
+    </span>
+  </a>
+  <a class="viz-chip" href="#bl-fx">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Algebraic Effects
+    </span>
+  </a>
+  <a class="viz-chip" href="#bl-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      References
+    </span>
+  </a>
+</nav>
+<section id="bl-gen">
+  <h2 data-toc="01 · Generational Refs">
+    1. Generational References: Safety Without Lifetimes
+  </h2>
+  <p class="viz-lead">
+    Blood tags both memory slots and references with a generation counter (<code>gen</code>). Freeing a slot bumps its counter so stale pointers trap immediately.
+  </p>
+  <div class="viz-box" data-bl-gen data-md-ignore data-md-summary="Interactive simulator of Blood's generational references: Allocate pairs pointer gen=1 with slot gen=1, Read succeeds, Free increments slot to gen=2, and Dangling Read triggers a runtime TRAP (1 != 2) preventing use-after-free without a GC or lifetime annotations.">
+    <div class="viz-toolbar">
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-gen-act="alloc">
+          1. Allocate
+        </button>
+        <button type="button" class="viz-btn" data-gen-act="read">
+          2. Read
+        </button>
+        <button type="button" class="viz-btn" data-gen-act="free">
+          3. Free Slot
+        </button>
+        <button type="button" class="viz-btn viz-btn--danger" data-gen-act="dangling">
+          4. Dangling Read
+        </button>
+      </div>
+      <span class="viz-badge" data-gen-verdict>
+        Click 1. Allocate to start
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-grid-2">
+        <div class="bl-box" data-gen-ptr-box>
+          <span class="bl-label">
+            POINTER (held by code)
+          </span>
+          <strong data-gen-ptr>
+            gen: -
+          </strong>
+        </div>
+        <div class="bl-box" data-gen-slot-box>
+          <span class="bl-label">
+            MEMORY SLOT (heap/region)
+          </span>
+          <strong data-gen-slot>
+            gen: -
+          </strong>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note" data-gen-note>
+      Blood also supports scoped <strong>regions</strong> that bulk-free allocations automatically on exit.
+    </p>
+  </div>
+</section>
+<section id="bl-fx">
+  <h2 data-toc="02 · Algebraic Effects">
+    2. Algebraic Effects: Explicit Side Effects in Signatures
+  </h2>
+  <p class="viz-lead">
+    Business logic performs <code>Clock</code> and <code>Store</code> effects without hardcoding them — swap handlers cleanly between production and tests.
+  </p>
+  <div class="viz-box" data-bl-fx data-md-ignore data-md-summary="Interactive Algebraic Effects handler switcher showing the same Blood function save_bookmark(url) routed either to a Production Handler (real SQLite + OS clock) or a Mock Test Handler (in-memory store + frozen clock) with zero business-code changes.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Choose effect handler">
+        <button type="button" class="viz-seg__btn is-active" data-fx-mode="prod" aria-pressed="true">
+          Production Handler
+        </button>
+        <button type="button" class="viz-seg__btn" data-fx-mode="test" aria-pressed="false">
+          Mock Test Handler
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good" data-fx-badge>
+        SQLite + Real Clock
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="bl-fx-flow">
+        <div class="viz-card">
+          <h3>
+            save_bookmark(url)
+          </h3>
+          <p>
+            <code>with { Clock, Store }</code>
+          </p>
+        </div>
+        <span class="bl-fx-arrow" aria-hidden="true">
+          ⟶
+        </span>
+        <div class="viz-card bl-fx-target" data-fx-target>
+          <h3 data-fx-title>
+            Real SQLite + OS Clock
+          </h3>
+          <p data-fx-desc>
+            Persists to bookmarks.db and reads real system timestamps.
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note">
+      Status note: Blood is currently <strong>pre-alpha</strong> research software; cryptography and TLS are unaudited, so it is not recommended for production yet.
+    </p>
+  </div>
+</section>
+<section id="bl-refs">
+  <h2 data-toc="03 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">
+        Blood Programming Language — Official Website
+      </a>
+      <span>blood-lang.org</span>
+    </li>
+    <li>
+      <a href="https://github.com/oat1122/buku" target="_blank" rel="noopener noreferrer">
+        bukuserver-blood — Real-world rewrite experiment on GitHub
+      </a>
+      <span>github.com/oat1122/buku</span>
+    </li>
+    <li>
+      <a href="/blood/">
+        Blood showcase page on this portfolio (code + Knowless notes)
+      </a>
+      <span>/blood/</span>
+    </li>
+  </ul>
+</section>

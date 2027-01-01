@@ -1,0 +1,162 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#rs-borrow">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Ownership &amp; Borrow
+    </span>
+  </a>
+  <a class="viz-chip" href="#rs-typestate">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Typestate Machine
+    </span>
+  </a>
+  <a class="viz-chip" href="#rs-code">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      ตัวอย่างโค้ด
+    </span>
+  </a>
+  <a class="viz-chip" href="#rs-refs">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      แหล่งอ้างอิง
+    </span>
+  </a>
+</nav>
+<section id="rs-borrow">
+  <h2 data-toc="01 · Borrow Checker">
+    1. กฎ Borrow Checker ในภาพเดียว
+  </h2>
+  <p class="viz-lead">
+    จำง่ายๆ: มีคนอ่าน (<code>&amp;T</code>) กี่คนก็ได้ <strong>หรือ</strong> มีคนแก้ (<code>&amp;mut T</code>) ได้แค่คนเดียว ห้ามพร้อมกัน
+  </p>
+  <div class="viz-box" data-rs-borrow data-md-ignore data-md-summary="จำลองกฎ Ownership และ Borrow Checker ของ Rust 4 กรณี: Move (ย้ายเจ้าของค่า), Shared Borrow (&amp;T อ่านพร้อมกันได้หลายคน), Mutable Borrow (&amp;mut T แก้ได้คนเดียว) และกรณี Illegal (&amp;T พร้อม &amp;mut T ที่ compiler บล็อกทันที)">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกสถานการณ์ borrow">
+        <button type="button" class="viz-seg__btn is-active" data-rs-case="move" aria-pressed="true">
+          Move
+        </button>
+        <button type="button" class="viz-seg__btn" data-rs-case="shared" aria-pressed="false">
+          &amp;T × 2
+        </button>
+        <button type="button" class="viz-seg__btn" data-rs-case="mut" aria-pressed="false">
+          &amp;mut T
+        </button>
+        <button type="button" class="viz-seg__btn" data-rs-case="illegal" aria-pressed="false">
+          &amp;mut + &amp;T
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good" data-rs-verdict>
+        ✓ Compile OK
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-grid-3" data-rs-slots></div>
+    </div>
+    <p class="viz-note" data-rs-note>
+      เมื่อย้ายค่าจาก a ไป b แล้ว ตัวแปร a จะถูกปิดใช้งานทันทีเพื่อป้องกัน double free
+    </p>
+  </div>
+</section>
+<section id="rs-typestate">
+  <h2 data-toc="02 · Typestate">
+    2. Typestate: ส่งของก่อนจ่ายเงิน Compile ไม่ผ่าน!
+  </h2>
+  <p class="viz-lead">
+    เปลี่ยนสถานะเป็น Generic Type เช่น <code>Order&lt;Draft&gt;</code> → <code>Order&lt;Paid&gt;</code> → <code>Order&lt;Shipped&gt;</code> แล้วกิน <code>self</code> ทิ้งทุกครั้งที่เปลี่ยนขั้น
+  </p>
+  <div class="viz-box" data-rs-ts data-md-ignore data-md-summary="เครื่องสถานะ Typestate ใน Rust สำหรับคำสั่งซื้อ Order<Draft> → Order<Paid> → Order<Shipped>: หากกด ship() ขณะยังเป็น Draft จะขึ้นข้อความ Compile Error E0599 ทันที ต้องกด pay() เพื่อบริโภค self เดิมและเปลี่ยนเป็น Order<Paid> ก่อนจึงจะเรียก ship() ได้">
+    <div class="viz-toolbar">
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-ts-act="pay">
+          pay(self)
+        </button>
+        <button type="button" class="viz-btn" data-ts-act="ship">
+          ship(self)
+        </button>
+        <button type="button" class="viz-btn" data-ts-act="reset">
+          Reset
+        </button>
+      </div>
+      <span class="viz-badge" data-ts-type>
+        Order&lt;Draft&gt;
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="rs-chain">
+        <div class="rs-state is-current" data-ts-node="draft">
+          <b>
+            Draft
+          </b>
+          <span>
+            Order&lt;Draft&gt;
+          </span>
+        </div>
+        <span class="rs-arrow" aria-hidden="true">
+          →
+        </span>
+        <div class="rs-state" data-ts-node="paid">
+          <b>
+            Paid
+          </b>
+          <span>
+            Order&lt;Paid&gt;
+          </span>
+        </div>
+        <span class="rs-arrow" aria-hidden="true">
+          →
+        </span>
+        <div class="rs-state" data-ts-node="shipped">
+          <b>
+            Shipped
+          </b>
+          <span>
+            Order&lt;Shipped&gt;
+          </span>
+        </div>
+      </div>
+      <div class="rs-console" data-ts-log>
+        สถานะเริ่มต้น: เรียกได้เฉพาะ pay(self) เพื่อย้ายไป Order&lt;Paid&gt;
+      </div>
+    </div>
+  </div>
+</section>
+<section id="rs-code">
+  <h2 data-toc="03 · โค้ด Rust">
+    3. โครง Typestate แบบ Zero-Cost
+  </h2>
+  <pre data-lang="RUST"><code><span class="tok-at">impl</span> <span class="tok-sel">Order&lt;Draft&gt;</span> <span class="tok-punct">{</span>
+  <span class="tok-at">fn</span> <span class="tok-prop">pay</span><span class="tok-punct">(</span><span class="tok-val">self</span><span class="tok-punct">)</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">Order&lt;Paid&gt;</span> <span class="tok-punct">{</span> <span class="tok-sel">Order</span> <span class="tok-punct">{</span> <span class="tok-prop">_state</span><span class="tok-punct">:</span> <span class="tok-sel">PhantomData</span> <span class="tok-punct">}</span> <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+<span class="tok-at">impl</span> <span class="tok-sel">Order&lt;Paid&gt;</span> <span class="tok-punct">{</span>
+  <span class="tok-at">fn</span> <span class="tok-prop">ship</span><span class="tok-punct">(</span><span class="tok-val">self</span><span class="tok-punct">)</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">Order&lt;Shipped&gt;</span> <span class="tok-punct">{</span> <span class="tok-sel">Order</span> <span class="tok-punct">{</span> <span class="tok-prop">_state</span><span class="tok-punct">:</span> <span class="tok-sel">PhantomData</span> <span class="tok-punct">}</span> <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="rs-refs">
+  <h2 data-toc="04 · อ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html" target="_blank" rel="noopener noreferrer">
+        The Rust Programming Language — Chapter 4: Understanding Ownership
+      </a>
+      <span>doc.rust-lang.org</span>
+    </li>
+    <li>
+      <a href="https://docs.rust-embedded.org/book/static-guarantees/typestate-programming.html" target="_blank" rel="noopener noreferrer">
+        The Embedded Rust Book — Typestate Programming
+      </a>
+      <span>rust-embedded.org</span>
+    </li>
+  </ul>
+</section>

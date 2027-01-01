@@ -1,0 +1,141 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#ts-race">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      tsc vs tsgo Race
+    </span>
+  </a>
+  <a class="viz-chip" href="#ts-why">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Why Go?
+    </span>
+  </a>
+  <a class="viz-chip" href="#ts-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      References
+    </span>
+  </a>
+</nav>
+<section id="ts-race">
+  <h2 data-toc="01 · tsc vs tsgo">
+    1. Live Race: tsc (1 JS Thread) vs tsgo (Multi-Core Go)
+  </h2>
+  <p class="viz-lead">
+    Porting from Node.js JavaScript to a native Go binary unlocks shared-memory multithreading and cuts type-check times by ~10×.
+  </p>
+  <div class="viz-box" data-ts-race data-md-ignore data-md-summary="Interactive race comparing legacy single-threaded JavaScript tsc against the native multi-core Go port (tsgo) across Small, Medium, and VS Code-scale repositories, illustrating an approximate 10x speedup.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Select repo size">
+        <button type="button" class="viz-seg__btn" data-ts-size="small" aria-pressed="false">
+          Small
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-ts-size="medium" aria-pressed="true">
+          Medium
+        </button>
+        <button type="button" class="viz-seg__btn" data-ts-size="vscode" aria-pressed="false">
+          VS Code Scale
+        </button>
+      </div>
+      <button type="button" class="viz-btn viz-btn--accent" data-ts-go>
+        Start Race!
+      </button>
+    </div>
+    <div class="viz-stage">
+      <div class="ts-lane">
+        <div class="ts-lane__head">
+          <span>
+            tsgo (Go · Multi-Core)
+          </span>
+          <strong data-ts-time-go>
+            ~1.0s
+          </strong>
+        </div>
+        <div class="ts-track">
+          <div class="ts-bar ts-bar--go" data-ts-bar-go></div>
+        </div>
+      </div>
+      <div class="ts-lane">
+        <div class="ts-lane__head">
+          <span>
+            tsc (JS · Single Thread)
+          </span>
+          <strong data-ts-time-js>
+            ~10.0s
+          </strong>
+        </div>
+        <div class="ts-track">
+          <div class="ts-bar ts-bar--js" data-ts-bar-js></div>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note">
+      *Illustrative ~10× proportional race reflecting figures published on the official Microsoft TypeScript DevBlog.
+    </p>
+  </div>
+</section>
+<section id="ts-why">
+  <h2 data-toc="02 · Why Go?">
+    2. Why the TypeScript Team Chose Go
+  </h2>
+  <div class="viz-box" data-ts-why data-md-ignore data-md-summary="Explorer covering four architectural reasons behind choosing Go for the native TypeScript port: cyclic AST graph handling, garbage collection ergonomics for compiler trees, faithful 1:1 porting semantics, and shared-memory goroutines.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Select reason">
+        <button type="button" class="viz-seg__btn is-active" data-why="ast" aria-pressed="true">
+          Cyclic AST
+        </button>
+        <button type="button" class="viz-seg__btn" data-why="gc" aria-pressed="false">
+          GC Ergonomics
+        </button>
+        <button type="button" class="viz-seg__btn" data-why="port" aria-pressed="false">
+          1:1 Port
+        </button>
+        <button type="button" class="viz-seg__btn" data-why="mt" aria-pressed="false">
+          Goroutines
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-card">
+        <h3 data-why-title>
+          Cyclic AST Graphs
+        </h3>
+        <p data-why-text>
+          TypeScript’s compiler relies heavily on interconnected cyclic AST structures that map naturally to Go without rewriting the entire architecture.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="ts-refs">
+  <h2 data-toc="03 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://devblogs.microsoft.com/typescript/typescript-native-port/" target="_blank" rel="noopener noreferrer">
+        Microsoft TypeScript DevBlog — A 10x Faster TypeScript
+      </a>
+      <span>devblogs.microsoft.com</span>
+    </li>
+    <li>
+      <a href="https://github.com/microsoft/typescript-go" target="_blank" rel="noopener noreferrer">
+        microsoft/typescript-go — Official Repository
+      </a>
+      <span>github.com</span>
+    </li>
+    <li>
+      <a href="https://go.dev/" target="_blank" rel="noopener noreferrer">
+        Go Programming Language
+      </a>
+      <span>go.dev</span>
+    </li>
+  </ul>
+</section>

@@ -1,0 +1,118 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#bb-bench">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Real 95× Results
+    </span>
+  </a>
+  <a class="viz-chip" href="#bb-slice">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      JSON Byte-Slice
+    </span>
+  </a>
+  <a class="viz-chip" href="#bb-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      References
+    </span>
+  </a>
+</nav>
+<section id="bb-bench">
+  <h2 data-toc="01 · Real 95× Results">
+    1. Version 1 Was Only 2.8× — Dropping Disk Reads Hit 95×
+  </h2>
+  <p class="viz-lead">
+    Tested on Apple M4 with 10,000 bookmarks (8 connections). Most of the jump came from <strong>caching architecture</strong>, not language syntax alone.
+  </p>
+  <div class="viz-box" data-bb-bench data-md-ignore data-md-summary="Interactive benchmark explorer using real bukuserver-blood vs Python numbers (10,000 bookmarks, Apple M4): read whole list 95x (5,071 vs 53 req/s), single bookmark 60x (177,056 vs 2,944 req/s), common search 38x (1,001 vs 26 req/s), 20 reads / 1 write 23x (67,549 vs 2,880 req/s), and stats page 6.6x (190 vs 29 req/s). First disk-reading Blood prototype was only 2.8x faster.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Pick architecture version">
+        <button type="button" class="viz-seg__btn" data-bb-ver="py" aria-pressed="false">
+          Python (disk)
+        </button>
+        <button type="button" class="viz-seg__btn" data-bb-ver="v1" aria-pressed="false">
+          Blood v1 (disk)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-bb-ver="v2" aria-pressed="true">
+          Blood Snapshot (95×)
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good" data-bb-headline>
+        List read: 5,071 req/s (95×)
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="bb-bars" data-bb-bars></div>
+    </div>
+    <p class="viz-note">
+      Python ran with 1 worker; Blood kept pre-rendered JSON in memory and validated file state before serving.
+    </p>
+  </div>
+</section>
+<section id="bb-slice">
+  <h2 data-toc="02 · JSON Byte-Slice">
+    2. The snapshot.blood Trick: Build JSON Once, Slice by Offset
+  </h2>
+  <p class="viz-lead">
+    Click a bookmark below — instead of re-serializing every request, the server records <code>[start..end]</code> offsets inside one JSON buffer.
+  </p>
+  <div class="viz-box" data-bb-slice data-md-ignore data-md-summary="Interactive buffer visualizer illustrating snapshot.blood: pre-serializes all rows into one JSON buffer once and stores [start..end] byte offsets so single-bookmark lookups slice directly without re-allocating or re-escaping JSON.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Select bookmark row">
+        <button type="button" class="viz-seg__btn is-active" data-slice-id="0" aria-pressed="true">
+          #1 Go
+        </button>
+        <button type="button" class="viz-seg__btn" data-slice-id="1" aria-pressed="false">
+          #2 Rust
+        </button>
+        <button type="button" class="viz-seg__btn" data-slice-id="2" aria-pressed="false">
+          #3 Blood
+        </button>
+        <button type="button" class="viz-seg__btn" data-slice-id="3" aria-pressed="false">
+          #4 Vlang
+        </button>
+      </div>
+      <span class="viz-badge" data-slice-range>
+        slice[1..32]
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="bb-buffer" data-slice-buf></div>
+    </div>
+    <p class="viz-note" data-slice-note>
+      Zero struct allocations, zero repeated JSON escaping — just return the byte slice.
+    </p>
+  </div>
+</section>
+<section id="bb-refs">
+  <h2 data-toc="03 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="/blood/">
+        Blood showcase page on this portfolio (real metrics, 30-kill test, and code)
+      </a>
+      <span>/blood/</span>
+    </li>
+    <li>
+      <a href="https://github.com/oat1122/buku/blob/master/bench/results/2026-12-28-full-backend.md" target="_blank" rel="noopener noreferrer">
+        Benchmark Report — 2026-12-28-full-backend.md
+      </a>
+      <span>github.com/oat1122/buku</span>
+    </li>
+    <li>
+      <a href="https://github.com/jarun/buku" target="_blank" rel="noopener noreferrer">
+        buku — Original Bookmark Manager (GPLv3)
+      </a>
+      <span>github.com/jarun/buku</span>
+    </li>
+  </ul>
+</section>

@@ -1,4 +1,5 @@
 // Schema.org @graph JSON-LD generator, localized per URL language ('th' at "/" and 'en' at "/en/").
+import { blogPosts, categoryById } from '../../blog/index.js';
 import { freelanceFaqs, freelanceServices } from '../../content/pages/freelance.js';
 import { profile } from '../../content/profile.js';
 import { projects } from '../../content/projects/index.js';
@@ -80,10 +81,14 @@ const breadcrumbNode = (page, lang, address, title) => {
   if (page.id === 'home') return null;
   const home = sectionById('home');
   const work = sectionById('work');
+  const blog = sectionById('blog');
   const items = [{ '@type': 'ListItem', position: 1, name: home.name[lang], item: urlFor('/', lang) }];
   if (page.isProject) {
     items.push({ '@type': 'ListItem', position: 2, name: work.name[lang], item: urlFor('/work/', lang) });
     items.push({ '@type': 'ListItem', position: 3, name: page.project.name, item: address });
+  } else if (page.isBlogPost) {
+    items.push({ '@type': 'ListItem', position: 2, name: blog.name[lang], item: urlFor('/blog/', lang) });
+    items.push({ '@type': 'ListItem', position: 3, name: plain(page.post.title[lang]), item: address });
   } else {
     const section = sectionById(page.id);
     items.push({ '@type': 'ListItem', position: 2, name: section ? section.name[lang] : title, item: address });
@@ -98,6 +103,7 @@ const breadcrumbNode = (page, lang, address, title) => {
 const pageTypeOf = (page) => {
   if (page.id === 'home' || page.id === 'about') return 'ProfilePage';
   if (page.id === 'work') return 'CollectionPage';
+  if (page.id === 'blog') return 'Blog';
   if (page.id === 'contact') return 'ContactPage';
   return 'WebPage';
 };
@@ -195,6 +201,36 @@ const bloodSourceNode = (address, description) => ({
   url: address,
 });
 
+const blogListNode = (lang) => ({
+  '@type': 'ItemList',
+  '@id': `${urlFor('/blog/', lang)}#posts`,
+  name: lang === 'en' ? 'Blog Posts by Nutthawut Phosrithong' : 'บทความบล็อกโดยณัฐวุฒิ โพธิ์ศรีทอง',
+  numberOfItems: blogPosts.length,
+  itemListElement: blogPosts.map((post, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: plain(post.title[lang]),
+    url: urlFor(`/blog/${post.slug}/`, lang),
+  })),
+});
+
+const blogPostingNode = (post, lang, address, ogImage) => ({
+  '@type': 'BlogPosting',
+  '@id': `${address}#article`,
+  headline: plain(post.title[lang]),
+  description: plain(post.summary[lang]),
+  url: address,
+  mainEntityOfPage: address,
+  image: ogImage,
+  datePublished: post.date,
+  dateModified: post.updated ?? post.date,
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
+  inLanguage: lang,
+  articleSection: plain(categoryById(post.category).name[lang]),
+  keywords: post.tags.join(', '),
+});
+
 export function structuredDataFor(page, { lang, address, title, description, ogImage }) {
   const graph = [
     personNode(lang, page.id === 'home' || page.id === 'freelance'),
@@ -226,6 +262,10 @@ export function structuredDataFor(page, { lang, address, title, description, ogI
     graph.push(softwareAppNode(page.project, lang, address, ogImage));
   } else if (page.id === 'blood') {
     graph.push(bloodSourceNode(address, description));
+  } else if (page.id === 'blog') {
+    graph.push(blogListNode(lang));
+  } else if (page.isBlogPost && page.post) {
+    graph.push(blogPostingNode(page.post, lang, address, ogImage));
   }
 
   return {

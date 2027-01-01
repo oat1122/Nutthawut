@@ -53,9 +53,20 @@ export function renderDocument(page, { bootScript, bootStyle, modules }) {
   const enAddress = site.url + enPath(thPath).slice(1);
   const address = lang === 'en' ? enAddress : thAddress;
   const ogImage = resolveOgImage(page, lang);
-  const ogType = page.id === 'home' || page.id === 'about' ? 'profile' : 'website';
+  const ogType = page.isBlogPost ? 'article' : page.id === 'home' || page.id === 'about' ? 'profile' : 'website';
   const ogLocale = lang === 'en' ? 'en_US' : 'th_TH';
   const ogLocaleAlt = lang === 'en' ? 'th_TH' : 'en_US';
+  const extraStyles = page.extraStyles ?? [];
+  const extraScripts = page.extraScripts ?? [];
+  const articleMeta =
+    page.isBlogPost && page.post
+      ? [
+          `<meta property="article:published_time" content="${page.post.date}">`,
+          page.post.updated ? `<meta property="article:modified_time" content="${page.post.updated}">` : '',
+        ]
+          .filter(Boolean)
+          .join('\n')
+      : '';
   const jsonLd = isListed
     ? structuredDataFor(page, {
         lang,
@@ -75,7 +86,7 @@ ${rail(page)}
 ${sidebar(page)}
 ${tabs()}
 ${phoneNav(page)}
-<main class="page page--${page.isProject ? 'project' : page.id}" id="content" tabindex="-1">
+<main class="page page--${page.isProject ? 'project' : page.isBlogPost ? 'blog-post' : page.id}" id="content" tabindex="-1">
 ${page.body}
 </main>
 ${statusbar()}
@@ -99,7 +110,13 @@ ${
 <link rel="alternate" hreflang="th" href="${thAddress}">
 <link rel="alternate" hreflang="en" href="${enAddress}">
 <link rel="alternate" hreflang="x-default" href="${enAddress}">
-<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">`
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">${
+    page.isBlogPost && page.post
+      ? `\n<link rel="alternate" type="text/markdown" href="/blog/${page.post.slug}.md" title="Markdown">`
+      : page.id === 'blog'
+        ? '\n<link rel="alternate" type="text/markdown" href="/blog.md" title="Markdown">'
+        : ''
+  }`
     : '<meta name="robots" content="noindex">'
 }
 <meta property="og:type" content="${ogType}">
@@ -113,7 +130,7 @@ ${isListed ? `<meta property="og:url" content="${address}">` : ''}
 <meta property="og:image:width" content="${ogImage.width}">
 <meta property="og:image:height" content="${ogImage.height}">
 <meta property="og:image:alt" content="${escapeHtml(title)}">
-<meta name="twitter:card" content="summary_large_image">
+${articleMeta ? `${articleMeta}\n` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${ogImage.url}">
@@ -126,11 +143,13 @@ ${jsonLd ? `<script type="application/ld+json">${jsonForScript(jsonLd)}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS.replace(/&/g, '&amp;')}">
 <link rel="stylesheet" href="/assets/site.css">
+${extraStyles.map((file) => `<link rel="stylesheet" href="${file}">`).join('\n')}
 ${modules.map((file) => `<link rel="modulepreload" href="/assets/js/${file}">`).join('\n')}
 <script type="module" src="/assets/js/main.js" blocking="render"></script>
 ${page.script ? `<script type="module" src="/assets/js/pages/${page.script}.js"></script>` : ''}
+${extraScripts.map((file) => `<script type="module" src="${file}"></script>`).join('\n')}
 </head>
-<body class="site" data-page="${page.id}">
+<body class="site" data-page="${page.isBlogPost ? 'blog' : page.id}">
 ${logoSprite(body)}${body}
 </body>
 </html>

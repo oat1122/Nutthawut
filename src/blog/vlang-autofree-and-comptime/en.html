@@ -1,0 +1,156 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#vl-free">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Autofree Stepper
+    </span>
+  </a>
+  <a class="viz-chip" href="#vl-comp">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      $comptime Code-Gen
+    </span>
+  </a>
+  <a class="viz-chip" href="#vl-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      References
+    </span>
+  </a>
+</nav>
+<section id="vl-free">
+  <h2 data-toc="01 · Autofree">
+    1. -autofree: Compiler-Inserted free() Calls
+  </h2>
+  <p class="viz-lead">
+    Step through the function to watch V analyze lifetimes and release heap memory at scope exit with zero GC stop-the-world pauses.
+  </p>
+  <div class="viz-box" data-vl-free data-md-ignore data-md-summary="Interactive line-by-line stepper showing Vlang's -autofree compiler pass allocating heap values and automatically inserting free() calls before scope exit with zero GC pauses.">
+    <div class="viz-toolbar">
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-vl-step>
+          Next step →
+        </button>
+        <button type="button" class="viz-btn" data-vl-reset>
+          Reset
+        </button>
+      </div>
+      <span class="viz-badge" data-vl-badge>
+        Heap: 0 allocs
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="vl-steps" data-vl-steps>
+        <div class="vl-line is-active" data-vl-line="0">
+          <code>
+            1. fn build_report() {
+          </code>
+          <span>
+            enter scope
+          </span>
+        </div>
+        <div class="vl-line" data-vl-line="1">
+          <code>
+            2. mut items := []string{}
+          </code>
+          <span>
+            heap alloc #1
+          </span>
+        </div>
+        <div class="vl-line" data-vl-line="2">
+          <code>
+            3. buf := items.join(',')
+          </code>
+          <span>
+            heap alloc #2
+          </span>
+        </div>
+        <div class="vl-line vl-line--auto" data-vl-line="3">
+          <code>
+            4. [autofree] items.free(); buf.free()
+          </code>
+          <span>
+            compiler inserted!
+          </span>
+        </div>
+        <div class="vl-line" data-vl-line="4">
+          <code>
+            5. }
+          </code>
+          <span>
+            clean: 0 leaks
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note">
+      Need manual control? Annotate functions with <code>@[manualfree]</code> or compile with <code>-gc none</code>.
+    </p>
+  </div>
+</section>
+<section id="vl-comp">
+  <h2 data-toc="02 · $comptime">
+    2. $for field in T.fields: Unrolled Before Runtime
+  </h2>
+  <p class="viz-lead">
+    Toggle fields on <code>struct User</code> and watch V expand compile-time reflection into flat, zero-reflection code.
+  </p>
+  <div class="viz-box" data-vl-comp data-md-ignore data-md-summary="Interactive Vlang $for field in T.fields expander: toggle id, name, role, and active fields to watch compile-time reflection unroll into concrete zero-overhead serializer statements.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Toggle struct fields">
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="id" aria-pressed="true">
+          id
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="name" aria-pressed="true">
+          name
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="role" aria-pressed="true">
+          role
+        </button>
+        <button type="button" class="viz-seg__btn" data-vl-field="active" aria-pressed="false">
+          active
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good">
+        Compile-Time Only
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="vl-gen" data-vl-out></div>
+    </div>
+    <p class="viz-note">
+      V also includes <code>$embed_file('path')</code> to bake templates and assets directly into a single binary.
+    </p>
+  </div>
+</section>
+<section id="vl-refs">
+  <h2 data-toc="03 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://vlang.io/" target="_blank" rel="noopener noreferrer">
+        The V Programming Language — Official Site
+      </a>
+      <span>vlang.io</span>
+    </li>
+    <li>
+      <a href="https://docs.vlang.io/memory-management.html" target="_blank" rel="noopener noreferrer">
+        V Documentation — Memory Management &amp; Autofree
+      </a>
+      <span>docs.vlang.io</span>
+    </li>
+    <li>
+      <a href="https://docs.vlang.io/compile-time-reflection.html" target="_blank" rel="noopener noreferrer">
+        V Documentation — Compile-Time Reflection ($if / $for / $embed_file)
+      </a>
+      <span>docs.vlang.io</span>
+    </li>
+  </ul>
+</section>

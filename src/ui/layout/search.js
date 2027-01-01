@@ -1,3 +1,4 @@
+import { blogPosts, categoryById } from '../../blog/index.js';
 import { freelanceServices } from '../../content/pages/freelance.js';
 import { words } from '../../content/interface.js';
 import { projects } from '../../content/projects/index.js';
@@ -45,6 +46,15 @@ export const searchDialog = () => html`
             question: withoutMarks(project.question),
           }),
         )}
+        ${each(blogPosts, (post) =>
+          result({
+            id: `blog-${post.slug}`,
+            href: `/blog/${post.slug}/`,
+            mark: icon('blog'),
+            name: text(post.title),
+            question: withoutMarks(post.summary),
+          }),
+        )}
       </ul>
     </div>
   </dialog>
@@ -90,4 +100,14 @@ export const searchIndex = () => [
       .map(plain)
       .join(' '),
   })),
+  ...blogPosts.map((post) => {
+    const category = categoryById(post.category);
+    return {
+      id: `blog-${post.slug}`,
+      name: `${post.title.th} ${post.title.en}`,
+      tools: [category.name.th, category.name.en, ...post.tags].join(' '),
+      summary: `${post.summary.th} ${post.summary.en}`,
+      text: `${post.plainText.th} ${post.plainText.en}`,
+    };
+  }),
 ];

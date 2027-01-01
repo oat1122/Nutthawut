@@ -1,0 +1,58 @@
+.blog-post[data-post='blood-lang-generational-effects'] .bl-box {
+  padding: 16px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  text-align: center;
+  transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out);
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-box.is-ok {
+  border-color: var(--color-good);
+  background: var(--color-good-bg);
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-box.is-bad {
+  border-color: var(--color-bad);
+  background: var(--color-bad-bg);
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-label {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 10.5px/1.2 var(--font-mono);
+  color: var(--color-text-faint);
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-box strong {
+  font: 700 22px/1.2 var(--font-mono);
+  color: var(--color-text);
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-fx-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-fx-arrow {
+  font: 700 22px/1 var(--font-mono);
+  color: var(--color-accent);
+  text-align: center;
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-fx-target {
+  border-color: var(--color-good);
+  background: var(--color-good-bg);
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-fx-target.is-test {
+  border-color: var(--color-accent);
+  background: var(--color-panel);
+}
+
+@media (max-width: 899px) {
+  .blog-post[data-post='blood-lang-generational-effects'] .bl-fx-flow {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,58 @@
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layers {
+  display: grid;
+  gap: 8px;
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line-strong);
+  border-left: 4px solid var(--color-line-strong);
+  background: var(--color-bg);
+  transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layer b {
+  font: 700 13.5px/1.3 var(--font-mono);
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layer span {
+  font-size: 13px;
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layer--unsafe {
+  border-style: dashed;
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layer.is-active {
+  border-left-color: var(--color-accent);
+  background: var(--color-panel);
+  transform: translateX(4px);
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layer.is-ok {
+  border-color: var(--color-good);
+  border-left-color: var(--color-good);
+  background: var(--color-good-bg);
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-layer.is-err {
+  border-color: var(--color-bad);
+  border-left-color: var(--color-bad);
+  background: var(--color-bad-bg);
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-code-preview {
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  font: 500 13px/1.65 var(--font-mono);
+  white-space: pre-wrap;
+  color: var(--color-text);
+  overflow-x: auto;
+}

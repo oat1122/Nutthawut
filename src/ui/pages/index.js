@@ -1,5 +1,7 @@
+import { blogPosts } from '../../blog/index.js';
 import { projects } from '../../content/projects/index.js';
 import { aboutPage } from './about.js';
+import { blogPage, blogPostPage } from './blog.js';
 import { bloodPage } from './blood.js';
 import { contactPage } from './contact.js';
 import { freelancePage } from './freelance.js';
@@ -26,6 +28,8 @@ export const pages = () => [
   freelancePage(),
   ...projects.map(projectPage),
   bloodPage(),
+  blogPage(),
+  ...blogPosts.map(blogPostPage),
   toolsPage(),
   aboutPage(),
   contactPage(),

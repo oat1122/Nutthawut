@@ -82,6 +82,8 @@
   .project-wall a,
   .contact-links a,
   .filters button,
+  .blog-tags button,
+  .blog-card__link,
   .factory__floor,
   .viewer__zoom
 ):focus-visible {

@@ -1,0 +1,22 @@
+<!--
+  Authoring rules for blog HTML fragments:
+  - Do NOT use <h1> (the post shell renders <h1> from meta.title). Start headings at <h2>.
+  - Every <button> must include type="button". Do NOT use data-action="..." (bind your own data-* in script.js).
+  - Every <img> must include alt="", width="..." and height="...".
+  - In code samples, escape literal ${ as &#36;{ and {{ as &#123;&#123; so build checks pass cleanly.
+  - For interactive widgets or visual demos, add data-md-ignore data-md-summary="Concise summary" so the auto-generated AI .md stays crisp.
+  - Keep one HTML tag per line.
+-->
+<h2>
+  First Section
+</h2>
+<p>
+  Write the English article content directly in HTML here. You can embed custom layouts, SVGs, or interactive demos.
+</p>
+<div class="callout">
+  <strong>
+    Note:
+  </strong>
+  You can reuse the <code>.callout</code> class or style everything directly inside this post's <code>style.css</code>.
+</div>
+<pre><code>console.log('Hello from raw HTML/CSS/JS blog post');</code></pre>

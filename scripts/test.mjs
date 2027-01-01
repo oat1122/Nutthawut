@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { describe, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
+import { blogPosts } from '../src/blog/index.js';
 import { projects } from '../src/content/projects/index.js';
 import { profile } from '../src/content/profile.js';
 import { enPath, redirects, site } from '../src/content/site.js';
@@ -35,10 +36,12 @@ const listedPaths = [
   '/work/',
   '/freelance/',
   '/blood/',
+  '/blog/',
   '/tools/',
   '/about/',
   '/contact/',
   ...projects.map(({ id }) => `/work/${id}/`),
+  ...blogPosts.map(({ slug }) => `/blog/${slug}/`),
 ];
 
 describe('pages', () => {
@@ -172,6 +175,78 @@ describe('screens', () => {
           `${id}: the points and the scenes are not the same`,
         );
         for (const point of points) assert.equal(typeof point.run, 'function');
+      }
+    });
+  }
+});
+
+describe('blog', () => {
+  const siteStyles = read(join(output, 'assets/site.css'));
+  const siteDefined = new Set(all(siteStyles, /(--[\w-]+)['"]?\s*[:,]/g));
+  const stripFences = (md) => md.replace(/```[\s\S]*?```/g, '');
+
+  test('blog Markdown indexes exist and list every post', () => {
+    const thIndex = read(join(output, 'blog.md'));
+    const enIndex = read(join(output, 'en/blog.md'));
+    assert.ok(thIndex.startsWith('# '), 'blog.md starts with H1');
+    assert.ok(enIndex.startsWith('# '), 'en/blog.md starts with H1');
+    assert.ok(!THAI_TEXT.test(enIndex), 'en/blog.md contains no Thai text');
+    assert.match(read(join(output, 'blog/index.html')), /<link rel="alternate" type="text\/markdown"/);
+    assert.match(read(join(output, 'en/blog/index.html')), /<link rel="alternate" type="text\/markdown"/);
+
+    for (const post of blogPosts) {
+      assert.ok(thIndex.includes(`${site.url}blog/${post.slug}.md`), `blog.md missing ${post.slug}.md`);
+      assert.ok(enIndex.includes(`${site.url}en/blog/${post.slug}.md`), `en/blog.md missing ${post.slug}.md`);
+    }
+  });
+
+  for (const post of blogPosts) {
+    test(post.slug, () => {
+      const thHtml = read(join(output, `blog/${post.slug}/index.html`));
+      const enHtml = read(join(output, `en/blog/${post.slug}/index.html`));
+
+      assert.match(thHtml, /<link rel="alternate" type="text\/markdown"/, 'TH links alternate markdown');
+      assert.match(enHtml, /<link rel="alternate" type="text\/markdown"/, 'EN links alternate markdown');
+
+      for (const [lang, mdPath, url] of [
+        ['th', `blog/${post.slug}.md`, `${site.url}blog/${post.slug}/`],
+        ['en', `en/blog/${post.slug}.md`, `${site.url}en/blog/${post.slug}/`],
+      ]) {
+        const md = read(join(output, mdPath));
+        assert.ok(md.startsWith('# '), `${mdPath} starts with H1`);
+        assert.ok(md.includes(url), `${mdPath} includes canonical URL`);
+        assert.deepEqual(
+          md.match(/undefined|\[object |NaN|\{\{|\$\{/g),
+          null,
+          `${mdPath}: unfilled placeholder`,
+        );
+        assert.equal(stripFences(md).match(/<[a-z][\s\S]*?>/i), null, `${mdPath}: stray raw HTML`);
+        if (lang === 'en') {
+          assert.ok(!THAI_TEXT.test(md), `${mdPath}: contains Thai text`);
+        }
+      }
+
+      for (const file of post.assetFiles) {
+        assert.ok(
+          existsSync(join(output, `assets/blog/${post.slug}/${file}`)),
+          `${post.slug}: missing built asset ${file}`,
+        );
+      }
+
+      if (post.hasStyle) {
+        assert.match(thHtml, new RegExp(`assets/blog/${post.slug}/style\\.css`), 'TH links post style.css');
+        assert.match(enHtml, new RegExp(`assets/blog/${post.slug}/style\\.css`), 'EN links post style.css');
+
+        const postCss = read(join(output, `assets/blog/${post.slug}/style.css`));
+        const defined = new Set([...siteDefined, ...all(postCss, /(--[\w-]+)['"]?\s*[:,]/g)]);
+        for (const name of new Set(all(postCss, /var\((--[\w-]+)\)/g))) {
+          assert.ok(defined.has(name), `${post.slug}/style.css: ${name} has no value`);
+        }
+      }
+
+      if (post.hasScript) {
+        assert.match(thHtml, new RegExp(`assets/blog/${post.slug}/script\\.js`), 'TH loads post script.js');
+        assert.match(enHtml, new RegExp(`assets/blog/${post.slug}/script\\.js`), 'EN loads post script.js');
       }
     });
   }

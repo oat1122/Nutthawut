@@ -1,0 +1,170 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#ch-pipe">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Channel Buffer
+    </span>
+  </a>
+  <a class="viz-chip" href="#ch-pool">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Worker Pool + Cancel
+    </span>
+  </a>
+  <a class="viz-chip" href="#ch-code">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      Pattern Code
+    </span>
+  </a>
+  <a class="viz-chip" href="#ch-refs">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      References
+    </span>
+  </a>
+</nav>
+<section id="ch-pipe">
+  <h2 data-toc="01 · Channel Buffer">
+    1. Buffered vs Unbuffered Channel
+  </h2>
+  <p class="viz-lead">
+    With capacity 0, the sender waits immediately for a receiver. With a buffer, senders drop items into the tube until it fills up.
+  </p>
+  <div class="viz-box" data-ch-demo data-md-ignore data-md-summary="Interactive Go channel pipeline simulator allowing capacity 0, 2, or 4. Click Send to enqueue jobs and Receive to drain them, showing exactly when the sender blocks.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Buffer capacity">
+        <button type="button" class="viz-seg__btn" data-ch-cap="0" aria-pressed="false">
+          cap = 0
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-ch-cap="2" aria-pressed="true">
+          cap = 2
+        </button>
+        <button type="button" class="viz-seg__btn" data-ch-cap="4" aria-pressed="false">
+          cap = 4
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-ch-send>
+          Send →
+        </button>
+        <button type="button" class="viz-btn" data-ch-recv>
+          ← Receive
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="ch-pipe-row">
+        <div class="ch-node" data-ch-sender>
+          <b>
+            Sender
+          </b>
+          <span data-ch-sender-state>
+            Ready
+          </span>
+        </div>
+        <div class="ch-tube" data-ch-tube></div>
+        <div class="ch-node">
+          <b>
+            Receiver
+          </b>
+          <span data-ch-recv-count>
+            Received: 0
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note" data-ch-note>
+      Press Send repeatedly to see the sender block once the channel buffer is full.
+    </p>
+  </div>
+</section>
+<section id="ch-pool">
+  <h2 data-toc="02 · Worker Pool">
+    2. Worker Pool + context.WithCancel
+  </h2>
+  <p class="viz-lead">
+    Switch between 1, 2, or 4 workers, dispatch 12 jobs, and hit <code>cancel()</code> to exit every goroutine cleanly.
+  </p>
+  <div class="viz-box" data-pool-demo data-md-ignore data-md-summary="Interactive Go Worker Pool simulator with 1 to 4 goroutine workers processing 12 queued jobs in parallel, plus a live cancel() button demonstrating graceful cancellation via context.WithCancel.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Worker count">
+        <button type="button" class="viz-seg__btn" data-pool-n="1" aria-pressed="false">
+          1W
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-pool-n="2" aria-pressed="true">
+          2W
+        </button>
+        <button type="button" class="viz-seg__btn" data-pool-n="4" aria-pressed="false">
+          4W
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-pool-start>
+          Run 12 Jobs
+        </button>
+        <button type="button" class="viz-btn viz-btn--danger" data-pool-cancel>
+          cancel()
+        </button>
+      </div>
+      <span class="viz-badge" data-pool-stat>
+        Done 0 / 12
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="pool-lanes" data-pool-lanes></div>
+    </div>
+    <p class="viz-note" data-pool-note>
+      Rule of thumb: the sender closes the channel, and every worker listens on <code>ctx.Done()</code>.
+    </p>
+  </div>
+</section>
+<section id="ch-code">
+  <h2 data-toc="03 · Go Code">
+    3. Safe Worker Pool Pattern
+  </h2>
+  <pre data-lang="GO"><code><span class="tok-at">func</span> <span class="tok-sel">worker</span><span class="tok-punct">(</span><span class="tok-val">ctx</span> <span class="tok-sel">context.Context</span><span class="tok-punct">,</span> <span class="tok-val">jobs</span> <span class="tok-punct">&lt;-</span><span class="tok-at">chan</span> <span class="tok-sel">int</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+  <span class="tok-at">for</span> <span class="tok-punct">{</span>
+    <span class="tok-at">select</span> <span class="tok-punct">{</span>
+    <span class="tok-at">case</span> <span class="tok-punct">&lt;-</span><span class="tok-val">ctx</span><span class="tok-punct">.</span><span class="tok-prop">Done</span><span class="tok-punct">():</span>
+      <span class="tok-at">return</span>
+    <span class="tok-at">case</span> <span class="tok-val">j</span><span class="tok-punct">,</span> <span class="tok-val">ok</span> <span class="tok-punct">:=</span> <span class="tok-punct">&lt;-</span><span class="tok-val">jobs</span><span class="tok-punct">:</span>
+      <span class="tok-at">if</span> <span class="tok-punct">!</span><span class="tok-val">ok</span> <span class="tok-punct">{</span> <span class="tok-at">return</span> <span class="tok-punct">}</span>
+      <span class="tok-prop">process</span><span class="tok-punct">(</span><span class="tok-val">j</span><span class="tok-punct">)</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="ch-refs">
+  <h2 data-toc="04 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://go.dev/doc/effective_go#concurrency" target="_blank" rel="noopener noreferrer">
+        Effective Go — Concurrency, Goroutines, and Channels
+      </a>
+      <span>go.dev</span>
+    </li>
+    <li>
+      <a href="https://go.dev/blog/pipelines" target="_blank" rel="noopener noreferrer">
+        Go Concurrency Patterns: Pipelines and Cancellation
+      </a>
+      <span>go.dev/blog</span>
+    </li>
+    <li>
+      <a href="https://pkg.go.dev/context" target="_blank" rel="noopener noreferrer">
+        Go Standard Library — package context
+      </a>
+      <span>pkg.go.dev</span>
+    </li>
+  </ul>
+</section>

@@ -2,8 +2,10 @@
 // Listed pages are built twice with clean single-language URLs: Thai at "/" and English at "/en/".
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { blogPosts } from '../src/blog/index.js';
 import { enPath, redirects, site } from '../src/content/site.js';
 import { projects } from '../src/content/projects/index.js';
+import { renderBlogIndexMarkdown, renderBlogPostMarkdown } from '../src/ui/layout/blog-markdown.js';
 import { renderDocument, renderRedirect } from '../src/ui/layout/document.js';
 import { renderLlmsFullTxt, renderLlmsTxt } from '../src/ui/layout/llms.js';
 import { searchIndex } from '../src/ui/layout/search.js';
@@ -73,6 +75,18 @@ for (const screen of screens) {
   writeOutput(`assets/${screen}.scene.js`, read(`${file}.scene.js`));
 }
 
+// per-post assets for raw HTML/CSS/JS blog posts + AI-readable Markdown mirrors
+writeOutput('blog.md', renderBlogIndexMarkdown('th'));
+writeOutput('en/blog.md', renderBlogIndexMarkdown('en'));
+for (const post of blogPosts) {
+  writeOutput(`blog/${post.slug}.md`, renderBlogPostMarkdown(post, 'th'));
+  writeOutput(`en/blog/${post.slug}.md`, renderBlogPostMarkdown(post, 'en'));
+  for (const file of post.assetFiles) {
+    const full = join(post.dir, file);
+    writeOutput(`assets/blog/${post.slug}/${file}`, file.endsWith('.css') ? compact(read(full)) : readFileSync(full));
+  }
+}
+
 // for the search box, search engines and AI/GEO crawlers
 writeOutput('assets/search.json', JSON.stringify(searchIndex()));
 const today = new Date().toISOString().slice(0, 10);
@@ -125,4 +139,4 @@ writeOutput('llms-full.txt', renderLlmsFullTxt());
 removeOldOutput();
 const totalPages = thaiPages.length + englishPages.length + unlistedPages.length;
 const time = Math.round(performance.now() - started);
-console.log(`dist/: ${totalPages} pages (${thaiPages.length} TH + ${englishPages.length} EN + ${unlistedPages.length} 404), ${screens.length} screens, ${time} ms`);
+console.log(`dist/: ${totalPages} pages (${thaiPages.length} TH + ${englishPages.length} EN + ${unlistedPages.length} 404), ${screens.length} screens, ${blogPosts.length} blog posts, ${time} ms`);

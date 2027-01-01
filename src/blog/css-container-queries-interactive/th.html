@@ -1,0 +1,621 @@
+<nav class="cq-overview" aria-label="ข้ามไปยังแต่ละตัวอย่าง" data-md-ignore>
+  <a class="cq-chip" href="#demo-battle">
+    <span class="cq-chip__num">
+      01
+    </span>
+    <span class="cq-chip__label">
+      @media vs @container
+    </span>
+  </a>
+  <a class="cq-chip" href="#demo-studio">
+    <span class="cq-chip__num">
+      02
+    </span>
+    <span class="cq-chip__label">
+      Resize Studio
+    </span>
+  </a>
+  <a class="cq-chip" href="#demo-slots">
+    <span class="cq-chip__num">
+      03
+    </span>
+    <span class="cq-chip__label">
+      การ์ดเดียว 3 ช่อง
+    </span>
+  </a>
+  <a class="cq-chip" href="#demo-fluid">
+    <span class="cq-chip__num">
+      04
+    </span>
+    <span class="cq-chip__label">
+      หน่วย cqw ยืดหยุ่น
+    </span>
+  </a>
+</nav>
+<section id="demo-battle" class="cq-section">
+  <h2 data-toc="01 · @media vs @container">
+    1. ทำไม @media พัง แต่ @container รอด?
+  </h2>
+  <p class="cq-lead-line">
+    ดูเส้นสัญญาณที่วิ่ง: <code>@media</code> วัดทั้งหน้าจอ ส่วน <code>@container</code> วัดแค่กล่องแม่ของตัวเอง
+  </p>
+  <div class="cq-box" data-battle data-mode="container" data-sidebar="narrow" data-md-ignore data-md-summary="เปรียบเทียบ @media กับ @container บนหน้าจอ 1280px ที่มีแถบข้างกว้าง 200px: โหมด @media อ่านความกว้างทั้งจอ (1280px) จึงบังคับให้การ์ดในแถบข้างเรียงแนวนอนจนบีบและล้น ส่วนโหมด @container อ่านความกว้างกล่องแม่แต่ละช่องแยกกัน การ์ดในแถบข้างจึงจัดเรียงแนวตั้งอ่านง่าย ขณะที่การ์ดในพื้นที่หลักยังเรียงแนวนอนเต็มพื้นที่">
+    <div class="cq-toolbar">
+      <div class="cq-seg" role="group" aria-label="เลือกโหมดวัดขนาด">
+        <button type="button" class="cq-seg__btn" data-battle-mode="media" aria-pressed="false">
+          @media (ทั้งจอ)
+        </button>
+        <button type="button" class="cq-seg__btn is-active" data-battle-mode="container" aria-pressed="true">
+          @container (กล่องแม่)
+        </button>
+      </div>
+      <div class="cq-seg cq-seg--mini" role="group" aria-label="เลือกความกว้างแถบข้าง">
+        <button type="button" class="cq-seg__btn is-active" data-battle-sidebar="narrow" aria-pressed="true">
+          แคบ
+        </button>
+        <button type="button" class="cq-seg__btn" data-battle-sidebar="medium" aria-pressed="false">
+          กลาง
+        </button>
+        <button type="button" class="cq-seg__btn" data-battle-sidebar="wide" aria-pressed="false">
+          กว้าง
+        </button>
+      </div>
+      <button type="button" class="cq-play-btn is-playing" data-battle-auto aria-pressed="true">
+        <i class="cq-play-dot" aria-hidden="true"></i>
+        <span data-battle-auto-label>
+          กำลังสลับอัตโนมัติ
+        </span>
+      </button>
+    </div>
+    <div class="cq-battle-stage">
+      <div class="cq-browser-chrome">
+        <span class="cq-win-dots" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span class="cq-browser-width">
+          Browser Viewport:
+          <strong>
+            1280px
+          </strong>
+        </span>
+        <span class="cq-battle-verdict" data-battle-verdict>
+          ✓ อ่านง่ายทุกช่อง
+        </span>
+      </div>
+      <div class="cq-beam-header">
+        <svg class="cq-beam-svg" viewBox="0 0 680 56" preserveAspectRatio="none" aria-hidden="true">
+          <g class="cq-beam-group cq-beam-group--media">
+            <line class="cq-beam-line cq-beam-line--bad" x1="8" y1="24" x2="672" y2="24"></line>
+            <circle class="cq-beam-node cq-beam-node--bad" cx="10" cy="24" r="5"></circle>
+            <circle class="cq-beam-node cq-beam-node--bad" cx="670" cy="24" r="5"></circle>
+            <rect class="cq-beam-pill cq-beam-pill--bad" x="235" y="9" width="210" height="30" rx="4"></rect>
+            <text class="cq-beam-text" x="340" y="29" text-anchor="middle">
+              วัดทั้งจอ = 1280px (บังคับแนวนอน!)
+            </text>
+          </g>
+          <g class="cq-beam-group cq-beam-group--container">
+            <line class="cq-beam-line cq-beam-line--good" x1="10" y1="28" x2="210" y2="28"></line>
+            <circle class="cq-beam-node cq-beam-node--good" cx="10" cy="28" r="4.5"></circle>
+            <circle class="cq-beam-node cq-beam-node--good" cx="210" cy="28" r="4.5"></circle>
+            <rect class="cq-beam-pill cq-beam-pill--good" x="45" y="13" width="130" height="28" rx="4"></rect>
+            <text class="cq-beam-text" x="110" y="31" text-anchor="middle" data-battle-side-svg>
+              กล่องซ้าย: 200px
+            </text>
+            <line class="cq-beam-line cq-beam-line--good" x1="234" y1="28" x2="670" y2="28"></line>
+            <circle class="cq-beam-node cq-beam-node--good" cx="234" cy="28" r="4.5"></circle>
+            <circle class="cq-beam-node cq-beam-node--good" cx="670" cy="28" r="4.5"></circle>
+            <rect class="cq-beam-pill cq-beam-pill--good" x="362" y="13" width="180" height="28" rx="4"></rect>
+            <text class="cq-beam-text" x="452" y="31" text-anchor="middle">
+              กล่องหลัก: พื้นที่กว้าง
+            </text>
+          </g>
+        </svg>
+      </div>
+      <div class="cq-browser-body">
+        <div class="cq-col cq-col--side">
+          <div class="cq-col-label">
+            <span>
+              SIDEBAR
+            </span>
+            <strong data-battle-side-px>
+              200px
+            </strong>
+          </div>
+          <div class="cq-mini-card cq-mini-card--side" data-battle-side-card>
+            <div class="cq-mini-thumb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" stroke="currentColor" stroke-width="1.8"></rect>
+                <path d="M3 10h18" stroke="currentColor" stroke-width="1.8"></path>
+              </svg>
+            </div>
+            <div class="cq-mini-copy">
+              <strong>
+                สรุปยอดขาย
+              </strong>
+              <span>
+                อัปเดตล่าสุดเมื่อสักครู่
+              </span>
+            </div>
+            <em class="cq-overflow-flag" data-battle-flag>
+              บีบจนล้น!
+            </em>
+          </div>
+        </div>
+        <div class="cq-col cq-col--main">
+          <div class="cq-col-label">
+            <span>
+              MAIN CONTENT
+            </span>
+            <strong data-battle-main-px>
+              พื้นที่กว้าง
+            </strong>
+          </div>
+          <div class="cq-mini-card cq-mini-card--main">
+            <div class="cq-mini-thumb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" stroke="currentColor" stroke-width="1.8"></rect>
+                <path d="M3 10h18M9 10v10" stroke="currentColor" stroke-width="1.8"></path>
+              </svg>
+            </div>
+            <div class="cq-mini-copy">
+              <strong>
+                สรุปยอดขาย
+              </strong>
+              <span>
+                การ์ดใบเดียวกัน วางในช่องกว้างจึงเรียงแนวนอนสวยพอดี
+              </span>
+            </div>
+            <div class="cq-mini-kpi">
+              <b>
+                +24%
+              </b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="demo-studio" class="cq-section">
+  <h2 data-toc="02 · Live Resize Studio">
+    2. Studio ทดลองปรับความกว้างสด
+  </h2>
+  <p class="cq-lead-line">
+    กด <strong>เล่นอัตโนมัติ</strong> ลากแถบเลื่อน หรือลากขอบขวาของกล่อง — บนมือถือจะย่อสเกลให้ดูครบทั้ง 3 เลย์เอาต์จริง
+  </p>
+  <div class="cq-box cq-studio" data-studio data-md-ignore data-md-summary="Studio ปรับความกว้างกล่องแม่ cq-demo ได้ระหว่าง 240–700px พร้อม Auto-sweep และระบบ Auto-Scale บนมือถือ แสดงการเปลี่ยนเลย์เอาต์การ์ดจริงครบ 3 ระดับ: น้อยกว่า 360px เป็นแนวตั้ง 1 คอลัมน์, 360–559px เป็นแนวนอน 2 คอลัมน์ และตั้งแต่ 560px ขึ้นไปเป็นกริด 3 คอลัมน์พร้อมตัวเลขสถิติ">
+    <div class="cq-studio-bar">
+      <div class="cq-studio-title">
+        <span class="cq-win-dots" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <strong>
+          cq-demo
+        </strong>
+      </div>
+      <div class="cq-studio-badges">
+        <output class="cq-readout" for="cq-range" data-cq-readout>
+          460px
+        </output>
+        <span class="cq-scale-badge" data-cq-scale hidden>
+          Auto-Scale 100%
+        </span>
+        <button type="button" class="cq-play-btn is-playing" data-cq-play aria-pressed="true">
+          <i class="cq-play-dot" aria-hidden="true"></i>
+          <span data-cq-play-label>
+            หยุดอัตโนมัติ
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="cq-studio-controls">
+      <div class="cq-seg" role="group" aria-label="เลือกความกว้างตัวอย่าง">
+        <button type="button" class="cq-seg__btn" data-cq-width="280" aria-pressed="false">
+          280px
+        </button>
+        <button type="button" class="cq-seg__btn is-active" data-cq-width="460" aria-pressed="true">
+          460px
+        </button>
+        <button type="button" class="cq-seg__btn" data-cq-width="680" aria-pressed="false">
+          680px
+        </button>
+      </div>
+      <div class="cq-slider-row">
+        <label class="cq-slider-label" for="cq-range">
+          กว้าง
+        </label>
+        <input id="cq-range" class="cq-range" type="range" min="240" max="700" step="2" value="460" data-cq-range>
+      </div>
+      <div class="cq-ruler" aria-hidden="true">
+        <div class="cq-zone" data-cq-zone="stacked">
+          <b>
+            &lt; 360px
+          </b>
+          <span>
+            แนวตั้ง
+          </span>
+        </div>
+        <div class="cq-zone is-active" data-cq-zone="horizontal">
+          <b>
+            360–559px
+          </b>
+          <span>
+            แนวนอน
+          </span>
+        </div>
+        <div class="cq-zone" data-cq-zone="wide">
+          <b>
+            &gt;= 560px
+          </b>
+          <span>
+            3 คอลัมน์
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="cq-viewport" data-cq-viewport>
+      <div class="cq-scaler" data-cq-scaler>
+        <div class="cq-stage" data-cq-stage>
+          <article class="cq-card">
+            <div class="cq-card__thumb" aria-hidden="true">
+              <div class="cq-eq">
+                <i class="cq-eq__b1"></i>
+                <i class="cq-eq__b2"></i>
+                <i class="cq-eq__b3"></i>
+                <i class="cq-eq__b4"></i>
+                <i class="cq-eq__b5"></i>
+              </div>
+              <span class="cq-eq__label">
+                <i aria-hidden="true"></i>
+                LIVE
+              </span>
+            </div>
+            <div class="cq-card__content">
+              <p class="cq-card__eyebrow">
+                DASHBOARD CARD
+              </p>
+              <h3 class="cq-card__title">
+                ยอดคำขอระบบ API วันนี้
+              </h3>
+              <p class="cq-card__desc">
+                เปลี่ยนโครงสร้างเองอัตโนมัติตามความกว้างกล่องแม่ ไม่ต้องเขียนคลาสเสริม
+              </p>
+            </div>
+            <dl class="cq-card__stats">
+              <div>
+                <dt>
+                  คำขอ
+                </dt>
+                <dd>
+                  1,248
+                  <em class="cq-delta">
+                    +14%
+                  </em>
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  ความเร็ว
+                </dt>
+                <dd>
+                  42 ms
+                </dd>
+              </div>
+            </dl>
+          </article>
+          <button type="button" class="cq-handle" data-cq-handle aria-label="ลากเพื่อปรับความกว้างกล่องแม่">
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="cq-rules" data-cq-rules aria-label="กฎ CSS ที่ทำงานอยู่">
+      <div class="cq-rule" data-cq-rule="stacked">
+        <span class="cq-rule__dot" aria-hidden="true"></span>
+        <code>
+          /* default &lt; 360px */ grid-template-columns: 1fr;
+        </code>
+      </div>
+      <div class="cq-rule is-active" data-cq-rule="horizontal">
+        <span class="cq-rule__dot" aria-hidden="true"></span>
+        <code>
+          @container cq-demo (min-width: 360px) { 2 columns }
+        </code>
+      </div>
+      <div class="cq-rule" data-cq-rule="wide">
+        <span class="cq-rule__dot" aria-hidden="true"></span>
+        <code>
+          @container cq-demo (min-width: 560px) { 3 columns }
+        </code>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="demo-slots" class="cq-section">
+  <h2 data-toc="03 · การ์ดเดียว 3 ช่อง">
+    3. การ์ดเดียว โยนใส่ได้ 3 พื้นที่จริง
+  </h2>
+  <p class="cq-lead-line">
+    สังเกตแท็กคลาส: <code>class="slot-card"</code> เหมือนเดิมเป๊ะทุกช่อง แค่ย้ายกล่องแม่ก็แปลงร่างทันที
+  </p>
+  <div class="cq-box" data-slots data-slot="all" data-md-ignore data-md-summary="แสดงการ์ดที่ใช้มาร์กอัป class=&quot;slot-card&quot; เหมือนกันทุกประการโดยไม่เพิ่มคลาสแก้ไข เมื่อนำไปวางใน 3 พื้นที่จริงคือ Sidebar (230px), Feed (420px) และ Hero (660px) ตัวการ์ดจะปรับโครงสร้างให้เข้ากับแต่ละพื้นที่เองอัตโนมัติ">
+    <div class="cq-toolbar">
+      <div class="cq-seg" role="group" aria-label="เลือกช่องวางการ์ด">
+        <button type="button" class="cq-seg__btn" data-slot-pick="sidebar" aria-pressed="false">
+          Sidebar
+        </button>
+        <button type="button" class="cq-seg__btn" data-slot-pick="feed" aria-pressed="false">
+          Feed
+        </button>
+        <button type="button" class="cq-seg__btn" data-slot-pick="hero" aria-pressed="false">
+          Hero
+        </button>
+        <button type="button" class="cq-seg__btn is-active" data-slot-pick="all" aria-pressed="true">
+          ดูพร้อมกันทั้ง 3
+        </button>
+      </div>
+      <button type="button" class="cq-play-btn" data-slot-tour aria-pressed="false">
+        <i class="cq-play-dot" aria-hidden="true"></i>
+        <span data-slot-tour-label>
+          ย้ายทีละช่องอัตโนมัติ
+        </span>
+      </button>
+    </div>
+    <div class="cq-slots-canvas" data-slots-viewport>
+      <div class="cq-slots-grid" data-slots-grid>
+        <div class="cq-slot-frame cq-slot-frame--sidebar" data-slot-frame="sidebar">
+          <div class="cq-slot-tag">
+            <span>
+              SIDEBAR (230px)
+            </span>
+            <code>
+              .slot-card
+            </code>
+          </div>
+          <div class="cq-slot-container">
+            <article class="slot-card">
+              <div class="slot-card__art" aria-hidden="true">
+                <span class="slot-card__badge">
+                  NEW
+                </span>
+              </div>
+              <div class="slot-card__body">
+                <h3>
+                  ระบบจัดคิวอัจฉริยะ
+                </h3>
+                <p>
+                  ลดเวลารอหน้าเคาน์เตอร์ด้วยคิวเรียลไทม์บนมือถือ
+                </p>
+              </div>
+              <span class="slot-card__cta">
+                เปิดดู →
+              </span>
+            </article>
+          </div>
+        </div>
+        <div class="cq-slot-frame cq-slot-frame--feed" data-slot-frame="feed">
+          <div class="cq-slot-tag">
+            <span>
+              FEED (420px)
+            </span>
+            <code>
+              .slot-card
+            </code>
+          </div>
+          <div class="cq-slot-container">
+            <article class="slot-card">
+              <div class="slot-card__art" aria-hidden="true">
+                <span class="slot-card__badge">
+                  NEW
+                </span>
+              </div>
+              <div class="slot-card__body">
+                <h3>
+                  ระบบจัดคิวอัจฉริยะ
+                </h3>
+                <p>
+                  ลดเวลารอหน้าเคาน์เตอร์ด้วยคิวเรียลไทม์บนมือถือ
+                </p>
+              </div>
+              <span class="slot-card__cta">
+                เปิดดู →
+              </span>
+            </article>
+          </div>
+        </div>
+        <div class="cq-slot-frame cq-slot-frame--hero" data-slot-frame="hero">
+          <div class="cq-slot-tag">
+            <span>
+              HERO (660px)
+            </span>
+            <code>
+              .slot-card
+            </code>
+          </div>
+          <div class="cq-slot-container">
+            <article class="slot-card">
+              <div class="slot-card__art" aria-hidden="true">
+                <span class="slot-card__badge">
+                  NEW
+                </span>
+              </div>
+              <div class="cq-slot-body-wrap">
+                <div class="slot-card__body">
+                  <h3>
+                    ระบบจัดคิวอัจฉริยะ
+                  </h3>
+                  <p>
+                    ลดเวลารอหน้าเคาน์เตอร์ด้วยคิวเรียลไทม์บนมือถือ
+                  </p>
+                </div>
+                <span class="slot-card__cta">
+                  เปิดดู →
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="demo-fluid" class="cq-section">
+  <h2 data-toc="04 · หน่วย cqw ยืดหยุ่น">
+    4. ย่อขยายนุ่มนวลด้วยหน่วย cqw
+  </h2>
+  <p class="cq-lead-line">
+    เทียบกล่องซ้าย <code>px</code> คงที่ กับกล่องขวา <code>cqw</code> ที่คำนวณขนาดตัวอักษรและไอคอนตามความกว้างกล่องแบบเรียลไทม์
+  </p>
+  <div class="cq-box" data-fluid data-md-ignore data-md-summary="เปรียบเทียบการ์ด Gauge 2 ใบเมื่อปรับความกว้างกล่องระหว่าง 160–340px: ฝั่ง Fixed (px) คงขนาดตัวอักษรและวงแหวน SVG เดิมจึงแน่นและล้นเมื่อกล่องแคบ ส่วนฝั่ง Fluid (cqw) ใช้หน่วย cqw ร่วมกับ clamp() ทำให้วงแหวน SVG, ตัวเลข, ช่องว่าง และระยะขอบย่อขยายได้สมดุลทุกขนาดกล่อง">
+    <div class="cq-toolbar">
+      <div class="cq-slider-row cq-slider-row--fluid">
+        <label class="cq-slider-label" for="cq-fluid-range">
+          ขนาดกล่องคู่
+        </label>
+        <input id="cq-fluid-range" class="cq-range" type="range" min="160" max="340" step="2" value="280" data-fluid-range>
+        <output class="cq-readout" for="cq-fluid-range" data-fluid-readout>
+          280px
+        </output>
+      </div>
+      <button type="button" class="cq-pulse-btn" data-fluid-pulse>
+        สุ่มค่า Gauge
+      </button>
+    </div>
+    <div class="cq-fluid-pair">
+      <div class="cq-fluid-col">
+        <p class="cq-fluid-tag cq-fluid-tag--bad">
+          Fixed (px คงที่)
+        </p>
+        <div class="cq-fluid-frame" data-fluid-frame>
+          <div class="cq-gauge-card cq-gauge-card--fixed">
+            <svg class="cq-gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="cq-gauge-track" cx="40" cy="40" r="32"></circle>
+              <circle class="cq-gauge-fill cq-gauge-fill--fixed" cx="40" cy="40" r="32" data-fluid-arc></circle>
+            </svg>
+            <div class="cq-gauge-info">
+              <strong data-fluid-pct>
+                76%
+              </strong>
+              <span>
+                ความเร็วเว็บ
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cq-fluid-col">
+        <p class="cq-fluid-tag cq-fluid-tag--good">
+          Fluid (cqw ตามกล่อง)
+        </p>
+        <div class="cq-fluid-frame" data-fluid-frame>
+          <div class="cq-gauge-card cq-gauge-card--fluid">
+            <svg class="cq-gauge-svg" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="cq-gauge-track" cx="40" cy="40" r="32"></circle>
+              <circle class="cq-gauge-fill cq-gauge-fill--fluid" cx="40" cy="40" r="32" data-fluid-arc></circle>
+            </svg>
+            <div class="cq-gauge-info">
+              <strong data-fluid-pct>
+                76%
+              </strong>
+              <span>
+                ความเร็วเว็บ
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="cheat-sheet" class="cq-section">
+  <h2 data-toc="05 · สรุป 3 ภาพจบ">
+    5. สรุป 3 ภาพจำขึ้นใจ
+  </h2>
+  <div class="cq-cheat-grid">
+    <article class="cq-cheat-card">
+      <svg class="cq-cheat-svg" viewBox="0 0 220 96" aria-hidden="true">
+        <rect x="10" y="14" width="90" height="68" rx="4" class="cq-svg-box-good"></rect>
+        <line x1="18" y1="30" x2="92" y2="30" class="cq-svg-arrow-good"></line>
+        <text x="55" y="54" text-anchor="middle" class="cq-svg-label-good">
+          inline-size
+        </text>
+        <text x="55" y="70" text-anchor="middle" class="cq-svg-sub">
+          สูงตามเนื้อหา ✓
+        </text>
+        <rect x="120" y="14" width="90" height="22" rx="4" class="cq-svg-box-bad"></rect>
+        <line x1="120" y1="42" x2="210" y2="42" class="cq-svg-dash"></line>
+        <text x="165" y="29" text-anchor="middle" class="cq-svg-label-bad">
+          size (0px!)
+        </text>
+        <text x="165" y="62" text-anchor="middle" class="cq-svg-sub">
+          ยุบได้ถ้าไม่ fix สูง
+        </text>
+      </svg>
+      <h3>
+        ใช้ inline-size เสมอ
+      </h3>
+      <p>
+        คุมแค่แนวนอน ความสูงขยายตามเนื้อหาได้ปกติ
+      </p>
+    </article>
+    <article class="cq-cheat-card">
+      <svg class="cq-cheat-svg" viewBox="0 0 220 96" aria-hidden="true">
+        <rect x="10" y="10" width="200" height="76" rx="4" class="cq-svg-frame"></rect>
+        <text x="20" y="26" class="cq-svg-mono">
+          name: page
+        </text>
+        <rect x="28" y="34" width="164" height="42" rx="4" class="cq-svg-box-good"></rect>
+        <text x="38" y="50" class="cq-svg-label-good">
+          name: card
+        </text>
+        <rect x="118" y="42" width="62" height="26" rx="3" class="cq-svg-chip"></rect>
+        <text x="149" y="59" text-anchor="middle" class="cq-svg-sub">
+          @card
+        </text>
+      </svg>
+      <h3>
+        ตั้งชื่อเมื่อซ้อนกล่อง
+      </h3>
+      <p>
+        ระบุ <code>container-name</code> กันยิงชนกล่องนอก
+      </p>
+    </article>
+    <article class="cq-cheat-card">
+      <svg class="cq-cheat-svg" viewBox="0 0 220 96" aria-hidden="true">
+        <rect x="10" y="10" width="200" height="76" rx="4" class="cq-svg-frame"></rect>
+        <text x="110" y="24" text-anchor="middle" class="cq-svg-mono">
+          @media = กรอบหน้าเว็บ
+        </text>
+        <rect x="22" y="34" width="54" height="42" rx="3" class="cq-svg-box-good"></rect>
+        <rect x="84" y="34" width="114" height="42" rx="3" class="cq-svg-box-good"></rect>
+        <text x="49" y="59" text-anchor="middle" class="cq-svg-sub">
+          sidebar
+        </text>
+        <text x="141" y="59" text-anchor="middle" class="cq-svg-sub">
+          @container การ์ด
+        </text>
+      </svg>
+      <h3>
+        ใช้คู่กัน ไม่ใช่แทนกันหมด
+      </h3>
+      <p>
+        <code>@media</code> คุมเมนูหลัก <code>@container</code> คุมการ์ดย่อย
+      </p>
+    </article>
+  </div>
+  <pre data-lang="CSS"><code><span class="tok-sel">.wrapper</span> <span class="tok-punct">{</span>
+  <span class="tok-prop">container-type</span><span class="tok-punct">:</span> <span class="tok-val">inline-size</span><span class="tok-punct">;</span>
+  <span class="tok-prop">container-name</span><span class="tok-punct">:</span> <span class="tok-val">card</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-at">@container</span> <span class="tok-sel">card (min-width: 360px)</span> <span class="tok-punct">{</span>
+  <span class="tok-sel">.card</span> <span class="tok-punct">{</span>
+    <span class="tok-prop">grid-template-columns</span><span class="tok-punct">:</span> <span class="tok-val">120px minmax(0, 1fr)</span><span class="tok-punct">;</span>
+    <span class="tok-prop">font-size</span><span class="tok-punct">:</span> <span class="tok-val">clamp(14px, 3.8cqw, 18px)</span><span class="tok-punct">;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>

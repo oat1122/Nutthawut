@@ -1,0 +1,120 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#wal-conc">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Rollback vs WAL
+    </span>
+  </a>
+  <a class="viz-chip" href="#wal-ckpt">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Checkpoint Pinning
+    </span>
+  </a>
+  <a class="viz-chip" href="#wal-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      แหล่งอ้างอิง
+    </span>
+  </a>
+</nav>
+<section id="wal-conc">
+  <h2 data-toc="01 · Rollback vs WAL">
+    1. ทำไม WAL ถึงอ่านพร้อมเขียนได้?
+  </h2>
+  <p class="viz-lead">
+    เปิดใช้ครั้งเดียวด้วย <code>PRAGMA journal_mode = WAL;</code> — เขียนต่อท้ายใน <code>.db-wal</code> โดยไม่ล็อกผู้อ่าน (แต่ยังมีได้ <strong>1 writer ต่อครั้ง</strong>)
+  </p>
+  <div class="viz-box" data-wal-lab data-md-ignore data-md-summary="เปรียบเทียบการล็อกระหว่าง Rollback Journal เดิมกับ WAL Mode เมื่อมี 1 Writer และ 2 Readers ทำงานพร้อมกัน รวมถึง Writer คนที่ 2: โหมด Rollback ล็อกทั้งไฟล์จน Reader โดน SQLITE_BUSY ส่วนโหมด WAL อนุญาตให้ Readers อ่าน snapshot ได้พร้อมกันโดยไม่บล็อก Writer">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกโหมด journal">
+        <button type="button" class="viz-seg__btn" data-wal-mode="rollback" aria-pressed="false">
+          Rollback Journal
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-wal-mode="wal" aria-pressed="true">
+          WAL Mode
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-wal-act="w1">
+          Toggle Writer #1
+        </button>
+        <button type="button" class="viz-btn" data-wal-act="r">
+          + Readers
+        </button>
+        <button type="button" class="viz-btn" data-wal-act="w2">
+          Writer #2
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-grid-3" data-wal-actors></div>
+    </div>
+    <p class="viz-note" data-wal-note>
+      ข้อห้ามสำคัญจาก sqlite.org: ห้ามวางไฟล์ WAL บน NFS / SMB / network drive เพราะต้องใช้ shared memory (<code>.db-shm</code>) บนเครื่องเดียวกันเท่านั้น
+    </p>
+  </div>
+</section>
+<section id="wal-ckpt">
+  <h2 data-toc="02 · Checkpoint">
+    2. Checkpoint &amp; ปัญหาไฟล์ -wal โตเพราะ Reader ค้าง
+  </h2>
+  <p class="viz-lead">
+    ลองกด Append เขียนหลายเฟรม ปักหมุด Reader ค้างไว้ที่ Frame #2 แล้วกด <strong>Checkpoint</strong> เพื่อดูว่าทำไมไฟล์ <code>.db-wal</code> ล้างไม่หมด
+  </p>
+  <div class="viz-box" data-wal-ckpt data-md-ignore data-md-summary="จำลองการ Append ข้อมูลเข้า .db-wal และการทำ Checkpoint ย้ายเฟรมกลับ .db พร้อมปุ่ม Pin Reader ที่ Frame #2 เพื่อแสดงว่าหากมี read transaction เก่าเปิดค้างไว้ Checkpoint จะไม่สามารถเขียนทับเฟรมที่ reader นั้นยังต้องใช้อยู่">
+    <div class="viz-toolbar">
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-ck-act="append">
+          Append Frame
+        </button>
+        <button type="button" class="viz-btn" data-ck-act="pin" data-ck-pin>
+          Pin Reader @ #2
+        </button>
+        <button type="button" class="viz-btn" data-ck-act="ckpt">
+          Checkpoint → .db
+        </button>
+      </div>
+      <span class="viz-badge" data-ck-stat>
+        WAL: 4 frames
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="wal-frames" data-ck-frames></div>
+    </div>
+    <p class="viz-note" data-ck-note>
+      เมื่อไม่มี Reader เก่าค้าง Checkpoint จะย้ายทุกเฟรมกลับ .db และรีเซ็ตไฟล์ -wal ได้สะอาด
+    </p>
+  </div>
+</section>
+<section id="wal-refs">
+  <h2 data-toc="03 · อ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">
+        SQLite Official Docs — Write-Ahead Logging (WAL)
+      </a>
+      <span>sqlite.org</span>
+    </li>
+    <li>
+      <a href="https://www.sqlite.org/lockingv3.html" target="_blank" rel="noopener noreferrer">
+        SQLite Official Docs — File Locking And Concurrency
+      </a>
+      <span>sqlite.org</span>
+    </li>
+    <li>
+      <a href="https://www.sqlite.org/pragma.html#pragma_journal_mode" target="_blank" rel="noopener noreferrer">
+        SQLite Official Docs — PRAGMA journal_mode
+      </a>
+      <span>sqlite.org</span>
+    </li>
+  </ul>
+</section>

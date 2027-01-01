@@ -1,0 +1,118 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#bb-bench">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      ผลวัดจริง 95×
+    </span>
+  </a>
+  <a class="viz-chip" href="#bb-slice">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      เทคนิค JSON Slice
+    </span>
+  </a>
+  <a class="viz-chip" href="#bb-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      แหล่งอ้างอิง
+    </span>
+  </a>
+</nav>
+<section id="bb-bench">
+  <h2 data-toc="01 · ผลวัดจริง 95×">
+    1. รุ่นแรกเร็วแค่ 2.8× — พอเลิกอ่านดิสก์ทุกคำขอพุ่งเป็น 95×
+  </h2>
+  <p class="viz-lead">
+    วัดบน Apple M4 กับบุ๊กมาร์ก 10,000 รายการ (8 connections) — ช่องว่างส่วนใหญ่มาจาก <strong>สถาปัตยกรรม cache</strong> ไม่ใช่ภาษาอย่างเดียว
+  </p>
+  <div class="viz-box" data-bb-bench data-md-ignore data-md-summary="กราฟและตัวสลับเปรียบเทียบผล benchmark จริงของ bukuserver-blood กับ Python บนบุ๊กมาร์ก 10,000 รายการ: อ่านทั้งรายการ 95x (5,071 vs 53 req/s), อ่านลิงก์เดียว 60x (177,056 vs 2,944 req/s), ค้นคำที่เจอบ่อย 38x (1,001 vs 26 req/s), อ่าน 20 เขียน 1 23x (67,549 vs 2,880 req/s) และหน้าสถิติ 6.6x (190 vs 29 req/s) โดยระบุชัดเจนว่ารุ่นแรกที่อ่านดิสก์ทุกครั้งเร็วกว่าแค่ 2.8x">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกเวอร์ชันสถาปัตยกรรม">
+        <button type="button" class="viz-seg__btn" data-bb-ver="py" aria-pressed="false">
+          Python (อ่านดิสก์)
+        </button>
+        <button type="button" class="viz-seg__btn" data-bb-ver="v1" aria-pressed="false">
+          Blood v1 (อ่านดิสก์)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-bb-ver="v2" aria-pressed="true">
+          Blood Snapshot (95×)
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good" data-bb-headline>
+        อ่านทั้งรายการ: 5,071 req/s (95×)
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="bb-bars" data-bb-bars></div>
+    </div>
+    <p class="viz-note">
+      Python ใช้ 1 worker ส่วน Blood เก็บคำตอบ JSON ไว้ใน memory และเช็กความเปลี่ยนแปลงไฟล์ก่อนตอบ
+    </p>
+  </div>
+</section>
+<section id="bb-slice">
+  <h2 data-toc="02 · JSON Byte-Slice">
+    2. เทคนิค snapshot.blood: สร้าง JSON ครั้งเดียวแล้วหั่นช่วงส่ง
+  </h2>
+  <p class="viz-lead">
+    กดเลือกบุ๊กมาร์กด้านล่าง — แทนที่จะแปลง row → JSON ใหม่ทุกคำขอ เซิร์ฟเวอร์จำตำแหน่ง <code>[start..end]</code> แล้วตัดข้อความช่วงนั้นส่งทันที
+  </p>
+  <div class="viz-box" data-bb-slice data-md-ignore data-md-summary="ตัวอย่างเทคนิคจาก snapshot.blood ใน bukuserver-blood: สร้างข้อความ JSON ทั้งตารางเก็บไว้ครั้งเดียวและบันทึก offset [start..end] ของแต่ละแถว เมื่อมีคำขออ่านบุ๊กมาร์กเดียวก็ slice ช่วง byte ส่งกลับทันทีแบบไม่ต้อง serialize ใหม่">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกแถวบุ๊กมาร์ก">
+        <button type="button" class="viz-seg__btn is-active" data-slice-id="0" aria-pressed="true">
+          #1 Go
+        </button>
+        <button type="button" class="viz-seg__btn" data-slice-id="1" aria-pressed="false">
+          #2 Rust
+        </button>
+        <button type="button" class="viz-seg__btn" data-slice-id="2" aria-pressed="false">
+          #3 Blood
+        </button>
+        <button type="button" class="viz-seg__btn" data-slice-id="3" aria-pressed="false">
+          #4 Vlang
+        </button>
+      </div>
+      <span class="viz-badge" data-slice-range>
+        slice[1..32]
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="bb-buffer" data-slice-buf></div>
+    </div>
+    <p class="viz-note" data-slice-note>
+      ไม่ต้อง allocate struct ใหม่ ไม่ต้อง escape JSON ซ้ำ — ตัดช่วงส่งได้ทันที
+    </p>
+  </div>
+</section>
+<section id="bb-refs">
+  <h2 data-toc="03 · อ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="/blood/">
+        หน้า Blood ในพอร์ตนี้ (ตัวเลขจริง ผลทดสอบ kill 30 ครั้ง และโค้ดจริง)
+      </a>
+      <span>/blood/</span>
+    </li>
+    <li>
+      <a href="https://github.com/oat1122/buku/blob/master/bench/results/2026-12-28-full-backend.md" target="_blank" rel="noopener noreferrer">
+        Benchmark Report — 2026-12-28-full-backend.md
+      </a>
+      <span>github.com/oat1122/buku</span>
+    </li>
+    <li>
+      <a href="https://github.com/jarun/buku" target="_blank" rel="noopener noreferrer">
+        buku — Original Bookmark Manager (GPLv3)
+      </a>
+      <span>github.com/jarun/buku</span>
+    </li>
+  </ul>
+</section>

@@ -35,6 +35,12 @@ export const sections = [
     name: { th: 'Blood', en: 'Blood' },
     keywords: 'blood lang buku bookmark python sqlite rest api benchmark code knowless โค้ด บุ๊กมาร์ก ความรู้ โน้ต',
   },
+  {
+    id: 'blog',
+    path: '/blog/',
+    name: { th: 'บล็อก', en: 'Blog' },
+    keywords: 'blog articles notes tech updates coding tutorials html css js บล็อก บทความ เทคนิค เขียนโค้ด อัพเดท เทคโนโลยี',
+  },
   { id: 'tools', path: '/tools/', name: { th: 'เครื่องมือ', en: 'Tools' }, keywords: 'skills stack ทักษะ' },
   {
     id: 'about',

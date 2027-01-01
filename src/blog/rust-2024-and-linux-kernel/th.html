@@ -1,0 +1,139 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#rk-bridge">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Rust ↔ C Kernel
+    </span>
+  </a>
+  <a class="viz-chip" href="#rk-2024">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Rust 2024 Edition
+    </span>
+  </a>
+  <a class="viz-chip" href="#rk-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      แหล่งอ้างอิง
+    </span>
+  </a>
+</nav>
+<section id="rk-bridge">
+  <h2 data-toc="01 · Rust ↔ C Kernel">
+    1. Rust คุยกับ C ใน Linux Kernel ยังไง?
+  </h2>
+  <p class="viz-lead">
+    หัวใจคือแยกชั้น <code>unsafe bindgen</code> ออกจากคนเขียนไดรเวอร์ โดยห่อด้วย <strong>Safe Abstraction</strong> ในโหมด <code>#![no_std]</code>
+  </p>
+  <div class="viz-box" data-rk-demo data-md-ignore data-md-summary="จำลองเส้นทางการเรียกฟังก์ชันจาก Safe Rust Driver ข้าม Safe Kernel Abstraction และ unsafe bindgen FFI ไปยัง C Linux Kernel พร้อมกรณีเกิด error -ENOMEM ที่ถูกแปลงกลับมาเป็น Result::Err อย่างปลอดภัย">
+    <div class="viz-toolbar">
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-rk-run="ok">
+          เรียก Driver (สำเร็จ)
+        </button>
+        <button type="button" class="viz-btn viz-btn--danger" data-rk-run="err">
+          จำลอง -ENOMEM
+        </button>
+      </div>
+      <span class="viz-badge" data-rk-badge>
+        #![no_std] Ready
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="rk-layers" data-rk-layers>
+        <div class="rk-layer" data-rk-step="0">
+          <b>
+            1. Safe Rust Driver
+          </b>
+          <span>
+            เขียนโค้ดปกติ ไม่ต้องแตะ unsafe
+          </span>
+        </div>
+        <div class="rk-layer" data-rk-step="1">
+          <b>
+            2. Safe Abstraction
+          </b>
+          <span>
+            ห่อ C API ด้วย RAII Drop + Result
+          </span>
+        </div>
+        <div class="rk-layer rk-layer--unsafe" data-rk-step="2">
+          <b>
+            3. bindgen FFI (unsafe)
+          </b>
+          <span>
+            สร้าง bindings จาก C header อัตโนมัติ
+          </span>
+        </div>
+        <div class="rk-layer" data-rk-step="3">
+          <b>
+            4. C Linux Kernel
+          </b>
+          <span>
+            จัดการฮาร์ดแวร์ / คืน int error code
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note" data-rk-note>
+      สถานะทางการจาก docs.kernel.org: Rust ถูกรวมเข้า mainline ตั้งแต่ Linux 6.1 และยังอยู่ในขั้นพัฒนา/ทดลอง
+    </p>
+  </div>
+</section>
+<section id="rk-2024">
+  <h2 data-toc="02 · Rust 2024">
+    2. สรุป 3 ฟีเจอร์เด่นใน Rust 2024 Edition
+  </h2>
+  <div class="viz-box" data-rk-ed data-md-ignore data-md-summary="ตัวสลับดูตัวอย่างโค้ด 3 ฟีเจอร์เด่นใน Rust 2024 Edition (ปล่อยพร้อม Rust 1.85): Async Closures, Let-Chains และ RPIT Lifetime Capture Rules">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกฟีเจอร์ Rust 2024">
+        <button type="button" class="viz-seg__btn is-active" data-ed="async" aria-pressed="true">
+          Async Closures
+        </button>
+        <button type="button" class="viz-seg__btn" data-ed="let" aria-pressed="false">
+          Let-Chains
+        </button>
+        <button type="button" class="viz-seg__btn" data-ed="rpit" aria-pressed="false">
+          RPIT Capture
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <p class="viz-lead" data-ed-desc>
+        รองรับ <code>async |x| { ... }</code> ที่ยืม borrow ข้าม await ได้ตรงใจขึ้น
+      </p>
+      <div class="rk-code-preview" data-ed-code></div>
+    </div>
+  </div>
+</section>
+<section id="rk-refs">
+  <h2 data-toc="03 · อ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://docs.kernel.org/rust/index.html" target="_blank" rel="noopener noreferrer">
+        The Linux Kernel documentation — Rust in the Linux Kernel
+      </a>
+      <span>docs.kernel.org</span>
+    </li>
+    <li>
+      <a href="https://doc.rust-lang.org/edition-guide/rust-2024/index.html" target="_blank" rel="noopener noreferrer">
+        The Rust Edition Guide — Rust 2024 Edition
+      </a>
+      <span>doc.rust-lang.org</span>
+    </li>
+    <li>
+      <a href="https://rust.docs.kernel.org/" target="_blank" rel="noopener noreferrer">
+        Linux Kernel Rust API Reference
+      </a>
+      <span>rust.docs.kernel.org</span>
+    </li>
+  </ul>
+</section>

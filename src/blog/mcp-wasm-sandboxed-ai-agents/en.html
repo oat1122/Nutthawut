@@ -1,0 +1,116 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#mcp-fw">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Firewall Simulator
+    </span>
+  </a>
+  <a class="viz-chip" href="#mcp-cap">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Capability Matrix
+    </span>
+  </a>
+  <a class="viz-chip" href="#mcp-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      References
+    </span>
+  </a>
+</nav>
+<section id="mcp-fw">
+  <h2 data-toc="01 · Firewall Simulator">
+    1. Prompt Injection Test: Native MCP vs WASI 0.2 Sandbox
+  </h2>
+  <p class="viz-lead">
+    MCP standardizes how agents call tools; <strong>WASI 0.2 + Component Model</strong> enforces capability-based sandboxing around where those tools execute.
+  </p>
+  <div class="viz-box" data-mcp-fw data-md-ignore data-md-summary="Interactive prompt-injection simulator testing three actions (read ~/.ssh, leak env secrets, read allowed /docs) under Native Subprocess MCP vs a WASI 0.2 WebAssembly sandbox.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Pick MCP runtime mode">
+        <button type="button" class="viz-seg__btn" data-fw-mode="native" aria-pressed="false">
+          Native Subprocess
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-fw-mode="wasm" aria-pressed="true">
+          WASI 0.2 Sandbox
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--danger" data-fw-atk="ssh">
+          Read ~/.ssh
+        </button>
+        <button type="button" class="viz-btn viz-btn--danger" data-fw-atk="env">
+          Leak env
+        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-fw-atk="docs">
+          Read /docs
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="mcp-result" data-fw-result>
+        Click a simulated call above to test whether the runtime allows or blocks it.
+      </div>
+    </div>
+  </div>
+</section>
+<section id="mcp-cap">
+  <h2 data-toc="02 · Capability Matrix">
+    2. Per-Tool Permissions with a Capability Matrix
+  </h2>
+  <p class="viz-lead">
+    <strong>Deny-by-default:</strong> a Wasm component cannot touch files, network sockets, or env vars unless the host explicitly grants a handle.
+  </p>
+  <div class="viz-box" data-mcp-cap data-md-ignore data-md-summary="Interactive WASI 0.2 capability matrix allowing toggles for fs:read(/docs), net:http, and env:API_KEY to preview real-time access control decisions.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Toggle capabilities">
+        <button type="button" class="viz-seg__btn is-active" data-cap="fs" aria-pressed="true">
+          fs:read(/docs)
+        </button>
+        <button type="button" class="viz-seg__btn" data-cap="net" aria-pressed="false">
+          net:http
+        </button>
+        <button type="button" class="viz-seg__btn" data-cap="env" aria-pressed="false">
+          env:API_KEY
+        </button>
+      </div>
+      <span class="viz-badge" data-cap-count>
+        1 / 3 granted
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-grid-3" data-cap-cards></div>
+    </div>
+  </div>
+</section>
+<section id="mcp-refs">
+  <h2 data-toc="03 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">
+        Model Context Protocol (MCP) — Official Specification &amp; Docs
+      </a>
+      <span>modelcontextprotocol.io</span>
+    </li>
+    <li>
+      <a href="https://wasi.dev/" target="_blank" rel="noopener noreferrer">
+        WASI — WebAssembly System Interface (WASI 0.2)
+      </a>
+      <span>wasi.dev</span>
+    </li>
+    <li>
+      <a href="https://component-model.bytecodealliance.org/" target="_blank" rel="noopener noreferrer">
+        The WebAssembly Component Model Documentation
+      </a>
+      <span>bytecodealliance.org</span>
+    </li>
+  </ul>
+</section>

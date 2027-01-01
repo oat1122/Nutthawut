@@ -21,6 +21,7 @@ npm run dev
 
 ```
 src/
+  blog/         บทความ Blog แยกโฟลเดอร์ละเรื่อง (ไม่ใช้ .md): meta.js, th.html, en.html, style.css, script.js
   content/      ข้อความทั้งหมดของเว็บ ไทยคู่กับอังกฤษ
     pages/        ข้อความของหน้าแต่ละแบบ
     projects/     โปรเจกต์ละไฟล์: ชื่อ ปัญหาที่แก้ ฟีเจอร์ เครื่องมือ จุดที่ชี้ในภาพ
@@ -63,6 +64,8 @@ dist/           ผลลัพธ์ สร้างใหม่ได้เส
 | Schema.org JSON-LD, `llms.txt`, `robots.txt`, `hreflang` | `src/ui/layout/structured-data.js`, `src/ui/layout/llms.js`, `src/ui/layout/document.js`, `scripts/build.mjs` |
 | ภาพแชร์โซเชียล Open Graph | `public/images/og-cover.png`, `public/images/og-freelance.png` |
 | โค้ดและโน้ต Knowless ของหน้า Blood | `src/content/blood/` |
+| หมวดหมู่ บทความ และแม่แบบ Blog | `src/blog/` (`categories.js`, `_template/`, `<slug>/`) |
+| หน้ารวมและตัวอ่าน Blog | `src/ui/pages/blog.js`, `src/css/pages/blog.css`, `src/js/pages/blog.js` |
 | ภาพหัวใจของหน้า Blood | `src/images/drawings/blood-heart.svg` และ `src/js/pages/blood/heart.js` |
 | สีของหน้า Blood | `src/css/base/skin-blood.css` |
 | CV | วางไฟล์ใหม่ทับ `public/cv/resumeV3-th.pdf` (ไทย) และ `resumeV3.pdf` (อังกฤษ) |
@@ -88,6 +91,12 @@ HTML ในไฟล์ JS เขียนใน ``html`…` `` จะขึ้�
 5. เขียนฉากใน `<ชื่อ>-1.scene.js` ให้จำนวนเท่ากับ `points` ในไฟล์โปรเจกต์ คำสั่งที่ใช้ได้อยู่ใน
    `src/js/stage/scene-tools.js`
 6. รัน `npm test` ถ้าขาดอะไร ข้อความจะบอกชื่อไฟล์
+
+## เพิ่มบทความ Blog ใหม่
+
+1. คัดลอกโฟลเดอร์ `src/blog/_template/` เป็น `src/blog/<ชื่อ-slug>/`
+2. แก้ `meta.js` (ตั้ง `draft: false` เมื่อพร้อมเผยแพร่), เขียนเนื้อหาใน `th.html` กับ `en.html` และเพิ่มสไตล์/การทำงานเฉพาะบทความใน `style.css` กับ `script.js` (ไม่ใส่ `<h1>` และไม่ใช้ `data-action` ในบทความ; บล็อก Demo โต้ตอบให้ใส่ `data-md-ignore data-md-summary="..."` เพื่อให้ระบบสร้างไฟล์ `.md` ให้ AI อ่านได้อย่างสะอาด)
+3. รัน `npm test` เพื่อสร้างหน้า `/blog/<ชื่อ-slug>/`, `/en/blog/<ชื่อ-slug>/` และไฟล์ Markdown คู่กัน (`/blog/<ชื่อ-slug>.md`, `/en/blog/<ชื่อ-slug>.md`) พร้อมตรวจลิงก์และตัวแปร CSS
 
 ## ข้อมูลในภาพหน้าจอ
 

@@ -1,4 +1,5 @@
 // Generates llms.txt and llms-full.txt (llmstxt.org format) for AI search engines, AIO and GEO citation.
+import { blogPosts, categoryById } from '../../blog/index.js';
 import { bloodLinks, bloodWords, speeds } from '../../content/pages/blood.js';
 import { freelanceFaqs, freelanceServices, workSteps } from '../../content/pages/freelance.js';
 import { jobs, profile } from '../../content/profile.js';
@@ -26,6 +27,7 @@ export function renderLlmsTxt() {
     `- Freelance Services (สารพัดรับจ้างสาย Tech): [EN](${site.url}en/freelance/) | [TH](${site.url}freelance/) — Scoped quoting, interactive brief builder, process and FAQs.`,
     `- Work (${projects.length} Projects): [EN](${site.url}en/work/) | [TH](${site.url}work/) — Filterable showcase across ERP, CRM, AI, SEO, web and infrastructure.`,
     `- Blood (bukuserver-blood): [EN](${site.url}en/blood/) | [TH](${site.url}blood/) — ${plain(bloodWords.description.en)}`,
+    `- Blog (${blogPosts.length} ${blogPosts.length === 1 ? 'post' : 'posts'}): [EN](${site.url}en/blog/) ([.md](${site.url}en/blog.md)) | [TH](${site.url}blog/) ([.md](${site.url}blog.md)) — Bilingual world tech updates and coding techniques authored in HTML, CSS, and JavaScript.`,
     `- Tools & Tech Stack: [EN](${site.url}en/tools/) | [TH](${site.url}tools/) — Core technologies mapped to real projects.`,
     `- About & Experience: [EN](${site.url}en/about/) | [TH](${site.url}about/) — Work history, education and workflow.`,
     `- Contact: [EN](${site.url}en/contact/) | [TH](${site.url}contact/) — Direct contact and pre-filled message composer.`,
@@ -39,6 +41,12 @@ export function renderLlmsTxt() {
     ...projects.map(
       (project) =>
         `- ${project.name}: [EN](${site.url}en/work/${project.id}/) | [TH](${site.url}work/${project.id}/) — ${plain(project.tag.en)}`,
+    ),
+    '',
+    `## Blog (${blogPosts.length} ${blogPosts.length === 1 ? 'Post' : 'Posts'})`,
+    ...blogPosts.map(
+      (post) =>
+        `- ${plain(post.title.en)}: [EN](${site.url}en/blog/${post.slug}/) ([.md](${site.url}en/blog/${post.slug}.md)) | [TH](${site.url}blog/${post.slug}/) ([.md](${site.url}blog/${post.slug}.md)) — ${plain(post.summary.en)}`,
     ),
     '',
     '## Extended Context',
@@ -116,6 +124,16 @@ export function renderLlmsFullTxt() {
       (row) => `- ${row.name.en}: ${row.times}x faster (Blood ${row.blood} req/s vs Python ${row.python} req/s)`,
     ),
     '',
+    `## Blog Articles (${blogPosts.length})`,
+    ...blogPosts.flatMap((post) => [
+      `### ${plain(post.title.en)} / ${plain(post.title.th)} — EN: ${site.url}en/blog/${post.slug}/ (MD: ${site.url}en/blog/${post.slug}.md) | TH: ${site.url}blog/${post.slug}/ (MD: ${site.url}blog/${post.slug}.md)`,
+      `- Date: ${post.date}`,
+      `- Category: ${categoryById(post.category).name.en} / ${categoryById(post.category).name.th}`,
+      `- Tags: ${post.tags.join(', ')}`,
+      `- Summary (EN): ${plain(post.summary.en)}`,
+      `- Summary (TH): ${plain(post.summary.th)}`,
+      '',
+    ]),
     '## Live Public Websites',
     ...websites.map((item) => `- https://${item.host} (${item.madeWith}): ${item.purpose.en}`),
     '',

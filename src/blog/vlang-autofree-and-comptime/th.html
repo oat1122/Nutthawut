@@ -1,0 +1,156 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#vl-free">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Autofree Stepper
+    </span>
+  </a>
+  <a class="viz-chip" href="#vl-comp">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      $comptime Code-Gen
+    </span>
+  </a>
+  <a class="viz-chip" href="#vl-refs">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      แหล่งอ้างอิง
+    </span>
+  </a>
+</nav>
+<section id="vl-free">
+  <h2 data-toc="01 · Autofree">
+    1. -autofree: แทรก free() ตั้งแต่ตอน Compile
+  </h2>
+  <p class="viz-lead">
+    กดทีละขั้นเพื่อดูว่าคอมไพเลอร์ V วิเคราะห์อายุตัวแปรและคืนแรมตอนจบ scope ให้เองโดยไม่ต้องรอ Stop-the-world GC
+  </p>
+  <div class="viz-box" data-vl-free data-md-ignore data-md-summary="จำลองการทำงานทีละบรรทัดของแฟล็ก -autofree ในภาษา V: จอง array และ string ใน heap ใช้งาน แล้วคอมไพเลอร์แทรกคำสั่ง free() คืนแรมอัตโนมัติทันทีที่จบ scope โดยไม่ต้องรอ runtime GC">
+    <div class="viz-toolbar">
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-vl-step>
+          ขั้นถัดไป →
+        </button>
+        <button type="button" class="viz-btn" data-vl-reset>
+          เริ่มใหม่
+        </button>
+      </div>
+      <span class="viz-badge" data-vl-badge>
+        Heap: 0 allocs
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="vl-steps" data-vl-steps>
+        <div class="vl-line is-active" data-vl-line="0">
+          <code>
+            1. fn build_report() {
+          </code>
+          <span>
+            เข้า scope
+          </span>
+        </div>
+        <div class="vl-line" data-vl-line="1">
+          <code>
+            2. mut items := []string{}
+          </code>
+          <span>
+            จอง heap #1
+          </span>
+        </div>
+        <div class="vl-line" data-vl-line="2">
+          <code>
+            3. buf := items.join(',')
+          </code>
+          <span>
+            จอง heap #2
+          </span>
+        </div>
+        <div class="vl-line vl-line--auto" data-vl-line="3">
+          <code>
+            4. [autofree] items.free(); buf.free()
+          </code>
+          <span>
+            คอมไพเลอร์แทรกให้!
+          </span>
+        </div>
+        <div class="vl-line" data-vl-line="4">
+          <code>
+            5. }
+          </code>
+          <span>
+            Heap สะอาด 0 leak
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="viz-note">
+      ถ้าฟังก์ชันไหนอยากจัดการแรมเอง สามารถติด attribute <code>@[manualfree]</code> หรือคอมไพล์ด้วย <code>-gc none</code> ได้
+    </p>
+  </div>
+</section>
+<section id="vl-comp">
+  <h2 data-toc="02 · $comptime">
+    2. $for field in T.fields: สร้างโค้ดก่อนโปรแกรมรัน
+  </h2>
+  <p class="viz-lead">
+    ติ๊กเปิด-ปิดฟิลด์ของ <code>struct User</code> แล้วดูโค้ดที่ V ขยายออกมาให้ตอน Compile — ไม่มี overhead ของ runtime reflection
+  </p>
+  <div class="viz-box" data-vl-comp data-md-ignore data-md-summary="เครื่องมือทดลอง $for field in T.fields ของ Vlang: เปิด-ปิดฟิลด์ id, name, role, active ใน struct User เพื่อดูคอมไพเลอร์คลี่ loop ออกเป็นโค้ด serializer จริงแบบ zero runtime reflection">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกฟิลด์ใน struct">
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="id" aria-pressed="true">
+          id
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="name" aria-pressed="true">
+          name
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="role" aria-pressed="true">
+          role
+        </button>
+        <button type="button" class="viz-seg__btn" data-vl-field="active" aria-pressed="false">
+          active
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good">
+        Compile-Time Only
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="vl-gen" data-vl-out></div>
+    </div>
+    <p class="viz-note">
+      V ยังมี <code>$embed_file('path')</code> สำหรับฝังไฟล์ template/asset เข้าไปใน binary ตัวเดียวได้ทันที
+    </p>
+  </div>
+</section>
+<section id="vl-refs">
+  <h2 data-toc="03 · อ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://vlang.io/" target="_blank" rel="noopener noreferrer">
+        The V Programming Language — Official Site
+      </a>
+      <span>vlang.io</span>
+    </li>
+    <li>
+      <a href="https://docs.vlang.io/memory-management.html" target="_blank" rel="noopener noreferrer">
+        V Documentation — Memory Management &amp; Autofree
+      </a>
+      <span>docs.vlang.io</span>
+    </li>
+    <li>
+      <a href="https://docs.vlang.io/compile-time-reflection.html" target="_blank" rel="noopener noreferrer">
+        V Documentation — Compile-Time Reflection ($if / $for / $embed_file)
+      </a>
+      <span>docs.vlang.io</span>
+    </li>
+  </ul>
+</section>
