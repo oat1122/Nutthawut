@@ -1,118 +1,158 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>95×</b><span>List Read (5,071 vs 53 req/s)</span></div>
+  <div class="viz-kpi"><b>177,056</b><span>req/s Single Read (60×)</span></div>
+  <div class="viz-kpi"><b>1.7 ms</b><span>Tail latency cut from 2,712 ms</span></div>
+  <div class="viz-kpi"><b>30 / 30</b><span>Mid-write kills, 0 lost rows</span></div>
+</div>
 <nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
-  <a class="viz-chip" href="#bb-bench">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Real 95× Results
-    </span>
-  </a>
-  <a class="viz-chip" href="#bb-slice">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      JSON Byte-Slice
-    </span>
-  </a>
-  <a class="viz-chip" href="#bb-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      References
-    </span>
-  </a>
+  <a class="viz-chip" href="#bb-bench"><span class="viz-chip__num">01</span><span class="viz-chip__label">Benchmark 2.8× → 95×</span></a>
+  <a class="viz-chip" href="#bb-arch"><span class="viz-chip__num">02</span><span class="viz-chip__label">4-Path Architecture</span></a>
+  <a class="viz-chip" href="#bb-slice"><span class="viz-chip__num">03</span><span class="viz-chip__label">JSON Slice + Watcher</span></a>
+  <a class="viz-chip" href="#bb-war"><span class="viz-chip__num">04</span><span class="viz-chip__label">Knowless War Stories</span></a>
 </nav>
 <section id="bb-bench">
-  <h2 data-toc="01 · Real 95× Results">
-    1. Version 1 Was Only 2.8× — Dropping Disk Reads Hit 95×
-  </h2>
-  <p class="viz-lead">
-    Tested on Apple M4 with 10,000 bookmarks (8 connections). Most of the jump came from <strong>caching architecture</strong>, not language syntax alone.
-  </p>
-  <div class="viz-box" data-bb-bench data-md-ignore data-md-summary="Interactive benchmark explorer using real bukuserver-blood vs Python numbers (10,000 bookmarks, Apple M4): read whole list 95x (5,071 vs 53 req/s), single bookmark 60x (177,056 vs 2,944 req/s), common search 38x (1,001 vs 26 req/s), 20 reads / 1 write 23x (67,549 vs 2,880 req/s), and stats page 6.6x (190 vs 29 req/s). First disk-reading Blood prototype was only 2.8x faster.">
+  <h2 data-toc="01 · 5-Workload Bench">1. V1 Was Only 2.8× — Dropping Per-Request Disk I/O Hit 95×</h2>
+  <p class="viz-lead">Measured on an Apple M4 with 10,000 bookmarks (8 connections, Python 1 worker) — toggle 3 architectures live.</p>
+  <div class="viz-box" data-bb-bench data-md-ignore data-md-summary="Interactive switcher comparing real bukuserver-blood benchmarks against Python (10,000 bookmarks, Apple M4): List 95x (5,071 vs 53), Single 60x (177,056 vs 2,944), Search 38x (1,001 vs 26), 20R/1W 23x (67,549 vs 2,880), Stats 6.6x (190 vs 29), noting disk-reading v1 was only 2.8x.">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="Pick architecture version">
-        <button type="button" class="viz-seg__btn" data-bb-ver="py" aria-pressed="false">
-          Python (disk)
-        </button>
-        <button type="button" class="viz-seg__btn" data-bb-ver="v1" aria-pressed="false">
-          Blood v1 (disk)
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-bb-ver="v2" aria-pressed="true">
-          Blood Snapshot (95×)
-        </button>
+        <button type="button" class="viz-seg__btn" data-bb-ver="py" aria-pressed="false">Python (Disk)</button>
+        <button type="button" class="viz-seg__btn" data-bb-ver="v1" aria-pressed="false">Blood v1 (2.8×)</button>
+        <button type="button" class="viz-seg__btn is-active" data-bb-ver="v2" aria-pressed="true">Blood Snapshot (95×)</button>
       </div>
-      <span class="viz-badge viz-status--good" data-bb-headline>
-        List read: 5,071 req/s (95×)
-      </span>
+      <span class="viz-badge viz-status--good" data-bb-headline>List Read: 5,071 req/s (95×)</span>
     </div>
     <div class="viz-stage">
       <div class="bb-bars" data-bb-bars></div>
+      <div class="viz-log is-good" data-bb-log>Fast-path: checks bookmarks.db mtime and serves pre-encoded JSON from RAM.</div>
     </div>
-    <p class="viz-note">
-      Python ran with 1 worker; Blood kept pre-rendered JSON in memory and validated file state before serving.
-    </p>
+  </div>
+  <ol class="viz-steps">
+    <li><b>01</b><div><h3>Language Switch Alone Gave Only 2.8×</h3><p>Blood v1 still read SQLite from disk and re-encoded JSON on every request just like Python, keeping the bottleneck on I/O and encoding.</p></div></li>
+    <li><b>02</b><div><h3>In-Memory Snapshot + mtime Check (→ 95×)</h3><p><code>snapshot.blood</code> builds the JSON buffer once and serves byte slices straight from RAM whenever <code>bookmarks.db</code> is unchanged.</p></div></li>
+    <li><b>03</b><div><h3>Offloading Slow Fetches to a Worker (2,712 ms → 1.7 ms)</h3><p>Moving external URL fetching off the main event loop cut worst-case wait times for concurrent requests dramatically.</p></div></li>
+  </ol>
+</section>
+<section id="bb-arch">
+  <h2 data-toc="02 · 4-Path Architecture">2. Inside bukuserver-blood: 4 Concurrent Request Paths</h2>
+  <div class="viz-box" data-md-ignore data-md-summary="SVG architecture diagram of bukuserver-blood showing Read Fast-Path via snapshot.blood (5k-177k req/s), Durable Write Path committing SQLite first, 100 ms CLI watcher (~60 ms page refresh), and Slow Fetch Worker (2,712 ms -> 1.7 ms).">
+    <div class="viz-stage">
+      <svg class="viz-svg bb-svg" viewBox="0 0 640 205" aria-hidden="true">
+        <rect class="viz-svg__box" x="18" y="20" width="150" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="93" y="44" text-anchor="middle">1. Read Fast-Path</text>
+        <text class="viz-svg__sub" x="93" y="62" text-anchor="middle">stat(db) == unchanged</text>
+        <rect class="viz-svg__box" x="245" y="20" width="155" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="322" y="44" text-anchor="middle">snapshot.blood (RAM)</text>
+        <text class="viz-svg__sub" x="322" y="62" text-anchor="middle">O(1) slice [start..end]</text>
+        <rect class="viz-svg__box" x="470" y="20" width="152" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="546" y="44" text-anchor="middle">HTTP 200 OK</text>
+        <text class="viz-svg__sub" x="546" y="62" text-anchor="middle">5k–177k req/s</text>
+        <path class="viz-svg__beam viz-svg__beam--good bb-dash" d="M168 49 L245 49"></path>
+        <path class="viz-svg__beam viz-svg__beam--good bb-dash" d="M400 49 L470 49"></path>
+        <rect class="viz-svg__box" x="18" y="122" width="150" height="62" rx="4"></rect>
+        <text class="viz-svg__text" x="93" y="148" text-anchor="middle">2. Write / POST</text>
+        <text class="viz-svg__sub" x="93" y="166" text-anchor="middle">Durable commit first</text>
+        <rect class="viz-svg__box" x="245" y="122" width="155" height="62" rx="4"></rect>
+        <text class="viz-svg__text" x="322" y="148" text-anchor="middle">bookmarks.db (SQLite)</text>
+        <text class="viz-svg__sub" x="322" y="166" text-anchor="middle">3. CLI watcher 100 ms</text>
+        <rect class="viz-svg__box" x="470" y="122" width="152" height="62" rx="4"></rect>
+        <text class="viz-svg__text" x="546" y="148" text-anchor="middle">4. Slow Fetch Worker</text>
+        <text class="viz-svg__sub" x="546" y="166" text-anchor="middle">2,712 ms → 1.7 ms</text>
+        <path class="viz-svg__beam bb-dash" d="M168 153 L245 153"></path>
+        <path class="viz-svg__beam bb-dash" d="M322 122 L322 78"></path>
+        <path class="viz-svg__beam viz-svg__beam--bad bb-dash" d="M400 153 L470 153"></path>
+      </svg>
+      <div class="viz-callout viz-callout--good callout">
+        <strong>Durability First:</strong> Writes always commit to <code>bookmarks.db</code> before responding 200 OK — surviving 30 mid-write server kills with zero lost rows out of 39,926 bookmarks.
+      </div>
+    </div>
   </div>
 </section>
 <section id="bb-slice">
-  <h2 data-toc="02 · JSON Byte-Slice">
-    2. The snapshot.blood Trick: Build JSON Once, Slice by Offset
-  </h2>
-  <p class="viz-lead">
-    Click a bookmark below — instead of re-serializing every request, the server records <code>[start..end]</code> offsets inside one JSON buffer.
-  </p>
-  <div class="viz-box" data-bb-slice data-md-ignore data-md-summary="Interactive buffer visualizer illustrating snapshot.blood: pre-serializes all rows into one JSON buffer once and stores [start..end] byte offsets so single-bookmark lookups slice directly without re-allocating or re-escaping JSON.">
+  <h2 data-toc="03 · JSON Slice + Watcher">3. snapshot.blood + vault.blood: O(1) Slices &amp; CLI Watching</h2>
+  <p class="viz-lead">Pick a bookmark to inspect its <code>[start..end]</code> offset, or trigger <strong>Simulate CLI Edit</strong> to watch the watcher refresh in ~60 ms.</p>
+  <div class="viz-box" data-bb-slice data-md-ignore data-md-summary="Interactive snapshot.blood byte-slice simulator with a Simulate CLI Edit button showing how vault.blood detects external changes in ~60 ms.">
     <div class="viz-toolbar">
-      <div class="viz-seg" role="group" aria-label="Select bookmark row">
-        <button type="button" class="viz-seg__btn is-active" data-slice-id="0" aria-pressed="true">
-          #1 Go
-        </button>
-        <button type="button" class="viz-seg__btn" data-slice-id="1" aria-pressed="false">
-          #2 Rust
-        </button>
-        <button type="button" class="viz-seg__btn" data-slice-id="2" aria-pressed="false">
-          #3 Blood
-        </button>
-        <button type="button" class="viz-seg__btn" data-slice-id="3" aria-pressed="false">
-          #4 Vlang
-        </button>
+      <div class="viz-seg" role="group" aria-label="Pick bookmark row">
+        <button type="button" class="viz-seg__btn is-active" data-slice-id="0" aria-pressed="true">#1 Go</button>
+        <button type="button" class="viz-seg__btn" data-slice-id="1" aria-pressed="false">#2 Rust</button>
+        <button type="button" class="viz-seg__btn" data-slice-id="2" aria-pressed="false">#3 Blood</button>
+        <button type="button" class="viz-seg__btn" data-slice-id="3" aria-pressed="false">#4 Vlang</button>
       </div>
-      <span class="viz-badge" data-slice-range>
-        slice[1..32]
-      </span>
+      <button type="button" class="viz-btn viz-btn--accent" data-slice-cli>Simulate CLI Edit</button>
+      <span class="viz-badge" data-slice-range>slice[1..24]</span>
     </div>
     <div class="viz-stage">
       <div class="bb-buffer" data-slice-buf></div>
+      <div class="viz-log" data-slice-note>O(1) offset slice — zero per-request JSON serialization or escaping.</div>
     </div>
-    <p class="viz-note" data-slice-note>
-      Zero struct allocations, zero repeated JSON escaping — just return the byte slice.
-    </p>
+  </div>
+  <pre data-lang="PSEUDOCODE"><code><span class="tok-com">// Fast-path check: compare file metadata with RAM snapshot</span>
+<span class="tok-at">if</span> <span class="tok-val">file_state</span> <span class="tok-punct">==</span> <span class="tok-val">snapshot.state</span> <span class="tok-punct">{</span>
+  <span class="tok-at">return</span> <span class="tok-val">snapshot.json</span><span class="tok-punct">[</span><span class="tok-val">row.start</span><span class="tok-punct">..</span><span class="tok-val">row.end</span><span class="tok-punct">]</span> <span class="tok-com">// 0 DB read, 0 JSON encode</span>
+<span class="tok-punct">}</span>
+<span class="tok-prop">reload_changed_row_or_snapshot</span><span class="tok-punct">()</span>
+
+<span class="tok-com">// Background watcher: poll every 0.1s for external terminal CLI edits</span>
+<span class="tok-at">every</span> <span class="tok-prop">100ms</span> <span class="tok-punct">{</span>
+  <span class="tok-at">if</span> <span class="tok-prop">stat</span><span class="tok-punct">(</span><span class="tok-val">"bookmarks.db"</span><span class="tok-punct">)</span> <span class="tok-punct">!=</span> <span class="tok-val">last_stat</span> <span class="tok-punct">{</span> <span class="tok-prop">refresh_snapshot</span><span class="tok-punct">();</span> <span class="tok-prop">notify_clients</span><span class="tok-punct">()</span> <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="bb-war">
+  <h2 data-toc="04 · Knowless War Stories">4. Four Real War Stories From Knowless</h2>
+  <div class="viz-grid-2">
+    <article class="viz-card">
+      <h3>1. One Slow Request Blocked Everyone</h3>
+      <p>Fetching an external page stalled other requests up to <strong>2,712 ms</strong> on the shared event loop. Offloading to a worker cut wait times to <strong>1.7 ms max</strong>.</p>
+    </article>
+    <article class="viz-card">
+      <h3>2. Thai Regex Mismatch vs Python</h3>
+      <p><code>\w \b $</code> diverged silently because Blood treats Thai vowel/tone marks as word characters while Python does not. Solved with a custom character table + syntax translator.</p>
+    </article>
+    <article class="viz-card">
+      <h3>3. Linear &amp; Borrow Compiler Traps</h3>
+      <p>Hit <code>linear_not_consumed</code> (close via <code>defer</code>, open server last), <code>view_escapes</code> (<code>clone</code>/<code>to_vec</code>), <code>worker_violation</code>, and <code>untyped_literal</code> (<code>-1i64</code>).</p>
+    </article>
+    <article class="viz-card">
+      <h3>4. Fresh-Clone Dependency Trap</h3>
+      <p>Local builds passed while fresh clones failed with <code>bsqlite path cannot be verified</code>. Required running <code>blood pkg fetch</code> first and verifying from an empty folder.</p>
+    </article>
+  </div>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">Verification Test</th><th scope="col">Actual Result</th></tr></thead>
+      <tbody>
+        <tr><td>30 mid-write server kills</td><td>0 bookmarks lost out of 39,926</td></tr>
+        <tr><td>7.6M mixed requests in 3 min</td><td>0 errors across reads/writes/searches</td></tr>
+        <tr><td>1,886 parity checks vs Python</td><td>1,824 exact matches (62 intentional diffs)</td></tr>
+        <tr><td>Substring / Regex search (20× goal)</td><td><strong>17×</strong> and <strong>18×</strong> (slightly shy of 20×)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>Lessons for Any Stack</h3>
+      <ul>
+        <li>Always compare equal architectures before attributing wins purely to a language.</li>
+        <li>Move slow outbound network fetches off your core HTTP event loop.</li>
+        <li>Verify README setup steps from a clean clone before publishing.</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>Current Limitations</h3>
+      <ul>
+        <li>Listens on <code>127.0.0.1</code> only over plain HTTP.</li>
+        <li>Tested exclusively on Apple silicon (Apple M4).</li>
+        <li>Blood is pre-alpha — back up <code>bookmarks.db</code> first.</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section id="bb-refs">
-  <h2 data-toc="03 · References">
-    References
-  </h2>
+  <h2 data-toc="05 · References">References</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="/blood/">
-        Blood showcase page on this portfolio (real metrics, 30-kill test, and code)
-      </a>
-      <span>/blood/</span>
-    </li>
-    <li>
-      <a href="https://github.com/oat1122/buku/blob/master/bench/results/2026-12-28-full-backend.md" target="_blank" rel="noopener noreferrer">
-        Benchmark Report — 2026-12-28-full-backend.md
-      </a>
-      <span>github.com/oat1122/buku</span>
-    </li>
-    <li>
-      <a href="https://github.com/jarun/buku" target="_blank" rel="noopener noreferrer">
-        buku — Original Bookmark Manager (GPLv3)
-      </a>
-      <span>github.com/jarun/buku</span>
-    </li>
+    <li><a href="/blood/">Blood Page in This Portfolio (Code + Knowless)</a><span>/blood/</span></li>
+    <li><a href="https://github.com/oat1122/buku/blob/master/bench/results/2026-12-28-full-backend.md" target="_blank" rel="noopener noreferrer">Benchmark Report — 2026-12-28-full-backend.md</a><span>github.com/oat1122/buku</span></li>
+    <li><a href="https://github.com/jarun/buku" target="_blank" rel="noopener noreferrer">buku — Original Bookmark Manager (GPLv3)</a><span>github.com/jarun/buku</span></li>
   </ul>
 </section>

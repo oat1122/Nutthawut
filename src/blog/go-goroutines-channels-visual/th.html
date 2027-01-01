@@ -1,170 +1,203 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>~2 KB</b><span>ขนาด stack เริ่มต้นต่อ goroutine</span></div>
+  <div class="viz-kpi"><b>M:N</b><span>G-M-P Scheduler กระจายลงทุก core</span></div>
+  <div class="viz-kpi"><b>256</b><span>ช่อง local run queue ต่อหนึ่ง P</span></div>
+  <div class="viz-kpi"><b>ctx.Done()</b><span>ปิดงานสะอาดกัน leak</span></div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
-  <a class="viz-chip" href="#ch-pipe">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Channel Buffer
-    </span>
-  </a>
-  <a class="viz-chip" href="#ch-pool">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Worker Pool + Cancel
-    </span>
-  </a>
-  <a class="viz-chip" href="#ch-code">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      โค้ดใช้งานจริง
-    </span>
-  </a>
-  <a class="viz-chip" href="#ch-refs">
-    <span class="viz-chip__num">
-      04
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
-  </a>
+  <a class="viz-chip" href="#ch-gmp"><span class="viz-chip__num">01</span><span class="viz-chip__label">G-M-P Scheduler</span></a>
+  <a class="viz-chip" href="#ch-pipe"><span class="viz-chip__num">02</span><span class="viz-chip__label">Channel &amp; hchan</span></a>
+  <a class="viz-chip" href="#ch-pool"><span class="viz-chip__num">03</span><span class="viz-chip__label">Live Worker Pool</span></a>
+  <a class="viz-chip" href="#ch-code"><span class="viz-chip__num">04</span><span class="viz-chip__label">โค้ด &amp; 6 กับดัก</span></a>
 </nav>
+<section id="ch-gmp">
+  <h2 data-toc="01 · G-M-P Scheduler">1. เบื้องหลังความเบา: G-M-P Scheduler &amp; Work Stealing</h2>
+  <p class="viz-lead">ทำไม Go เปิดได้เป็นแสน goroutine ขณะที่ OS thread หลักพันก็หนักแล้ว — เพราะ runtime จับคู่ <strong>G</strong> (งาน) เข้า <strong>M</strong> (OS thread) ผ่าน <strong>P</strong> (คิวประจำคอร์)</p>
+  <div class="viz-box" data-md-ignore data-md-summary="แผนภาพ SVG ของ Go G-M-P Scheduler แสดงความสัมพันธ์ระหว่าง G (Goroutine stack ~2 KB), P (Logical Processor ที่มี local run queue 256 ช่อง), M (OS Thread), Work Stealing ระหว่าง P และ netpoller ที่ย้าย I/O blocking ออกจาก OS thread">
+    <div class="viz-stage">
+      <svg class="viz-svg gmp-svg" viewBox="0 0 640 210" aria-hidden="true">
+        <rect class="viz-svg__box" x="18" y="18" width="175" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="105" y="42" text-anchor="middle">Global Run Queue</text>
+        <text class="viz-svg__sub" x="105" y="60" text-anchor="middle">G9 · G10 · G11 ...</text>
+        <rect class="viz-svg__box" x="447" y="18" width="175" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="534" y="42" text-anchor="middle">netpoller (epoll/kqueue)</text>
+        <text class="viz-svg__sub" x="534" y="60" text-anchor="middle">Socket / HTTP I/O Wait</text>
+        <rect class="viz-svg__box" x="62" y="106" width="210" height="86" rx="4"></rect>
+        <text class="viz-svg__text" x="167" y="128" text-anchor="middle">P0 (Local Q: 256 slots)</text>
+        <text class="viz-svg__sub" x="167" y="146" text-anchor="middle">[G1] [G2] [G3] [G4]</text>
+        <text class="viz-svg__sub" x="167" y="172" text-anchor="middle">M0 (OS Thread) ← Running G0</text>
+        <rect class="viz-svg__box" x="368" y="106" width="210" height="86" rx="4"></rect>
+        <text class="viz-svg__text" x="473" y="128" text-anchor="middle">P1 (Local Q: idle)</text>
+        <text class="viz-svg__sub" x="473" y="146" text-anchor="middle">[ empty → steal 50%! ]</text>
+        <text class="viz-svg__sub" x="473" y="172" text-anchor="middle">M1 (OS Thread) ← Idle</text>
+        <path class="viz-svg__beam gmp-dash" d="M120 76 L150 106"></path>
+        <path class="viz-svg__beam viz-svg__beam--good gmp-dash" d="M272 146 L368 146"></path>
+        <text class="viz-svg__sub" x="320" y="138" text-anchor="middle">Work Steal</text>
+        <path class="viz-svg__beam viz-svg__beam--bad gmp-dash" d="M510 106 L525 76"></path>
+      </svg>
+      <div class="viz-grid-3">
+        <div class="viz-card"><h3>G · Goroutine</h3><p>เริ่มที่ ~2 KB โตและหด stack ได้เอง สลับงานใน user space เร็วกว่า OS context switch มาก</p></div>
+        <div class="viz-card"><h3>P · Processor</h3><p>มีจำนวนเท่ากับ <code>GOMAXPROCS</code> ถือ local queue 256 งาน และขโมยงานครึ่งหนึ่งจาก P ข้างๆ ได้เมื่อว่าง</p></div>
+        <div class="viz-card"><h3>M + netpoller</h3><p>หาก G รอ network I/O ตัว runtime จะพัก G ไว้ที่ epoll/kqueue ทำให้ M ไปรัน G อื่นต่อได้ทันที</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="ch-pipe">
-  <h2 data-toc="01 · Channel Buffer">
-    1. Buffered vs Unbuffered Channel
-  </h2>
-  <p class="viz-lead">
-    buffer = 0 ผู้ส่งต้องรอผู้รับทันที แต่ถ้าตั้ง buffer ไว้ ผู้ส่งหย่อนงานลงท่อแล้วไปทำงานอื่นต่อได้จนกว่าท่อจะเต็ม
-  </p>
-  <div class="viz-box" data-ch-demo data-md-ignore data-md-summary="จำลองท่อ Channel ใน Go ปรับขนาด buffer ได้ 0, 2, หรือ 4 กด Send เพื่อหย่อนงานและ Receive เพื่อดึงงานออก เมื่อท่อเต็มจะแสดงสถานะ Sender BLOCKED ทันทีเพื่อให้เข้าใจสาเหตุของ deadlock อย่างเห็นภาพ">
+  <h2 data-toc="02 · Channel &amp; hchan">2. Buffered vs Unbuffered Channel &amp; ไส้ใน hchan</h2>
+  <p class="viz-lead">ปรับขนาด <code>cap</code> เพื่อดูจังหวะที่ท่อเต็มจน Sender ต้องหยุดรอ (backpressure) และดูโครงสร้าง <code>runtime.hchan</code> ด้านล่าง</p>
+  <div class="viz-box" data-ch-demo data-md-ignore data-md-summary="จำลองท่อ Channel ใน Go ที่รันส่ง-รับอัตโนมัติทันทีที่เปิดหน้า ปรับ buffer cap=0/2/4 และกด Send/Receive เองได้ แสดงสถานะ Sender BLOCKED เมื่อท่อเต็มและปลดล็อกเมื่อผู้รับดึงงานออก">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="ขนาด buffer">
-        <button type="button" class="viz-seg__btn" data-ch-cap="0" aria-pressed="false">
-          cap = 0
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-ch-cap="2" aria-pressed="true">
-          cap = 2
-        </button>
-        <button type="button" class="viz-seg__btn" data-ch-cap="4" aria-pressed="false">
-          cap = 4
-        </button>
+        <button type="button" class="viz-seg__btn" data-ch-cap="0" aria-pressed="false">cap = 0</button>
+        <button type="button" class="viz-seg__btn is-active" data-ch-cap="2" aria-pressed="true">cap = 2</button>
+        <button type="button" class="viz-seg__btn" data-ch-cap="4" aria-pressed="false">cap = 4</button>
       </div>
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-ch-send>
-          Send →
-        </button>
-        <button type="button" class="viz-btn" data-ch-recv>
-          ← Receive
-        </button>
+        <button type="button" class="viz-play is-playing" data-ch-auto aria-pressed="true"><i class="viz-play__dot" aria-hidden="true"></i><span data-ch-auto-label>วิ่งอัตโนมัติ</span></button>
+        <button type="button" class="viz-btn viz-btn--accent" data-ch-send>Send →</button>
+        <button type="button" class="viz-btn" data-ch-recv>← Receive</button>
       </div>
     </div>
     <div class="viz-stage">
       <div class="ch-pipe-row">
-        <div class="ch-node" data-ch-sender>
-          <b>
-            Sender
-          </b>
-          <span data-ch-sender-state>
-            พร้อมส่ง
-          </span>
-        </div>
+        <div class="ch-node" data-ch-sender><b>Sender</b><span data-ch-sender-state>พร้อมส่ง</span></div>
         <div class="ch-tube" data-ch-tube></div>
-        <div class="ch-node">
-          <b>
-            Receiver
-          </b>
-          <span data-ch-recv-count>
-            รับแล้ว: 0
-          </span>
-        </div>
+        <div class="ch-node"><b>Receiver</b><span data-ch-recv-count>รับแล้ว: 0</span></div>
       </div>
+      <div class="viz-log" data-ch-note>กำลังส่งงานผ่านท่อ buffer...</div>
     </div>
-    <p class="viz-note" data-ch-note>
-      ลองกด Send ติดกันหลายครั้งเพื่อดูจังหวะที่ผู้ส่งโดนบล็อกเมื่อท่อเต็ม
-    </p>
+  </div>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--accent" style="--span: 2">
+      <b>buf (Ring Buffer)</b>
+      <code>circular array</code>
+      <span>เก็บข้อมูลได้สูงสุด <code>cap</code> ชิ้นเมื่อเป็น buffered channel</span>
+    </div>
+    <div class="viz-bit" style="--span: 1">
+      <b>sendx / recvx</b>
+      <code>uint index</code>
+      <span>ตำแหน่งเขียนและอ่านถัดไปใน ring buffer</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>sendq / recvq</b>
+      <code>waitq (sudog)</code>
+      <span>คิวของ goroutine ที่กำลังนอนรอส่งหรือรอรับ</span>
+    </div>
+    <div class="viz-bit" style="--span: 1">
+      <b>lock</b>
+      <code>runtime.mutex</code>
+      <span>กัน race ตอนแก้คิว/buffer ข้าม OS threads</span>
+    </div>
+  </div>
+  <h3 class="viz-subhead">ตารางกฎเหล็ก Channel (3×3 Axiom Matrix)</h3>
+  <div class="viz-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">สถานะ Channel</th>
+          <th scope="col">Send (<code>ch &lt;- v</code>)</th>
+          <th scope="col">Receive (<code>&lt;-ch</code>)</th>
+          <th scope="col">Close (<code>close(ch)</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>nil</code> channel</td><td>Block ตลอดกาล</td><td>Block ตลอดกาล</td><td><strong>PANIC</strong></td></tr>
+        <tr><td>Open (เปิดอยู่)</td><td>ส่งเข้าคิว / Block ถ้าเต็ม</td><td>รับค่า / Block ถ้าว่าง</td><td>ปิดสำเร็จ ปลุกผู้รับทั้งหมด</td></tr>
+        <tr><td>Closed (ปิดแล้ว)</td><td><strong>PANIC</strong></td><td>คืน zero-value, <code>ok = false</code></td><td><strong>PANIC</strong></td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 <section id="ch-pool">
-  <h2 data-toc="02 · Worker Pool">
-    2. Worker Pool + context.WithCancel
-  </h2>
-  <p class="viz-lead">
-    ปรับจำนวน worker (1–4) แล้วกดยิง 12 งาน พร้อมปุ่ม <code>cancel()</code> เพื่อหยุด goroutine ทุกตัวแบบปลอดภัย
-  </p>
-  <div class="viz-box" data-pool-demo data-md-ignore data-md-summary="จำลอง Worker Pool ใน Go เลือกจำนวน goroutine workers ได้ 1–4 ตัว กด Start 12 Jobs เพื่อดูงานกระจายทำขนานกันและเปรียบเทียบความเร็ว พร้อมปุ่ม cancel() สำหรับหยุดงานที่ค้างผ่าน context.WithCancel">
+  <h2 data-toc="03 · Live Worker Pool">3. Live Worker Pool + context.WithCancel</h2>
+  <p class="viz-lead">รันสาธิตทันที 12 งาน — ลองปรับจำนวน worker (1–6) หรือกด <code>cancel()</code> กลางคันเพื่อดูการหยุดงานอย่างสะอาด</p>
+  <div class="viz-box" data-pool-demo data-md-ignore data-md-summary="จำลอง Worker Pool ใน Go ที่เริ่มรัน 12 งานอัตโนมัติ ปรับจำนวน worker ได้ 1, 2, 4, หรือ 6 ตัว พร้อมตัวนับความคืบหน้าและปุ่ม cancel() สาธิตการหยุด goroutine ด้วย context.WithCancel">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="จำนวน workers">
-        <button type="button" class="viz-seg__btn" data-pool-n="1" aria-pressed="false">
-          1W
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-pool-n="2" aria-pressed="true">
-          2W
-        </button>
-        <button type="button" class="viz-seg__btn" data-pool-n="4" aria-pressed="false">
-          4W
-        </button>
+        <button type="button" class="viz-seg__btn" data-pool-n="1" aria-pressed="false">1W</button>
+        <button type="button" class="viz-seg__btn is-active" data-pool-n="2" aria-pressed="true">2W</button>
+        <button type="button" class="viz-seg__btn" data-pool-n="4" aria-pressed="false">4W</button>
+        <button type="button" class="viz-seg__btn" data-pool-n="6" aria-pressed="false">6W</button>
       </div>
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-pool-start>
-          ยิง 12 งาน
-        </button>
-        <button type="button" class="viz-btn viz-btn--danger" data-pool-cancel>
-          cancel()
-        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-pool-start>ยิง 12 งานใหม่</button>
+        <button type="button" class="viz-btn viz-btn--danger" data-pool-cancel>cancel()</button>
       </div>
-      <span class="viz-badge" data-pool-stat>
-        เสร็จ 0 / 12
-      </span>
+      <span class="viz-badge" data-pool-stat>เสร็จ 0 / 12</span>
     </div>
     <div class="viz-stage">
       <div class="pool-lanes" data-pool-lanes></div>
+      <div class="viz-log" data-pool-note>กำลังเริ่มชุดงานสาธิต...</div>
     </div>
-    <p class="viz-note" data-pool-note>
-      กฎทองของ Go: ฝั่งที่สร้าง channel เป็นคน <code>close()</code> และส่ง <code>ctx.Done()</code> ให้ทุก worker ออกได้สะอาด
-    </p>
   </div>
 </section>
 <section id="ch-code">
-  <h2 data-toc="03 · โค้ด Go">
-    3. รูปแบบโค้ด Worker Pool ที่ปลอดภัย
-  </h2>
-  <pre data-lang="GO"><code><span class="tok-at">func</span> <span class="tok-sel">worker</span><span class="tok-punct">(</span><span class="tok-val">ctx</span> <span class="tok-sel">context.Context</span><span class="tok-punct">,</span> <span class="tok-val">jobs</span> <span class="tok-punct">&lt;-</span><span class="tok-at">chan</span> <span class="tok-sel">int</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+  <h2 data-toc="04 · โค้ด &amp; 6 กับดัก">4. โค้ด Production 3 ชุด &amp; 6 กับดักที่เจอบ่อย</h2>
+  <pre data-lang="GO"><code><span class="tok-com">// 1) Bounded Worker Pool + Graceful Shutdown ด้วย signal.NotifyContext</span>
+<span class="tok-at">func</span> <span class="tok-sel">worker</span><span class="tok-punct">(</span><span class="tok-val">ctx</span> <span class="tok-sel">context.Context</span><span class="tok-punct">,</span> <span class="tok-val">jobs</span> <span class="tok-punct">&lt;-</span><span class="tok-at">chan</span> <span class="tok-sel">Job</span><span class="tok-punct">,</span> <span class="tok-val">wg</span> <span class="tok-punct">*</span><span class="tok-sel">sync.WaitGroup</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+  <span class="tok-at">defer</span> <span class="tok-val">wg</span><span class="tok-punct">.</span><span class="tok-prop">Done</span><span class="tok-punct">()</span>
   <span class="tok-at">for</span> <span class="tok-punct">{</span>
     <span class="tok-at">select</span> <span class="tok-punct">{</span>
     <span class="tok-at">case</span> <span class="tok-punct">&lt;-</span><span class="tok-val">ctx</span><span class="tok-punct">.</span><span class="tok-prop">Done</span><span class="tok-punct">():</span>
-      <span class="tok-at">return</span>
+      <span class="tok-at">return</span> <span class="tok-com">// หยุดทันทีเมื่อถูกยกเลิก</span>
     <span class="tok-at">case</span> <span class="tok-val">j</span><span class="tok-punct">,</span> <span class="tok-val">ok</span> <span class="tok-punct">:=</span> <span class="tok-punct">&lt;-</span><span class="tok-val">jobs</span><span class="tok-punct">:</span>
       <span class="tok-at">if</span> <span class="tok-punct">!</span><span class="tok-val">ok</span> <span class="tok-punct">{</span> <span class="tok-at">return</span> <span class="tok-punct">}</span>
-      <span class="tok-prop">process</span><span class="tok-punct">(</span><span class="tok-val">j</span><span class="tok-punct">)</span>
+      <span class="tok-prop">process</span><span class="tok-punct">(</span><span class="tok-val">ctx</span><span class="tok-punct">,</span> <span class="tok-val">j</span><span class="tok-punct">)</span>
     <span class="tok-punct">}</span>
   <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-val">ctx</span><span class="tok-punct">,</span> <span class="tok-val">stop</span> <span class="tok-punct">:=</span> <span class="tok-sel">signal</span><span class="tok-punct">.</span><span class="tok-prop">NotifyContext</span><span class="tok-punct">(</span><span class="tok-sel">context</span><span class="tok-punct">.</span><span class="tok-prop">Background</span><span class="tok-punct">(),</span> <span class="tok-sel">os.Interrupt</span><span class="tok-punct">,</span> <span class="tok-sel">syscall.SIGTERM</span><span class="tok-punct">)</span>
+<span class="tok-at">defer</span> <span class="tok-prop">stop</span><span class="tok-punct">()</span></code></pre>
+  <pre data-lang="GO"><code><span class="tok-com">// 2) Fan-out API/DB ขนานด้วย errgroup + SetLimit (cancel เพื่อนอัตโนมัติถ้าพัง)</span>
+<span class="tok-val">g</span><span class="tok-punct">,</span> <span class="tok-val">ctx</span> <span class="tok-punct">:=</span> <span class="tok-sel">errgroup</span><span class="tok-punct">.</span><span class="tok-prop">WithContext</span><span class="tok-punct">(</span><span class="tok-val">parentCtx</span><span class="tok-punct">)</span>
+<span class="tok-val">g</span><span class="tok-punct">.</span><span class="tok-prop">SetLimit</span><span class="tok-punct">(</span><span class="tok-prop">4</span><span class="tok-punct">)</span> <span class="tok-com">// จำกัดไม่เกิน 4 goroutine พร้อมกัน</span>
+<span class="tok-at">for</span> <span class="tok-val">_</span><span class="tok-punct">,</span> <span class="tok-val">id</span> <span class="tok-punct">:=</span> <span class="tok-at">range</span> <span class="tok-val">ids</span> <span class="tok-punct">{</span>
+  <span class="tok-val">g</span><span class="tok-punct">.</span><span class="tok-prop">Go</span><span class="tok-punct">(</span><span class="tok-at">func</span><span class="tok-punct">()</span> <span class="tok-sel">error</span> <span class="tok-punct">{</span> <span class="tok-at">return</span> <span class="tok-prop">syncItem</span><span class="tok-punct">(</span><span class="tok-val">ctx</span><span class="tok-punct">,</span> <span class="tok-val">id</span><span class="tok-punct">)</span> <span class="tok-punct">})</span>
+<span class="tok-punct">}</span>
+<span class="tok-at">if</span> <span class="tok-val">err</span> <span class="tok-punct">:=</span> <span class="tok-val">g</span><span class="tok-punct">.</span><span class="tok-prop">Wait</span><span class="tok-punct">();</span> <span class="tok-val">err</span> <span class="tok-punct">!=</span> <span class="tok-at">nil</span> <span class="tok-punct">{</span> <span class="tok-at">return</span> <span class="tok-val">err</span> <span class="tok-punct">}</span></code></pre>
+  <pre data-lang="GO"><code><span class="tok-com">// 3) จับ Goroutine Leak ใน unit test (หรือใช้ go.uber.org/goleak)</span>
+<span class="tok-at">func</span> <span class="tok-sel">TestNoLeak</span><span class="tok-punct">(</span><span class="tok-val">t</span> <span class="tok-punct">*</span><span class="tok-sel">testing.T</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+  <span class="tok-val">before</span> <span class="tok-punct">:=</span> <span class="tok-sel">runtime</span><span class="tok-punct">.</span><span class="tok-prop">NumGoroutine</span><span class="tok-punct">()</span>
+  <span class="tok-prop">runBatch</span><span class="tok-punct">()</span>
+  <span class="tok-sel">time</span><span class="tok-punct">.</span><span class="tok-prop">Sleep</span><span class="tok-punct">(</span><span class="tok-prop">20</span> <span class="tok-punct">*</span> <span class="tok-sel">time.Millisecond</span><span class="tok-punct">)</span>
+  <span class="tok-at">if</span> <span class="tok-val">after</span> <span class="tok-punct">:=</span> <span class="tok-sel">runtime</span><span class="tok-punct">.</span><span class="tok-prop">NumGoroutine</span><span class="tok-punct">();</span> <span class="tok-val">after</span> <span class="tok-punct">&gt;</span> <span class="tok-val">before</span> <span class="tok-punct">{</span>
+    <span class="tok-val">t</span><span class="tok-punct">.</span><span class="tok-prop">Fatalf</span><span class="tok-punct">(</span><span class="tok-val">"leaked %d goroutines"</span><span class="tok-punct">,</span> <span class="tok-val">after</span><span class="tok-punct">-</span><span class="tok-val">before</span><span class="tok-punct">)</span>
+  <span class="tok-punct">}</span>
 <span class="tok-punct">}</span></code></pre>
+  <div class="viz-grid-3">
+    <article class="viz-card"><h3>1. ลืมรับ error channel</h3><p>ส่งเข้า unbuffered channel โดยไม่มีคนอ่าน = goroutine ค้างตลอดกาล</p></article>
+    <article class="viz-card"><h3>2. ฝั่งรับสั่ง close()</h3><p>ให้ฝั่งส่งเท่านั้นเป็นคนปิด channel ป้องกัน panic send on closed channel</p></article>
+    <article class="viz-card"><h3>3. ไม่ส่ง ctx.Done()</h3><p>ถ้า client หลุดหรือ timeout งานหลังบ้านจะยังรันเปลือง CPU ต่อไป</p></article>
+    <article class="viz-card"><h3>4. แตก goroutine ไร้เพดาน</h3><p>loop 100k แถวแล้ว <code>go fetch()</code> ตรงๆ จะทำ socket และ RAM เต็มทันที</p></article>
+    <article class="viz-card"><h3>5. Copy sync.Mutex</h3><p>ส่ง struct ที่มี Mutex แบบ pass-by-value จะได้ lock คนละตัวและเกิด data race</p></article>
+    <article class="viz-card"><h3>6. ลืมรัน go test -race</h3><p>bug ประเภท data race มักไม่โผล่ตอนเทสต์ปกติ ต้องเปิด detector ทุกครั้งใน CI</p></article>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>แนวปฏิบัติที่ดี</h3>
+      <ul>
+        <li>ใช้ <code>errgroup.SetLimit</code> หรือ worker pool คงที่ทุกครั้งที่ยิงงานจำนวนไม่แน่นอน</li>
+        <li>ส่ง <code>context.Context</code> เป็นพารามิเตอร์ตัวแรกเสมอ และเปิด <code>go test -race ./...</code> ใน CI</li>
+        <li>ใช้ <code>synctest</code> (Go 1.25+) หรือ <code>goleak</code> ป้องกัน leak ที่ซ่อนอยู่</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>สิ่งที่ควรเลี่ยง</h3>
+      <ul>
+        <li>อย่าใช้ channel แทน mutex เมื่อต้องการแค่ปกป้อง counter หรือ map ธรรมดา</li>
+        <li>อย่าตั้ง <code>cap</code> มหาศาลโดยไม่เข้าใจว่ามันแค่ชะลอ backpressure ไม่ได้แก้คอขวด</li>
+        <li>อย่าเปิด goroutine ที่ไม่มีช่องทางปิดหรือรอจบ (fire-and-forget) ใน HTTP handler</li>
+      </ul>
+    </div>
+  </div>
 </section>
 <section id="ch-refs">
-  <h2 data-toc="04 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="05 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://go.dev/doc/effective_go#concurrency" target="_blank" rel="noopener noreferrer">
-        Effective Go — Concurrency, Goroutines, and Channels
-      </a>
-      <span>go.dev</span>
-    </li>
-    <li>
-      <a href="https://go.dev/blog/pipelines" target="_blank" rel="noopener noreferrer">
-        Go Concurrency Patterns: Pipelines and Cancellation
-      </a>
-      <span>go.dev/blog</span>
-    </li>
-    <li>
-      <a href="https://pkg.go.dev/context" target="_blank" rel="noopener noreferrer">
-        Go Standard Library — package context
-      </a>
-      <span>pkg.go.dev</span>
-    </li>
+    <li><a href="https://go.dev/doc/effective_go#concurrency" target="_blank" rel="noopener noreferrer">Effective Go — Concurrency, Goroutines, and Channels</a><span>go.dev</span></li>
+    <li><a href="https://go.dev/blog/pipelines" target="_blank" rel="noopener noreferrer">Go Concurrency Patterns: Pipelines and Cancellation</a><span>go.dev/blog</span></li>
+    <li><a href="https://pkg.go.dev/context" target="_blank" rel="noopener noreferrer">Go Standard Library — package context</a><span>pkg.go.dev</span></li>
   </ul>
 </section>

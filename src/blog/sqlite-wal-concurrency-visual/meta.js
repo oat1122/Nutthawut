@@ -4,14 +4,14 @@ export default {
     en: 'SQLite WAL Mode Visually Explained: Concurrent Reads, Checkpoints & Traps',
   },
   summary: {
-    th: 'เข้าใจการทำงานของ .db, .db-wal และ .db-shm แบบเห็นภาพด้วย 2 Demo ทดลองอ่านพร้อมเขียนและดูจังหวะ Checkpoint ที่ติดค้างเมื่อมี Reader เก่าเปิดอยู่',
-    en: 'Visualize how SQLite WAL mode lets readers and one writer run concurrently, why checkpoints pause on pinned readers, and why network filesystems break WAL.',
+    th: 'เจาะการทำงานของ .db / .db-wal / .db-shm แบบเห็นภาพ, Demo อ่านพร้อมเขียนที่วิ่งอัตโนมัติ, Checkpoint Pinning, PRAGMA ชุดพร้อมใช้ production และ 3 กับดักที่ต้องเลี่ยง',
+    en: 'Auto-running Rollback vs WAL concurrency simulator, interactive checkpoint pinning lab, copyable production PRAGMA starter pack, and the fatal NFS caveat.',
   },
   date: '2026-12-14',
   updated: null,
   category: 'coding',
   tags: ['SQLite', 'WAL', 'Database', 'Backend'],
-  readingMinutes: 4,
+  readingMinutes: 8,
   ogImage: null,
   draft: false,
 };

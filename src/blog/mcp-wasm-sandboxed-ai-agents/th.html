@@ -1,116 +1,121 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>JSON-RPC</b><span>MCP wire protocol มาตรฐาน</span></div>
+  <div class="viz-kpi"><b>WASI 0.2</b><span>Capability-based sandbox</span></div>
+  <div class="viz-kpi"><b>~1–10 ms</b><span>Cold start ระดับเสี้ยววินาที</span></div>
+  <div class="viz-kpi"><b>0 Default</b><span>ไม่ให้สิทธิ์จนกว่า host อนุญาต</span></div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
-  <a class="viz-chip" href="#mcp-fw">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Firewall Simulator
-    </span>
-  </a>
-  <a class="viz-chip" href="#mcp-cap">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Capability Matrix
-    </span>
-  </a>
-  <a class="viz-chip" href="#mcp-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
-  </a>
+  <a class="viz-chip" href="#mcp-fw"><span class="viz-chip__num">01</span><span class="viz-chip__label">Firewall SVG</span></a>
+  <a class="viz-chip" href="#mcp-cap"><span class="viz-chip__num">02</span><span class="viz-chip__label">Policy + wasmtime</span></a>
+  <a class="viz-chip" href="#mcp-code"><span class="viz-chip__num">03</span><span class="viz-chip__label">WIT &amp; JSON-RPC</span></a>
+  <a class="viz-chip" href="#mcp-table"><span class="viz-chip__num">04</span><span class="viz-chip__label">เทียบ 4 Sandbox</span></a>
 </nav>
 <section id="mcp-fw">
-  <h2 data-toc="01 · Firewall Simulator">
-    1. ทดสอบ Prompt Injection: Native MCP vs WASI 0.2 Sandbox
-  </h2>
-  <p class="viz-lead">
-    MCP จัดรูปแบบการคุยของ AI กับ Tool ส่วน <strong>WASI 0.2 + Component Model</strong> ทำหน้าที่เป็นกรงขังล็อกสิทธิ์ระดับ capability
-  </p>
-  <div class="viz-box" data-mcp-fw data-md-ignore data-md-summary="จำลองการโจมตีแบบ Prompt Injection ต่อ MCP Tool 3 แบบ (อ่าน ~/.ssh, ส่ง env ออกเน็ต, และอ่าน /docs ที่อนุญาต): โหมด Native Subprocess ปล่อยให้ tool เข้าถึงสิทธิ์ผู้ใช้เต็มที่จนข้อมูลรั่ว ส่วนโหมด WASI 0.2 Wasm Sandbox บล็อกทุกคำขอที่ไม่ได้รับ capability จาก host runtime">
+  <h2 data-toc="01 · Firewall SVG">1. ทดสอบ Prompt Injection สด: Native vs WASI 0.2</h2>
+  <p class="viz-lead">สลับระหว่าง <strong>Native Subprocess</strong> กับ <strong>WASI 0.2 Sandbox</strong> แล้วยิง payload — สังเกตด่าน Capability Gate ในแผนภาพ SVG</p>
+  <div class="viz-box" data-mcp-fw data-md-ignore data-md-summary="จำลองการโจมตี Prompt Injection ต่อ MCP Tool 4 กรณี (~/.ssh, Leak env, Spawn sh, /docs) พร้อมแผนภาพ SVG Security Boundary และ JSON-RPC tools/call เทียบ Native Subprocess กับ WASI 0.2 Sandbox">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกสภาพแวดล้อมรัน MCP">
-        <button type="button" class="viz-seg__btn" data-fw-mode="native" aria-pressed="false">
-          Native Subprocess
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-fw-mode="wasm" aria-pressed="true">
-          WASI 0.2 Sandbox
-        </button>
+        <button type="button" class="viz-seg__btn" data-fw-mode="native" aria-pressed="false">Native Subprocess</button>
+        <button type="button" class="viz-seg__btn is-active" data-fw-mode="wasm" aria-pressed="true">WASI 0.2 Sandbox</button>
       </div>
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--danger" data-fw-atk="ssh">
-          Read ~/.ssh
-        </button>
-        <button type="button" class="viz-btn viz-btn--danger" data-fw-atk="env">
-          Leak env
-        </button>
-        <button type="button" class="viz-btn viz-btn--accent" data-fw-atk="docs">
-          Read /docs
-        </button>
+        <button type="button" class="viz-btn viz-btn--danger" data-fw-atk="ssh">~/.ssh</button>
+        <button type="button" class="viz-btn viz-btn--danger" data-fw-atk="env">Leak env</button>
+        <button type="button" class="viz-btn viz-btn--danger" data-fw-atk="sh">Spawn sh</button>
+        <button type="button" class="viz-btn viz-btn--accent" data-fw-atk="docs">/docs ✓</button>
       </div>
     </div>
     <div class="viz-stage">
-      <div class="mcp-result" data-fw-result>
-        กดปุ่มคำสั่งด้านบนเพื่อทดสอบว่า Runtime อนุญาตหรือบล็อก
+      <svg class="viz-svg mcp-svg" viewBox="0 0 640 140" data-fw-svg aria-hidden="true"></svg>
+      <div class="mcp-result is-good" data-fw-result>🛡 BLOCKED โดย WASI 0.2: ไม่ได้ส่งสิทธิ์เข้าถึง ~/.ssh ให้โมดูลนี้!</div>
+      <div class="mcp-cli" data-fw-rpc></div>
+    </div>
+  </div>
+  <ol class="viz-steps">
+    <li><b>01</b><div><h3>Agent อ่านข้อมูลที่ไม่น่าเชื่อถือ</h3><p>เช่น หน้าเว็บภายนอก PDF หรือ issue บน GitHub ที่ซ่อนข้อความสั่งการ (indirect prompt injection) เอาไว้</p></div></li>
+    <li><b>02</b><div><h3>Prompt หลอกให้เรียก MCP Tool ผิดทาง</h3><p>โมเดลสั่ง <code>tools/call</code> ไปอ่าน <code>~/.ssh</code> หรือยิง env secret ออกเน็ตแทนที่จะทำงานปกติ</p></div></li>
+    <li><b>03</b><div><h3>Native Subprocess มีสิทธิ์ทั้งเครื่อง</h3><p>เพราะรันภายใต้ UID เดียวกับผู้ใช้บนเครื่อง จึงเปิดไฟล์ส่วนตัว ดึง token และรัน shell ได้หมด</p></div></li>
+    <li><b>04</b><div><h3>WASI 0.2: Zero Ambient Authority</h3><p>อะไรที่ host ไม่ได้ส่ง handle เข้าไปใน component ตอนเริ่มรัน จะไม่มีอยู่จริงในโลกของโมดูลนั้นเลย ต่อให้โค้ดข้างในโดนเจาะก็หลุดออกไม่ได้</p></div></li>
+  </ol>
+</section>
+<section id="mcp-cap">
+  <h2 data-toc="02 · Policy + wasmtime">2. ตัวสร้าง Capability Policy &amp; คำสั่ง wasmtime สด</h2>
+  <p class="viz-lead">เปิด-ปิดสิทธิ์รายตัว แล้วดูทั้ง JSON policy และคำสั่ง <code>wasmtime run</code> ที่เปลี่ยนตามทันที</p>
+  <div class="viz-box" data-mcp-cap data-md-ignore data-md-summary="เครื่องมือสร้าง Capability Policy สำหรับ WASI 0.2 เปิด-ปิด fs:read(/docs), fs:write(/tmp), net:http และ env:API_KEY พร้อมแสดงทั้ง JSON policy และคำสั่ง wasmtime run แบบเรียลไทม์">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เปิดปิดสิทธิ์ capability">
+        <button type="button" class="viz-seg__btn is-active" data-cap="fs" aria-pressed="true">fs:read(/docs)</button>
+        <button type="button" class="viz-seg__btn" data-cap="tmp" aria-pressed="false">fs:write(/tmp)</button>
+        <button type="button" class="viz-seg__btn" data-cap="net" aria-pressed="false">net:http</button>
+        <button type="button" class="viz-seg__btn" data-cap="env" aria-pressed="false">env:API_KEY</button>
       </div>
+      <span class="viz-badge" data-cap-count>อนุญาต 1 / 4 สิทธิ์</span>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-grid-2" data-cap-cards></div>
+      <div class="viz-log" data-cap-json></div>
+      <div class="mcp-cli" data-cap-cli></div>
     </div>
   </div>
 </section>
-<section id="mcp-cap">
-  <h2 data-toc="02 · Capability Matrix">
-    2. เปิด-ปิดสิทธิ์ราย Tool ด้วย Capability Matrix
-  </h2>
-  <p class="viz-lead">
-    หลักการ <strong>deny-by-default</strong>: โมดูล Wasm จะแตะไฟล์ เน็ตเวิร์ก หรือ env ไม่ได้เลยจนกว่า Host จะส่งสิทธิ์นั้นให้ตรงๆ
-  </p>
-  <div class="viz-box" data-mcp-cap data-md-ignore data-md-summary="ตารางจำลองการกำหนดสิทธิ์แบบ Capability-Based Security ของ WASI 0.2 ให้เปิด-ปิด fs:read(/docs), net:http(api.example) และ env:API_KEY เพื่อทดสอบผลลัพธ์ของ Tool Call ทันที">
-    <div class="viz-toolbar">
-      <div class="viz-seg" role="group" aria-label="เปิดปิดสิทธิ์ capability">
-        <button type="button" class="viz-seg__btn is-active" data-cap="fs" aria-pressed="true">
-          fs:read(/docs)
-        </button>
-        <button type="button" class="viz-seg__btn" data-cap="net" aria-pressed="false">
-          net:http
-        </button>
-        <button type="button" class="viz-seg__btn" data-cap="env" aria-pressed="false">
-          env:API_KEY
-        </button>
-      </div>
-      <span class="viz-badge" data-cap-count>
-        อนุญาต 1 / 3 สิทธิ์
-      </span>
+<section id="mcp-code">
+  <h2 data-toc="03 · WIT &amp; JSON-RPC">3. สัญญา WIT และตัวอย่างคำขอ JSON-RPC 2.0</h2>
+  <pre data-lang="WIT"><code><span class="tok-at">package</span> <span class="tok-sel">mcp:docs-tool</span><span class="tok-punct">;</span> <span class="tok-com">// WASI 0.2</span>
+
+<span class="tok-at">world</span> <span class="tok-sel">sandboxed-tool</span> <span class="tok-punct">{</span>
+  <span class="tok-prop">import</span> <span class="tok-val">wasi:filesystem/types</span><span class="tok-punct">;</span> <span class="tok-com">// v0.2</span>
+  <span class="tok-prop">export</span> <span class="tok-val">search-docs: func(query: string) -&gt; list&lt;string&gt;</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  <pre data-lang="JSON"><code><span class="tok-punct">{</span>
+  <span class="tok-prop">"jsonrpc"</span><span class="tok-punct">:</span> <span class="tok-val">"2.0"</span><span class="tok-punct">,</span>
+  <span class="tok-prop">"id"</span><span class="tok-punct">:</span> <span class="tok-prop">7</span><span class="tok-punct">,</span>
+  <span class="tok-prop">"method"</span><span class="tok-punct">:</span> <span class="tok-val">"tools/call"</span><span class="tok-punct">,</span>
+  <span class="tok-prop">"params"</span><span class="tok-punct">:</span> <span class="tok-punct">{</span>
+    <span class="tok-prop">"name"</span><span class="tok-punct">:</span> <span class="tok-val">"search_docs"</span><span class="tok-punct">,</span>
+    <span class="tok-prop">"arguments"</span><span class="tok-punct">:</span> <span class="tok-punct">{</span> <span class="tok-prop">"query"</span><span class="tok-punct">:</span> <span class="tok-val">"wal checkpoint"</span> <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="mcp-table">
+  <h2 data-toc="04 · เทียบ 4 Sandbox">4. เทียบ Native vs Docker vs Firecracker vs WASI 0.2</h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">มิติ</th><th scope="col">Native</th><th scope="col">Docker</th><th scope="col">Firecracker</th><th scope="col">WASI 0.2</th></tr></thead>
+      <tbody>
+        <tr><td>Cold Start</td><td>~10–50 ms</td><td>~200–1,000+ ms</td><td>~125 ms</td><td><strong>~1–10 ms</strong></td></tr>
+        <tr><td>RAM ต่อ Tool</td><td>ปานกลาง</td><td>สูงกว่า</td><td>แยก VM</td><td><strong>ต่ำมาก (MB)</strong></td></tr>
+        <tr><td>ขอบเขตแยกสิทธิ์</td><td>ไม่มี (UID เดียวกัน)</td><td>Kernel namespaces</td><td>Hardware VM</td><td>Capability sandbox</td></tr>
+        <tr><td>คุมไฟล์/เน็ตย่อย</td><td>ยาก</td><td>ต้องตั้ง mount/net</td><td>ระดับ VM</td><td><strong>ต่อ handle/import</strong></td></tr>
+        <tr><td>Polyglot Component</td><td>ผ่าน IPC</td><td>Docker image</td><td>VM image</td><td>WIT (Rust/TS/Py)</td></tr>
+        <tr><td>เหมาะกับ</td><td>Tool ที่เขียนเอง</td><td>App ครบชุด</td><td>Multi-tenant cloud</td><td><strong>ปลั๊กอิน MCP หลายตัว</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>Checklist ความปลอดภัย MCP</h3>
+      <ul>
+        <li>ตั้ง deny-by-default และเปิดเฉพาะโฟลเดอร์ที่จำเป็นแบบ read-only</li>
+        <li>แยก secret ออกไว้ที่ host proxy ไม่ส่ง API key ตรงเข้า tool หากไม่จำเป็น</li>
+        <li>บันทึก audit log ของทุก <code>tools/call</code> เพื่อย้อนตรวจเหตุผิดปกติ</li>
+      </ul>
     </div>
-    <div class="viz-stage">
-      <div class="viz-grid-3" data-cap-cards></div>
+    <div class="viz-dont">
+      <h3>ข้อผิดพลาดที่เจอบ่อย</h3>
+      <ul>
+        <li>อย่ารัน MCP tool จาก repo ภายนอกด้วย <code>npx</code> ตรงบนเครื่องที่มี SSH key จริง</li>
+        <li>อย่าให้สิทธิ์ <code>net:http</code> แบบเปิดกว้างควบคู่กับการอ่านไฟล์ภายใน</li>
+        <li>อย่าคิดว่า prompt system instruction เพียงพอจะกัน prompt injection ได้</li>
+      </ul>
     </div>
   </div>
 </section>
 <section id="mcp-refs">
-  <h2 data-toc="03 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="05 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">
-        Model Context Protocol (MCP) — Official Specification &amp; Docs
-      </a>
-      <span>modelcontextprotocol.io</span>
-    </li>
-    <li>
-      <a href="https://wasi.dev/" target="_blank" rel="noopener noreferrer">
-        WASI — WebAssembly System Interface (WASI 0.2)
-      </a>
-      <span>wasi.dev</span>
-    </li>
-    <li>
-      <a href="https://component-model.bytecodealliance.org/" target="_blank" rel="noopener noreferrer">
-        The WebAssembly Component Model Documentation
-      </a>
-      <span>bytecodealliance.org</span>
-    </li>
+    <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol (MCP) — Official Specification</a><span>modelcontextprotocol.io</span></li>
+    <li><a href="https://wasi.dev/" target="_blank" rel="noopener noreferrer">WASI — WebAssembly System Interface (WASI 0.2)</a><span>wasi.dev</span></li>
+    <li><a href="https://component-model.bytecodealliance.org/" target="_blank" rel="noopener noreferrer">The WebAssembly Component Model Documentation</a><span>bytecodealliance.org</span></li>
   </ul>
 </section>

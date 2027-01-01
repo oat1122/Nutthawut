@@ -1,152 +1,172 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>0 ms</b><span>ไม่มี GC pause</span></div>
+  <div class="viz-kpi"><b>0</b><span>ไม่ต้องเขียน <code>&apos;a</code> lifetime</span></div>
+  <div class="viz-kpi"><b>128-bit</b><span>Fat pointer ถือเลขรุ่นคู่กัน</span></div>
+  <div class="viz-kpi"><b>Pre-Alpha</b><span>ภาษาวิจัย ยังไม่ audit TLS</span></div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
-  <a class="viz-chip" href="#bl-gen">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Generational Refs
-    </span>
-  </a>
-  <a class="viz-chip" href="#bl-fx">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Algebraic Effects
-    </span>
-  </a>
-  <a class="viz-chip" href="#bl-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
-  </a>
+  <a class="viz-chip" href="#bl-gen"><span class="viz-chip__num">01</span><span class="viz-chip__label">Gen Refs &amp; 128-bit</span></a>
+  <a class="viz-chip" href="#bl-pillars"><span class="viz-chip__num">02</span><span class="viz-chip__label">3 เสาหลัก Safety</span></a>
+  <a class="viz-chip" href="#bl-fx"><span class="viz-chip__num">03</span><span class="viz-chip__label">Effects Stack SVG</span></a>
+  <a class="viz-chip" href="#bl-table"><span class="viz-chip__num">04</span><span class="viz-chip__label">เทียบ 4 ภาษา</span></a>
 </nav>
 <section id="bl-gen">
-  <h2 data-toc="01 · Generational Refs">
-    1. Generational References: กัน Use-After-Free โดยไม่ต้องเขียน Lifetime
-  </h2>
-  <p class="viz-lead">
-    Blood แนบเลขรุ่น (<code>gen</code>) ไว้กับทั้งช่องหน่วยความจำและตัวชี้ พอคืนแรมเลขรุ่นของช่องจะบวกขึ้นหนึ่ง ถ้าตัวชี้เก่ามาอ่านอีกจะถูกดักทันที
-  </p>
-  <div class="viz-box" data-bl-gen data-md-ignore data-md-summary="จำลองกลไก Generational References ของภาษา Blood: เมื่อ Allocate จะได้ ptr gen=1 และ slot gen=1 (อ่านได้ปกติ), เมื่อ Free ช่อง slot จะเพิ่มเป็น gen=2 และเมื่อ ptr เก่าพยายามอ่านซ้ำจะโดนดัก TRAP (1 != 2) ป้องกัน Use-After-Free ทันทีโดยไม่ต้องมี GC หรือ lifetime annotation">
+  <h2 data-toc="01 · Generational Refs">1. Generational References: ดัก pointer เก่าทันที</h2>
+  <p class="viz-lead">ทุกช่องแรมและตัวชี้ถือเลขรุ่น (<code>gen</code>) คู่กัน — เมื่อ free เลขรุ่นจะขยับขึ้นหนึ่ง ตัวชี้เก่ามาอ่านซ้ำจะโดน TRAP ทันที</p>
+  <div class="viz-box" data-bl-gen data-md-ignore data-md-summary="จำลอง Generational References ในภาษา Blood: Allocate (gen 1), Read (OK), Free (slot → gen 2), และ Dangling Read (TRAP 1 != 2) คู่กับโครง 128-bit fat pointer">
     <div class="viz-toolbar">
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-gen-act="alloc">
-          1. Allocate
-        </button>
-        <button type="button" class="viz-btn" data-gen-act="read">
-          2. Read
-        </button>
-        <button type="button" class="viz-btn" data-gen-act="free">
-          3. Free Slot
-        </button>
-        <button type="button" class="viz-btn viz-btn--danger" data-gen-act="dangling">
-          4. Dangling Read
-        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-gen-act="alloc">1. Allocate</button>
+        <button type="button" class="viz-btn" data-gen-act="read">2. Read</button>
+        <button type="button" class="viz-btn" data-gen-act="free">3. Free Slot</button>
+        <button type="button" class="viz-btn viz-btn--danger" data-gen-act="dangling">4. Dangling Read</button>
       </div>
-      <span class="viz-badge" data-gen-verdict>
-        กด 1. Allocate เพื่อเริ่ม
-      </span>
+      <span class="viz-badge viz-status--good" data-gen-verdict>✓ Match (1 == 1)</span>
     </div>
     <div class="viz-stage">
       <div class="viz-grid-2">
-        <div class="bl-box" data-gen-ptr-box>
-          <span class="bl-label">
-            POINTER (held by code)
-          </span>
-          <strong data-gen-ptr>
-            gen: -
-          </strong>
-        </div>
-        <div class="bl-box" data-gen-slot-box>
-          <span class="bl-label">
-            MEMORY SLOT (heap/region)
-          </span>
-          <strong data-gen-slot>
-            gen: -
-          </strong>
-        </div>
+        <div class="bl-box is-ok" data-gen-ptr-box><span class="bl-label">POINTER (held by code)</span><strong data-gen-ptr>gen: 1</strong></div>
+        <div class="bl-box is-ok" data-gen-slot-box><span class="bl-label">MEMORY SLOT (region)</span><strong data-gen-slot>gen: 1 (LIVE)</strong></div>
       </div>
+      <div class="viz-log is-good" data-gen-note>พร้อมใช้งาน: กด 3. Free Slot แล้วลองกด 4. Dangling Read เพื่อดู Blood ดัก Use-After-Free!</div>
     </div>
-    <p class="viz-note" data-gen-note>
-      Blood ยังใช้ <strong>regions</strong> สำหรับจัดกลุ่มและคืนแรมเป็นก้อนทีเดียวเมื่อออกจากขอบเขตงาน
-    </p>
+  </div>
+  <h3 class="viz-subhead">โครงบิต 128-bit Fat Pointer เทียบกับ Slot Header</h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--accent" style="--span: 2">
+      <b>Address</b>
+      <code>64 bits</code>
+      <span>ตำแหน่ง memory address จริงใน Region</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>ptr.gen</b>
+      <code>32 bits</code>
+      <span>เลขรุ่นตอนที่สร้าง pointer ขึ้นมา (เช่น <code>1</code>)</span>
+    </div>
+    <div class="viz-bit" style="--span: 1">
+      <b>Metadata</b>
+      <code>32 bits</code>
+      <span>ข้อมูลประกอบสำหรับ bounds / region check</span>
+    </div>
+  </div>
+  <div class="viz-callout callout">
+    <strong>เช็กใน O(1):</strong> ทุกครั้งที่ dereference ตัว Blood จะเทียบ <code>ptr.gen == slot.gen</code> ถ้ารุ่นไม่ตรงกัน (เช่น <code>1 != 2</code> หลัง slot ถูก free และนำกลับไปใช้ซ้ำ) จะโยน runtime trap ทันทีแทนที่จะอ่านข้อมูลขยะหรือช่องโหว่แบบ C
   </div>
 </section>
+<section id="bl-pillars">
+  <h2 data-toc="02 · 3 เสาหลัก Safety">2. 3 เสาหลักที่ทำให้ Blood ไม่ต้องมีทั้ง GC และ Lifetime</h2>
+  <ol class="viz-steps">
+    <li>
+      <b>01</b>
+      <div>
+        <h3>Region Allocation (คืนทั้งก้อนจบงาน)</h3>
+        <p>จองหน่วยความจำเป็นพื้นที่ (region) ต่อ request หรือ scope เมื่อจบงานก็คืนทั้งก้อนรวดเดียว ไม่มี stop-the-world GC pause</p>
+      </div>
+    </li>
+    <li>
+      <b>02</b>
+      <div>
+        <h3>Generational References (ไม่ทะเลาะกับ Borrow Checker)</h3>
+        <p>สร้างกราฟวนลูปหรือโครงข้อมูลซับซ้อนได้คล่องตัวกว่า Rust โดยไม่ต้องเขียน <code>&apos;a</code> lifetime เต็ม signature</p>
+      </div>
+    </li>
+    <li>
+      <b>03</b>
+      <div>
+        <h3>Linear Types &amp; defer (บังคับปิดทรัพยากร)</h3>
+        <p>ตอนเขียนเซิร์ฟเวอร์ <code>bukuserver-blood</code> จริง เจอ error คอมไพล์อย่าง <code>linear_not_consumed</code> (บังคับปิด socket/handle ด้วย <code>defer</code>) และ <code>view_escapes</code> (ห้ามคืน slice ที่ชี้แรมชั่วคราว ต้อง <code>clone</code>/<code>to_vec</code> ก่อน)</p>
+      </div>
+    </li>
+  </ol>
+</section>
 <section id="bl-fx">
-  <h2 data-toc="02 · Algebraic Effects">
-    2. Algebraic Effects: ระบุ side effect ชัดใน signature
-  </h2>
-  <p class="viz-lead">
-    ฟังก์ชันธุรกิจเรียก <code>Clock</code> หรือ <code>Store</code> แบบไม่ผูกติด แล้วค่อยสลับ Handler ระหว่างใช้งานจริงกับชุดทดสอบ
-  </p>
-  <div class="viz-box" data-bl-fx data-md-ignore data-md-summary="จำลอง Algebraic Effects ในภาษา Blood: ฟังก์ชันบันทึกข้อมูลเดียวกันสามารถสลับ handler ระหว่าง Production Handler (เขียน SQLite และเวลาจริง) กับ Mock Test Handler (เก็บใน memory และเวลาคงที่) ได้ทันทีโดยไม่ต้องแก้โค้ดธุรกิจ">
+  <h2 data-toc="03 · Effects Stack SVG">3. Algebraic Effects: สลับ Handler ได้โดยไม่แก้โค้ดธุรกิจ</h2>
+  <div class="viz-box" data-bl-fx data-md-ignore data-md-summary="ตัวสลับ Algebraic Effects Handler 3 โหมด (Production, Unit Test Mock, Dry-Run Audit) คู่กับแผนภาพ SVG การกระโดด perform → handler → resume()">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือก Effect Handler">
-        <button type="button" class="viz-seg__btn is-active" data-fx-mode="prod" aria-pressed="true">
-          Production Handler
-        </button>
-        <button type="button" class="viz-seg__btn" data-fx-mode="test" aria-pressed="false">
-          Mock Test Handler
-        </button>
+        <button type="button" class="viz-seg__btn is-active" data-fx-mode="prod" aria-pressed="true">Production</button>
+        <button type="button" class="viz-seg__btn" data-fx-mode="test" aria-pressed="false">Unit Test Mock</button>
+        <button type="button" class="viz-seg__btn" data-fx-mode="dry" aria-pressed="false">Dry-Run Audit</button>
       </div>
-      <span class="viz-badge viz-status--good" data-fx-badge>
-        SQLite + Real Clock
-      </span>
+      <span class="viz-badge viz-status--good" data-fx-badge>SQLite + Real Clock</span>
     </div>
     <div class="viz-stage">
+      <svg class="viz-svg bl-svg" viewBox="0 0 640 155" aria-hidden="true">
+        <rect class="viz-svg__box" x="28" y="34" width="188" height="86" rx="4"></rect>
+        <text class="viz-svg__text" x="122" y="64" text-anchor="middle">save_bookmark(url)</text>
+        <text class="viz-svg__sub" x="122" y="88" text-anchor="middle">perform Store.put(url)</text>
+        <text class="viz-svg__sub" x="122" y="106" text-anchor="middle">(suspend point)</text>
+        <rect class="viz-svg__box" x="424" y="34" width="188" height="86" rx="4"></rect>
+        <text class="viz-svg__text" x="518" y="64" text-anchor="middle">Enclosing Handler</text>
+        <text class="viz-svg__sub" x="518" y="88" text-anchor="middle">SQLite / Mock / Dry-Run</text>
+        <text class="viz-svg__sub" x="518" y="106" text-anchor="middle">calls resume(Ok(id))</text>
+        <path class="viz-svg__beam bl-dash" d="M216 58 Q320 18 424 58"></path>
+        <text class="viz-svg__sub" x="320" y="32" text-anchor="middle">1. perform</text>
+        <path class="viz-svg__beam viz-svg__beam--good bl-dash" d="M424 98 Q320 138 216 98"></path>
+        <text class="viz-svg__sub" x="320" y="132" text-anchor="middle">2. resume(result)</text>
+      </svg>
       <div class="bl-fx-flow">
-        <div class="viz-card">
-          <h3>
-            save_bookmark(url)
-          </h3>
-          <p>
-            <code>with { Clock, Store }</code>
-          </p>
-        </div>
-        <span class="bl-fx-arrow" aria-hidden="true">
-          ⟶
-        </span>
-        <div class="viz-card bl-fx-target" data-fx-target>
-          <h3 data-fx-title>
-            Real SQLite + OS Clock
-          </h3>
-          <p data-fx-desc>
-            บันทึกลงไฟล์ bookmarks.db จริงและดึงเวลาจากระบบปฏิบัติการ
-          </p>
-        </div>
+        <div class="viz-card"><h3>save_bookmark(url)</h3><p><code>with { Clock, Store }</code></p></div>
+        <span class="bl-fx-arrow" aria-hidden="true">⟶</span>
+        <div class="viz-card bl-fx-target" data-fx-target><h3 data-fx-title>Real SQLite + OS Clock</h3><p data-fx-desc>บันทึกลง bookmarks.db จริงและอ่านเวลาจากเครื่อง</p></div>
       </div>
+      <div class="viz-log" data-fx-log>perform Clock.now() → 2027-01-01T21:40Z | perform Store.put(url) → COMMIT</div>
     </div>
-    <p class="viz-note">
-      หมายเหตุสถานะ: Blood ยังเป็นภาษา <strong>pre-alpha</strong> (วิจัย/ทดลอง) ระบบเข้ารหัสและ TLS ยังไม่ผ่าน audit จึงยังไม่เหมาะกับ production ทั่วไป
-    </p>
+  </div>
+</section>
+<section id="bl-code">
+  <h2 data-toc="04 · โค้ดตัวอย่าง">4. การประกาศ Effect และ Deep Handler 2 ชุด</h2>
+  <pre data-lang="BLOOD"><code><span class="tok-at">effect</span> <span class="tok-sel">Clock</span> <span class="tok-punct">{</span> <span class="tok-at">op</span> <span class="tok-prop">now</span><span class="tok-punct">()</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">i64</span><span class="tok-punct">;</span> <span class="tok-punct">}</span>
+<span class="tok-at">effect</span> <span class="tok-sel">Store</span> <span class="tok-punct">{</span> <span class="tok-at">op</span> <span class="tok-prop">put</span><span class="tok-punct">(</span><span class="tok-val">url</span><span class="tok-punct">:</span> <span class="tok-sel">String</span><span class="tok-punct">,</span> <span class="tok-val">ts</span><span class="tok-punct">:</span> <span class="tok-sel">i64</span><span class="tok-punct">)</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">i64</span><span class="tok-punct">;</span> <span class="tok-punct">}</span>
+
+<span class="tok-com">// โค้ดธุรกิจประกาศ side-effect ชัดเจนใน signature</span>
+<span class="tok-at">fn</span> <span class="tok-sel">save_bookmark</span><span class="tok-punct">(</span><span class="tok-val">url</span><span class="tok-punct">:</span> <span class="tok-sel">String</span><span class="tok-punct">)</span> <span class="tok-at">/ { Clock, Store }</span> <span class="tok-punct">{</span>
+  <span class="tok-at">let</span> <span class="tok-val">ts</span> <span class="tok-punct">=</span> <span class="tok-prop">perform</span> <span class="tok-sel">Clock</span><span class="tok-punct">.</span><span class="tok-prop">now</span><span class="tok-punct">();</span>
+  <span class="tok-prop">perform</span> <span class="tok-sel">Store</span><span class="tok-punct">.</span><span class="tok-prop">put</span><span class="tok-punct">(</span><span class="tok-val">url</span><span class="tok-punct">,</span> <span class="tok-val">ts</span><span class="tok-punct">)</span>
+<span class="tok-punct">}</span></code></pre>
+  <pre data-lang="BLOOD"><code><span class="tok-com">// สลับเป็น Mock Handler สำหรับ Unit Test โดยไม่แก้ save_bookmark เลย</span>
+<span class="tok-at">deep handler</span> <span class="tok-sel">MockClock</span> <span class="tok-at">for</span> <span class="tok-sel">Clock</span> <span class="tok-punct">{</span>
+  <span class="tok-at">return</span><span class="tok-punct">(</span><span class="tok-val">x</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> <span class="tok-val">x</span> <span class="tok-punct">}</span>
+  <span class="tok-at">op</span> <span class="tok-prop">now</span><span class="tok-punct">()</span> <span class="tok-punct">{</span> <span class="tok-prop">resume</span><span class="tok-punct">(</span><span class="tok-prop">1767225600i64</span><span class="tok-punct">)</span> <span class="tok-punct">}</span> <span class="tok-com">// ล็อกเวลาให้เทสต์นิ่ง 100%</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="bl-table">
+  <h2 data-toc="05 · เทียบ 4 ภาษา">5. เทียบ 4 ภาษาใน 6 มิติ &amp; ข้อควรระวัง Pre-Alpha</h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">มิติ</th><th scope="col">Go</th><th scope="col">Rust</th><th scope="col">Blood</th><th scope="col">Vlang</th></tr></thead>
+      <tbody>
+        <tr><td>การคืน RAM</td><td>Concurrent GC</td><td>Ownership + Lifetimes</td><td>Gen Refs + Regions</td><td>Autofree / Boehm GC</td></tr>
+        <tr><td>GC Pause</td><td>ต่ำมาก (Green Tea)</td><td>0 ms</td><td>0 ms</td><td>0 ms (เมื่อใช้ autofree)</td></tr>
+        <tr><td>ความยากเรื่อง Memory</td><td>ต่ำมาก</td><td>สูง</td><td>กลาง (ไม่ต้องเขียน <code>&apos;a</code>)</td><td>ต่ำ</td></tr>
+        <tr><td>Side-effect Tracking</td><td>Convention</td><td>Trait / generics</td><td>Native Algebraic Effects</td><td>Convention</td></tr>
+        <tr><td>ความพร้อม Production</td><td>สูงมาก</td><td>สูงมาก</td><td>Pre-Alpha (วิจัย/ทดลอง)</td><td>กำลังเติบโต</td></tr>
+        <tr><td>Ecosystem / Libs</td><td>ใหญ่มาก</td><td>ใหญ่มาก</td><td>เล็กมาก</td><td>ปานกลาง</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>เหมาะมากสำหรับ</h3>
+      <ul>
+        <li>ศึกษาแนวคิดภาษาสมัยใหม่ (Generational Refs + Algebraic Effects)</li>
+        <li>ทดลองสร้างโปรเจกต์ขนาดเล็กในเครื่องเพื่อวัดความเร็วและเก็บ Knowless</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>ยังไม่ควรใช้ทำ</h3>
+      <ul>
+        <li>ระบบธนาคาร/ลูกค้าจริงที่ต้องผ่าน security audit หรือ TLS ระดับ production</li>
+        <li>โปรเจกต์ที่ต้องการ community answers หรือ library สำเร็จรูปจำนวนมาก</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section id="bl-refs">
-  <h2 data-toc="03 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="06 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">
-        Blood Programming Language — Official Website
-      </a>
-      <span>blood-lang.org</span>
-    </li>
-    <li>
-      <a href="https://github.com/oat1122/buku" target="_blank" rel="noopener noreferrer">
-        bukuserver-blood — Real-world rewrite experiment on GitHub
-      </a>
-      <span>github.com/oat1122/buku</span>
-    </li>
-    <li>
-      <a href="/blood/">
-        หน้าทดลองภาษา Blood ในพอร์ตนี้ (โค้ดจริง + Knowless)
-      </a>
-      <span>/blood/</span>
-    </li>
+    <li><a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">Blood Programming Language — Official Website</a><span>blood-lang.org</span></li>
+    <li><a href="https://github.com/oat1122/buku" target="_blank" rel="noopener noreferrer">bukuserver-blood — Real-world rewrite experiment on GitHub</a><span>github.com/oat1122/buku</span></li>
+    <li><a href="/blood/">หน้าทดลองภาษา Blood ในพอร์ตนี้ (โค้ดจริง + Knowless)</a><span>/blood/</span></li>
   </ul>
 </section>

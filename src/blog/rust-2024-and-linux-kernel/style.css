@@ -47,6 +47,27 @@
   background: var(--color-bad-bg);
 }
 
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-pin-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.blog-post[data-post='rust-2024-and-linux-kernel'] .rk-dash {
+  stroke-dasharray: 5 4;
+  animation: rk-flow 1.6s linear infinite;
+}
+
+@keyframes rk-flow {
+  from {
+    stroke-dashoffset: 18;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .blog-post[data-post='rust-2024-and-linux-kernel'] .rk-code-preview {
   padding: 14px 16px;
   border: 1px solid var(--color-line);

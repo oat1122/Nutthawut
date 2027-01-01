@@ -27,7 +27,7 @@ export function renderLlmsTxt() {
     `- Freelance Services (สารพัดรับจ้างสาย Tech): [EN](${site.url}en/freelance/) | [TH](${site.url}freelance/) — Scoped quoting, interactive brief builder, process and FAQs.`,
     `- Work (${projects.length} Projects): [EN](${site.url}en/work/) | [TH](${site.url}work/) — Filterable showcase across ERP, CRM, AI, SEO, web and infrastructure.`,
     `- Blood (bukuserver-blood): [EN](${site.url}en/blood/) | [TH](${site.url}blood/) — ${plain(bloodWords.description.en)}`,
-    `- Blog (${blogPosts.length} ${blogPosts.length === 1 ? 'post' : 'posts'}): [EN](${site.url}en/blog/) ([.md](${site.url}en/blog.md)) | [TH](${site.url}blog/) ([.md](${site.url}blog.md)) — Bilingual world tech updates and coding techniques authored in HTML, CSS, and JavaScript.`,
+    `- Blog (${blogPosts.length} ${blogPosts.length === 1 ? 'post' : 'posts'}): [EN](${site.url}en/blog/) ([.md](${site.url}en/blog.md)) | [TH](${site.url}blog/) ([.md](${site.url}blog.md)) — Bilingual tech news and engineering notes authored in HTML, CSS, and JavaScript.`,
     `- Tools & Tech Stack: [EN](${site.url}en/tools/) | [TH](${site.url}tools/) — Core technologies mapped to real projects.`,
     `- About & Experience: [EN](${site.url}en/about/) | [TH](${site.url}about/) — Work history, education and workflow.`,
     `- Contact: [EN](${site.url}en/contact/) | [TH](${site.url}contact/) — Direct contact and pre-filled message composer.`,

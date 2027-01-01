@@ -2,20 +2,20 @@
 export const blogCategories = [
   {
     id: 'world',
-    name: { th: 'อัพเดทวงการ Tech', en: 'World Tech Updates' },
-    short: { th: 'อัพเดทโลก', en: 'World' },
+    name: { th: 'ข่าว Tech', en: 'Tech News' },
+    short: { th: 'ข่าว Tech', en: 'Tech News' },
     description: {
-      th: 'สรุปข่าวสาร เครื่องมือ และทิศทางเทคโนโลยีที่น่าสนใจจากทั่วโลก',
-      en: 'Curated news, tooling releases, and engineering shifts from around the world.',
+      th: 'สรุปข่าวสาย Dev ภาษาออกใหม่ เครื่องมือ และความเคลื่อนไหวที่น่าจับตา',
+      en: 'Curated developer news, language releases, and engineering shifts worth tracking.',
     },
   },
   {
     id: 'coding',
-    name: { th: 'เทคนิคการเขียนโค้ด', en: 'Coding Techniques' },
-    short: { th: 'เทคนิคโค้ด', en: 'Coding' },
+    name: { th: 'โค้ด & เทคนิค', en: 'Engineering' },
+    short: { th: 'โค้ด & เทคนิค', en: 'Engineering' },
     description: {
-      th: 'บทความลงลึกเรื่อง HTML, CSS, JavaScript และแนวคิดการออกแบบระบบพร้อมตัวอย่างโต้ตอบได้',
-      en: 'Practical deep dives into HTML, CSS, JavaScript, and system design with interactive demos.',
+      th: 'เจาะลึกเทคนิคเขียนโค้ด ระบบฐานข้อมูล คอมไพเลอร์ และ UI พร้อมตัวอย่างลองเล่นได้จริง',
+      en: 'Practical engineering deep dives into compilers, runtimes, databases, and UI with live demos.',
     },
   },
 ];

@@ -1,152 +1,172 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>0 ms</b><span>No GC pauses</span></div>
+  <div class="viz-kpi"><b>0</b><span>No <code>&apos;a</code> lifetime syntax</span></div>
+  <div class="viz-kpi"><b>128-bit</b><span>Fat pointer carries generation</span></div>
+  <div class="viz-kpi"><b>Pre-Alpha</b><span>Research language, unaudited</span></div>
+</div>
 <nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
-  <a class="viz-chip" href="#bl-gen">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Generational Refs
-    </span>
-  </a>
-  <a class="viz-chip" href="#bl-fx">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Algebraic Effects
-    </span>
-  </a>
-  <a class="viz-chip" href="#bl-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      References
-    </span>
-  </a>
+  <a class="viz-chip" href="#bl-gen"><span class="viz-chip__num">01</span><span class="viz-chip__label">Gen Refs &amp; 128-bit</span></a>
+  <a class="viz-chip" href="#bl-pillars"><span class="viz-chip__num">02</span><span class="viz-chip__label">3 Safety Pillars</span></a>
+  <a class="viz-chip" href="#bl-fx"><span class="viz-chip__num">03</span><span class="viz-chip__label">Effects Stack SVG</span></a>
+  <a class="viz-chip" href="#bl-table"><span class="viz-chip__num">04</span><span class="viz-chip__label">4-Language Table</span></a>
 </nav>
 <section id="bl-gen">
-  <h2 data-toc="01 · Generational Refs">
-    1. Generational References: Safety Without Lifetimes
-  </h2>
-  <p class="viz-lead">
-    Blood tags both memory slots and references with a generation counter (<code>gen</code>). Freeing a slot bumps its counter so stale pointers trap immediately.
-  </p>
-  <div class="viz-box" data-bl-gen data-md-ignore data-md-summary="Interactive simulator of Blood's generational references: Allocate pairs pointer gen=1 with slot gen=1, Read succeeds, Free increments slot to gen=2, and Dangling Read triggers a runtime TRAP (1 != 2) preventing use-after-free without a GC or lifetime annotations.">
+  <h2 data-toc="01 · Generational Refs">1. Generational References: Instant Stale-Pointer Traps</h2>
+  <p class="viz-lead">Every slot and pointer carry matching generation numbers (<code>gen</code>) — freeing increments the slot generation so stale reads trap immediately.</p>
+  <div class="viz-box" data-bl-gen data-md-ignore data-md-summary="Interactive Blood Generational References demo: Allocate (gen 1), Read (OK), Free (slot becomes gen 2), and Dangling Read (TRAP 1 != 2), paired with the 128-bit fat pointer layout.">
     <div class="viz-toolbar">
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-gen-act="alloc">
-          1. Allocate
-        </button>
-        <button type="button" class="viz-btn" data-gen-act="read">
-          2. Read
-        </button>
-        <button type="button" class="viz-btn" data-gen-act="free">
-          3. Free Slot
-        </button>
-        <button type="button" class="viz-btn viz-btn--danger" data-gen-act="dangling">
-          4. Dangling Read
-        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-gen-act="alloc">1. Allocate</button>
+        <button type="button" class="viz-btn" data-gen-act="read">2. Read</button>
+        <button type="button" class="viz-btn" data-gen-act="free">3. Free Slot</button>
+        <button type="button" class="viz-btn viz-btn--danger" data-gen-act="dangling">4. Dangling Read</button>
       </div>
-      <span class="viz-badge" data-gen-verdict>
-        Click 1. Allocate to start
-      </span>
+      <span class="viz-badge viz-status--good" data-gen-verdict>✓ Match (1 == 1)</span>
     </div>
     <div class="viz-stage">
       <div class="viz-grid-2">
-        <div class="bl-box" data-gen-ptr-box>
-          <span class="bl-label">
-            POINTER (held by code)
-          </span>
-          <strong data-gen-ptr>
-            gen: -
-          </strong>
-        </div>
-        <div class="bl-box" data-gen-slot-box>
-          <span class="bl-label">
-            MEMORY SLOT (heap/region)
-          </span>
-          <strong data-gen-slot>
-            gen: -
-          </strong>
-        </div>
+        <div class="bl-box is-ok" data-gen-ptr-box><span class="bl-label">POINTER (held by code)</span><strong data-gen-ptr>gen: 1</strong></div>
+        <div class="bl-box is-ok" data-gen-slot-box><span class="bl-label">MEMORY SLOT (region)</span><strong data-gen-slot>gen: 1 (LIVE)</strong></div>
       </div>
+      <div class="viz-log is-good" data-gen-note>Ready: click 3. Free Slot then 4. Dangling Read to trigger the Use-After-Free trap!</div>
     </div>
-    <p class="viz-note" data-gen-note>
-      Blood also supports scoped <strong>regions</strong> that bulk-free allocations automatically on exit.
-    </p>
+  </div>
+  <h3 class="viz-subhead">128-Bit Fat Pointer vs Slot Header</h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--accent" style="--span: 2">
+      <b>Address</b>
+      <code>64 bits</code>
+      <span>Actual memory address inside the allocated region</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>ptr.gen</b>
+      <code>32 bits</code>
+      <span>Generation stamped when the reference was created (e.g. <code>1</code>)</span>
+    </div>
+    <div class="viz-bit" style="--span: 1">
+      <b>Metadata</b>
+      <code>32 bits</code>
+      <span>Extra region/bounds bookkeeping bits</span>
+    </div>
+  </div>
+  <div class="viz-callout callout">
+    <strong>O(1) Safety Check:</strong> On dereference, Blood checks <code>ptr.gen == slot.gen</code>. A mismatch (such as <code>1 != 2</code> after freeing and reusing the slot) traps safely instead of silently corrupting memory like C.
   </div>
 </section>
-<section id="bl-fx">
-  <h2 data-toc="02 · Algebraic Effects">
-    2. Algebraic Effects: Explicit Side Effects in Signatures
-  </h2>
-  <p class="viz-lead">
-    Business logic performs <code>Clock</code> and <code>Store</code> effects without hardcoding them — swap handlers cleanly between production and tests.
-  </p>
-  <div class="viz-box" data-bl-fx data-md-ignore data-md-summary="Interactive Algebraic Effects handler switcher showing the same Blood function save_bookmark(url) routed either to a Production Handler (real SQLite + OS clock) or a Mock Test Handler (in-memory store + frozen clock) with zero business-code changes.">
-    <div class="viz-toolbar">
-      <div class="viz-seg" role="group" aria-label="Choose effect handler">
-        <button type="button" class="viz-seg__btn is-active" data-fx-mode="prod" aria-pressed="true">
-          Production Handler
-        </button>
-        <button type="button" class="viz-seg__btn" data-fx-mode="test" aria-pressed="false">
-          Mock Test Handler
-        </button>
+<section id="bl-pillars">
+  <h2 data-toc="02 · 3 Safety Pillars">2. Three Pillars Without GC or Lifetime Annotations</h2>
+  <ol class="viz-steps">
+    <li>
+      <b>01</b>
+      <div>
+        <h3>Region Allocation (Bulk Scope Free)</h3>
+        <p>Allocations live inside regions that drop together when a request or scope ends — zero stop-the-world GC pauses.</p>
       </div>
-      <span class="viz-badge viz-status--good" data-fx-badge>
-        SQLite + Real Clock
-      </span>
+    </li>
+    <li>
+      <b>02</b>
+      <div>
+        <h3>Generational References (Ergonomic Graphs)</h3>
+        <p>Cyclic graphs stay straightforward without fighting Rust-style <code>&apos;a</code> lifetime parameters across signatures.</p>
+      </div>
+    </li>
+    <li>
+      <b>03</b>
+      <div>
+        <h3>Linear Types &amp; defer (Mandatory Cleanup)</h3>
+        <p>Building <code>bukuserver-blood</code> surfaced real compiler checks like <code>linear_not_consumed</code> (handles must be closed with <code>defer</code>) and <code>view_escapes</code> (slices cannot outlive buffers without <code>clone</code>/<code>to_vec</code>).</p>
+      </div>
+    </li>
+  </ol>
+</section>
+<section id="bl-fx">
+  <h2 data-toc="03 · Effects Stack SVG">3. Algebraic Effects: Swappable Handlers, Unchanged Logic</h2>
+  <div class="viz-box" data-bl-fx data-md-ignore data-md-summary="Interactive Algebraic Effects handler switcher (Production, Unit Test Mock, Dry-Run Audit) with animated SVG showing perform -> handler -> resume() control flow.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Pick Effect Handler">
+        <button type="button" class="viz-seg__btn is-active" data-fx-mode="prod" aria-pressed="true">Production</button>
+        <button type="button" class="viz-seg__btn" data-fx-mode="test" aria-pressed="false">Unit Test Mock</button>
+        <button type="button" class="viz-seg__btn" data-fx-mode="dry" aria-pressed="false">Dry-Run Audit</button>
+      </div>
+      <span class="viz-badge viz-status--good" data-fx-badge>SQLite + Real Clock</span>
     </div>
     <div class="viz-stage">
+      <svg class="viz-svg bl-svg" viewBox="0 0 640 155" aria-hidden="true">
+        <rect class="viz-svg__box" x="28" y="34" width="188" height="86" rx="4"></rect>
+        <text class="viz-svg__text" x="122" y="64" text-anchor="middle">save_bookmark(url)</text>
+        <text class="viz-svg__sub" x="122" y="88" text-anchor="middle">perform Store.put(url)</text>
+        <text class="viz-svg__sub" x="122" y="106" text-anchor="middle">(suspend point)</text>
+        <rect class="viz-svg__box" x="424" y="34" width="188" height="86" rx="4"></rect>
+        <text class="viz-svg__text" x="518" y="64" text-anchor="middle">Enclosing Handler</text>
+        <text class="viz-svg__sub" x="518" y="88" text-anchor="middle">SQLite / Mock / Dry-Run</text>
+        <text class="viz-svg__sub" x="518" y="106" text-anchor="middle">calls resume(Ok(id))</text>
+        <path class="viz-svg__beam bl-dash" d="M216 58 Q320 18 424 58"></path>
+        <text class="viz-svg__sub" x="320" y="32" text-anchor="middle">1. perform</text>
+        <path class="viz-svg__beam viz-svg__beam--good bl-dash" d="M424 98 Q320 138 216 98"></path>
+        <text class="viz-svg__sub" x="320" y="132" text-anchor="middle">2. resume(result)</text>
+      </svg>
       <div class="bl-fx-flow">
-        <div class="viz-card">
-          <h3>
-            save_bookmark(url)
-          </h3>
-          <p>
-            <code>with { Clock, Store }</code>
-          </p>
-        </div>
-        <span class="bl-fx-arrow" aria-hidden="true">
-          ⟶
-        </span>
-        <div class="viz-card bl-fx-target" data-fx-target>
-          <h3 data-fx-title>
-            Real SQLite + OS Clock
-          </h3>
-          <p data-fx-desc>
-            Persists to bookmarks.db and reads real system timestamps.
-          </p>
-        </div>
+        <div class="viz-card"><h3>save_bookmark(url)</h3><p><code>with { Clock, Store }</code></p></div>
+        <span class="bl-fx-arrow" aria-hidden="true">⟶</span>
+        <div class="viz-card bl-fx-target" data-fx-target><h3 data-fx-title>Real SQLite + OS Clock</h3><p data-fx-desc>Persists to bookmarks.db and reads system time.</p></div>
       </div>
+      <div class="viz-log" data-fx-log>perform Clock.now() → 2027-01-01T21:40Z | perform Store.put(url) → COMMIT</div>
     </div>
-    <p class="viz-note">
-      Status note: Blood is currently <strong>pre-alpha</strong> research software; cryptography and TLS are unaudited, so it is not recommended for production yet.
-    </p>
+  </div>
+</section>
+<section id="bl-code">
+  <h2 data-toc="04 · Code Example">4. Effect Declarations &amp; Swappable Deep Handlers</h2>
+  <pre data-lang="BLOOD"><code><span class="tok-at">effect</span> <span class="tok-sel">Clock</span> <span class="tok-punct">{</span> <span class="tok-at">op</span> <span class="tok-prop">now</span><span class="tok-punct">()</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">i64</span><span class="tok-punct">;</span> <span class="tok-punct">}</span>
+<span class="tok-at">effect</span> <span class="tok-sel">Store</span> <span class="tok-punct">{</span> <span class="tok-at">op</span> <span class="tok-prop">put</span><span class="tok-punct">(</span><span class="tok-val">url</span><span class="tok-punct">:</span> <span class="tok-sel">String</span><span class="tok-punct">,</span> <span class="tok-val">ts</span><span class="tok-punct">:</span> <span class="tok-sel">i64</span><span class="tok-punct">)</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">i64</span><span class="tok-punct">;</span> <span class="tok-punct">}</span>
+
+<span class="tok-com">// Business logic declares its side effects directly in the signature</span>
+<span class="tok-at">fn</span> <span class="tok-sel">save_bookmark</span><span class="tok-punct">(</span><span class="tok-val">url</span><span class="tok-punct">:</span> <span class="tok-sel">String</span><span class="tok-punct">)</span> <span class="tok-at">/ { Clock, Store }</span> <span class="tok-punct">{</span>
+  <span class="tok-at">let</span> <span class="tok-val">ts</span> <span class="tok-punct">=</span> <span class="tok-prop">perform</span> <span class="tok-sel">Clock</span><span class="tok-punct">.</span><span class="tok-prop">now</span><span class="tok-punct">();</span>
+  <span class="tok-prop">perform</span> <span class="tok-sel">Store</span><span class="tok-punct">.</span><span class="tok-prop">put</span><span class="tok-punct">(</span><span class="tok-val">url</span><span class="tok-punct">,</span> <span class="tok-val">ts</span><span class="tok-punct">)</span>
+<span class="tok-punct">}</span></code></pre>
+  <pre data-lang="BLOOD"><code><span class="tok-com">// Swap in a deterministic test clock without touching save_bookmark</span>
+<span class="tok-at">deep handler</span> <span class="tok-sel">MockClock</span> <span class="tok-at">for</span> <span class="tok-sel">Clock</span> <span class="tok-punct">{</span>
+  <span class="tok-at">return</span><span class="tok-punct">(</span><span class="tok-val">x</span><span class="tok-punct">)</span> <span class="tok-punct">{</span> <span class="tok-val">x</span> <span class="tok-punct">}</span>
+  <span class="tok-at">op</span> <span class="tok-prop">now</span><span class="tok-punct">()</span> <span class="tok-punct">{</span> <span class="tok-prop">resume</span><span class="tok-punct">(</span><span class="tok-prop">1767225600i64</span><span class="tok-punct">)</span> <span class="tok-punct">}</span> <span class="tok-com">// frozen timestamp for tests</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="bl-table">
+  <h2 data-toc="05 · 4-Language Table">5. 4-Language Matrix &amp; Pre-Alpha Checklist</h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">Dimension</th><th scope="col">Go</th><th scope="col">Rust</th><th scope="col">Blood</th><th scope="col">Vlang</th></tr></thead>
+      <tbody>
+        <tr><td>Memory Model</td><td>Concurrent GC</td><td>Ownership + Lifetimes</td><td>Gen Refs + Regions</td><td>Autofree / Boehm GC</td></tr>
+        <tr><td>GC Pause</td><td>Very low (Green Tea)</td><td>0 ms</td><td>0 ms</td><td>0 ms (with autofree)</td></tr>
+        <tr><td>Learning Curve</td><td>Very low</td><td>Steep</td><td>Moderate (no <code>&apos;a</code>)</td><td>Low</td></tr>
+        <tr><td>Effect Tracking</td><td>Convention</td><td>Traits / generics</td><td>Native Algebraic Effects</td><td>Convention</td></tr>
+        <tr><td>Production Maturity</td><td>Very high</td><td>Very high</td><td>Pre-Alpha (experimental)</td><td>Growing</td></tr>
+        <tr><td>Ecosystem / Libs</td><td>Huge</td><td>Huge</td><td>Tiny</td><td>Moderate</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>Great Fit Today</h3>
+      <ul>
+        <li>Exploring modern language theory (Generational Refs + Algebraic Effects).</li>
+        <li>Building local prototypes to benchmark behavior and document lessons.</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>Not Ready For</h3>
+      <ul>
+        <li>Regulated customer/financial services needing audited TLS stacks.</li>
+        <li>Teams requiring large off-the-shelf ecosystems and fast web answers.</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section id="bl-refs">
-  <h2 data-toc="03 · References">
-    References
-  </h2>
+  <h2 data-toc="06 · References">References</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">
-        Blood Programming Language — Official Website
-      </a>
-      <span>blood-lang.org</span>
-    </li>
-    <li>
-      <a href="https://github.com/oat1122/buku" target="_blank" rel="noopener noreferrer">
-        bukuserver-blood — Real-world rewrite experiment on GitHub
-      </a>
-      <span>github.com/oat1122/buku</span>
-    </li>
-    <li>
-      <a href="/blood/">
-        Blood showcase page on this portfolio (code + Knowless notes)
-      </a>
-      <span>/blood/</span>
-    </li>
+    <li><a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer">Blood Programming Language — Official Website</a><span>blood-lang.org</span></li>
+    <li><a href="https://github.com/oat1122/buku" target="_blank" rel="noopener noreferrer">bukuserver-blood — Real-world rewrite experiment on GitHub</a><span>github.com/oat1122/buku</span></li>
+    <li><a href="/blood/">Blood Experiment Page in This Portfolio (Code + Knowless)</a><span>/blood/</span></li>
   </ul>
 </section>

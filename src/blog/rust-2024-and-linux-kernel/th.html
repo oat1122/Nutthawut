@@ -1,139 +1,149 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>Linux 6.1+</b><span>รวมเข้า mainline อย่างเป็นทางการ</span></div>
+  <div class="viz-kpi"><b>#![no_std]</b><span>ไม่พึ่ง user-space std</span></div>
+  <div class="viz-kpi"><b>PinInit</b><span>สร้าง lock C แบบห้ามย้ายแรม</span></div>
+  <div class="viz-kpi"><b>Rust 1.85</b><span>ปล่อย Edition 2024 (ก.พ. 2025)</span></div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
-  <a class="viz-chip" href="#rk-bridge">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Rust ↔ C Kernel
-    </span>
-  </a>
-  <a class="viz-chip" href="#rk-2024">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Rust 2024 Edition
-    </span>
-  </a>
-  <a class="viz-chip" href="#rk-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
-  </a>
+  <a class="viz-chip" href="#rk-bridge"><span class="viz-chip__num">01</span><span class="viz-chip__label">Kernel Bridge</span></a>
+  <a class="viz-chip" href="#rk-pin"><span class="viz-chip__num">02</span><span class="viz-chip__label">PinInit SVG</span></a>
+  <a class="viz-chip" href="#rk-2024"><span class="viz-chip__num">03</span><span class="viz-chip__label">2021 vs 2024 Diff</span></a>
+  <a class="viz-chip" href="#rk-table"><span class="viz-chip__num">04</span><span class="viz-chip__label">C vs Rust Kernel</span></a>
 </nav>
 <section id="rk-bridge">
-  <h2 data-toc="01 · Rust ↔ C Kernel">
-    1. Rust คุยกับ C ใน Linux Kernel ยังไง?
-  </h2>
-  <p class="viz-lead">
-    หัวใจคือแยกชั้น <code>unsafe bindgen</code> ออกจากคนเขียนไดรเวอร์ โดยห่อด้วย <strong>Safe Abstraction</strong> ในโหมด <code>#![no_std]</code>
-  </p>
-  <div class="viz-box" data-rk-demo data-md-ignore data-md-summary="จำลองเส้นทางการเรียกฟังก์ชันจาก Safe Rust Driver ข้าม Safe Kernel Abstraction และ unsafe bindgen FFI ไปยัง C Linux Kernel พร้อมกรณีเกิด error -ENOMEM ที่ถูกแปลงกลับมาเป็น Result::Err อย่างปลอดภัย">
+  <h2 data-toc="01 · Kernel Bridge">1. Rust คุยกับ C ใน Linux Kernel ยังไง? (วิ่งสดอัตโนมัติ)</h2>
+  <p class="viz-lead">แยกชั้น <code>unsafe bindgen</code> ออกจากคนเขียนไดรเวอร์ แล้วห่อด้วย <strong>Safe Abstraction</strong> ที่แปลง C errno เป็น <code>Result</code></p>
+  <div class="viz-box" data-rk-demo data-md-ignore data-md-summary="จำลองเส้นทางการเรียก Driver ข้าม 4 ชั้น (Safe Rust Driver ↔ Safe Abstraction ↔ unsafe bindgen FFI ↔ C Kernel) ที่เริ่มวิ่งอัตโนมัติเมื่อเปิดหน้า พร้อมปุ่มจำลอง -ENOMEM">
     <div class="viz-toolbar">
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-rk-run="ok">
-          เรียก Driver (สำเร็จ)
-        </button>
-        <button type="button" class="viz-btn viz-btn--danger" data-rk-run="err">
-          จำลอง -ENOMEM
-        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-rk-run="ok">Init &amp; Read (OK)</button>
+        <button type="button" class="viz-btn viz-btn--danger" data-rk-run="err">Inject -ENOMEM</button>
       </div>
-      <span class="viz-badge" data-rk-badge>
-        #![no_std] Ready
-      </span>
+      <span class="viz-badge" data-rk-badge>#![no_std] Running</span>
     </div>
     <div class="viz-stage">
-      <div class="rk-layers" data-rk-layers>
-        <div class="rk-layer" data-rk-step="0">
-          <b>
-            1. Safe Rust Driver
-          </b>
-          <span>
-            เขียนโค้ดปกติ ไม่ต้องแตะ unsafe
-          </span>
-        </div>
-        <div class="rk-layer" data-rk-step="1">
-          <b>
-            2. Safe Abstraction
-          </b>
-          <span>
-            ห่อ C API ด้วย RAII Drop + Result
-          </span>
-        </div>
-        <div class="rk-layer rk-layer--unsafe" data-rk-step="2">
-          <b>
-            3. bindgen FFI (unsafe)
-          </b>
-          <span>
-            สร้าง bindings จาก C header อัตโนมัติ
-          </span>
-        </div>
-        <div class="rk-layer" data-rk-step="3">
-          <b>
-            4. C Linux Kernel
-          </b>
-          <span>
-            จัดการฮาร์ดแวร์ / คืน int error code
-          </span>
-        </div>
+      <div class="rk-layers">
+        <div class="rk-layer" data-rk-step="0"><b>1. Safe Rust Driver</b><span>เขียนตรรกะไดรเวอร์ ไม่แตะ unsafe</span></div>
+        <div class="rk-layer" data-rk-step="1"><b>2. Safe Abstraction</b><span>RAII Drop + แปลง errno → Result</span></div>
+        <div class="rk-layer rk-layer--unsafe" data-rk-step="2"><b>3. bindgen FFI (unsafe)</b><span>Auto-generated จาก C header</span></div>
+        <div class="rk-layer" data-rk-step="3"><b>4. C Linux Kernel</b><span>คุมฮาร์ดแวร์ / คืน int error code</span></div>
       </div>
+      <div class="viz-log" data-rk-note>กำลังไล่สัญญาณข้าม 4 ชั้น...</div>
     </div>
-    <p class="viz-note" data-rk-note>
-      สถานะทางการจาก docs.kernel.org: Rust ถูกรวมเข้า mainline ตั้งแต่ Linux 6.1 และยังอยู่ในขั้นพัฒนา/ทดลอง
-    </p>
+  </div>
+</section>
+<section id="rk-pin">
+  <h2 data-toc="02 · PinInit SVG">2. ทำไม Kernel Lock ถึงต้องใช้ PinInit (ห้ามย้ายในแรม!)</h2>
+  <p class="viz-lead">ใน C ตัว <code>struct mutex</code> หรือ <code>spinlock_t</code> มี pointer ชี้กลับมาหาตัวมันเอง (intrusive <code>list_head</code>) ถ้าย้ายตำแหน่งหลัง init จะทำให้ kernel panic ทันที</p>
+  <div class="viz-box" data-md-ignore data-md-summary="แผนภาพ SVG แสดงเหตุผลที่ Linux Kernel lock (struct mutex / list_head) มี self-referential pointers ทำให้ Rust ต้องสร้างในตำแหน่งเดิมด้วย PinInit และห่อด้วย Pin(KBox(Mutex(T))) เพื่อกันการ move หน่วยความจำ">
+    <div class="viz-stage">
+      <svg class="viz-svg rk-pin-svg" viewBox="0 0 640 165" aria-hidden="true">
+        <rect class="viz-svg__box" x="28" y="34" width="248" height="96" rx="4"></rect>
+        <text class="viz-svg__text" x="152" y="58" text-anchor="middle">Pinned Heap (0xffff8880)</text>
+        <text class="viz-svg__sub" x="152" y="80" text-anchor="middle">struct mutex { list_head }</text>
+        <text class="viz-svg__sub" x="152" y="102" text-anchor="middle">next / prev ↺ self-address!</text>
+        <path class="viz-svg__beam viz-svg__beam--good rk-dash" d="M240 116 C295 142, 295 40, 240 66"></path>
+        <rect class="viz-svg__box" x="358" y="34" width="252" height="96" rx="4"></rect>
+        <text class="viz-svg__text" x="484" y="58" text-anchor="middle">Pin&lt;KBox&lt;Mutex&lt;State&gt;&gt;&gt;</text>
+        <text class="viz-svg__sub" x="484" y="80" text-anchor="middle">pin_init! เขียนลงที่อยู่จริงเลย</text>
+        <text class="viz-svg__sub" x="484" y="102" text-anchor="middle">rustc บล็อก move โดยสิ้นเชิง</text>
+        <path class="viz-svg__beam rk-dash" d="M358 82 L276 82"></path>
+      </svg>
+      <ol class="viz-steps">
+        <li><b>01</b><div><h3>bindgen สร้าง FFI ดิบจาก C headers</h3><p>ดึง struct และ function signatures จากโค้ด C ของ kernel อัตโนมัติ (บาง C macro ที่ซับซ้อนยังต้องเขียน C shim บางๆ ช่วย)</p></div></li>
+        <li><b>02</b><div><h3>Safe Abstraction ห่อด้วย PinInit</h3><p>สร้าง <code>Mutex&lt;T&gt;</code> และ <code>ListHead</code> ลงในหน่วยความจำเป้าหมายโดยตรง (in-place) โดยไม่เคยก๊อปหรือ move ออกจาก stack</p></div></li>
+        <li><b>03</b><div><h3>Fallible Allocation เสมอ (GFP_KERNEL)</h3><p>ใน kernel space ห้าม panic เมื่อแรมเต็ม ทุก <code>KBox::new(..., GFP_KERNEL)?</code> จึงคืน <code>Result</code> บังคับจัดการ OOM เสมอ</p></div></li>
+        <li><b>04</b><div><h3>RAII Drop คืนทรัพยากรอัตโนมัติ</h3><p>เมื่อไดรเวอร์ถูกถอด (<code>remove()</code>) หรือล้มเหลวกลางทาง Rust เรียก <code>Drop</code> คืน IRQ, DMA buffer และ lock ให้อัตโนมัติ ลด leak ใน error path</p></div></li>
+      </ol>
+    </div>
   </div>
 </section>
 <section id="rk-2024">
-  <h2 data-toc="02 · Rust 2024">
-    2. สรุป 3 ฟีเจอร์เด่นใน Rust 2024 Edition
-  </h2>
-  <div class="viz-box" data-rk-ed data-md-ignore data-md-summary="ตัวสลับดูตัวอย่างโค้ด 3 ฟีเจอร์เด่นใน Rust 2024 Edition (ปล่อยพร้อม Rust 1.85): Async Closures, Let-Chains และ RPIT Lifetime Capture Rules">
+  <h2 data-toc="03 · 2021 vs 2024">3. เทียบ Rust 2021 vs Rust 2024 (4 ฟีเจอร์หลัก)</h2>
+  <div class="viz-box" data-rk-ed data-md-ignore data-md-summary="ตัวเปรียบเทียบโค้ด Rust 2021 กับ Rust 2024 Edition แบบข้างต่อข้าง 4 ฟีเจอร์: Async Closures, Let-Chains, RPIT Lifetime Capture และ unsafe extern">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกฟีเจอร์ Rust 2024">
-        <button type="button" class="viz-seg__btn is-active" data-ed="async" aria-pressed="true">
-          Async Closures
-        </button>
-        <button type="button" class="viz-seg__btn" data-ed="let" aria-pressed="false">
-          Let-Chains
-        </button>
-        <button type="button" class="viz-seg__btn" data-ed="rpit" aria-pressed="false">
-          RPIT Capture
-        </button>
+        <button type="button" class="viz-seg__btn is-active" data-ed="async" aria-pressed="true">Async Closures</button>
+        <button type="button" class="viz-seg__btn" data-ed="let" aria-pressed="false">Let-Chains</button>
+        <button type="button" class="viz-seg__btn" data-ed="rpit" aria-pressed="false">RPIT use&lt;..&gt;</button>
+        <button type="button" class="viz-seg__btn" data-ed="extern" aria-pressed="false">unsafe extern</button>
       </div>
     </div>
     <div class="viz-stage">
-      <p class="viz-lead" data-ed-desc>
-        รองรับ <code>async |x| { ... }</code> ที่ยืม borrow ข้าม await ได้ตรงใจขึ้น
-      </p>
-      <div class="rk-code-preview" data-ed-code></div>
+      <div class="viz-diff">
+        <div class="viz-diff__pane">
+          <div class="viz-diff__head viz-diff__head--bad">Rust 2021 (เดิม)</div>
+          <pre class="viz-diff__code" data-ed-old></pre>
+        </div>
+        <div class="viz-diff__pane">
+          <div class="viz-diff__head viz-diff__head--good">Rust 2024 (ใหม่)</div>
+          <pre class="viz-diff__code" data-ed-new></pre>
+        </div>
+      </div>
+      <p class="viz-note" data-ed-desc></p>
+    </div>
+  </div>
+</section>
+<section id="rk-code">
+  <h2 data-toc="04 · Wrapper Code">4. โครงไดรเวอร์ #![no_std] &amp; การห่อ C Error Code</h2>
+  <pre data-lang="RUST"><code><span class="tok-com">// แปลง int errno จาก C Kernel เป็น Rust Result แบบปลอดภัย</span>
+<span class="tok-at">pub fn</span> <span class="tok-prop">to_result</span><span class="tok-punct">(</span><span class="tok-val">err</span><span class="tok-punct">:</span> <span class="tok-sel">c_int</span><span class="tok-punct">)</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">Result&lt;()&gt;</span> <span class="tok-punct">{</span>
+  <span class="tok-at">if</span> <span class="tok-val">err</span> <span class="tok-punct">==</span> <span class="tok-prop">0</span> <span class="tok-punct">{</span> <span class="tok-sel">Ok</span><span class="tok-punct">(())</span> <span class="tok-punct">}</span> <span class="tok-at">else</span> <span class="tok-punct">{</span> <span class="tok-sel">Err</span><span class="tok-punct">(</span><span class="tok-sel">Error</span><span class="tok-punct">::</span><span class="tok-prop">from_errno</span><span class="tok-punct">(</span><span class="tok-val">err</span><span class="tok-punct">))</span> <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-com">// ตัวอย่างจองหน่วยความจำแบบ fallible และคืนค่าอัตโนมัติผ่าน Drop</span>
+<span class="tok-at">struct</span> <span class="tok-sel">DeviceState</span> <span class="tok-punct">{</span>
+  <span class="tok-prop">buf</span><span class="tok-punct">:</span> <span class="tok-sel">KBox&lt;[u8; 4096]&gt;</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-at">impl</span> <span class="tok-sel">DeviceState</span> <span class="tok-punct">{</span>
+  <span class="tok-at">fn</span> <span class="tok-prop">try_new</span><span class="tok-punct">()</span> <span class="tok-punct">-&gt;</span> <span class="tok-sel">Result&lt;Self&gt;</span> <span class="tok-punct">{</span>
+    <span class="tok-sel">Ok</span><span class="tok-punct">(</span><span class="tok-sel">Self</span> <span class="tok-punct">{</span> <span class="tok-prop">buf</span><span class="tok-punct">:</span> <span class="tok-sel">KBox</span><span class="tok-punct">::</span><span class="tok-prop">new</span><span class="tok-punct">([</span><span class="tok-prop">0</span><span class="tok-punct">;</span> <span class="tok-prop">4096</span><span class="tok-punct">],</span> <span class="tok-val">GFP_KERNEL</span><span class="tok-punct">)?</span> <span class="tok-punct">})</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+  <div class="viz-callout callout">
+    <strong>Subsystem ที่เริ่มใช้งานจริงแล้ว:</strong> มีการพัฒนาและรวมไดรเวอร์/โครงสร้างหลักในสาย <strong>Network PHY</strong>, <strong>Android Binder</strong>, <strong>DRM / GPU (เช่น Nova สำหรับ NVIDIA และ Asahi)</strong> และ <strong>Block / NVMe</strong> พร้อมงานคู่ขนานอย่าง <code>rustc_codegen_gcc</code> เพื่อรองรับสถาปัตยกรรม CPU ที่ LLVM ไม่ครอบคลุม
+  </div>
+</section>
+<section id="rk-table">
+  <h2 data-toc="05 · C vs Rust Kernel">5. เทียบ C Kernel เดิม vs Rust-for-Linux</h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">หัวข้อ</th><th scope="col">C Kernel เดิม</th><th scope="col">Rust-for-Linux</th></tr></thead>
+      <tbody>
+        <tr><td>Memory Safety</td><td>อาศัยวินัยผู้เขียน &amp; review ล้วนๆ</td><td>บังคับในชั้น Safe Abstraction</td></tr>
+        <tr><td>Error-path Cleanup</td><td>ใช้รูปแบบ <code>goto err_out</code> ด้วยมือ</td><td>RAII <code>Drop</code> คืนทรัพยากรอัตโนมัติ</td></tr>
+        <tr><td>Runtime / Std</td><td>ไม่มี</td><td><code>#![no_std]</code> + kernel <code>alloc</code></td></tr>
+        <tr><td>OOM Handling</td><td>เช็ก <code>NULL</code> ทุกรอบ</td><td><code>Result</code> จาก <code>GFP_KERNEL</code></td></tr>
+        <tr><td>Compiler Backend</td><td>GCC / Clang</td><td>rustc (LLVM) + วิจัย <code>rustc_codegen_gcc</code></td></tr>
+        <tr><td>ความท้าทายหลัก</td><td>บั๊ก UAF / data race ในโค้ดเก่า</td><td>รอยต่อ C API และแรงเสียดทานตอน review ข้ามภาษา</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>จุดแข็งของแนวทางใหม่</h3>
+      <ul>
+        <li>บังคับกฎ locking และ lifetime ข้าม driver ได้โดยไม่ต้องหวังให้คนอ่าน PR จับพลาด</li>
+        <li>ใช้ <code>unsafe extern</code> ใน Rust 2024 แยกขอบเขต FFI ที่เสี่ยงให้ตรวจง่ายขึ้น</li>
+        <li>ลดความเสี่ยงบั๊กกลุ่ม Use-After-Free และ Double Free ในโค้ดไดรเวอร์ใหม่</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>ข้อจำกัดที่ควรรู้ตรงๆ</h3>
+      <ul>
+        <li>ไม่ได้จะเขียน Linux ทั้งหมดใหม่เป็น Rust — โฟกัสแค่ driver/subsystem ใหม่</li>
+        <li>ยังต้องพึ่ง unstable compiler flags บางตัวในสาย Rust-for-Linux</li>
+        <li>ผู้ดูแล C บาง subsystem ยังต้องตกลงสัญญา API ชัดเจนเพื่อไม่ให้แก้ C แล้ว Rust พัง</li>
+      </ul>
     </div>
   </div>
 </section>
 <section id="rk-refs">
-  <h2 data-toc="03 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="06 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://docs.kernel.org/rust/index.html" target="_blank" rel="noopener noreferrer">
-        The Linux Kernel documentation — Rust in the Linux Kernel
-      </a>
-      <span>docs.kernel.org</span>
-    </li>
-    <li>
-      <a href="https://doc.rust-lang.org/edition-guide/rust-2024/index.html" target="_blank" rel="noopener noreferrer">
-        The Rust Edition Guide — Rust 2024 Edition
-      </a>
-      <span>doc.rust-lang.org</span>
-    </li>
-    <li>
-      <a href="https://rust.docs.kernel.org/" target="_blank" rel="noopener noreferrer">
-        Linux Kernel Rust API Reference
-      </a>
-      <span>rust.docs.kernel.org</span>
-    </li>
+    <li><a href="https://docs.kernel.org/rust/index.html" target="_blank" rel="noopener noreferrer">Linux Kernel Documentation — Rust in the Linux Kernel</a><span>docs.kernel.org</span></li>
+    <li><a href="https://doc.rust-lang.org/edition-guide/rust-2024/index.html" target="_blank" rel="noopener noreferrer">The Rust Edition Guide — Rust 2024 Edition</a><span>doc.rust-lang.org</span></li>
+    <li><a href="https://rust.docs.kernel.org/" target="_blank" rel="noopener noreferrer">Linux Kernel Rust API Reference</a><span>rust.docs.kernel.org</span></li>
   </ul>
 </section>

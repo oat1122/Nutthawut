@@ -4,14 +4,14 @@ export default {
     en: 'Rust Trick: Catching Illegal States at Compile Time with Typestate',
   },
   summary: {
-    th: 'เข้าใจ Ownership และ Borrow Checker แบบเห็นภาพ พร้อมเทคนิค Typestate Pattern ที่บังคับลำดับการทำงาน (Draft → Paid → Shipped) ตั้งแต่ตอน compile โดยไม่เสียความเร็ว',
-    en: 'Visualize Rust move/borrow rules and see how consuming self in a Typestate state machine makes illegal order transitions fail at compile time with zero runtime cost.',
+    th: 'เจาะกฎ Ownership & Borrow Checker ด้วยอนิเมชัน Stack → Heap, เครื่องสถานะ Order(Draft → Validated → Paid → Shipped) พร้อมข้อความ rustc จำลองและโค้ดใช้งานจริง',
+    en: 'Animated Stack-to-Heap ownership visualizer, 4-state Typestate Order machine with rustc diagnostics, full PhantomData code, and runtime-vs-compile-time comparison.',
   },
   date: '2026-12-28',
   updated: null,
   category: 'coding',
   tags: ['Rust', 'Ownership', 'Typestate', 'Type Safety'],
-  readingMinutes: 4,
+  readingMinutes: 7,
   ogImage: null,
   draft: false,
 };

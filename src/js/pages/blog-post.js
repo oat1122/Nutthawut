@@ -147,36 +147,6 @@ function setupCopyLink() {
   });
 }
 
-function setupCopyMd() {
-  const buttons = findAll('[data-blog-copy-md]');
-  const mdLink = find('[data-blog-md-link]');
-  if (!buttons.length || !mdLink) return;
-
-  const copiedShort = isEnglish ? 'Copied .md!' : 'คัดลอก .md แล้ว!';
-
-  for (const button of buttons) {
-    const defaultText = button.dataset.defaultLabel || button.textContent.trim();
-    const copiedToast =
-      button.dataset.copiedLabel ||
-      (isEnglish ? 'Markdown (.md) link copied for AI' : 'คัดลอกลิงก์ .md สำหรับให้ AI อ่านแล้ว');
-    let timer;
-
-    button.addEventListener('click', async () => {
-      const url = new URL(mdLink.getAttribute('href'), location.href).href;
-      const ok = await copyText(url);
-      if (!ok) return;
-      button.classList.add('is-copied');
-      button.textContent = copiedShort;
-      showMessage(copiedToast);
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        button.classList.remove('is-copied');
-        button.textContent = defaultText;
-      }, 2000);
-    });
-  }
-}
-
 function setupCodeBlocks() {
   if (!body) return;
   const blocks = findAll('pre', body);
@@ -226,5 +196,4 @@ function setupCodeBlocks() {
 setupProgress();
 setupToc();
 setupCopyLink();
-setupCopyMd();
 setupCodeBlocks();

@@ -4,14 +4,14 @@ export default {
     en: 'Inside the Blood Language: Generational References & Algebraic Effects',
   },
   summary: {
-    th: 'ทำความรู้จัก Blood ภาษา Systems น้องใหม่ที่รวม Generational References และ Algebraic Effects ไว้ในตัว พร้อม 2 Demo จำลองการดัก Use-After-Free และการสลับ Effect Handler',
-    en: 'Explore Blood’s two headline ideas — generational references for lifetime-free memory safety and algebraic effects for explicit side effects — with two interactive simulators.',
+    th: 'เจาะแก่นภาษา Blood ผ่าน 2 Demo สด (ดัก Use-After-Free ด้วย gen counter + สลับ Algebraic Effect Handler), โค้ดจริง และตารางเทียบ Go vs Rust vs Blood vs Vlang',
+    en: 'Explore Blood’s generational references and algebraic effects with two live simulators, side-by-side handler routing, code snippets, and a 4-language memory model table.',
   },
   date: '2026-12-24',
   updated: null,
   category: 'world',
   tags: ['Blood', 'Memory Safety', 'Algebraic Effects', 'Systems'],
-  readingMinutes: 4,
+  readingMinutes: 8,
   ogImage: null,
   draft: false,
 };

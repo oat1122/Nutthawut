@@ -1,156 +1,130 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>&lt; 1s</b><span>Compile time เร็วมาก</span></div>
+  <div class="viz-kpi"><b>-autofree</b><span>แทรก <code>free()</code> ตอน compile</span></div>
+  <div class="viz-kpi"><b>$comptime</b><span>Reflection 0 runtime cost</span></div>
+  <div class="viz-kpi"><b>$embed_file</b><span>ฝัง asset ลง binary เดียว</span></div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
-  <a class="viz-chip" href="#vl-free">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Autofree Stepper
-    </span>
-  </a>
-  <a class="viz-chip" href="#vl-comp">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      $comptime Code-Gen
-    </span>
-  </a>
-  <a class="viz-chip" href="#vl-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
-  </a>
+  <a class="viz-chip" href="#vl-free"><span class="viz-chip__num">01</span><span class="viz-chip__label">Autofree SVG Curve</span></a>
+  <a class="viz-chip" href="#vl-comp"><span class="viz-chip__num">02</span><span class="viz-chip__label">$comptime Lab</span></a>
+  <a class="viz-chip" href="#vl-code"><span class="viz-chip__num">03</span><span class="viz-chip__label">โค้ดจริง &amp; Flag</span></a>
+  <a class="viz-chip" href="#vl-table"><span class="viz-chip__num">04</span><span class="viz-chip__label">โหมดคืน RAM</span></a>
 </nav>
 <section id="vl-free">
-  <h2 data-toc="01 · Autofree">
-    1. -autofree: แทรก free() ตั้งแต่ตอน Compile
-  </h2>
-  <p class="viz-lead">
-    กดทีละขั้นเพื่อดูว่าคอมไพเลอร์ V วิเคราะห์อายุตัวแปรและคืนแรมตอนจบ scope ให้เองโดยไม่ต้องรอ Stop-the-world GC
-  </p>
-  <div class="viz-box" data-vl-free data-md-ignore data-md-summary="จำลองการทำงานทีละบรรทัดของแฟล็ก -autofree ในภาษา V: จอง array และ string ใน heap ใช้งาน แล้วคอมไพเลอร์แทรกคำสั่ง free() คืนแรมอัตโนมัติทันทีที่จบ scope โดยไม่ต้องรอ runtime GC">
+  <h2 data-toc="01 · Autofree Curve">1. -autofree: กราฟแรมเทียบ GC vs Leak vs Scope Free</h2>
+  <p class="viz-lead">เส้น playhead วิ่งซิงค์กับบรรทัดที่คอมไพเลอร์ V วิเคราะห์ escape analysis และแทรกคำสั่ง <code>free()</code> ให้อัตโนมัติตอนจบ scope</p>
+  <div class="viz-box" data-vl-free data-md-ignore data-md-summary="กราฟ SVG เทียบการใช้แรม (GC Sawtooth vs Manual Leak vs V -autofree) คู่กับ Stepper แสดงทีละบรรทัดที่คอมไพเลอร์ V แทรกคำสั่ง free() ตอนจบ scope">
     <div class="viz-toolbar">
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-vl-step>
-          ขั้นถัดไป →
-        </button>
-        <button type="button" class="viz-btn" data-vl-reset>
-          เริ่มใหม่
-        </button>
+        <button type="button" class="viz-play is-playing" data-vl-play aria-pressed="true"><i class="viz-play__dot" aria-hidden="true"></i><span data-vl-play-label>กำลังเล่นสด</span></button>
+        <button type="button" class="viz-btn viz-btn--accent" data-vl-step>ขั้นถัดไป →</button>
       </div>
-      <span class="viz-badge" data-vl-badge>
-        Heap: 0 allocs
-      </span>
+      <span class="viz-badge" data-vl-badge>Heap: 0 allocs</span>
     </div>
     <div class="viz-stage">
-      <div class="vl-steps" data-vl-steps>
-        <div class="vl-line is-active" data-vl-line="0">
-          <code>
-            1. fn build_report() {
-          </code>
-          <span>
-            เข้า scope
-          </span>
-        </div>
-        <div class="vl-line" data-vl-line="1">
-          <code>
-            2. mut items := []string{}
-          </code>
-          <span>
-            จอง heap #1
-          </span>
-        </div>
-        <div class="vl-line" data-vl-line="2">
-          <code>
-            3. buf := items.join(',')
-          </code>
-          <span>
-            จอง heap #2
-          </span>
-        </div>
-        <div class="vl-line vl-line--auto" data-vl-line="3">
-          <code>
-            4. [autofree] items.free(); buf.free()
-          </code>
-          <span>
-            คอมไพเลอร์แทรกให้!
-          </span>
-        </div>
-        <div class="vl-line" data-vl-line="4">
-          <code>
-            5. }
-          </code>
-          <span>
-            Heap สะอาด 0 leak
-          </span>
-        </div>
+      <div class="vl-legend" aria-hidden="true">
+        <span><i style="background: var(--color-good)"></i>V -autofree</span>
+        <span><i style="background: var(--color-accent)"></i>GC (Sawtooth)</span>
+        <span><i style="background: var(--color-bad)"></i>Manual Leak</span>
+      </div>
+      <svg class="viz-svg vl-svg" viewBox="0 0 640 155" aria-hidden="true">
+        <line x1="40" y1="130" x2="600" y2="130" stroke="var(--color-line-strong)" stroke-width="1"></line>
+        <line x1="40" y1="20" x2="40" y2="130" stroke="var(--color-line-strong)" stroke-width="1"></line>
+        <path class="vl-curve vl-curve--leak" d="M60 125 L190 95 L320 65 L450 40 L580 22"></path>
+        <path class="vl-curve vl-curve--gc" d="M60 125 L190 92 L320 55 L340 55 L360 112 L490 78 L580 48"></path>
+        <path class="vl-curve vl-curve--free" d="M60 125 L190 95 L320 68 L450 125 L580 125"></path>
+        <line class="vl-playhead" data-vl-playhead x1="60" y1="18" x2="60" y2="132"></line>
+        <text class="viz-svg__sub" x="60" y="146" text-anchor="middle">L1</text>
+        <text class="viz-svg__sub" x="190" y="146" text-anchor="middle">L2</text>
+        <text class="viz-svg__sub" x="320" y="146" text-anchor="middle">L3</text>
+        <text class="viz-svg__sub" x="450" y="146" text-anchor="middle">L4 [free]</text>
+        <text class="viz-svg__sub" x="580" y="146" text-anchor="middle">L5 }</text>
+      </svg>
+      <div class="vl-steps">
+        <div class="vl-line is-active" data-vl-line="0"><code>1. fn build_report() {</code><span>เข้า scope</span></div>
+        <div class="vl-line" data-vl-line="1"><code>2. mut items := []string{}</code><span>จอง heap #1</span></div>
+        <div class="vl-line" data-vl-line="2"><code>3. buf := items.join(',')</code><span>จอง heap #2</span></div>
+        <div class="vl-line vl-line--auto" data-vl-line="3"><code>4. [autofree] items.free(); buf.free()</code><span>คอมไพเลอร์แทรกให้!</span></div>
+        <div class="vl-line" data-vl-line="4"><code>5. }</code><span>Heap สะอาด 0 leak</span></div>
       </div>
     </div>
-    <p class="viz-note">
-      ถ้าฟังก์ชันไหนอยากจัดการแรมเอง สามารถติด attribute <code>@[manualfree]</code> หรือคอมไพล์ด้วย <code>-gc none</code> ได้
-    </p>
   </div>
+  <ol class="viz-steps">
+    <li><b>01</b><div><h3>Scope-local Allocation</h3><p>ถ้าตัวแปรไม่ถูก return หรือเก็บข้ามฟังก์ชัน คอมไพเลอร์แทรกคำสั่ง <code>.free()</code> ให้ตรงจุดจบ scope อัตโนมัติ</p></div></li>
+    <li><b>02</b><div><h3>Ownership Transfer เมื่อ Return</h3><p>ค่าที่ถูก return ออกจากฟังก์ชันจะไม่โดน free ในฟังก์ชันนั้น แต่โอนหน้าที่คืนแรมให้ผู้เรียกแทน</p></div></li>
+    <li><b>03</b><div><h3>ข้อจำกัดจริงของ -autofree</h3><p>สำหรับโครงสร้างกราฟวนลูปหรือ shared references ที่ซับซ้อน ค่า default ของ V จึงยังเปิด <strong>Boehm GC</strong> ไว้ให้ใช้ง่ายและปลอดภัยก่อน ส่วน <code>-autofree</code> เหมาะกับ CLI/service ที่คุม shape ข้อมูลชัด</p></div></li>
+  </ol>
 </section>
 <section id="vl-comp">
-  <h2 data-toc="02 · $comptime">
-    2. $for field in T.fields: สร้างโค้ดก่อนโปรแกรมรัน
-  </h2>
-  <p class="viz-lead">
-    ติ๊กเปิด-ปิดฟิลด์ของ <code>struct User</code> แล้วดูโค้ดที่ V ขยายออกมาให้ตอน Compile — ไม่มี overhead ของ runtime reflection
-  </p>
-  <div class="viz-box" data-vl-comp data-md-ignore data-md-summary="เครื่องมือทดลอง $for field in T.fields ของ Vlang: เปิด-ปิดฟิลด์ id, name, role, active ใน struct User เพื่อดูคอมไพเลอร์คลี่ loop ออกเป็นโค้ด serializer จริงแบบ zero runtime reflection">
+  <h2 data-toc="02 · $comptime">2. $for field in T.fields: สร้างโค้ด 3 เป้าหมายสดๆ</h2>
+  <p class="viz-lead">เลือกฟิลด์และเป้าหมายโค้ด — ต่างจาก Go <code>reflect</code> ที่ต้องเดิน type descriptor ตอนรัน V ขยาย loop เป็นโค้ดจริงก่อนคอมไพล์เสร็จ (<strong>0 runtime cost</strong>)</p>
+  <div class="viz-box" data-vl-comp data-md-ignore data-md-summary="เครื่องมือทดลอง $for field in T.fields ของ Vlang ให้ติ๊กฟิลด์ (id, name, role, active) และเลือกเป้าหมายการสร้างโค้ด (JSON, SQL INSERT, Validator) แบบเรียลไทม์">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกฟิลด์ใน struct">
-        <button type="button" class="viz-seg__btn is-active" data-vl-field="id" aria-pressed="true">
-          id
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-vl-field="name" aria-pressed="true">
-          name
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-vl-field="role" aria-pressed="true">
-          role
-        </button>
-        <button type="button" class="viz-seg__btn" data-vl-field="active" aria-pressed="false">
-          active
-        </button>
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="id" aria-pressed="true">id</button>
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="name" aria-pressed="true">name</button>
+        <button type="button" class="viz-seg__btn is-active" data-vl-field="role" aria-pressed="true">role</button>
+        <button type="button" class="viz-seg__btn" data-vl-field="active" aria-pressed="false">active</button>
       </div>
-      <span class="viz-badge viz-status--good">
-        Compile-Time Only
-      </span>
+      <div class="viz-seg" role="group" aria-label="เลือกเป้าหมายโค้ด">
+        <button type="button" class="viz-seg__btn is-active" data-vl-target="json" aria-pressed="true">JSON</button>
+        <button type="button" class="viz-seg__btn" data-vl-target="sql" aria-pressed="false">SQL</button>
+        <button type="button" class="viz-seg__btn" data-vl-target="check" aria-pressed="false">Validator</button>
+      </div>
     </div>
     <div class="viz-stage">
       <div class="vl-gen" data-vl-out></div>
     </div>
-    <p class="viz-note">
-      V ยังมี <code>$embed_file('path')</code> สำหรับฝังไฟล์ template/asset เข้าไปใน binary ตัวเดียวได้ทันที
-    </p>
+  </div>
+</section>
+<section id="vl-code">
+  <h2 data-toc="03 · โค้ดจริง &amp; Flag">3. ตัวตรวจ Validate ด้วย $comptime + ฝังไฟล์ด้วย $embed_file</h2>
+  <pre data-lang="VLANG"><code><span class="tok-com">// ตรวจฟิลด์ทุกตัวที่ติด attribute @[required] ตั้งแต่วินาที compile</span>
+<span class="tok-at">fn</span> <span class="tok-sel">validate_struct</span><span class="tok-punct">[</span><span class="tok-sel">T</span><span class="tok-punct">](</span><span class="tok-val">v</span> <span class="tok-sel">T</span><span class="tok-punct">)</span> <span class="tok-punct">!</span> <span class="tok-punct">{</span>
+  <span class="tok-at">$for</span> <span class="tok-val">f</span> <span class="tok-at">in</span> <span class="tok-sel">T</span><span class="tok-punct">.</span><span class="tok-prop">fields</span> <span class="tok-punct">{</span>
+    <span class="tok-at">$if</span> <span class="tok-val">f.typ</span> <span class="tok-at">is</span> <span class="tok-sel">string</span> <span class="tok-punct">{</span>
+      <span class="tok-at">if</span> <span class="tok-val">v.&#36;(f.name)</span> <span class="tok-punct">==</span> <span class="tok-val">''</span> <span class="tok-punct">{</span> <span class="tok-at">return</span> <span class="tok-prop">error</span><span class="tok-punct">(</span><span class="tok-val">'missing field'</span><span class="tok-punct">)</span> <span class="tok-punct">}</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+  <pre data-lang="BASH"><code><span class="tok-com"># ฝัง asset ลง binary เดียวด้วย const tpl = $embed_file('assets/app.js')</span>
+<span class="tok-prop">v -prod -autofree</span> <span class="tok-val">cmd/server.v</span>   <span class="tok-com"># เน้น RAM นิ่ง ไร้ GC pause</span>
+<span class="tok-prop">v -prod -gc boehm</span> <span class="tok-val">cmd/server.v</span>   <span class="tok-com"># ค่ามาตรฐาน เขียนกราฟซับซ้อนปลอดภัย</span></code></pre>
+</section>
+<section id="vl-table">
+  <h2 data-toc="04 · โหมดคืน RAM">4. เปรียบเทียบโหมดจัดการ Memory &amp; ข้อควรระวัง</h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">โหมด / Flag</th><th scope="col">วิธีการทำงาน</th><th scope="col">เหมาะกับ</th></tr></thead>
+      <tbody>
+        <tr><td>Default GC (Boehm)</td><td>เก็บกวาดอัตโนมัติ</td><td>แอปทั่วไป / โปรเจกต์ที่ต้องการความชัวร์</td></tr>
+        <tr><td><code>-autofree</code></td><td>แทรก <code>free()</code> ตอน compile</td><td>CLI / server เน้น RAM นิ่งและ latency ต่ำ</td></tr>
+        <tr><td><code>-gc none</code> / <code>@[manualfree]</code></td><td>จัดการเองเต็มรูปแบบ</td><td>ระบบฝังตัว / hot path เฉพาะจุด</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>จุดที่ Vlang ทำได้ดี</h3>
+      <ul>
+        <li>Compile เร็วระดับเสี้ยววินาที ได้ single native binary ไม่ต้องพึ่ง runtime</li>
+        <li><code>$for</code> และ <code>$embed_file</code> ช่วยลด boilerplate ของโค้ดสร้าง API/CLI</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>ข้อควรตรวจก่อนใช้จริง</h3>
+      <ul>
+        <li>ทดสอบโหมด <code>-autofree</code> กับ sanitizers/load test เสมอก่อนขึ้น production</li>
+        <li>อย่าคาดหวังความเสถียรของ ecosystem เทียบเท่า Go หรือ Rust</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section id="vl-refs">
-  <h2 data-toc="03 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="05 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://vlang.io/" target="_blank" rel="noopener noreferrer">
-        The V Programming Language — Official Site
-      </a>
-      <span>vlang.io</span>
-    </li>
-    <li>
-      <a href="https://docs.vlang.io/memory-management.html" target="_blank" rel="noopener noreferrer">
-        V Documentation — Memory Management &amp; Autofree
-      </a>
-      <span>docs.vlang.io</span>
-    </li>
-    <li>
-      <a href="https://docs.vlang.io/compile-time-reflection.html" target="_blank" rel="noopener noreferrer">
-        V Documentation — Compile-Time Reflection ($if / $for / $embed_file)
-      </a>
-      <span>docs.vlang.io</span>
-    </li>
+    <li><a href="https://vlang.io/" target="_blank" rel="noopener noreferrer">The V Programming Language — Official Site</a><span>vlang.io</span></li>
+    <li><a href="https://docs.vlang.io/memory-management.html" target="_blank" rel="noopener noreferrer">V Documentation — Memory Management &amp; Autofree</a><span>docs.vlang.io</span></li>
+    <li><a href="https://docs.vlang.io/compile-time-reflection.html" target="_blank" rel="noopener noreferrer">V Documentation — Compile-Time Reflection</a><span>docs.vlang.io</span></li>
   </ul>
 </section>

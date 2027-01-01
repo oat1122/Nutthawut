@@ -51,6 +51,27 @@
   background: var(--color-panel);
 }
 
+.blog-post[data-post='blood-lang-generational-effects'] .bl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.blog-post[data-post='blood-lang-generational-effects'] .bl-dash {
+  stroke-dasharray: 6 4;
+  animation: bl-flow 1.6s linear infinite;
+}
+
+@keyframes bl-flow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (max-width: 899px) {
   .blog-post[data-post='blood-lang-generational-effects'] .bl-fx-flow {
     grid-template-columns: 1fr;

@@ -1,118 +1,158 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>95×</b><span>List Read (5,071 vs 53 req/s)</span></div>
+  <div class="viz-kpi"><b>177,056</b><span>req/s อ่านลิงก์เดียว (60×)</span></div>
+  <div class="viz-kpi"><b>1.7 ms</b><span>ลดหาง latency จาก 2,712 ms</span></div>
+  <div class="viz-kpi"><b>30 / 30</b><span>kill ระหว่างเขียน ข้อมูลไม่หาย</span></div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
-  <a class="viz-chip" href="#bb-bench">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      ผลวัดจริง 95×
-    </span>
-  </a>
-  <a class="viz-chip" href="#bb-slice">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      เทคนิค JSON Slice
-    </span>
-  </a>
-  <a class="viz-chip" href="#bb-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
-  </a>
+  <a class="viz-chip" href="#bb-bench"><span class="viz-chip__num">01</span><span class="viz-chip__label">Benchmark 2.8× → 95×</span></a>
+  <a class="viz-chip" href="#bb-arch"><span class="viz-chip__num">02</span><span class="viz-chip__label">สถาปัตยกรรม 4 ทาง</span></a>
+  <a class="viz-chip" href="#bb-slice"><span class="viz-chip__num">03</span><span class="viz-chip__label">JSON Slice + Watcher</span></a>
+  <a class="viz-chip" href="#bb-war"><span class="viz-chip__num">04</span><span class="viz-chip__label">Knowless ปัญหาจริง</span></a>
 </nav>
 <section id="bb-bench">
-  <h2 data-toc="01 · ผลวัดจริง 95×">
-    1. รุ่นแรกเร็วแค่ 2.8× — พอเลิกอ่านดิสก์ทุกคำขอพุ่งเป็น 95×
-  </h2>
-  <p class="viz-lead">
-    วัดบน Apple M4 กับบุ๊กมาร์ก 10,000 รายการ (8 connections) — ช่องว่างส่วนใหญ่มาจาก <strong>สถาปัตยกรรม cache</strong> ไม่ใช่ภาษาอย่างเดียว
-  </p>
-  <div class="viz-box" data-bb-bench data-md-ignore data-md-summary="กราฟและตัวสลับเปรียบเทียบผล benchmark จริงของ bukuserver-blood กับ Python บนบุ๊กมาร์ก 10,000 รายการ: อ่านทั้งรายการ 95x (5,071 vs 53 req/s), อ่านลิงก์เดียว 60x (177,056 vs 2,944 req/s), ค้นคำที่เจอบ่อย 38x (1,001 vs 26 req/s), อ่าน 20 เขียน 1 23x (67,549 vs 2,880 req/s) และหน้าสถิติ 6.6x (190 vs 29 req/s) โดยระบุชัดเจนว่ารุ่นแรกที่อ่านดิสก์ทุกครั้งเร็วกว่าแค่ 2.8x">
+  <h2 data-toc="01 · Benchmark 5 งาน">1. รุ่นแรกเร็วแค่ 2.8× — พอเลิกอ่านดิสก์ทุกคำขอพุ่งเป็น 95×</h2>
+  <p class="viz-lead">วัดบน Apple M4 กับบุ๊กมาร์ก 10,000 รายการ (8 connections, Python 1 worker) — กดสลับดู 3 สถาปัตยกรรมได้สดๆ</p>
+  <div class="viz-box" data-bb-bench data-md-ignore data-md-summary="กราฟและตัวสลับผล benchmark จริงของ bukuserver-blood เทียบ Python (10,000 บุ๊กมาร์ก Apple M4): List 95x (5,071 vs 53 req/s), Single 60x (177,056 vs 2,944 req/s), Search 38x (1,001 vs 26 req/s), 20R/1W 23x (67,549 vs 2,880 req/s) และ Stats 6.6x (190 vs 29 req/s) โดยระบุว่ารุ่นแรกอ่านดิสก์ทุกครั้งได้เพียง 2.8x">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกเวอร์ชันสถาปัตยกรรม">
-        <button type="button" class="viz-seg__btn" data-bb-ver="py" aria-pressed="false">
-          Python (อ่านดิสก์)
-        </button>
-        <button type="button" class="viz-seg__btn" data-bb-ver="v1" aria-pressed="false">
-          Blood v1 (อ่านดิสก์)
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-bb-ver="v2" aria-pressed="true">
-          Blood Snapshot (95×)
-        </button>
+        <button type="button" class="viz-seg__btn" data-bb-ver="py" aria-pressed="false">Python (ดิสก์)</button>
+        <button type="button" class="viz-seg__btn" data-bb-ver="v1" aria-pressed="false">Blood v1 (2.8×)</button>
+        <button type="button" class="viz-seg__btn is-active" data-bb-ver="v2" aria-pressed="true">Blood Snapshot (95×)</button>
       </div>
-      <span class="viz-badge viz-status--good" data-bb-headline>
-        อ่านทั้งรายการ: 5,071 req/s (95×)
-      </span>
+      <span class="viz-badge viz-status--good" data-bb-headline>List Read: 5,071 req/s (95×)</span>
     </div>
     <div class="viz-stage">
       <div class="bb-bars" data-bb-bars></div>
+      <div class="viz-log is-good" data-bb-log>Fast-path: เช็ก mtime ของไฟล์ bookmarks.db แล้วส่ง JSON Snapshot จาก RAM ทันที</div>
     </div>
-    <p class="viz-note">
-      Python ใช้ 1 worker ส่วน Blood เก็บคำตอบ JSON ไว้ใน memory และเช็กความเปลี่ยนแปลงไฟล์ก่อนตอบ
-    </p>
+  </div>
+  <ol class="viz-steps">
+    <li><b>01</b><div><h3>เปลี่ยนภาษาอย่างเดียวได้แค่ 2.8×</h3><p>รุ่นแรกของ Blood ยังเปิด SQLite อ่านไฟล์และ serialize JSON ใหม่ทุกคำขอเหมือน Python ทำให้คอขวดอยู่ที่ดิสก์และ encoder ไม่ใช่ภาษา</p></div></li>
+    <li><b>02</b><div><h3>In-Memory Snapshot + mtime Check (→ 95×)</h3><p>สร้าง JSON ทั้งตารางเก็บไว้ใน <code>snapshot.blood</code> แล้วเช็กเพียงสถานะไฟล์ <code>bookmarks.db</code> ก่อนส่ง slice ออกทันที</p></div></li>
+    <li><b>03</b><div><h3>แยกงานดึงหน้าเว็บไป Worker (2,712 ms → 1.7 ms)</h3><p>ย้ายคำขอที่ต้องไป fetch URL ภายนอกออกจาก event loop หลัก ทำให้คำขออื่นไม่ต้องรอค้างนานสุดอีกต่อไป</p></div></li>
+  </ol>
+</section>
+<section id="bb-arch">
+  <h2 data-toc="02 · สถาปัตยกรรม 4 ทาง">2. แผนภาพเส้นทางคำขอจริงทั้ง 4 เส้นใน bukuserver-blood</h2>
+  <div class="viz-box" data-md-ignore data-md-summary="แผนภาพ SVG สถาปัตยกรรม bukuserver-blood แสดง 4 เส้นทาง: Read Fast-Path ผ่าน snapshot.blood (5,071-177,056 req/s), Durable Write Path เขียน SQLite ก่อนตอบ, External CLI Watcher ทุก 100 ms (อัปเดตหน้าเว็บ ~60 ms) และ Slow URL Fetch Worker (2,712 ms -> 1.7 ms)">
+    <div class="viz-stage">
+      <svg class="viz-svg bb-svg" viewBox="0 0 640 205" aria-hidden="true">
+        <rect class="viz-svg__box" x="18" y="20" width="150" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="93" y="44" text-anchor="middle">1. Read Fast-Path</text>
+        <text class="viz-svg__sub" x="93" y="62" text-anchor="middle">stat(db) == unchanged</text>
+        <rect class="viz-svg__box" x="245" y="20" width="155" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="322" y="44" text-anchor="middle">snapshot.blood (RAM)</text>
+        <text class="viz-svg__sub" x="322" y="62" text-anchor="middle">O(1) slice [start..end]</text>
+        <rect class="viz-svg__box" x="470" y="20" width="152" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="546" y="44" text-anchor="middle">HTTP 200 OK</text>
+        <text class="viz-svg__sub" x="546" y="62" text-anchor="middle">5k–177k req/s</text>
+        <path class="viz-svg__beam viz-svg__beam--good bb-dash" d="M168 49 L245 49"></path>
+        <path class="viz-svg__beam viz-svg__beam--good bb-dash" d="M400 49 L470 49"></path>
+        <rect class="viz-svg__box" x="18" y="122" width="150" height="62" rx="4"></rect>
+        <text class="viz-svg__text" x="93" y="148" text-anchor="middle">2. Write / POST</text>
+        <text class="viz-svg__sub" x="93" y="166" text-anchor="middle">Durable commit first</text>
+        <rect class="viz-svg__box" x="245" y="122" width="155" height="62" rx="4"></rect>
+        <text class="viz-svg__text" x="322" y="148" text-anchor="middle">bookmarks.db (SQLite)</text>
+        <text class="viz-svg__sub" x="322" y="166" text-anchor="middle">3. CLI watcher 100 ms</text>
+        <rect class="viz-svg__box" x="470" y="122" width="152" height="62" rx="4"></rect>
+        <text class="viz-svg__text" x="546" y="148" text-anchor="middle">4. Slow Fetch Worker</text>
+        <text class="viz-svg__sub" x="546" y="166" text-anchor="middle">2,712 ms → 1.7 ms</text>
+        <path class="viz-svg__beam bb-dash" d="M168 153 L245 153"></path>
+        <path class="viz-svg__beam bb-dash" d="M322 122 L322 78"></path>
+        <path class="viz-svg__beam viz-svg__beam--bad bb-dash" d="M400 153 L470 153"></path>
+      </svg>
+      <div class="viz-callout viz-callout--good callout">
+        <strong>สำคัญเรื่องความทนทาน:</strong> ฝั่งเขียนจะ commit ลง <code>bookmarks.db</code> ให้เสร็จก่อนตอบ 200 เสมอ จึงผ่านการทดสอบ kill เซิร์ฟเวอร์กลางจังหวะเขียน 30 ครั้งโดยไม่เสียข้อมูลเลยแม้แต่แถวเดียวจาก 39,926 รายการ
+      </div>
+    </div>
   </div>
 </section>
 <section id="bb-slice">
-  <h2 data-toc="02 · JSON Byte-Slice">
-    2. เทคนิค snapshot.blood: สร้าง JSON ครั้งเดียวแล้วหั่นช่วงส่ง
-  </h2>
-  <p class="viz-lead">
-    กดเลือกบุ๊กมาร์กด้านล่าง — แทนที่จะแปลง row → JSON ใหม่ทุกคำขอ เซิร์ฟเวอร์จำตำแหน่ง <code>[start..end]</code> แล้วตัดข้อความช่วงนั้นส่งทันที
-  </p>
-  <div class="viz-box" data-bb-slice data-md-ignore data-md-summary="ตัวอย่างเทคนิคจาก snapshot.blood ใน bukuserver-blood: สร้างข้อความ JSON ทั้งตารางเก็บไว้ครั้งเดียวและบันทึก offset [start..end] ของแต่ละแถว เมื่อมีคำขออ่านบุ๊กมาร์กเดียวก็ slice ช่วง byte ส่งกลับทันทีแบบไม่ต้อง serialize ใหม่">
+  <h2 data-toc="03 · JSON Slice + Watcher">3. snapshot.blood + vault.blood: ตัดช่วงส่ง &amp; รู้เมื่อ CLI แก้ไฟล์</h2>
+  <p class="viz-lead">คลิกบุ๊กมาร์กเพื่อดู offset <code>[start..end]</code> หรือกด <strong>จำลอง CLI แก้ไฟล์</strong> เพื่อดู watcher อัปเดต snapshot ใน ~60 ms</p>
+  <div class="viz-box" data-bb-slice data-md-ignore data-md-summary="จำลอง snapshot.blood ที่สร้าง JSON ทั้งตารางครั้งเดียวแล้ว slice ช่วง [start..end] ส่งกลับ พร้อมปุ่มจำลองการแก้ไฟล์จาก terminal CLI ซึ่ง watcher จะตรวจพบและ refresh snapshot อัตโนมัติ">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกแถวบุ๊กมาร์ก">
-        <button type="button" class="viz-seg__btn is-active" data-slice-id="0" aria-pressed="true">
-          #1 Go
-        </button>
-        <button type="button" class="viz-seg__btn" data-slice-id="1" aria-pressed="false">
-          #2 Rust
-        </button>
-        <button type="button" class="viz-seg__btn" data-slice-id="2" aria-pressed="false">
-          #3 Blood
-        </button>
-        <button type="button" class="viz-seg__btn" data-slice-id="3" aria-pressed="false">
-          #4 Vlang
-        </button>
+        <button type="button" class="viz-seg__btn is-active" data-slice-id="0" aria-pressed="true">#1 Go</button>
+        <button type="button" class="viz-seg__btn" data-slice-id="1" aria-pressed="false">#2 Rust</button>
+        <button type="button" class="viz-seg__btn" data-slice-id="2" aria-pressed="false">#3 Blood</button>
+        <button type="button" class="viz-seg__btn" data-slice-id="3" aria-pressed="false">#4 Vlang</button>
       </div>
-      <span class="viz-badge" data-slice-range>
-        slice[1..32]
-      </span>
+      <button type="button" class="viz-btn viz-btn--accent" data-slice-cli>จำลอง CLI แก้ไฟล์</button>
+      <span class="viz-badge" data-slice-range>slice[1..24]</span>
     </div>
     <div class="viz-stage">
       <div class="bb-buffer" data-slice-buf></div>
+      <div class="viz-log" data-slice-note>O(1) offset slice — ไม่ต้อง serialize หรือ escape JSON ซ้ำทุกคำขอ</div>
     </div>
-    <p class="viz-note" data-slice-note>
-      ไม่ต้อง allocate struct ใหม่ ไม่ต้อง escape JSON ซ้ำ — ตัดช่วงส่งได้ทันที
-    </p>
+  </div>
+  <pre data-lang="PSEUDOCODE"><code><span class="tok-com">// Fast-path check: อ่าน metadata ไฟล์เทียบ snapshot ใน RAM</span>
+<span class="tok-at">if</span> <span class="tok-val">file_state</span> <span class="tok-punct">==</span> <span class="tok-val">snapshot.state</span> <span class="tok-punct">{</span>
+  <span class="tok-at">return</span> <span class="tok-val">snapshot.json</span><span class="tok-punct">[</span><span class="tok-val">row.start</span><span class="tok-punct">..</span><span class="tok-val">row.end</span><span class="tok-punct">]</span> <span class="tok-com">// 0 DB read, 0 JSON encode</span>
+<span class="tok-punct">}</span>
+<span class="tok-prop">reload_changed_row_or_snapshot</span><span class="tok-punct">()</span>
+
+<span class="tok-com">// Background watcher: ตรวจไฟล์ทุก 0.1s สำหรับการแก้ผ่าน CLI</span>
+<span class="tok-at">every</span> <span class="tok-prop">100ms</span> <span class="tok-punct">{</span>
+  <span class="tok-at">if</span> <span class="tok-prop">stat</span><span class="tok-punct">(</span><span class="tok-val">"bookmarks.db"</span><span class="tok-punct">)</span> <span class="tok-punct">!=</span> <span class="tok-val">last_stat</span> <span class="tok-punct">{</span> <span class="tok-prop">refresh_snapshot</span><span class="tok-punct">();</span> <span class="tok-prop">notify_clients</span><span class="tok-punct">()</span> <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
+<section id="bb-war">
+  <h2 data-toc="04 · Knowless ปัญหาจริง">4. 4 เรื่องจริงจาก Knowless ตอนลงมือเขียน</h2>
+  <div class="viz-grid-2">
+    <article class="viz-card">
+      <h3>1. คำขอเดียวช้า คนอื่นค้างทั้งระบบ</h3>
+      <p>ตอนมีคำขอไปดึงหน้าเว็บ คำขออื่นรอนานสุด <strong>2,712 ms</strong> เพราะอยู่บน event loop เดียวกัน พอย้ายงานช้าไป worker เหลือไม่เกิน <strong>1.7 ms</strong></p>
+    </article>
+    <article class="viz-card">
+      <h3>2. Regex ภาษาไทยไม่ตรงกับ Python</h3>
+      <p><code>\w \b $</code> คืนผลคนละแบบไร้ error เพราะ Blood นับสระ/วรรณยุกต์ไทยเป็นตัวอักษร แต่ Python ไม่นับ แก้โดยสร้างตารางตัวอักษรและแปลง syntax ก่อน compile</p>
+    </article>
+    <article class="viz-card">
+      <h3>3. Error ของ Linear &amp; Borrow</h3>
+      <p>เจอ <code>linear_not_consumed</code> (ต้องปิดด้วย <code>defer</code> และเปิด server ท้ายสุด), <code>view_escapes</code> (ต้อง <code>clone</code>/<code>to_vec</code>), <code>worker_violation</code> และ <code>untyped_literal</code> (<code>-1i64</code>)</p>
+    </article>
+    <article class="viz-card">
+      <h3>4. กับดัก Fresh Clone Build</h3>
+      <p>เครื่องตัวเอง build ผ่านแต่ clone ใหม่พังเรื่อง <code>bsqlite path cannot be verified</code> เพราะ cache เก่า ต้องสั่ง <code>blood pkg fetch</code> ก่อน build ครั้งแรก</p>
+    </article>
+  </div>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">การทดสอบ</th><th scope="col">ผลลัพธ์จริง</th></tr></thead>
+      <tbody>
+        <tr><td>สั่ง kill เซิร์ฟเวอร์ 30 ครั้งขณะกำลังเขียน</td><td>จาก 39,926 รายการ ไม่มีข้อมูลหาย</td></tr>
+        <tr><td>ยิงคำขอ 7.6 ล้านครั้งใน 3 นาที</td><td>อ่าน/เขียน/ค้นหา 0 error</td></tr>
+        <tr><td>เทียบคำตอบกับ Python server 1,886 ข้อ</td><td>ตรง 1,824 ข้อ (62 ข้อตั้งใจให้ต่าง)</td></tr>
+        <tr><td>Substring / Regex search (เป้า 20×)</td><td>ได้ <strong>17×</strong> และ <strong>18×</strong> (ยังไม่ถึงเป้า 20×)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>บทเรียนที่ใช้ได้กับทุกภาษา</h3>
+      <ul>
+        <li>วัดผลด้วยสถาปัตยกรรมเดียวกันก่อนสรุปว่าภาษาเร็วกว่ากี่เท่า</li>
+        <li>แยกงานเครือข่ายภายนอกที่ช้าออกจาก event loop หลักเสมอ</li>
+        <li>ทดสอบคำสั่ง README จากโฟลเดอร์ clone ว่างก่อนส่งมอบทุกครั้ง</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>ข้อจำกัดปัจจุบัน</h3>
+      <ul>
+        <li>ฟังเฉพาะ <code>127.0.0.1</code> และเป็น HTTP ธรรมดาเท่านั้น</li>
+        <li>ทดสอบเฉพาะบน Mac Apple Silicon (Apple M4)</li>
+        <li>Blood ยังเป็น Pre-Alpha — ควรสำรอง <code>bookmarks.db</code> ก่อนลอง</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section id="bb-refs">
-  <h2 data-toc="03 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="05 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="/blood/">
-        หน้า Blood ในพอร์ตนี้ (ตัวเลขจริง ผลทดสอบ kill 30 ครั้ง และโค้ดจริง)
-      </a>
-      <span>/blood/</span>
-    </li>
-    <li>
-      <a href="https://github.com/oat1122/buku/blob/master/bench/results/2026-12-28-full-backend.md" target="_blank" rel="noopener noreferrer">
-        Benchmark Report — 2026-12-28-full-backend.md
-      </a>
-      <span>github.com/oat1122/buku</span>
-    </li>
-    <li>
-      <a href="https://github.com/jarun/buku" target="_blank" rel="noopener noreferrer">
-        buku — Original Bookmark Manager (GPLv3)
-      </a>
-      <span>github.com/jarun/buku</span>
-    </li>
+    <li><a href="/blood/">หน้า Blood ในพอร์ตนี้ (โค้ดจริง + Knowless)</a><span>/blood/</span></li>
+    <li><a href="https://github.com/oat1122/buku/blob/master/bench/results/2026-12-28-full-backend.md" target="_blank" rel="noopener noreferrer">Benchmark Report — 2026-12-28-full-backend.md</a><span>github.com/oat1122/buku</span></li>
+    <li><a href="https://github.com/jarun/buku" target="_blank" rel="noopener noreferrer">buku — Original Bookmark Manager (GPLv3)</a><span>github.com/jarun/buku</span></li>
   </ul>
 </section>

@@ -4,14 +4,14 @@ export default {
     en: 'Real Tricks from bukuserver-blood: Why 95x Speed Came from Architecture',
   },
   summary: {
-    th: 'สรุปผลวัดจริงของ bukuserver-blood เทียบกับ Python บนบุ๊กมาร์ก 10,000 รายการ พร้อม Demo กราฟความเร็วและเทคนิค JSON Byte-Slice ที่ทำให้ตอบคำขอได้ 177,056 req/s',
-    en: 'Real benchmark lessons from rewriting buku’s Python server in Blood (10,000 bookmarks): why disk-to-memory snapshots mattered more than syntax, plus an interactive JSON byte-slice visualizer.',
+    th: 'สรุปผลวัดจริง 5 งานบนบุ๊กมาร์ก 10,000 รายการ, จำลอง JSON Byte-Slice + File Watcher 60 ms, ผลทดสอบ Kill 30 ครั้ง และข้อจำกัดที่ต้องรู้ตรงไปตรงมา',
+    en: 'Real Apple M4 benchmarks (10,000 bookmarks), interactive snapshot.blood JSON byte-slice & vault.blood 60 ms refresh lab, durability results, and honest limits.',
   },
   date: '2026-12-22',
   updated: null,
   category: 'coding',
   tags: ['Blood', 'Performance', 'SQLite', 'Caching'],
-  readingMinutes: 4,
+  readingMinutes: 8,
   ogImage: null,
   draft: false,
 };

@@ -1,3 +1,55 @@
+.blog-post[data-post='mcp-wasm-sandboxed-ai-agents'] .mcp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.blog-post[data-post='mcp-wasm-sandboxed-ai-agents'] .mcp-beam {
+  fill: none;
+  stroke: var(--color-good);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+  animation: mcp-flow 1.4s linear infinite;
+}
+
+.blog-post[data-post='mcp-wasm-sandboxed-ai-agents'] .mcp-beam--bad {
+  stroke: var(--color-bad);
+  stroke-width: 3;
+}
+
+.blog-post[data-post='mcp-wasm-sandboxed-ai-agents'] .mcp-shield {
+  fill: var(--color-good-bg);
+  stroke: var(--color-good);
+  stroke-width: 2;
+}
+
+.blog-post[data-post='mcp-wasm-sandboxed-ai-agents'] .mcp-shield--bad {
+  fill: var(--color-bad-bg);
+  stroke: var(--color-bad);
+}
+
+@keyframes mcp-flow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.blog-post[data-post='mcp-wasm-sandboxed-ai-agents'] .mcp-cli {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  font: 600 12px/1.5 var(--font-mono);
+  color: var(--color-text);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .blog-post[data-post='mcp-wasm-sandboxed-ai-agents'] .mcp-result {
   padding: 16px;
   border: 1px solid var(--color-line-strong);

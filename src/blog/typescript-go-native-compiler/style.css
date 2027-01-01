@@ -1,12 +1,57 @@
-.blog-post[data-post='typescript-go-native-compiler'] .ts-lane + .ts-lane {
-  margin-top: 12px;
+.blog-post[data-post='typescript-go-native-compiler'] .ts-group + .ts-group {
+  margin-top: 14px;
 }
 
-.blog-post[data-post='typescript-go-native-compiler'] .ts-lane__head {
+.blog-post[data-post='typescript-go-native-compiler'] .ts-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  font: 600 13px/1.3 var(--font-mono);
-  margin-bottom: 6px;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-metric {
+  font: 700 12.5px/1.2 var(--font-mono);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-metric--go {
+  color: var(--color-good);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-metric--js {
+  color: var(--color-bad);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-core-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-core {
+  padding: 5px 6px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-core span {
+  display: block;
+  font: 600 10px/1.2 var(--font-mono);
+  color: var(--color-text-faint);
+  margin-bottom: 4px;
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-core__track {
+  height: 10px;
+  background: var(--color-panel);
+  overflow: hidden;
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-core__fill {
+  height: 100%;
+  width: 0;
+  background: var(--color-good);
 }
 
 .blog-post[data-post='typescript-go-native-compiler'] .ts-track {
@@ -19,13 +64,68 @@
 .blog-post[data-post='typescript-go-native-compiler'] .ts-bar {
   width: 0;
   height: 100%;
-  transition: width 100ms linear;
-}
-
-.blog-post[data-post='typescript-go-native-compiler'] .ts-bar--go {
-  background: var(--color-good);
 }
 
 .blog-post[data-post='typescript-go-native-compiler'] .ts-bar--js {
   background: var(--color-accent);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-mem {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-mem__item {
+  display: grid;
+  gap: 4px;
+  font: 500 11.5px/1.2 var(--font-mono);
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-mem__track {
+  height: 10px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-mem__fill {
+  height: 100%;
+  width: 0;
+  transition: width 400ms var(--ease-out);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-mem__fill--go {
+  background: var(--color-good);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-mem__fill--js {
+  background: var(--color-bad);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-node {
+  transition: fill 220ms var(--ease-out), stroke 220ms var(--ease-out);
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-node.is-lit {
+  fill: var(--color-good-bg);
+  stroke: var(--color-good);
+  stroke-width: 2.5;
+}
+
+.blog-post[data-post='typescript-go-native-compiler'] .ts-why-card {
+  margin-top: 12px;
+}
+
+@media (max-width: 899px) {
+  .blog-post[data-post='typescript-go-native-compiler'] .ts-core-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blog-post[data-post='typescript-go-native-compiler'] .ts-mem {
+    grid-template-columns: 1fr;
+  }
 }

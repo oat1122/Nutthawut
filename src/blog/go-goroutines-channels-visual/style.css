@@ -105,6 +105,27 @@
   color: var(--color-on-accent);
 }
 
+.blog-post[data-post='go-goroutines-channels-visual'] .gmp-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.blog-post[data-post='go-goroutines-channels-visual'] .gmp-dash {
+  stroke-dasharray: 6 5;
+  animation: gmp-flow 1.8s linear infinite;
+}
+
+@keyframes gmp-flow {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (max-width: 899px) {
   .blog-post[data-post='go-goroutines-channels-visual'] .ch-pipe-row {
     grid-template-columns: 1fr;

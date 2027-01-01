@@ -12,7 +12,8 @@
 }
 
 .blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-ctrl-cells,
-.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-slot-cells {
+.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-slot-cells,
+.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-heap-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
@@ -43,12 +44,6 @@
   background: var(--color-good-bg);
   color: var(--color-good);
   transform: translateY(-2px);
-}
-
-.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-heap-grid {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 6px;
 }
 
 .blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-heap-cell {
@@ -96,6 +91,28 @@
 
 .blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-gc-stats strong {
   color: var(--color-text);
+}
+
+.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-k8s-label {
+  font: 500 13px/1.2 var(--font-mono);
+  color: var(--color-text);
+}
+
+.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-range {
+  flex: 1 1 180px;
+  max-width: 300px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-k8s-bad {
+  border-color: var(--color-bad);
+  background: var(--color-bad-bg);
+}
+
+.blog-post[data-post='go-swiss-tables-and-green-tea-gc'] .go-k8s-good {
+  border-color: var(--color-good);
+  background: var(--color-good-bg);
 }
 
 @media (max-width: 899px) {

@@ -1,120 +1,153 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>R + 1W</b><span>Concurrent readers + 1 writer</span></div>
+  <div class="viz-kpi"><b>3 files</b><span><code>.db</code> / <code>-wal</code> / <code>-shm</code></span></div>
+  <div class="viz-kpi"><b>1,000</b><span>Default auto-checkpoint pages</span></div>
+  <div class="viz-kpi"><b>No NFS</b><span>Local filesystem only</span></div>
+</div>
 <nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
-  <a class="viz-chip" href="#wal-conc">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Rollback vs WAL
-    </span>
-  </a>
-  <a class="viz-chip" href="#wal-ckpt">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Checkpoint Pinning
-    </span>
-  </a>
-  <a class="viz-chip" href="#wal-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      References
-    </span>
-  </a>
+  <a class="viz-chip" href="#wal-arch"><span class="viz-chip__num">01</span><span class="viz-chip__label">3-File SVG</span></a>
+  <a class="viz-chip" href="#wal-conc"><span class="viz-chip__num">02</span><span class="viz-chip__label">Rollback vs WAL</span></a>
+  <a class="viz-chip" href="#wal-ckpt"><span class="viz-chip__num">03</span><span class="viz-chip__label">Checkpoint Modes</span></a>
+  <a class="viz-chip" href="#wal-pragma"><span class="viz-chip__num">04</span><span class="viz-chip__label">PRAGMA &amp; Pool</span></a>
 </nav>
+<section id="wal-arch">
+  <h2 data-toc="01 · 3-File SVG">1. The 3-File Architecture &amp; WAL Binary Layout</h2>
+  <p class="viz-lead">SQLite separates the base database from new writes: <strong>Readers</strong> resolve latest frames via <code>-shm</code> while a <strong>Writer</strong> appends to <code>-wal</code> concurrently.</p>
+  <div class="viz-box" data-md-ignore data-md-summary="Animated SVG of SQLite WAL’s 3-file architecture: app.db (base pages), app.db-wal (append-only frames), and app.db-shm (mmap WAL-index hash table).">
+    <div class="viz-stage">
+      <svg class="viz-svg wal-svg" viewBox="0 0 640 165" aria-hidden="true">
+        <rect class="viz-svg__box" x="18" y="34" width="175" height="92" rx="4"></rect>
+        <text class="viz-svg__text" x="105" y="60" text-anchor="middle">app.db (Base)</text>
+        <text class="viz-svg__sub" x="105" y="82" text-anchor="middle">[P1] [P2] [P3] [P4]</text>
+        <text class="viz-svg__sub" x="105" y="106" text-anchor="middle">Immutable snapshot</text>
+        <rect class="viz-svg__box" x="232" y="34" width="176" height="92" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="60" text-anchor="middle">app.db-wal (Append)</text>
+        <text class="viz-svg__sub" x="320" y="82" text-anchor="middle">[F#1] [F#2] [F#3] → [F#4]</text>
+        <text class="viz-svg__sub" x="320" y="106" text-anchor="middle">Writer appends here only</text>
+        <rect class="viz-svg__box" x="447" y="34" width="175" height="92" rx="4"></rect>
+        <text class="viz-svg__text" x="534" y="60" text-anchor="middle">app.db-shm (mmap)</text>
+        <text class="viz-svg__sub" x="534" y="82" text-anchor="middle">WAL-Index Hash Table</text>
+        <text class="viz-svg__sub" x="534" y="106" text-anchor="middle">Reader finds latest frame O(1)</text>
+        <path class="viz-svg__beam viz-svg__beam--good wal-dash" d="M408 80 L447 80"></path>
+        <path class="viz-svg__beam wal-dash" d="M232 80 L193 80"></path>
+        <text class="viz-svg__sub" x="212" y="70" text-anchor="middle">Ckpt</text>
+      </svg>
+    </div>
+  </div>
+  <h3 class="viz-subhead">Binary Format: WAL Header (32 B) + Frame Header (24 B)</h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--accent" style="--span: 2">
+      <b>WAL Header (32 bytes)</b>
+      <code>magic · format · page_size · ckpt_seq · salt1/2 · cksum</code>
+      <span>Identifies page size and generation salts so resets never mix old frames</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>Frame Header (24 bytes)</b>
+      <code>page_no · db_size · salt1/2 · cksum</code>
+      <span>When <code>db_size &gt; 0</code>, this frame is a <strong>commit marker</strong></span>
+    </div>
+    <div class="viz-bit" style="--span: 1">
+      <b>Page Payload</b>
+      <code>page_size (4 KB+)</code>
+      <span>Full B-Tree page bytes; uncommitted tail frames are skipped on recovery</span>
+    </div>
+  </div>
+</section>
 <section id="wal-conc">
-  <h2 data-toc="01 · Rollback vs WAL">
-    1. How WAL Enables Concurrent Reads &amp; Writes
-  </h2>
-  <p class="viz-lead">
-    Enable once with <code>PRAGMA journal_mode = WAL;</code> — writes append to <code>.db-wal</code> without blocking readers (still <strong>1 writer at a time</strong>).
-  </p>
-  <div class="viz-box" data-wal-lab data-md-ignore data-md-summary="Interactive concurrency comparison between SQLite Rollback Journal and WAL mode with Writer #1, concurrent Readers, and a second Writer: Rollback blocks readers with SQLITE_BUSY, while WAL allows concurrent snapshot reads alongside one active writer.">
+  <h2 data-toc="02 · Rollback vs WAL">2. Why WAL Allows Concurrent Reads &amp; Writes</h2>
+  <p class="viz-lead">Appending to <code>.db-wal</code> leaves original pages intact so readers finish scanning older snapshots without blocking the writer.</p>
+  <div class="viz-box" data-wal-lab data-md-ignore data-md-summary="Auto-cycling concurrency comparison between Rollback Journal and WAL Mode with Writer #1, Readers ×4, and Writer #2 controls.">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="Pick journal mode">
-        <button type="button" class="viz-seg__btn" data-wal-mode="rollback" aria-pressed="false">
-          Rollback Journal
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-wal-mode="wal" aria-pressed="true">
-          WAL Mode
-        </button>
+        <button type="button" class="viz-seg__btn" data-wal-mode="rollback" aria-pressed="false">Rollback</button>
+        <button type="button" class="viz-seg__btn is-active" data-wal-mode="wal" aria-pressed="true">WAL Mode</button>
       </div>
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-wal-act="w1">
-          Toggle Writer #1
-        </button>
-        <button type="button" class="viz-btn" data-wal-act="r">
-          + Readers
-        </button>
-        <button type="button" class="viz-btn" data-wal-act="w2">
-          Writer #2
-        </button>
+        <button type="button" class="viz-play is-playing" data-wal-auto aria-pressed="true"><i class="viz-play__dot" aria-hidden="true"></i><span data-wal-auto-label>Auto-cycling</span></button>
+        <button type="button" class="viz-btn viz-btn--accent" data-wal-act="w1">W1</button>
+        <button type="button" class="viz-btn" data-wal-act="r">R×4</button>
+        <button type="button" class="viz-btn" data-wal-act="w2">W2</button>
       </div>
     </div>
     <div class="viz-stage">
       <div class="viz-grid-3" data-wal-actors></div>
+      <div class="viz-log is-good" data-wal-note>WAL Mode: Writer #1 appends to -wal while all 4 Readers scan concurrently!</div>
     </div>
-    <p class="viz-note" data-wal-note>
-      Official sqlite.org caveat: never put WAL databases on NFS / SMB network filesystems because <code>.db-shm</code> requires local shared memory.
-    </p>
   </div>
 </section>
 <section id="wal-ckpt">
-  <h2 data-toc="02 · Checkpoint">
-    2. Checkpoints &amp; Why Long Readers Pin the -wal File
-  </h2>
-  <p class="viz-lead">
-    Append frames, pin an active Reader at Frame #2, and hit <strong>Checkpoint</strong> to see why frames past the pinned mark stay inside <code>.db-wal</code>.
-  </p>
-  <div class="viz-box" data-wal-ckpt data-md-ignore data-md-summary="Interactive SQLite checkpoint simulator showing appended .db-wal frames and a toggleable pinned Reader snapshot at Frame #2 that prevents Checkpoint from flushing newer frames into the main .db file.">
+  <h2 data-toc="03 · Checkpoint Modes">3. Checkpoint Pinning &amp; All 4 Checkpoint Modes</h2>
+  <p class="viz-lead">Click <strong>Pin Reader @ #2</strong> then <strong>Checkpoint</strong> — frames newer than F#2 stay trapped inside <code>.db-wal</code>.</p>
+  <div class="viz-box" data-wal-ckpt data-md-ignore data-md-summary="Interactive WAL append and checkpoint simulator with Reader Pinning at Frame #2 showing why long-lived read transactions bloat .db-wal.">
     <div class="viz-toolbar">
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-ck-act="append">
-          Append Frame
-        </button>
-        <button type="button" class="viz-btn" data-ck-act="pin" data-ck-pin>
-          Pin Reader @ #2
-        </button>
-        <button type="button" class="viz-btn" data-ck-act="ckpt">
-          Checkpoint → .db
-        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-ck-act="append">Append Frame</button>
+        <button type="button" class="viz-btn" data-ck-act="pin" data-ck-pin>Pin Reader @ #2</button>
+        <button type="button" class="viz-btn" data-ck-act="ckpt">Checkpoint → .db</button>
+        <button type="button" class="viz-btn" data-ck-act="reset">Reset</button>
       </div>
-      <span class="viz-badge" data-ck-stat>
-        WAL: 4 frames
-      </span>
+      <span class="viz-badge" data-ck-stat>WAL: 4 pending</span>
     </div>
     <div class="viz-stage">
       <div class="wal-frames" data-ck-frames></div>
+      <div class="viz-log" data-ck-note>With no old reader pinned, Checkpoint flushes every frame cleanly back into .db.</div>
     </div>
-    <p class="viz-note" data-ck-note>
-      With no old reader holding a snapshot, Checkpoint flushes every frame into .db cleanly.
-    </p>
+  </div>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">Checkpoint Mode</th><th scope="col">Blocking?</th><th scope="col">Effect on <code>-wal</code></th></tr></thead>
+      <tbody>
+        <tr><td><code>PASSIVE</code> (default)</td><td>Non-blocking</td><td>Copies unpinned frames only; skips pinned tail</td></tr>
+        <tr><td><code>FULL</code></td><td>Waits on writers + old readers</td><td>Copies all frames; does not shrink file size</td></tr>
+        <tr><td><code>RESTART</code></td><td>Waits + forces reset</td><td>Like FULL, resets write cursor back to start</td></tr>
+        <tr><td><code>TRUNCATE</code></td><td>Blocks until finished</td><td>Copies all frames and shrinks <code>-wal</code> to <strong>0 bytes</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="wal-pragma">
+  <h2 data-toc="04 · PRAGMA &amp; Pool">4. Production PRAGMAs &amp; Read/Write Pool Pattern</h2>
+  <pre data-lang="SQL"><code><span class="tok-at">PRAGMA</span> <span class="tok-prop">journal_mode</span> <span class="tok-punct">=</span> <span class="tok-val">WAL</span><span class="tok-punct">;</span>            <span class="tok-com">-- persisted on DB</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">busy_timeout</span> <span class="tok-punct">=</span> <span class="tok-val">5000</span><span class="tok-punct">;</span>           <span class="tok-com">-- wait 5s before SQLITE_BUSY</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">synchronous</span> <span class="tok-punct">=</span> <span class="tok-val">NORMAL</span><span class="tok-punct">;</span>          <span class="tok-com">-- fast and crash-safe in WAL</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">cache_size</span> <span class="tok-punct">=</span> <span class="tok-prop">-64000</span><span class="tok-punct">;</span>           <span class="tok-com">-- 64 MiB page cache</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">temp_store</span> <span class="tok-punct">=</span> <span class="tok-val">MEMORY</span><span class="tok-punct">;</span>           <span class="tok-com">-- temp sorts in RAM</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">mmap_size</span> <span class="tok-punct">=</span> <span class="tok-prop">268435456</span><span class="tok-punct">;</span>         <span class="tok-com">-- 256 MiB mmap reads</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">foreign_keys</span> <span class="tok-punct">=</span> <span class="tok-val">ON</span><span class="tok-punct">;</span>             <span class="tok-com">-- enforce FKs per connection</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">wal_autocheckpoint</span> <span class="tok-punct">=</span> <span class="tok-prop">1000</span><span class="tok-punct">;</span>     <span class="tok-com">-- default 1,000 pages</span></code></pre>
+  <pre data-lang="GO"><code><span class="tok-com">// Separate Read Pool (many conns) vs Single Writer Pool (1 conn)</span>
+<span class="tok-val">readDB</span><span class="tok-punct">.</span><span class="tok-prop">SetMaxOpenConns</span><span class="tok-punct">(</span><span class="tok-sel">runtime</span><span class="tok-punct">.</span><span class="tok-prop">NumCPU</span><span class="tok-punct">())</span>
+<span class="tok-val">writeDB</span><span class="tok-punct">.</span><span class="tok-prop">SetMaxOpenConns</span><span class="tok-punct">(</span><span class="tok-prop">1</span><span class="tok-punct">)</span>
+
+<span class="tok-com">// Always open write transactions with BEGIN IMMEDIATE!</span>
+<span class="tok-val">_</span><span class="tok-punct">,</span> <span class="tok-val">err</span> <span class="tok-punct">:=</span> <span class="tok-val">writeDB</span><span class="tok-punct">.</span><span class="tok-prop">Exec</span><span class="tok-punct">(</span><span class="tok-val">"BEGIN IMMEDIATE"</span><span class="tok-punct">)</span></code></pre>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>The Classic BEGIN DEFERRED Trap:</strong> A read-then-write upgrade inside <code>BEGIN DEFERRED</code> returns <code>SQLITE_BUSY</code> <strong>immediately, ignoring busy_timeout</strong> to prevent deadlocks. Always start mutating transactions with <code>BEGIN IMMEDIATE</code>.
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>Production Do’s</h3>
+      <ul>
+        <li>Back up live databases using <code>VACUUM INTO &apos;backup.db&apos;</code> or the Online Backup API.</li>
+        <li>Set <code>busy_timeout</code> and use <code>BEGIN IMMEDIATE</code> on every write txn.</li>
+        <li>Close read transactions and <code>rows.Close()</code> promptly so <code>-wal</code> stays small.</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>Fatal Traps to Avoid</h3>
+      <ul>
+        <li>Never place WAL files on NFS / SMB / EFS (<code>-shm</code> and locks corrupt data).</li>
+        <li>Never copy only <code>app.db</code> while live — recent commits still live inside <code>-wal</code>.</li>
+        <li>Never set <code>MaxOpenConns(50)</code> on a shared writer pool.</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section id="wal-refs">
-  <h2 data-toc="03 · References">
-    References
-  </h2>
+  <h2 data-toc="05 · References">References</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">
-        SQLite Official Docs — Write-Ahead Logging (WAL)
-      </a>
-      <span>sqlite.org</span>
-    </li>
-    <li>
-      <a href="https://www.sqlite.org/lockingv3.html" target="_blank" rel="noopener noreferrer">
-        SQLite Official Docs — File Locking And Concurrency
-      </a>
-      <span>sqlite.org</span>
-    </li>
-    <li>
-      <a href="https://www.sqlite.org/pragma.html#pragma_journal_mode" target="_blank" rel="noopener noreferrer">
-        SQLite Official Docs — PRAGMA journal_mode
-      </a>
-      <span>sqlite.org</span>
-    </li>
+    <li><a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite Official Docs — Write-Ahead Logging (WAL)</a><span>sqlite.org</span></li>
+    <li><a href="https://www.sqlite.org/lockingv3.html" target="_blank" rel="noopener noreferrer">SQLite Official Docs — File Locking And Concurrency</a><span>sqlite.org</span></li>
+    <li><a href="https://www.sqlite.org/pragma.html#pragma_journal_mode" target="_blank" rel="noopener noreferrer">SQLite Official Docs — PRAGMA journal_mode</a><span>sqlite.org</span></li>
   </ul>
 </section>

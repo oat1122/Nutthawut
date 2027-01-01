@@ -1,169 +1,251 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi">
+    <b>Go 1.24</b>
+    <span>map เปลี่ยนเป็น Swiss Tables</span>
+  </div>
+  <div class="viz-kpi">
+    <b>10–40%</b>
+    <span>ลดภาระ Green Tea GC</span>
+  </div>
+  <div class="viz-kpi">
+    <b>8 KiB</b>
+    <span>ขนาด span สแกนต่อเนื่อง</span>
+  </div>
+  <div class="viz-kpi">
+    <b>new(expr)</b>
+    <span>สร้าง pointer ค่าเริ่มต้นบรรทัดเดียว</span>
+  </div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
   <a class="viz-chip" href="#go-swiss">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Swiss Tables Map
-    </span>
+    <span class="viz-chip__num">01</span>
+    <span class="viz-chip__label">Swiss Tables</span>
   </a>
   <a class="viz-chip" href="#go-gc">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Green Tea GC
-    </span>
+    <span class="viz-chip__num">02</span>
+    <span class="viz-chip__label">Green Tea GC</span>
   </a>
-  <a class="viz-chip" href="#go-new-expr">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      Go 1.26 new(expr)
-    </span>
+  <a class="viz-chip" href="#go-k8s">
+    <span class="viz-chip__num">03</span>
+    <span class="viz-chip__label">K8s GOMAXPROCS</span>
   </a>
-  <a class="viz-chip" href="#go-refs">
-    <span class="viz-chip__num">
-      04
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
+  <a class="viz-chip" href="#go-code">
+    <span class="viz-chip__num">04</span>
+    <span class="viz-chip__label">โค้ด &amp; Checklist</span>
   </a>
 </nav>
 <section id="go-swiss">
   <h2 data-toc="01 · Swiss Tables">
-    1. Go 1.24: map แบบใหม่ด้วย Swiss Tables
+    1. Go 1.24: map แบบใหม่ด้วย Swiss Tables (วิ่งอัตโนมัติ)
   </h2>
   <p class="viz-lead">
-    Go 1.24 เปลี่ยนไส้ในของ <code>map</code> จาก linked-list bucket เดิมเป็น Swiss Tables ที่สแกน control byte ทีละกลุ่ม 8 ช่องใน cache line เดียว
+    แทนที่ linked-list bucket เดิมด้วยกลุ่ม metadata control byte — เทียบ hash 7 บิตพร้อมกันทั้งกลุ่มแล้วกระโดดเข้า slot จริงทันที
   </p>
-  <div class="viz-box" data-go-map data-mode="swiss" data-md-ignore data-md-summary="จำลองการค้นหาคีย์ใน Go map แบบเดิม (Legacy Bucket ที่ต้องกระโดดข้าม pointer หลายชั้น) เทียบกับ Go 1.24 Swiss Tables ที่ตรวจ control byte พร้อมกันทั้งกลุ่มและกระโดดเข้า slot เจอได้ในครั้งเดียวพร้อมตัวนับจำนวน probe">
+  <div class="viz-box" data-go-map data-mode="swiss" data-md-ignore data-md-summary="จำลองการค้นหาคีย์ใน Go map แบบอัตโนมัติ เปรียบเทียบ Legacy Buckets (ไล่ pointer หลายช่อง) กับ Go 1.24 Swiss Tables (เทียบ h2 control byte ครั้งเดียวแล้วกระโดดตรงช่องเป้าหมาย) พร้อมตัวนับ cache probe">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกโครงสร้าง map">
-        <button type="button" class="viz-seg__btn" data-map-mode="legacy" aria-pressed="false">
-          Legacy Buckets
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-map-mode="swiss" aria-pressed="true">
-          Swiss Tables (1.24+)
-        </button>
+        <button type="button" class="viz-seg__btn" data-map-mode="legacy" aria-pressed="false">Legacy Buckets</button>
+        <button type="button" class="viz-seg__btn is-active" data-map-mode="swiss" aria-pressed="true">Swiss Tables (1.24+)</button>
       </div>
       <div class="viz-seg" role="group" aria-label="เลือกคีย์ที่ค้นหา">
-        <button type="button" class="viz-seg__btn is-active" data-map-key="erp" aria-pressed="true">
-          ค้น "erp"
-        </button>
-        <button type="button" class="viz-seg__btn" data-map-key="rag" aria-pressed="false">
-          ค้น "rag"
-        </button>
-        <button type="button" class="viz-seg__btn" data-map-key="vps" aria-pressed="false">
-          ค้น "vps"
-        </button>
+        <button type="button" class="viz-seg__btn is-active" data-map-key="erp" aria-pressed="true">erp</button>
+        <button type="button" class="viz-seg__btn" data-map-key="rag" aria-pressed="false">rag</button>
+        <button type="button" class="viz-seg__btn" data-map-key="vps" aria-pressed="false">vps</button>
       </div>
-      <span class="viz-badge viz-status--good" data-map-hops>
-        1 cache probe
-      </span>
+      <button type="button" class="viz-play is-playing" data-map-auto aria-pressed="true">
+        <i class="viz-play__dot" aria-hidden="true"></i>
+        <span data-map-auto-label>สลับสด</span>
+      </button>
+      <span class="viz-badge viz-status--good" data-map-hops>1 cache probe</span>
     </div>
     <div class="viz-stage">
-      <div class="go-map-lanes" data-map-view>
+      <div class="go-map-lanes">
         <div class="go-ctrl-row">
-          <span class="go-row-label">
-            CONTROL BYTES
-          </span>
+          <span class="go-row-label">CONTROL BYTES (H2 7-BIT METADATA)</span>
           <div class="go-ctrl-cells" data-map-ctrl></div>
         </div>
         <div class="go-slot-row">
-          <span class="go-row-label" data-map-slot-label>
-            SLOTS (FLAT GROUP)
-          </span>
+          <span class="go-row-label" data-map-slot-label>SLOTS (FLAT GROUP)</span>
           <div class="go-slot-cells" data-map-slots></div>
         </div>
       </div>
+      <div class="viz-log" data-map-note>Swiss Tables เทียบ hash 7 บิตบน control byte ก่อน จึงลดการกระโดดข้าม RAM</div>
     </div>
-    <p class="viz-note" data-map-note>
-      Swiss Tables เทียบ hash 7 บิตบน control byte ก่อน จึงลดการกระโดดข้าม RAM และใช้ memory น้อยลง
-    </p>
+  </div>
+  <h3 class="viz-subhead">โครงบิต Hash 64-bit และการเข้ารหัส Control Byte</h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--accent" style="--span: 3">
+      <b>h1 (Upper 57 bits)</b>
+      <code>57 bits</code>
+      <span>เลือก group index เริ่มต้นในตารางผ่าน directory/probe sequence</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>h2 (Lower 7 bits)</b>
+      <code>7 bits</code>
+      <span>เก็บเป็นแท็กเทียบพร้อมกัน 8 ช่องในคำสั่งเดียว (SWAR / SIMD)</span>
+    </div>
+    <div class="viz-bit" style="--span: 1">
+      <b>Empty / Deleted</b>
+      <code>0x80 / 0xFE</code>
+      <span><code>0x80</code> = ว่างจริง (หยุดค้นหาได้), <code>0xFE</code> = เคยลบ (tombstone)</span>
+    </div>
+  </div>
+  <div class="viz-callout callout">
+    <strong>ทำไมเร็วขึ้นโดยไม่ต้องแก้โค้ด:</strong> ของเดิมถ้า bucket ล้นจะต่อ overflow pointer ทำให้ CPU ต้องไล่ตาม pointer ไปคนละ cache line แต่ Swiss Tables เก็บ control bytes 8 ไบต์ติดกันใน word เดียว จึงกรองช่องที่ไม่ตรงทิ้งได้ก่อนแตะ key/value จริง ลด cache miss และลดขนาด metadata บน map ที่ว่างบางส่วนได้ชัดเจน
   </div>
 </section>
 <section id="go-gc">
   <h2 data-toc="02 · Green Tea GC">
-    2. Go 1.25–1.26: Green Tea GC สแกนเป็นก้อน span
+    2. Go 1.25–1.26: Green Tea GC สแกนเป็นก้อน span 8 KiB
   </h2>
   <p class="viz-lead">
-    เปิดตัวทดลองใน Go 1.25 และเปิดเป็นค่าเริ่มต้นใน Go 1.26 โดยเน้นสแกน memory span ที่อยู่ติดกัน แทนการกระโดดไล่ pointer ทีละ object
+    เปิดตัวทดลองใน 1.25 และเปิดเป็นค่าเริ่มต้นใน Go 1.26 — แก้ปัญหา "memory wall" ด้วยการกวาดหน่วยความจำเรียงติดกัน
   </p>
-  <div class="viz-box" data-go-gc data-gc-mode="green" data-md-ignore data-md-summary="เปรียบเทียบการกวาด object ของ Classic GC (กระโดดไล่ทีละจุดข้าม memory ทำให้ cache miss บ่อย) กับ Green Tea GC ที่เปิดเป็นค่าเริ่มต้นใน Go 1.26 (สแกนเป็นแถว span ติดกัน ช่วยเพิ่ม CPU locality และลดภาระ GC ลงราว 10–40%)">
+  <div class="viz-box" data-go-gc data-gc-mode="green" data-md-ignore data-md-summary="จำลองการสแกน Heap ที่รันทันทีเมื่อเปิดหน้า เปรียบเทียบ Classic GC (กระโดดข้าม object กระจายตัว cache miss สูง) กับ Green Tea GC ที่เป็นค่าเริ่มต้นใน Go 1.26 (กวาด span 8 KiB ติดกันต่อเนื่อง ลดภาระ GC ลง 10–40%)">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกโหมด GC">
-        <button type="button" class="viz-seg__btn" data-gc-btn="classic" aria-pressed="false">
-          Classic GC
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-gc-btn="green" aria-pressed="true">
-          Green Tea GC (1.26 Default)
-        </button>
+        <button type="button" class="viz-seg__btn" data-gc-btn="classic" aria-pressed="false">Classic GC</button>
+        <button type="button" class="viz-seg__btn is-active" data-gc-btn="green" aria-pressed="true">Green Tea GC (1.26 Default)</button>
       </div>
-      <button type="button" class="viz-btn viz-btn--accent" data-gc-run>
-        เริ่มสแกน Heap
-      </button>
+      <button type="button" class="viz-btn viz-btn--accent" data-gc-run>สแกนซ้ำ</button>
     </div>
     <div class="viz-stage">
       <div class="go-heap-grid" data-gc-grid></div>
       <div class="go-gc-stats">
-        <span>
-          Cache misses:
-          <strong data-gc-misses>
-            2
-          </strong>
-        </span>
-        <span>
-          Span locality:
-          <strong data-gc-locality>
-            สูง (contiguous)
-          </strong>
-        </span>
+        <span>Cache misses: <strong data-gc-misses>2</strong></span>
+        <span>Span locality: <strong data-gc-locality>สูง (contiguous)</strong></span>
+        <span>Progress: <strong data-gc-pct>0%</strong></span>
       </div>
     </div>
-    <p class="viz-note">
-      Go 1.25 ยังเพิ่ม container-aware <code>GOMAXPROCS</code> ที่ปรับตาม Linux cgroups บน Kubernetes ให้อัตโนมัติด้วย
-    </p>
+  </div>
+  <ol class="viz-steps">
+    <li>
+      <b>01</b>
+      <div>
+        <h3>ปัญหาของ Classic Object-Centric GC</h3>
+        <p>GC เดิมมอง heap เป็นกราฟ object-ต่อ-object ทำให้ worker กระโดดไปอ่าน pointer ข้ามหน้า memory แบบสุ่ม จน CPU รอข้อมูลจาก RAM นานเกินความจำเป็น</p>
+      </div>
+    </li>
+    <li>
+      <b>02</b>
+      <div>
+        <h3>คิวระดับ 8 KiB Span สำหรับ Object ขนาดเล็ก (&lt; 512 B)</h3>
+        <p>เมื่อเจอ pointer ชี้เข้า small object ตัว Green Tea จะทำเครื่องหมาย object นั้นแล้วเอาทั้ง <strong>8 KiB span</strong> เข้าคิวแทนที่จะยัดทีละ object เล็กๆ</p>
+      </div>
+    </li>
+    <li>
+      <b>03</b>
+      <div>
+        <h3>กวาดรวดเดียวตาม Cache Line (ลดภาระ 10–40%)</h3>
+        <p>กว่าคิวจะหยิบ span นั้นมาสแกน มักมีหลาย slot ใน span เดียวกันถูก mark รออยู่แล้ว ทำให้เปลี่ยนจาก random pointer chase เป็น sequential scan และลด CPU overhead ของ GC ลงราว <strong>10–40%</strong></p>
+      </div>
+    </li>
+  </ol>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>สวิตช์ถอยฉุกเฉิน:</strong> หาก workload เฉพาะทางของคุณพบ regression หลังอัปเกรดเป็น Go 1.26 สามารถปิดชั่วคราวตอน build ได้ด้วย <code>GOEXPERIMENT=nogreenteagc go build</code> แล้วส่ง profile รายงานกลับทีม Go
   </div>
 </section>
-<section id="go-new-expr">
-  <h2 data-toc="03 · new(expr)">
-    3. Go 1.26: บอกลา helper function ด้วย new(expr)
+<section id="go-k8s">
+  <h2 data-toc="03 · K8s GOMAXPROCS">
+    3. Go 1.25: Container-Aware GOMAXPROCS บน Kubernetes
   </h2>
   <p class="viz-lead">
-    ฟังก์ชัน <code>new()</code> รับนิพจน์ค่าเริ่มต้นได้โดยตรง ไม่ต้องเขียน <code>ptrInt(42)</code> ให้รกโค้ด JSON/Protobuf อีกต่อไป
+    ลากปรับ CPU Limit ของ Pod (cgroup) — Go 1.25+ ปรับ <code>GOMAXPROCS</code> ตาม quota จริงให้อัตโนมัติ ไม่แย่ง CPU จนโดน throttle
   </p>
-  <pre data-lang="GO"><code><span class="tok-com">// ก่อน Go 1.26</span>
-<span class="tok-val">v</span> <span class="tok-punct">:=</span> <span class="tok-prop">42</span>
-<span class="tok-sel">req</span> <span class="tok-punct">:=</span> <span class="tok-sel">Payload</span><span class="tok-punct">{</span><span class="tok-prop">Retries</span><span class="tok-punct">:</span> <span class="tok-punct">&amp;</span><span class="tok-val">v</span><span class="tok-punct">}</span>
-
-<span class="tok-com">// Go 1.26+</span>
-<span class="tok-sel">req</span> <span class="tok-punct">:=</span> <span class="tok-sel">Payload</span><span class="tok-punct">{</span><span class="tok-prop">Retries</span><span class="tok-punct">:</span> <span class="tok-at">new</span><span class="tok-punct">(</span><span class="tok-prop">42</span><span class="tok-punct">)}</span></code></pre>
+  <div class="viz-box" data-go-k8s data-md-ignore data-md-summary="สไลเดอร์จำลอง Linux cgroup CPU limit บน Kubernetes (1–8 vCPU บนเครื่อง host 16 cores): Go เวอร์ชันเก่าตั้ง GOMAXPROCS=16 จนโดน CPU throttling ส่วน Go 1.25+ ปรับ GOMAXPROCS อัตโนมัติตามเพดาน container">
+    <div class="viz-toolbar">
+      <label class="go-k8s-label" for="go-cpu-range">Pod CPU Limit: <strong data-cpu-val>2 vCPU</strong> (Host: 16 cores)</label>
+      <input id="go-cpu-range" class="go-range" type="range" min="1" max="8" step="1" value="2" data-cpu-range>
+    </div>
+    <div class="viz-stage">
+      <div class="viz-grid-2">
+        <div class="viz-card go-k8s-bad">
+          <h3>Go &lt; 1.25 (อ่าน Host)</h3>
+          <p><code>GOMAXPROCS = 16</code> → สร้าง thread เกินโควตา เกิด CFS throttling สูง</p>
+        </div>
+        <div class="viz-card go-k8s-good">
+          <h3>Go 1.25+ (cgroup-aware)</h3>
+          <p><code data-k8s-new>GOMAXPROCS = 2</code> → พอดีกับ limit <strong>ไม่ต้องลง automaxprocs เพิ่ม</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="go-code">
+  <h2 data-toc="04 · โค้ด &amp; Checklist">
+    4. โค้ดใช้งานจริง 3 ชุด &amp; ตารางเทียบ 3 เวอร์ชัน
+  </h2>
+  <pre data-lang="GO"><code><span class="tok-com">// 1) Go 1.24: os.Root — ป้องกัน path traversal (../../etc/passwd)</span>
+<span class="tok-val">root</span><span class="tok-punct">,</span> <span class="tok-val">err</span> <span class="tok-punct">:=</span> <span class="tok-sel">os</span><span class="tok-punct">.</span><span class="tok-prop">OpenRoot</span><span class="tok-punct">(</span><span class="tok-val">"/var/data"</span><span class="tok-punct">)</span>
+<span class="tok-at">if</span> <span class="tok-val">err</span> <span class="tok-punct">!=</span> <span class="tok-at">nil</span> <span class="tok-punct">{</span> <span class="tok-at">return</span> <span class="tok-val">err</span> <span class="tok-punct">}</span>
+<span class="tok-at">defer</span> <span class="tok-val">root</span><span class="tok-punct">.</span><span class="tok-prop">Close</span><span class="tok-punct">()</span>
+<span class="tok-val">data</span><span class="tok-punct">,</span> <span class="tok-val">err</span> <span class="tok-punct">:=</span> <span class="tok-val">root</span><span class="tok-punct">.</span><span class="tok-prop">ReadFile</span><span class="tok-punct">(</span><span class="tok-val">"report.json"</span><span class="tok-punct">)</span> <span class="tok-com">// ปฏิเสธ symlink ที่หลุดนอก root</span></code></pre>
+  <pre data-lang="GO"><code><span class="tok-com">// 2) Go 1.25: testing/synctest — เทสต์ goroutine/timeout ด้วยนาฬิกาจำลอง</span>
+<span class="tok-sel">synctest</span><span class="tok-punct">.</span><span class="tok-prop">Test</span><span class="tok-punct">(</span><span class="tok-val">t</span><span class="tok-punct">,</span> <span class="tok-at">func</span><span class="tok-punct">(</span><span class="tok-val">t</span> <span class="tok-punct">*</span><span class="tok-sel">testing.T</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+  <span class="tok-val">ctx</span><span class="tok-punct">,</span> <span class="tok-val">cancel</span> <span class="tok-punct">:=</span> <span class="tok-sel">context</span><span class="tok-punct">.</span><span class="tok-prop">WithTimeout</span><span class="tok-punct">(</span><span class="tok-val">t</span><span class="tok-punct">.</span><span class="tok-prop">Context</span><span class="tok-punct">(),</span> <span class="tok-prop">5</span><span class="tok-punct">*</span><span class="tok-sel">time.Second</span><span class="tok-punct">)</span>
+  <span class="tok-at">defer</span> <span class="tok-prop">cancel</span><span class="tok-punct">()</span>
+  <span class="tok-sel">time</span><span class="tok-punct">.</span><span class="tok-prop">Sleep</span><span class="tok-punct">(</span><span class="tok-prop">5</span> <span class="tok-punct">*</span> <span class="tok-sel">time.Second</span><span class="tok-punct">)</span> <span class="tok-com">// จบทันทีในระดับไมโครวินาที!</span>
+  <span class="tok-sel">synctest</span><span class="tok-punct">.</span><span class="tok-prop">Wait</span><span class="tok-punct">()</span>
+  <span class="tok-at">if</span> <span class="tok-val">ctx</span><span class="tok-punct">.</span><span class="tok-prop">Err</span><span class="tok-punct">()</span> <span class="tok-punct">!=</span> <span class="tok-sel">context.DeadlineExceeded</span> <span class="tok-punct">{</span> <span class="tok-val">t</span><span class="tok-punct">.</span><span class="tok-prop">Fatal</span><span class="tok-punct">(</span><span class="tok-val">"expected timeout"</span><span class="tok-punct">)</span> <span class="tok-punct">}</span>
+<span class="tok-punct">})</span></code></pre>
+  <pre data-lang="GO"><code><span class="tok-com">// 3) Go 1.26: new(expr) — ตัด helper ptr(v) ทิ้งสำหรับ JSON / gRPC struct</span>
+<span class="tok-sel">req</span> <span class="tok-punct">:=</span> <span class="tok-sel">Payload</span><span class="tok-punct">{</span>
+  <span class="tok-prop">Retries</span><span class="tok-punct">:</span> <span class="tok-at">new</span><span class="tok-punct">(</span><span class="tok-prop">42</span><span class="tok-punct">),</span>
+  <span class="tok-prop">DryRun</span><span class="tok-punct">:</span>  <span class="tok-at">new</span><span class="tok-punct">(</span><span class="tok-at">true</span><span class="tok-punct">),</span>
+  <span class="tok-prop">Region</span><span class="tok-punct">:</span>  <span class="tok-at">new</span><span class="tok-punct">(</span><span class="tok-val">"ap-southeast-1"</span><span class="tok-punct">),</span>
+<span class="tok-punct">}</span></code></pre>
+  <div class="viz-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">เวอร์ชัน</th>
+          <th scope="col">ไฮไลต์หลัก</th>
+          <th scope="col">ผลต่อระบบจริง</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Go 1.24 (ก.พ. 2025)</td>
+          <td>Swiss Tables map, <code>tool</code> directive, <code>os.Root</code></td>
+          <td>map เร็วขึ้น กิน RAM น้อยลง, จัดการ CLI tool ใน <code>go.mod</code></td>
+        </tr>
+        <tr>
+          <td>Go 1.25 (ส.ค. 2025)</td>
+          <td>Container-aware <code>GOMAXPROCS</code>, <code>synctest</code>, Green Tea (exp)</td>
+          <td>รันบน K8s นิ่งขึ้น, เทสต์ goroutine แบบ virtual clock</td>
+        </tr>
+        <tr>
+          <td>Go 1.26 (ก.พ. 2026)</td>
+          <td>Green Tea GC default, <code>new(expr)</code>, cgo เร็วขึ้น ~25–30%, <code>go fix</code></td>
+          <td>ลด CPU overhead ของ GC 10–40% และตัด boilerplate pointer</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>Upgrade Checklist</h3>
+      <ul>
+        <li>ถอด <code>uber-go/automaxprocs</code> เมื่อขยับขึ้น Go 1.25+ และไม่ตั้ง <code>GOMAXPROCS</code> ทับเองถ้าใช้ cgroup</li>
+        <li>เก็บ baseline ด้วย <code>GODEBUG=gctrace=1</code> และ <code>go tool pprof</code> ก่อน-หลังเปิด Green Tea GC</li>
+        <li>ย้ายไฟล์ <code>tools.go</code> เก่าไปใช้ <code>tool</code> directive ใน <code>go.mod</code></li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>ข้อห้ามที่ต้องระวัง</h3>
+      <ul>
+        <li>อย่าพึ่งลำดับการวนลูปของ <code>map</code> (Swiss Tables ยังสุ่มลำดับเช่นเดิม)</li>
+        <li>อย่าใช้ <code>filepath.Join</code> ตรวจ path อัปโหลดของผู้ใช้แทน <code>os.Root</code></li>
+        <li>อย่าลืมว่าค่า env <code>GOMAXPROCS</code> ยังชนะ auto-detect เสมอถ้าเผลอทิ้งไว้ใน Helm chart</li>
+      </ul>
+    </div>
+  </div>
 </section>
 <section id="go-refs">
-  <h2 data-toc="04 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="05 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://go.dev/doc/go1.24" target="_blank" rel="noopener noreferrer">
-        Go 1.24 Release Notes — Swiss Tables maps, generic type aliases, os.Root
-      </a>
-      <span>go.dev</span>
-    </li>
-    <li>
-      <a href="https://go.dev/doc/go1.25" target="_blank" rel="noopener noreferrer">
-        Go 1.25 Release Notes — Container-aware GOMAXPROCS, Green Tea GC, synctest
-      </a>
-      <span>go.dev</span>
-    </li>
-    <li>
-      <a href="https://go.dev/doc/go1.26" target="_blank" rel="noopener noreferrer">
-        Go 1.26 Release Notes — Default Green Tea GC, new(expr), modernized go fix
-      </a>
-      <span>go.dev</span>
-    </li>
+    <li><a href="https://go.dev/doc/go1.24" target="_blank" rel="noopener noreferrer">Go 1.24 Release Notes — Swiss Tables, generic aliases, os.Root</a><span>go.dev</span></li>
+    <li><a href="https://go.dev/doc/go1.25" target="_blank" rel="noopener noreferrer">Go 1.25 Release Notes — cgroup GOMAXPROCS, Green Tea GC, synctest</a><span>go.dev</span></li>
+    <li><a href="https://go.dev/doc/go1.26" target="_blank" rel="noopener noreferrer">Go 1.26 Release Notes — Default Green Tea GC, new(expr), modernized go fix</a><span>go.dev</span></li>
   </ul>
 </section>

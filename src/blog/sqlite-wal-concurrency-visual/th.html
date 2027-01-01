@@ -1,120 +1,153 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi"><b>R + 1W</b><span>อ่านพร้อมกันได้ + เขียนทีละ 1</span></div>
+  <div class="viz-kpi"><b>3 ไฟล์</b><span><code>.db</code> / <code>-wal</code> / <code>-shm</code></span></div>
+  <div class="viz-kpi"><b>1,000</b><span>หน้า default auto-checkpoint</span></div>
+  <div class="viz-kpi"><b>No NFS</b><span>ต้องอยู่บนเครื่องเดียวกันเท่านั้น</span></div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
-  <a class="viz-chip" href="#wal-conc">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      Rollback vs WAL
-    </span>
-  </a>
-  <a class="viz-chip" href="#wal-ckpt">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      Checkpoint Pinning
-    </span>
-  </a>
-  <a class="viz-chip" href="#wal-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
-  </a>
+  <a class="viz-chip" href="#wal-arch"><span class="viz-chip__num">01</span><span class="viz-chip__label">3-File SVG</span></a>
+  <a class="viz-chip" href="#wal-conc"><span class="viz-chip__num">02</span><span class="viz-chip__label">Rollback vs WAL</span></a>
+  <a class="viz-chip" href="#wal-ckpt"><span class="viz-chip__num">03</span><span class="viz-chip__label">Checkpoint &amp; Mode</span></a>
+  <a class="viz-chip" href="#wal-pragma"><span class="viz-chip__num">04</span><span class="viz-chip__label">PRAGMA &amp; Pool</span></a>
 </nav>
+<section id="wal-arch">
+  <h2 data-toc="01 · 3-File SVG">1. สถาปัตยกรรม 3 ไฟล์ &amp; โครงสร้างไบนารีของ WAL</h2>
+  <p class="viz-lead">SQLite แยกข้อมูลหลักออกจากรายการเขียนใหม่ ทำให้ <strong>Reader</strong> ค้นหน้าผ่าน <code>-shm</code> ขณะ <strong>Writer</strong> เขียนต่อท้าย <code>-wal</code> ได้พร้อมกันโดยไม่ทับกัน</p>
+  <div class="viz-box" data-md-ignore data-md-summary="แผนภาพ SVG ของ SQLite WAL 3 ไฟล์: app.db (base pages), app.db-wal (append-only frames) และ app.db-shm (mmap WAL-index) แสดงว่า Reader และ Writer ทำงานคู่ขนานกันได้โดยไม่บล็อก">
+    <div class="viz-stage">
+      <svg class="viz-svg wal-svg" viewBox="0 0 640 165" aria-hidden="true">
+        <rect class="viz-svg__box" x="18" y="34" width="175" height="92" rx="4"></rect>
+        <text class="viz-svg__text" x="105" y="60" text-anchor="middle">app.db (Base)</text>
+        <text class="viz-svg__sub" x="105" y="82" text-anchor="middle">[P1] [P2] [P3] [P4]</text>
+        <text class="viz-svg__sub" x="105" y="106" text-anchor="middle">Snapshot เดิม (Read-only)</text>
+        <rect class="viz-svg__box" x="232" y="34" width="176" height="92" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="60" text-anchor="middle">app.db-wal (Append)</text>
+        <text class="viz-svg__sub" x="320" y="82" text-anchor="middle">[F#1] [F#2] [F#3] → [F#4]</text>
+        <text class="viz-svg__sub" x="320" y="106" text-anchor="middle">Writer ต่อท้ายที่นี่เท่านั้น</text>
+        <rect class="viz-svg__box" x="447" y="34" width="175" height="92" rx="4"></rect>
+        <text class="viz-svg__text" x="534" y="60" text-anchor="middle">app.db-shm (mmap)</text>
+        <text class="viz-svg__sub" x="534" y="82" text-anchor="middle">WAL-Index Hash Table</text>
+        <text class="viz-svg__sub" x="534" y="106" text-anchor="middle">Reader หา frame ล่าสุดใน O(1)</text>
+        <path class="viz-svg__beam viz-svg__beam--good wal-dash" d="M408 80 L447 80"></path>
+        <path class="viz-svg__beam wal-dash" d="M232 80 L193 80"></path>
+        <text class="viz-svg__sub" x="212" y="70" text-anchor="middle">Ckpt</text>
+      </svg>
+    </div>
+  </div>
+  <h3 class="viz-subhead">โครงสร้างไบนารี: WAL Header (32 B) + Frame Header (24 B)</h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--accent" style="--span: 2">
+      <b>WAL Header (32 bytes)</b>
+      <code>magic · format · page_size · ckpt_seq · salt1/2 · cksum</code>
+      <span>เก็บลายเซ็นรุ่นไฟล์และ checksum — ถ้า salt ไม่ตรงแสดงว่าเริ่มรอบ WAL ใหม่แล้ว</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>Frame Header (24 bytes)</b>
+      <code>page_no · db_size · salt1/2 · cksum</code>
+      <span>ถ้า <code>db_size &gt; 0</code> แปลว่าเฟรมนี้คือ <strong>commit marker</strong></span>
+    </div>
+    <div class="viz-bit" style="--span: 1">
+      <b>Page Payload</b>
+      <code>page_size (4 KB+)</code>
+      <span>เนื้อหาหน้า B-Tree ฉบับเต็ม เฟรมที่ยังไม่ commit จะถูกข้ามตอน recovery</span>
+    </div>
+  </div>
+</section>
 <section id="wal-conc">
-  <h2 data-toc="01 · Rollback vs WAL">
-    1. ทำไม WAL ถึงอ่านพร้อมเขียนได้?
-  </h2>
-  <p class="viz-lead">
-    เปิดใช้ครั้งเดียวด้วย <code>PRAGMA journal_mode = WAL;</code> — เขียนต่อท้ายใน <code>.db-wal</code> โดยไม่ล็อกผู้อ่าน (แต่ยังมีได้ <strong>1 writer ต่อครั้ง</strong>)
-  </p>
-  <div class="viz-box" data-wal-lab data-md-ignore data-md-summary="เปรียบเทียบการล็อกระหว่าง Rollback Journal เดิมกับ WAL Mode เมื่อมี 1 Writer และ 2 Readers ทำงานพร้อมกัน รวมถึง Writer คนที่ 2: โหมด Rollback ล็อกทั้งไฟล์จน Reader โดน SQLITE_BUSY ส่วนโหมด WAL อนุญาตให้ Readers อ่าน snapshot ได้พร้อมกันโดยไม่บล็อก Writer">
+  <h2 data-toc="02 · Rollback vs WAL">2. ทำไม WAL ถึงอ่านพร้อมเขียนได้? (สลับสดอัตโนมัติ)</h2>
+  <p class="viz-lead">เขียนต่อท้ายลง <code>.db-wal</code> แทนการทับไฟล์หลัก ทำให้ผู้อ่านอ่าน snapshot เก่าต่อได้โดยไม่ชนกับผู้เขียน</p>
+  <div class="viz-box" data-wal-lab data-md-ignore data-md-summary="เปรียบเทียบการล็อกระหว่าง Rollback Journal และ WAL Mode แบบสลับอัตโนมัติ พร้อมปุ่มควบคุม Writer #1, Readers ×4 และ Writer #2 แสดงให้เห็นว่า WAL อ่านพร้อมเขียนได้แต่ยังมีได้แค่ 1 writer ต่อครั้ง">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกโหมด journal">
-        <button type="button" class="viz-seg__btn" data-wal-mode="rollback" aria-pressed="false">
-          Rollback Journal
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-wal-mode="wal" aria-pressed="true">
-          WAL Mode
-        </button>
+        <button type="button" class="viz-seg__btn" data-wal-mode="rollback" aria-pressed="false">Rollback</button>
+        <button type="button" class="viz-seg__btn is-active" data-wal-mode="wal" aria-pressed="true">WAL Mode</button>
       </div>
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-wal-act="w1">
-          Toggle Writer #1
-        </button>
-        <button type="button" class="viz-btn" data-wal-act="r">
-          + Readers
-        </button>
-        <button type="button" class="viz-btn" data-wal-act="w2">
-          Writer #2
-        </button>
+        <button type="button" class="viz-play is-playing" data-wal-auto aria-pressed="true"><i class="viz-play__dot" aria-hidden="true"></i><span data-wal-auto-label>สลับสด</span></button>
+        <button type="button" class="viz-btn viz-btn--accent" data-wal-act="w1">W1</button>
+        <button type="button" class="viz-btn" data-wal-act="r">R×4</button>
+        <button type="button" class="viz-btn" data-wal-act="w2">W2</button>
       </div>
     </div>
     <div class="viz-stage">
       <div class="viz-grid-3" data-wal-actors></div>
+      <div class="viz-log is-good" data-wal-note>WAL Mode: Writer #1 เขียนต่อท้ายใน -wal ขณะที่ Readers ทั้ง 4 อ่าน snapshot ได้พร้อมกัน!</div>
     </div>
-    <p class="viz-note" data-wal-note>
-      ข้อห้ามสำคัญจาก sqlite.org: ห้ามวางไฟล์ WAL บน NFS / SMB / network drive เพราะต้องใช้ shared memory (<code>.db-shm</code>) บนเครื่องเดียวกันเท่านั้น
-    </p>
   </div>
 </section>
 <section id="wal-ckpt">
-  <h2 data-toc="02 · Checkpoint">
-    2. Checkpoint &amp; ปัญหาไฟล์ -wal โตเพราะ Reader ค้าง
-  </h2>
-  <p class="viz-lead">
-    ลองกด Append เขียนหลายเฟรม ปักหมุด Reader ค้างไว้ที่ Frame #2 แล้วกด <strong>Checkpoint</strong> เพื่อดูว่าทำไมไฟล์ <code>.db-wal</code> ล้างไม่หมด
-  </p>
-  <div class="viz-box" data-wal-ckpt data-md-ignore data-md-summary="จำลองการ Append ข้อมูลเข้า .db-wal และการทำ Checkpoint ย้ายเฟรมกลับ .db พร้อมปุ่ม Pin Reader ที่ Frame #2 เพื่อแสดงว่าหากมี read transaction เก่าเปิดค้างไว้ Checkpoint จะไม่สามารถเขียนทับเฟรมที่ reader นั้นยังต้องใช้อยู่">
+  <h2 data-toc="03 · Checkpoint &amp; Mode">3. Checkpoint Pinning &amp; 4 โหมดการล้างไฟล์ -wal</h2>
+  <p class="viz-lead">ลองกด <strong>Pin Reader @ #2</strong> แล้วกด <strong>Checkpoint</strong> — เฟรมที่ใหม่กว่า F#2 จะถูกกั๊กค้างไว้ใน <code>.db-wal</code> ทันที</p>
+  <div class="viz-box" data-wal-ckpt data-md-ignore data-md-summary="จำลองการ Append ข้อมูลเข้า .db-wal และ Checkpoint กลับเข้า .db พร้อมปุ่ม Pin Reader ที่ Frame #2 เพื่อแสดงสาเหตุที่ไฟล์ -wal ไม่ยอมหดเมื่อมี read transaction ค้างอยู่">
     <div class="viz-toolbar">
       <div class="viz-seg">
-        <button type="button" class="viz-btn viz-btn--accent" data-ck-act="append">
-          Append Frame
-        </button>
-        <button type="button" class="viz-btn" data-ck-act="pin" data-ck-pin>
-          Pin Reader @ #2
-        </button>
-        <button type="button" class="viz-btn" data-ck-act="ckpt">
-          Checkpoint → .db
-        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-ck-act="append">Append Frame</button>
+        <button type="button" class="viz-btn" data-ck-act="pin" data-ck-pin>Pin Reader @ #2</button>
+        <button type="button" class="viz-btn" data-ck-act="ckpt">Checkpoint → .db</button>
+        <button type="button" class="viz-btn" data-ck-act="reset">Reset</button>
       </div>
-      <span class="viz-badge" data-ck-stat>
-        WAL: 4 frames
-      </span>
+      <span class="viz-badge" data-ck-stat>WAL: 4 pending</span>
     </div>
     <div class="viz-stage">
       <div class="wal-frames" data-ck-frames></div>
+      <div class="viz-log" data-ck-note>เมื่อไม่มี Reader เก่าค้าง Checkpoint จะย้ายทุกเฟรมกลับ .db ได้สะอาด</div>
     </div>
-    <p class="viz-note" data-ck-note>
-      เมื่อไม่มี Reader เก่าค้าง Checkpoint จะย้ายทุกเฟรมกลับ .db และรีเซ็ตไฟล์ -wal ได้สะอาด
-    </p>
+  </div>
+  <div class="viz-table-wrap">
+    <table>
+      <thead><tr><th scope="col">โหมด Checkpoint</th><th scope="col">บล็อกคนอื่นไหม</th><th scope="col">ผลลัพธ์กับไฟล์ <code>-wal</code></th></tr></thead>
+      <tbody>
+        <tr><td><code>PASSIVE</code> (default)</td><td>ไม่บล็อกใคร</td><td>ย้ายเท่าที่ย้ายได้ ข้ามเฟรมที่มี reader ปักหมุด</td></tr>
+        <tr><td><code>FULL</code></td><td>รอ writer + reader เก่าจบ</td><td>ย้ายครบทุกเฟรม แต่ไม่หดขนาดไฟล์ <code>-wal</code></td></tr>
+        <tr><td><code>RESTART</code></td><td>รอครบ + รอ reader ย้ายรอบ</td><td>เหมือน FULL และบังคับรีเซ็ตจุดเขียนกลับต้นไฟล์</td></tr>
+        <tr><td><code>TRUNCATE</code></td><td>บล็อกชั่วคราวจนเสร็จ</td><td>ย้ายครบและตัดไฟล์ <code>-wal</code> เหลือ <strong>0 bytes</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="wal-pragma">
+  <h2 data-toc="04 · PRAGMA &amp; Pool">4. PRAGMA ชุดจริง &amp; Pattern แยก Read / Write Pool</h2>
+  <pre data-lang="SQL"><code><span class="tok-at">PRAGMA</span> <span class="tok-prop">journal_mode</span> <span class="tok-punct">=</span> <span class="tok-val">WAL</span><span class="tok-punct">;</span>            <span class="tok-com">-- ตั้งถาวร เปิดอ่านพร้อมเขียน</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">busy_timeout</span> <span class="tok-punct">=</span> <span class="tok-val">5000</span><span class="tok-punct">;</span>           <span class="tok-com">-- รอ lock 5 วินาทีก่อนโยน BUSY</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">synchronous</span> <span class="tok-punct">=</span> <span class="tok-val">NORMAL</span><span class="tok-punct">;</span>          <span class="tok-com">-- เร็วขึ้นมากและปลอดภัยใน WAL</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">cache_size</span> <span class="tok-punct">=</span> <span class="tok-prop">-64000</span><span class="tok-punct">;</span>           <span class="tok-com">-- page cache 64 MiB ใน RAM</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">temp_store</span> <span class="tok-punct">=</span> <span class="tok-val">MEMORY</span><span class="tok-punct">;</span>           <span class="tok-com">-- SORT/GROUP BY ใน RAM</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">mmap_size</span> <span class="tok-punct">=</span> <span class="tok-prop">268435456</span><span class="tok-punct">;</span>         <span class="tok-com">-- map 256 MiB ลด syscall</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">foreign_keys</span> <span class="tok-punct">=</span> <span class="tok-val">ON</span><span class="tok-punct">;</span>             <span class="tok-com">-- บังคับ FK ทุก connection</span>
+<span class="tok-at">PRAGMA</span> <span class="tok-prop">wal_autocheckpoint</span> <span class="tok-punct">=</span> <span class="tok-prop">1000</span><span class="tok-punct">;</span>     <span class="tok-com">-- default 1,000 หน้า</span></code></pre>
+  <pre data-lang="GO"><code><span class="tok-com">// แยก Read Pool (หลาย conn) กับ Write Pool (1 conn) กัน contention</span>
+<span class="tok-val">readDB</span><span class="tok-punct">.</span><span class="tok-prop">SetMaxOpenConns</span><span class="tok-punct">(</span><span class="tok-sel">runtime</span><span class="tok-punct">.</span><span class="tok-prop">NumCPU</span><span class="tok-punct">())</span>
+<span class="tok-val">writeDB</span><span class="tok-punct">.</span><span class="tok-prop">SetMaxOpenConns</span><span class="tok-punct">(</span><span class="tok-prop">1</span><span class="tok-punct">)</span>
+
+<span class="tok-com">// สำหรับ transaction ที่จะเขียน ให้เริ่มด้วย BEGIN IMMEDIATE เสมอ!</span>
+<span class="tok-val">_</span><span class="tok-punct">,</span> <span class="tok-val">err</span> <span class="tok-punct">:=</span> <span class="tok-val">writeDB</span><span class="tok-punct">.</span><span class="tok-prop">Exec</span><span class="tok-punct">(</span><span class="tok-val">"BEGIN IMMEDIATE"</span><span class="tok-punct">)</span></code></pre>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>กับดักที่คนพลาดบ่อยสุด (BEGIN DEFERRED):</strong> หาก transaction เริ่มด้วย <code>BEGIN DEFERRED</code> (อ่านก่อนแล้วค่อยอัปเกรดเป็นเขียนทีหลัง) เมื่อชน writer อีกตัว SQLite จะโยน <code>SQLITE_BUSY</code> <strong>ทันทีโดยไม่รอ busy_timeout</strong> เพื่อกัน deadlock — ทางแก้คือใช้ <code>BEGIN IMMEDIATE</code> สำหรับทุก transaction ที่มีโอกาสเขียน
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>Production Do’s</h3>
+      <ul>
+        <li>Backup อย่างปลอดภัยด้วย <code>VACUUM INTO &apos;backup.db&apos;</code> หรือ Online Backup API</li>
+        <li>ตั้ง <code>busy_timeout</code> และเปิด <code>BEGIN IMMEDIATE</code> ในทุก write txn</li>
+        <li>ปิด read transaction และ <code>rows.Close()</code> ให้ไวที่สุดกันไฟล์ <code>-wal</code> บวม</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>4 จุดตายที่ห้ามทำ</h3>
+      <ul>
+        <li>ห้ามวางไฟล์ WAL บน NFS / SMB / EFS (<code>-shm</code> และ lock พัง เสี่ยง DB เสีย)</li>
+        <li>ห้ามก๊อปแค่ไฟล์ <code>app.db</code> เปล่าๆ ตอนเซิร์ฟเวอร์ทำงาน (ข้อมูลล่าสุดค้างใน <code>-wal</code>)</li>
+        <li>ห้ามตั้ง <code>MaxOpenConns(50)</code> บน connection ที่ใช้เขียนแข่งกัน</li>
+      </ul>
+    </div>
   </div>
 </section>
 <section id="wal-refs">
-  <h2 data-toc="03 · อ้างอิง">
-    แหล่งอ้างอิง
-  </h2>
+  <h2 data-toc="05 · แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
   <ul class="blog-refs">
-    <li>
-      <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">
-        SQLite Official Docs — Write-Ahead Logging (WAL)
-      </a>
-      <span>sqlite.org</span>
-    </li>
-    <li>
-      <a href="https://www.sqlite.org/lockingv3.html" target="_blank" rel="noopener noreferrer">
-        SQLite Official Docs — File Locking And Concurrency
-      </a>
-      <span>sqlite.org</span>
-    </li>
-    <li>
-      <a href="https://www.sqlite.org/pragma.html#pragma_journal_mode" target="_blank" rel="noopener noreferrer">
-        SQLite Official Docs — PRAGMA journal_mode
-      </a>
-      <span>sqlite.org</span>
-    </li>
+    <li><a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite Official Docs — Write-Ahead Logging (WAL)</a><span>sqlite.org</span></li>
+    <li><a href="https://www.sqlite.org/lockingv3.html" target="_blank" rel="noopener noreferrer">SQLite Official Docs — File Locking And Concurrency</a><span>sqlite.org</span></li>
+    <li><a href="https://www.sqlite.org/pragma.html#pragma_journal_mode" target="_blank" rel="noopener noreferrer">SQLite Official Docs — PRAGMA journal_mode</a><span>sqlite.org</span></li>
   </ul>
 </section>

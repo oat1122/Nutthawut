@@ -41,20 +41,32 @@
 
 .blog-post[data-post='rust-ownership-typestate-pattern'] .rs-chain {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .blog-post[data-post='rust-ownership-typestate-pattern'] .rs-state {
-  flex: 1 1 140px;
-  max-width: 190px;
-  padding: 14px 12px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 8px;
   border: 1px solid var(--color-line-strong);
   background: var(--color-bg);
   text-align: center;
   transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+@media (max-width: 600px) {
+  .blog-post[data-post='rust-ownership-typestate-pattern'] .rs-chain {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .blog-post[data-post='rust-ownership-typestate-pattern'] .rs-arrow {
+    display: none;
+  }
 }
 
 .blog-post[data-post='rust-ownership-typestate-pattern'] .rs-state b {
@@ -96,6 +108,61 @@
   border-color: var(--color-bad);
   background: var(--color-bad-bg);
   color: var(--color-bad);
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-ptr {
+  fill: none;
+  stroke: var(--color-good);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+  animation: rs-dash 1.4s linear infinite;
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-ptr--dead {
+  stroke: var(--color-line-strong);
+  opacity: 0.45;
+  animation: none;
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-ptr--mut {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-ptr--err {
+  stroke: var(--color-bad);
+  stroke-width: 3;
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-heap-box {
+  fill: var(--color-bg);
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-heap-box.is-err {
+  stroke: var(--color-bad);
+  fill: var(--color-bad-bg);
+}
+
+.blog-post[data-post='rust-ownership-typestate-pattern'] .rs-heap-box.is-mut {
+  stroke: var(--color-accent);
+}
+
+@keyframes rs-dash {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .blog-post[data-post='rust-ownership-typestate-pattern'] .rs-console.is-ok {

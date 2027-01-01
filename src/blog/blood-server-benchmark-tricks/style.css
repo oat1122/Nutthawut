@@ -54,6 +54,27 @@
   transition: all 180ms var(--ease-out);
 }
 
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.blog-post[data-post='blood-server-benchmark-tricks'] .bb-dash {
+  stroke-dasharray: 6 4;
+  animation: bb-flow 1.6s linear infinite;
+}
+
+@keyframes bb-flow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .blog-post[data-post='blood-server-benchmark-tricks'] .bb-chunk.is-selected {
   border-color: var(--color-accent);
   background: var(--color-accent);

@@ -1,140 +1,347 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi">
+    <b>~10×</b>
+    <span>ความเร็ว Build &amp; Check เฉลี่ย</span>
+  </div>
+  <div class="viz-kpi">
+    <b>77.8s → 7.5s</b>
+    <span>ตรวจโปรเจกต์ขนาด VS Code</span>
+  </div>
+  <div class="viz-kpi">
+    <b>~50%</b>
+    <span>ลดการใช้ RAM บน repo ใหญ่</span>
+  </div>
+  <div class="viz-kpi">
+    <b>0</b>
+    <span>จุดที่ต้องแก้ไฟล์ .ts เดิม</span>
+  </div>
+</div>
 <nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
   <a class="viz-chip" href="#ts-race">
-    <span class="viz-chip__num">
-      01
-    </span>
-    <span class="viz-chip__label">
-      tsc vs tsgo Race
-    </span>
+    <span class="viz-chip__num">01</span>
+    <span class="viz-chip__label">8-Core Race &amp; RAM</span>
   </a>
-  <a class="viz-chip" href="#ts-why">
-    <span class="viz-chip__num">
-      02
-    </span>
-    <span class="viz-chip__label">
-      ทำไมเลือก Go?
-    </span>
+  <a class="viz-chip" href="#ts-bench">
+    <span class="viz-chip__num">02</span>
+    <span class="viz-chip__label">ผลวัด 4 Repo จริง</span>
   </a>
-  <a class="viz-chip" href="#ts-refs">
-    <span class="viz-chip__num">
-      03
-    </span>
-    <span class="viz-chip__label">
-      แหล่งอ้างอิง
-    </span>
+  <a class="viz-chip" href="#ts-ast">
+    <span class="viz-chip__num">03</span>
+    <span class="viz-chip__label">SVG Cyclic AST</span>
+  </a>
+  <a class="viz-chip" href="#ts-cli">
+    <span class="viz-chip__num">04</span>
+    <span class="viz-chip__label">Pipeline &amp; โค้ด</span>
   </a>
 </nav>
 <section id="ts-race">
-  <h2 data-toc="01 · tsc vs tsgo">
-    1. แข่งความเร็วจำลอง: tsc (1 เธรด) vs tsgo (Go Multi-Core)
+  <h2 data-toc="01 · 8-Core Race">
+    1. แข่งสดทันที: tsgo (8-Core Go) vs tsc (1-Thread JS)
   </h2>
   <p class="viz-lead">
-    พอร์ตจาก JavaScript บน Node.js ไปเป็น Native Binary ด้วย Go ช่วยให้ parse/bind/check ทำงานขนานบนหลายคอร์และเร็วขึ้นราว 10×
+    Go กระจายงาน <strong>Parse → Bind → Check</strong> ลงหลายคอร์พร้อมกันและใช้หน่วยความจำน้อยกว่า Node.js ราวครึ่งหนึ่ง
   </p>
-  <div class="viz-box" data-ts-race data-md-ignore data-md-summary="จำลองการแข่งขันระหว่าง TypeScript compiler เดิม (tsc แบบ single-thread JS) กับตัวพอร์ตใหม่ภาษา Go (tsgo แบบ native multi-core) ใน 3 ขนาดโปรเจกต์ แสดงความแตกต่างของการรันงานขนานและเวลาที่ใช้ลดลงประมาณ 10 เท่า">
+  <div class="viz-box" data-ts-race data-md-ignore data-md-summary="จำลองการแข่งขันที่รันอัตโนมัติทันทีที่เปิดหน้า เปรียบเทียบ tsgo (Go multi-core 4/8 lanes) กับ tsc (JavaScript 1 เธรด) บน 3 ขนาดโปรเจกต์ (Small, Medium, VS Code Scale ~77.8s → 7.5s) พร้อมตัวนับ ms แบบสดและแถบเปรียบเทียบการใช้ RAM">
     <div class="viz-toolbar">
       <div class="viz-seg" role="group" aria-label="เลือกขนาดโปรเจกต์">
-        <button type="button" class="viz-seg__btn" data-ts-size="small" aria-pressed="false">
-          Small
-        </button>
-        <button type="button" class="viz-seg__btn is-active" data-ts-size="medium" aria-pressed="true">
-          Medium
-        </button>
-        <button type="button" class="viz-seg__btn" data-ts-size="vscode" aria-pressed="false">
-          VS Code Scale
-        </button>
+        <button type="button" class="viz-seg__btn" data-ts-size="small" aria-pressed="false">Small (50k)</button>
+        <button type="button" class="viz-seg__btn" data-ts-size="medium" aria-pressed="false">Medium (300k)</button>
+        <button type="button" class="viz-seg__btn is-active" data-ts-size="vscode" aria-pressed="true">VS Code (1.5M)</button>
       </div>
-      <button type="button" class="viz-btn viz-btn--accent" data-ts-go>
-        เริ่มแข่ง!
-      </button>
+      <div class="viz-seg">
+        <button type="button" class="viz-play is-playing" data-ts-play aria-pressed="true">
+          <i class="viz-play__dot" aria-hidden="true"></i>
+          <span data-ts-play-label>กำลังแข่งสด</span>
+        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-ts-go>เริ่มใหม่</button>
+      </div>
     </div>
     <div class="viz-stage">
-      <div class="ts-lane">
-        <div class="ts-lane__head">
-          <span>
-            tsgo (Go · Multi-Core)
-          </span>
-          <strong data-ts-time-go>
-            ~1.0s
-          </strong>
+      <div class="ts-group">
+        <div class="ts-head">
+          <span><strong>tsgo</strong> (Go Native · Multi-Core Parallel)</span>
+          <strong class="ts-metric ts-metric--go" data-ts-time-go>0.0s / 7.5s</strong>
         </div>
-        <div class="ts-track">
-          <div class="ts-bar ts-bar--go" data-ts-bar-go></div>
-        </div>
+        <div class="ts-core-grid" data-ts-cores></div>
       </div>
-      <div class="ts-lane">
-        <div class="ts-lane__head">
-          <span>
-            tsc (JS · Single Thread)
-          </span>
-          <strong data-ts-time-js>
-            ~10.0s
-          </strong>
+      <div class="ts-group">
+        <div class="ts-head">
+          <span><strong>tsc</strong> (Node.js · Single Thread)</span>
+          <strong class="ts-metric ts-metric--js" data-ts-time-js>0.0s / 77.8s</strong>
         </div>
-        <div class="ts-track">
+        <div class="ts-track ts-track--single">
           <div class="ts-bar ts-bar--js" data-ts-bar-js></div>
         </div>
       </div>
+      <div class="ts-mem">
+        <div class="ts-mem__item">
+          <span>Peak RAM · tsgo</span>
+          <div class="ts-mem__track"><div class="ts-mem__fill ts-mem__fill--go" data-ts-mem-go></div></div>
+          <strong data-ts-ram-go>~2.1 GB</strong>
+        </div>
+        <div class="ts-mem__item">
+          <span>Peak RAM · tsc</span>
+          <div class="ts-mem__track"><div class="ts-mem__fill ts-mem__fill--js" data-ts-mem-js></div></div>
+          <strong data-ts-ram-js>~4.2 GB</strong>
+        </div>
+      </div>
+      <div class="viz-log" data-ts-log>กำลังเตรียมการแข่งขัน...</div>
     </div>
     <p class="viz-note">
-      *ตัวเลขความเร็วเป็นการจำลองสัดส่วน ~10× เพื่อเปรียบเทียบภาพการทำงาน ตามข้อมูลจาก Microsoft TypeScript DevBlog
+      *สัดส่วนเวลา ~10× และ RAM ~50% อ้างอิงจากตัวอย่าง TypeScript DevBlog (VS Code ~77.8s เหลือ ~7.5s)
     </p>
   </div>
 </section>
-<section id="ts-why">
-  <h2 data-toc="02 · ทำไมเลือก Go?">
-    2. ทำไมทีม TypeScript เลือก Go แทน Rust?
+<section id="ts-bench">
+  <h2 data-toc="02 · ผลวัด 4 Repo จริง">
+    2. ผลวัดจริงจาก Microsoft บน 4 โปรเจกต์ใหญ่
   </h2>
-  <div class="viz-box" data-ts-why data-md-ignore data-md-summary="ตัวสลับดู 4 เหตุผลเชิงวิศวกรรมที่ทีม Microsoft TypeScript เลือกพอร์ต compiler ไปยัง Go: โครงสร้าง AST แบบ cyclic graph, มี GC รองรับต้นไม้ข้อมูลซับซ้อน, พอร์ต logic เดิมได้ 1:1 ง่าย และ shared-memory goroutines สำหรับตรวจไฟล์ขนาน">
-    <div class="viz-toolbar">
-      <div class="viz-seg" role="group" aria-label="เลือกเหตุผล">
-        <button type="button" class="viz-seg__btn is-active" data-why="ast" aria-pressed="true">
-          Cyclic AST
-        </button>
-        <button type="button" class="viz-seg__btn" data-why="gc" aria-pressed="false">
-          GC เหมาะกับ Compiler
-        </button>
-        <button type="button" class="viz-seg__btn" data-why="port" aria-pressed="false">
-          พอร์ต 1:1
-        </button>
-        <button type="button" class="viz-seg__btn" data-why="mt" aria-pressed="false">
-          Goroutines
-        </button>
+  <p class="viz-lead">
+    ไม่ใช่แค่โปรเจกต์เดียว — เมื่อรันตรวจ type เต็มรูปแบบบน repo โอเพนซอร์สขนาดใหญ่ ความเร็วพุ่งขึ้นเฉลี่ย <strong>~8.9× ถึง 13.5×</strong>
+  </p>
+  <div class="viz-bar-list">
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>VS Code (~1.5M LoC)</b>
+        <span>tsc 77.8s → tsgo 7.5s (10.4×)</span>
       </div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--bad" style="width: 56%"></div></div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--good" style="width: 5.4%"></div></div>
+    </div>
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>Sentry (Monorepo)</b>
+        <span>tsc 139.8s → tsgo 15.7s (8.9×)</span>
+      </div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--bad" style="width: 100%"></div></div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--good" style="width: 11.2%"></div></div>
+    </div>
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>Playwright (~356k LoC)</b>
+        <span>tsc 11.1s → tsgo 1.1s (10.1×)</span>
+      </div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--bad" style="width: 7.9%"></div></div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--good" style="width: 0.8%"></div></div>
+    </div>
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>TypeORM (~270k LoC)</b>
+        <span>tsc 17.5s → tsgo 1.3s (13.5×)</span>
+      </div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--bad" style="width: 12.5%"></div></div>
+      <div class="viz-bar-track"><div class="viz-bar-fill viz-bar-fill--good" style="width: 0.9%"></div></div>
+    </div>
+  </div>
+  <div class="viz-callout viz-callout--good callout">
+    <strong>ผลกระทบใน Editor (Time-to-First-Error):</strong> บนโปรเจกต์ขนาด VS Code การเปิด IDE แล้วรอเส้นแดงแรกโผล่ลดจากราว <strong>~16 วินาที</strong> เหลือประมาณ <strong>~1.3 วินาที</strong> ทำให้ autocomplete, hover และ go-to-definition ตอบสนองทันทีที่เปิดไฟล์
+  </div>
+</section>
+<section id="ts-ast">
+  <h2 data-toc="03 · SVG Cyclic AST">
+    3. ทำไม Microsoft เลือก Go แทน Rust หรือ C#?
+  </h2>
+  <p class="viz-lead">
+    กดเลือกแต่ละปัจจัยเพื่อดูว่า node ใน TypeScript Compiler โยงหากันเป็นกราฟวนลูป (Cyclic AST) แค่ไหน และเทียบโครงหน่วยความจำ V8 กับ Go
+  </p>
+  <div class="viz-box" data-ts-why data-md-ignore data-md-summary="แผนภาพ SVG โครงสร้าง Cyclic AST ของ TypeScript Compiler (Program, Symbol, Type อ้างอิงกันแบบวนลูป) คู่กับปุ่มสลับ 4 เหตุผลหลักที่ทีม Microsoft เลือก Go: Cyclic AST, GC vs Lifetimes, 1:1 Port Compatibility และ Shared-Memory Goroutines/LSP">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกเหตุผลเชิงสถาปัตยกรรม">
+        <button type="button" class="viz-seg__btn is-active" data-why="ast" aria-pressed="true">Cyclic AST</button>
+        <button type="button" class="viz-seg__btn" data-why="gc" aria-pressed="false">GC vs Lifetimes</button>
+        <button type="button" class="viz-seg__btn" data-why="port" aria-pressed="false">พอร์ต 1:1</button>
+        <button type="button" class="viz-seg__btn" data-why="lsp" aria-pressed="false">LSP &amp; Editor</button>
+      </div>
+      <span class="viz-badge viz-status--good" data-why-badge>Architecture Fit</span>
     </div>
     <div class="viz-stage">
-      <div class="viz-card">
-        <h3 data-why-title>
-          โครงสร้าง AST แบบวนลูป (Cyclic Graph)
-        </h3>
-        <p data-why-text>
-          Compiler เดิมของ TypeScript มี node อ้างอิงข้ามกันไปมามาก การใช้ภาษาที่ต้องบังคับ ownership เข้มข้นอาจต้องรื้อสถาปัตยกรรมใหม่ทั้งหมด
-        </p>
+      <svg class="viz-svg ts-ast-svg" viewBox="0 0 640 165" aria-hidden="true">
+        <path class="viz-svg__beam" d="M128 58 Q210 20 282 58"></path>
+        <path class="viz-svg__beam viz-svg__beam--good" d="M358 58 Q430 20 502 58"></path>
+        <path class="viz-svg__beam" d="M502 98 Q430 142 358 98"></path>
+        <path class="viz-svg__beam viz-svg__beam--bad" d="M282 98 Q210 142 128 98"></path>
+        <rect class="viz-svg__box ts-node" data-node="ast" x="34" y="48" width="94" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="81" y="74" text-anchor="middle">Program</text>
+        <text class="viz-svg__sub" x="81" y="92" text-anchor="middle">SourceFiles[]</text>
+        <rect class="viz-svg__box ts-node" data-node="port" x="268" y="48" width="104" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="74" text-anchor="middle">Symbol</text>
+        <text class="viz-svg__sub" x="320" y="92" text-anchor="middle">Binder Graph</text>
+        <rect class="viz-svg__box ts-node" data-node="gc" x="502" y="48" width="104" height="58" rx="4"></rect>
+        <text class="viz-svg__text" x="554" y="74" text-anchor="middle">Type</text>
+        <text class="viz-svg__sub" x="554" y="92" text-anchor="middle">Checker Cache</text>
+      </svg>
+      <div class="viz-card ts-why-card">
+        <h3 data-why-title>โครงสร้าง AST แบบวนลูป (Cyclic Graph)</h3>
+        <p data-why-text>Compiler เดิมของ TypeScript มี node อ้างอิงข้ามไปมาระหว่าง AST, Symbol และ Type — Go จัดการ pointer กราฟลักษณะนี้ได้ตรงไปตรงมาโดยไม่ต้องรื้อสถาปัตยกรรมใหม่ทั้งหมด</p>
       </div>
+    </div>
+  </div>
+  <h3 class="viz-subhead">โครงหน่วยความจำ AST: V8 Heap vs Go Native Struct</h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--bad" style="--span: 1">
+      <b>V8 Hidden Class</b>
+      <code>8 B ptr</code>
+      <span>ชี้ไปยัง Map / Shape ของ object</span>
+    </div>
+    <div class="viz-bit viz-bit--bad" style="--span: 1">
+      <b>Tagged JSValue</b>
+      <code>boxed fields</code>
+      <span>ทุก property ต้องเช็ก type tag ตอนรัน</span>
+    </div>
+    <div class="viz-bit viz-bit--bad" style="--span: 1">
+      <b>Pointer Chase</b>
+      <code>L3 cache miss</code>
+      <span>child nodes กระจายคนละมุมใน heap</span>
+    </div>
+  </div>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>Flat Go Struct</b>
+      <code>contiguous</code>
+      <span>AST node วางชิดกันใน slab/arena</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>Immutable Share</b>
+      <code>read-only</code>
+      <span>หลาย goroutine อ่าน AST เดียวกันไร้ lock</span>
+    </div>
+    <div class="viz-bit viz-bit--accent" style="--span: 1">
+      <b>Sharded Check</b>
+      <code>N cores</code>
+      <span>แยก cache ของ checker ตาม worker</span>
+    </div>
+  </div>
+</section>
+<section id="ts-cli">
+  <h2 data-toc="04 · Pipeline &amp; โค้ด">
+    4. ไปป์ไลน์ 4 ขั้นที่ขนานกัน &amp; วิธีลองใช้งาน
+  </h2>
+  <ol class="viz-steps">
+    <li>
+      <b>01</b>
+      <div>
+        <h3>Parallel Lex &amp; Parse</h3>
+        <p>แตกไฟล์ <code>.ts</code> และ <code>.d.ts</code> กระจายลงหลาย goroutine อ่านและสร้าง AST พร้อมกัน เพราะแต่ละไฟล์ไม่ต้องพึ่งกันในขั้นนี้</p>
+      </div>
+    </li>
+    <li>
+      <b>02</b>
+      <div>
+        <h3>Shared-Memory Bind</h3>
+        <p>ผูก scope, identifier และ declaration เข้ากับ Symbol table โดยลดการ clone ข้อมูลข้าม worker (ต่างจาก Worker Threads ใน Node.js)</p>
+      </div>
+    </li>
+    <li>
+      <b>03</b>
+      <div>
+        <h3>Sharded Type Checkers</h3>
+        <p>ขั้นที่กินเวลามากที่สุด — แบ่งกลุ่มไฟล์ให้ checker หลายตัวอ่าน AST เดียวกันแบบ read-only แล้วตรวจ type ขนานกันเต็มทุกคอร์ CPU</p>
+      </div>
+    </li>
+    <li>
+      <b>04</b>
+      <div>
+        <h3>Concurrent Emit &amp; LSP Snapshot</h3>
+        <p>ส่งออกไฟล์ <code>.js</code> / <code>.d.ts</code> และอัปเดต snapshot ให้ editor ผ่านโปรโตคอล LSP (Language Server Protocol) แทน <code>tsserver</code> เดิม</p>
+      </div>
+    </li>
+  </ol>
+  <pre data-lang="BASH"><code><span class="tok-com"># ทดลองผ่าน npm preview package (ไม่ต้อง build Go เอง)</span>
+<span class="tok-prop">npx</span> <span class="tok-val">-p</span> <span class="tok-sel">@typescript/native-preview</span> <span class="tok-at">tsgo</span> <span class="tok-val">--noEmit --extendedDiagnostics -p tsconfig.json</span>
+
+<span class="tok-com"># หรือ clone repo เพื่อคอมไพล์ binary จากซอร์สโดยตรง</span>
+<span class="tok-sel">git clone</span> <span class="tok-val">https://github.com/microsoft/typescript-go</span>
+<span class="tok-sel">cd</span> <span class="tok-val">typescript-go</span> <span class="tok-punct">&amp;&amp;</span> <span class="tok-prop">npm run build</span>
+<span class="tok-at">./built/local/tsgo</span> <span class="tok-val">--noEmit -p tsconfig.json</span></code></pre>
+  <pre data-lang="JSON"><code><span class="tok-punct">{</span>
+  <span class="tok-prop">"compilerOptions"</span><span class="tok-punct">:</span> <span class="tok-punct">{</span>
+    <span class="tok-prop">"target"</span><span class="tok-punct">:</span> <span class="tok-val">"ES2022"</span><span class="tok-punct">,</span>
+    <span class="tok-prop">"strict"</span><span class="tok-punct">:</span> <span class="tok-at">true</span><span class="tok-punct">,</span>
+    <span class="tok-prop">"incremental"</span><span class="tok-punct">:</span> <span class="tok-at">true</span><span class="tok-punct">,</span>
+    <span class="tok-prop">"isolatedDeclarations"</span><span class="tok-punct">:</span> <span class="tok-at">true</span><span class="tok-punct">,</span>
+    <span class="tok-prop">"skipLibCheck"</span><span class="tok-punct">:</span> <span class="tok-at">true</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>ข้อควรระวังเรื่องปลั๊กอิน JS Compiler API:</strong> โปรเจกต์ที่พึ่ง custom AST transformers หรือปลั๊กอินที่เรียก API ภายในของ <code>typescript</code> ใน Node.js โดยตรง (เช่น <code>ttypescript</code> หรือสคริปต์แก้ AST ระหว่าง build) จะยังต้องอัปเกรดมารับ IPC/API ชุดใหม่ของ TypeScript 7 ก่อนสลับใช้เต็มรูปแบบ
+  </div>
+</section>
+<section id="ts-table">
+  <h2 data-toc="05 · เทียบ &amp; Roadmap">
+    5. สรุปเทียบ tsc vs tsgo &amp; แผนย้ายระบบ
+  </h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">หัวข้อ</th>
+          <th scope="col">tsc (JavaScript / Node.js)</th>
+          <th scope="col">tsgo (Go Native Port)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Concurrency</td>
+          <td>Single-thread event loop</td>
+          <td>Shared-memory goroutines ขนานหลายคอร์</td>
+        </tr>
+        <tr>
+          <td>ความเร็ว type-check</td>
+          <td>ฐานเทียบ 1×</td>
+          <td>เร็วขึ้นราว ~8.9–13.5× (เฉลี่ย ~10×)</td>
+        </tr>
+        <tr>
+          <td>การใช้ RAM</td>
+          <td>สูง (V8 heap + hidden classes)</td>
+          <td>ลดลงราว ~15–50% ตามขนาด repo</td>
+        </tr>
+        <tr>
+          <td>Editor / LSP</td>
+          <td><code>tsserver</code> ช้าบน monorepo ใหญ่</td>
+          <td>LSP native โหลดและแจ้ง error เร็วขึ้น ~12×</td>
+        </tr>
+        <tr>
+          <td>ความเข้ากันได้</td>
+          <td>ต้นฉบับ 100% (สาย TS 6.x bridge)</td>
+          <td>พอร์ต 1:1 มุ่งสู่ TypeScript 7.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>ควรทำตอนนี้</h3>
+      <ul>
+        <li>ลองรัน <code>tsgo --noEmit</code> ขนานคู่กับ <code>tsc</code> ใน CI เพื่อวัดเวลาและจับความต่างจริง</li>
+        <li>เปิด <code>isolatedDeclarations</code> บน library packages เพื่อปลดล็อก emit แบบขนานเต็มประสิทธิภาพ</li>
+        <li>เก็บผล <code>--extendedDiagnostics</code> ก่อนและหลังเทียบความคุ้มค่าของ memory/CPU</li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>อย่าเพิ่งรีบทำ</h3>
+      <ul>
+        <li>อย่าลบ <code>tsc</code> ออกจาก production release ทันทีหากยังมี custom JS transformer</li>
+        <li>อย่าหวังให้ <code>tsgo</code> เร่ง bundler (เช่น Vite/Webpack) ที่คอขวดอยู่ที่ I/O หรือ CSS</li>
+        <li>อย่าลืมว่าเป้าหมายคือ 1:1 behavior — ไวยากรณ์ TS ยังเหมือนเดิมทุกประการ</li>
+      </ul>
     </div>
   </div>
 </section>
 <section id="ts-refs">
-  <h2 data-toc="03 · อ้างอิง">
+  <h2 data-toc="06 · แหล่งอ้างอิง">
     แหล่งอ้างอิง
   </h2>
   <ul class="blog-refs">
     <li>
-      <a href="https://devblogs.microsoft.com/typescript/typescript-native-port/" target="_blank" rel="noopener noreferrer">
-        Microsoft TypeScript DevBlog — A 10x Faster TypeScript
-      </a>
+      <a href="https://devblogs.microsoft.com/typescript/typescript-native-port/" target="_blank" rel="noopener noreferrer">Microsoft TypeScript DevBlog — A 10x Faster TypeScript</a>
       <span>devblogs.microsoft.com</span>
     </li>
     <li>
-      <a href="https://github.com/microsoft/typescript-go" target="_blank" rel="noopener noreferrer">
-        microsoft/typescript-go — Official Repository
-      </a>
+      <a href="https://github.com/microsoft/typescript-go" target="_blank" rel="noopener noreferrer">microsoft/typescript-go — Official Repository</a>
       <span>github.com</span>
     </li>
     <li>
-      <a href="https://go.dev/" target="_blank" rel="noopener noreferrer">
-        Go Programming Language
-      </a>
+      <a href="https://go.dev/" target="_blank" rel="noopener noreferrer">Go Programming Language Official Site</a>
       <span>go.dev</span>
     </li>
   </ul>

@@ -50,7 +50,8 @@ const cleanInline = (markup, { siteUrl = site.url } = {}) => {
 
 /** Replaces any balanced element carrying `data-md-ignore` with its `data-md-summary` note (or nothing). */
 function stripIgnoredBlocks(markup, lang) {
-  const openPattern = /<([a-z][a-z0-9-]*)\b[^>]*\bdata-md-ignore\b[^>]*>/gi;
+  const openPattern =
+    /<([a-z][a-z0-9-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*\bdata-md-ignore\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
   const label = lang === 'en' ? 'Interactive Demo (view live on the web page)' : 'ตัวอย่างโต้ตอบบนหน้าเว็บ';
 
   let result = '';
@@ -266,8 +267,8 @@ export function renderBlogIndexMarkdown(lang = 'th') {
       : `# บล็อก — ${profile.thaiName} (${profile.name})`,
     '',
     isEn
-      ? '> Bilingual notes on global tech updates and practical coding techniques, authored directly in HTML, CSS, and JavaScript per post. Each article also provides a clean `.md` URL for AI readers.'
-      : '> บันทึกอัพเดทเทคโนโลยีจากทั่วโลกและเทคนิคการเขียนโค้ดแบบสองภาษา เขียนด้วย HTML, CSS และ JavaScript แยกโฟลเดอร์ละบทความ พร้อมไฟล์ `.md` สำหรับให้ AI อ่านได้ทันที',
+      ? '> Bilingual notes on tech news and practical engineering techniques, authored directly in HTML, CSS, and JavaScript per post. Each article also provides a clean `.md` URL for AI readers.'
+      : '> รวมข่าว Tech และโค้ด & เทคนิค แบบสองภาษา เขียนด้วย HTML, CSS และ JavaScript แยกโฟลเดอร์ละบทความ พร้อมไฟล์ `.md` สำหรับให้ AI อ่านได้ทันที',
     '',
     `- URL: ${urlFor('/blog/', lang)}`,
     `- Markdown URL: ${mdUrlFor('/blog/', lang)}`,

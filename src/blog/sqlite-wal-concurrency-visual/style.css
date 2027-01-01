@@ -1,3 +1,24 @@
+.blog-post[data-post='sqlite-wal-concurrency-visual'] .wal-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.blog-post[data-post='sqlite-wal-concurrency-visual'] .wal-dash {
+  stroke-dasharray: 6 4;
+  animation: wal-flow 1.5s linear infinite;
+}
+
+@keyframes wal-flow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .blog-post[data-post='sqlite-wal-concurrency-visual'] .wal-actor {
   padding: 12px;
   border: 1px solid var(--color-line-strong);
