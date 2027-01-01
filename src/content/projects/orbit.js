@@ -5,8 +5,8 @@ export default {
   status: 'prototype',
   statusLabel: { th: 'เคยเปิดใช้ ตอนนี้ปิดแล้ว', en: 'Was live, now retired' },
   tag: {
-    th: 'ระบบให้ทีมนำเว็บขึ้นออนไลน์ได้เอง ไม่ต้องยุ่งกับเซิร์ฟเวอร์',
-    en: 'Lets the team put websites on a domain without touching a server',
+    th: 'แพลตฟอร์มให้ทีม deploy เว็บขึ้นโดเมนเองได้โดยไม่ต้องเข้าเซิร์ฟเวอร์',
+    en: 'Self-service static site deployment platform with previews and rollbacks',
   },
   question: { th: 'เว็บเวอร์ชันใหม่พัง|จะย้อนกลับยังไง', en: 'The new version broke the site. How do we go back?' },
   answer: {
@@ -14,12 +14,12 @@ export default {
     en: 'Press Rollback in the history and the old version is live again.',
   },
   problem: {
-    th: 'การเอาเว็บขึ้นโดเมนต้องใช้คนที่ทำงานบน server เป็น คนที่เพิ่งเข้าทีมเลยต้องรอคนอื่นช่วย Orbit ทำมาเพื่อให้คนใหม่เอาเว็บขึ้นเองได้ และถ้าพลาดก็ย้อนกลับได้',
-    en: 'Putting a website live needs someone who knows their way around the server, which leaves new team members waiting. Orbit is meant to let a new hire publish a site to its own domain, and go back if something is wrong.',
+    th: 'การนำเว็บขึ้นโดเมนปกติต้องให้คนที่ดูแลเซิร์ฟเวอร์จัดการ ทำให้สมาชิกใหม่ต้องรอคนอื่น Orbit ช่วยให้ทีมอัปโหลด ตรวจสอบ และย้อนกลับเวอร์ชันเองได้',
+    en: 'Publishing sites usually requires server access, slowing down new team members. Orbit lets anyone upload, preview, publish and roll back releases independently.',
   },
   built: {
-    th: 'เขียน API ด้วย Go และหน้าเว็บด้วย Next.js อัปไฟล์ zip แล้วระบบแตกไฟล์ ตรวจความเรียบร้อย และให้ลิงก์ preview ก่อนขึ้นจริง ตอนกด Publish ระบบแค่สลับว่าโดเมนชี้ไปที่ชุดไหน ย้อนกลับจึงไม่ต้องอัปไฟล์ใหม่ ส่วน HTTPS ให้ Caddy ขอใบรับรองให้เอง',
-    en: 'I wrote the API in Go and the dashboard in Next.js. You upload a zip, the system unpacks and checks it, then gives you a preview link. Publishing only switches which release the domain points at, so a rollback needs no new upload, and Caddy gets the HTTPS certificate by itself.',
+    th: 'พัฒนา API ด้วย Go และหน้าเว็บด้วย Next.js อัปโหลดไฟล์ zip แล้วระบบแตกไฟล์ ตรวจสอบ และสร้างลิงก์ preview เมื่อ Publish จะสลับ symlink ไปชุดใหม่จึง rollback ได้ทันที ส่วน HTTPS จัดการผ่าน Caddy อัตโนมัติ',
+    en: 'Go API with a Next.js dashboard. Uploaded zips are unpacked, validated and given preview URLs. Publishing flips a symlink for instant rollbacks, and Caddy provisions HTTPS certificates automatically.',
   },
   audience: {
     th: 'ทีมที่ดูแลเว็บลูกค้า และแอดมินที่เปิดไซต์ให้',

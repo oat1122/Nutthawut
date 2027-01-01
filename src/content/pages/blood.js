@@ -12,6 +12,10 @@ export const bloodLinks = {
 };
 
 export const bloodWords = {
+  seoTitle: {
+    th: 'Blood — เขียนเซิร์ฟเวอร์ buku ใหม่ด้วยภาษา Blood และผลวัดความเร็ว',
+    en: 'Blood — Rewriting the buku Server in Blood with Benchmarks',
+  },
   description: {
     th: 'ผมเขียนเซิร์ฟเวอร์ของ buku ใหม่จาก Python เป็นภาษา Blood หน้านี้มีโค้ด ผลวัดความเร็ว และโน้ตปัญหาที่เจอ',
     en: 'I rewrote the buku web server from Python in the Blood language. Here are the code, the speed results and my notes.',

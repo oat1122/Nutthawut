@@ -12,24 +12,24 @@ export default {
     href: 'https://github.com/ricca200xx/vibeboard',
   },
   tag: {
-    th: 'บอร์ดเดียวดูแลเอเจนต์เขียนโค้ดหลายตัวบน Mac และ Windows',
-    en: 'One desktop board for running several coding agents side by side',
+    th: 'บอร์ดเดสก์ท็อปสำหรับรันและคุม AI coding agent หลายตัวบน Mac และ Windows',
+    en: 'Desktop board for running multiple coding agents side by side on Mac and Windows',
   },
   question: {
     th: 'AI ตัวไหนกำลังทำงาน ตัวไหนรอเราตอบ',
-    en: 'Which AI agent is working, and which one is waiting for me?',
+    en: 'Which AI agent is working, and which one is waiting for input?',
   },
   answer: {
-    th: 'ทุกตัวอยู่บนบอร์ดเดียว ตัวที่รอเรามีกรอบเด่นขึ้นมา',
-    en: 'All of them sit on one board, and the one that needs you stands out.',
+    th: 'รวมทุกตัวบนบอร์ดเดียว ตัวที่รอตอบจะมีกรอบเน้นให้เห็น',
+    en: 'All agents sit on one board, with waiting consoles highlighted.',
   },
   problem: {
-    th: 'คนที่ใช้ Claude Code, Codex และ Gemini CLI พร้อมกันต้องสลับหลายหน้าต่างเพื่อดูว่าตัวไหนทำอยู่ ตัวไหนรอคำตอบ แล้วก๊อปงานส่งต่อกันเอง ส่วน vibeboard แอปโอเพนซอร์สที่แก้เรื่องนี้ มีให้ใช้แค่บน Mac และมีแต่ภาษาอังกฤษ',
-    en: 'Anyone running Claude Code, Codex and Gemini CLI together has to flip between windows to see which one is working or waiting, then copy results across by hand. vibeboard, an open-source app that tackles this, was Mac only and English only.',
+    th: 'การใช้งาน Claude Code, Codex และ Gemini CLI พร้อมกันต้องสลับหลายหน้าต่างและก๊อปงานส่งต่อกันเอง ส่วน vibeboard (โอเพนซอร์สต้นฉบับ) รองรับเฉพาะ Mac และภาษาอังกฤษ',
+    en: 'Running Claude Code, Codex and Gemini CLI simultaneously means juggling windows and manually copying outputs. vibeboard, the open-source base, was Mac-only and English-only.',
   },
   built: {
-    th: 'ต่อยอดจาก vibeboard (MIT) เขียนเซิร์ฟเวอร์ใหม่จาก Node.js เป็น Rust ทำรุ่น Windows เพิ่ม และทำหน้าจอให้ใช้ได้ทั้งไทยและอังกฤษ จากนั้นเพิ่มเวิร์กโฟลว์ที่ให้เอเจนต์ส่งงานต่อกันเป็นขั้น ห้องตรวจรับงาน และประวัติการแก้ไฟล์รายรอบ ทุกคอนโซลยังเป็นเทอร์มินัลจริงที่รัน CLI ตัวจริงบนเครื่องผู้ใช้',
-    en: "I started from vibeboard (MIT), rewrote its Node.js server in Rust, added a Windows build and made the interface work in Thai and English. I then added step-by-step workflows that pass work between agents, a delivery room for checking results, and a per-turn history of file changes. Every console is still a real terminal running the real CLI on the user's own machine.",
+    th: 'ต่อยอดจาก vibeboard (MIT) โดยเขียนเซิร์ฟเวอร์ใหม่จาก Node.js เป็น Rust เพิ่มรุ่น Windows และรองรับภาษาไทย/อังกฤษ จากนั้นเพิ่ม workflow ส่งต่องานระหว่างเอเจนต์ ห้องตรวจรับงาน และประวัติ Git diff รายรอบ โดยทุกคอนโซลรันเทอร์มินัลและ CLI จริงบนเครื่องผู้ใช้',
+    en: 'Built on vibeboard (MIT): rewrote the Node.js server in Rust, added Windows support and Thai/English UI, then built multi-agent workflows, a delivery review room and per-turn Git diff history. Every console runs a real local terminal and CLI.',
   },
   audience: { th: 'นักพัฒนาที่รันเอเจนต์หลายตัวพร้อมกัน', en: 'Developers who run several coding agents at once' },
   features: [

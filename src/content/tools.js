@@ -7,8 +7,8 @@ export const mainTools = [
     name: { th: 'Rust', en: 'Rust' },
     matches: /^rust/i,
     text: {
-      th: 'หยิบมาใช้เมื่องานต้องรันนานและห้ามสะดุด เช่น คุมเทอร์มินัลหลายตัวพร้อมกัน หรือจัดคิว GPU ให้ทั้งทีม',
-      en: 'My pick when something has to run for a long time without a hiccup, like driving many terminals at once or queueing a GPU for a whole team.',
+      th: 'ใช้กับงานที่ต้องรันต่อเนื่องและเสถียร เช่น จัดการเทอร์มินัลหลายตัวพร้อมกัน หรือทำคิว GPU ให้ทั้งทีม',
+      en: 'Used for long-running, reliable services such as managing multiple agent terminals or queueing GPUs for a team.',
     },
   },
   {
@@ -16,8 +16,8 @@ export const mainTools = [
     name: { th: 'Go', en: 'Go' },
     matches: /^go$/i,
     text: {
-      th: 'ใช้ทำ API เป็นหลัก โค้ดตรงไปตรงมา อ่านง่าย และเทสต์ง่าย',
-      en: 'Mostly for APIs. The code is direct, easy to read and easy to test.',
+      th: 'ใช้เขียน API เป็นหลัก โครงสร้างตรงไปตรงมา อ่านและเทสต์ง่าย',
+      en: 'Mainly used for APIs — straightforward structure, easy to read and test.',
     },
   },
   {
@@ -25,8 +25,8 @@ export const mainTools = [
     name: { th: 'React', en: 'React' },
     matches: /^react( \d+)?$/i,
     text: {
-      th: 'ใช้ทำหน้าจอทำงานที่มีข้อมูลเยอะ เช่น ตาราง ฟอร์มยาว บอร์ดลากวาง และหน้าที่ข้อมูลอัปเดตเอง',
-      en: 'For work screens with a lot going on: tables, long forms, drag-and-drop boards and live views.',
+      th: 'ใช้ทำหน้าจอข้อมูลเยอะ เช่น ตาราง ฟอร์มหลายขั้นตอน บอร์ดลากวาง และหน้าแดชบอร์ดเรียลไทม์',
+      en: 'Used for data-heavy UIs: tables, multi-step forms, drag-and-drop boards and real-time dashboards.',
     },
   },
   {
@@ -34,8 +34,8 @@ export const mainTools = [
     name: { th: 'Next.js', en: 'Next.js' },
     matches: /^next/i,
     text: {
-      th: 'ใช้เป็นหน้าบ้านของระบบส่วนใหญ่ที่ทำช่วงหลัง ทั้งเว็บสาธารณะและหลังบ้าน',
-      en: 'The front end of most systems I have built lately, both public sites and back offices.',
+      th: 'Frontend หลักของโปรเจกต์ช่วงหลัง ทั้งเว็บสาธารณะและระบบหลังบ้าน',
+      en: 'Primary frontend for recent projects, covering both public sites and internal back offices.',
     },
   },
   {
@@ -43,8 +43,8 @@ export const mainTools = [
     name: { th: 'PostgreSQL', en: 'PostgreSQL' },
     matches: /postgres/i,
     text: {
-      th: 'ไม่ได้ใช้แค่เก็บข้อมูล ยังใช้คุมสิทธิ์รายคน และค้นเอกสารด้วย pgvector ได้ในที่เดียว',
-      en: 'More than storage: it can enforce who sees which row, and search documents with pgvector, all in one place.',
+      th: 'ใช้ทั้งเก็บข้อมูลหลัก คุมสิทธิ์ระดับแถว และค้นเอกสารด้วย pgvector ในฐานเดียว',
+      en: 'Used for core storage, row-level access control and pgvector document search in one database.',
     },
   },
   {
@@ -53,8 +53,8 @@ export const mainTools = [
     shortName: 'Docker',
     matches: /docker|github actions|ghcr/i,
     text: {
-      th: 'ใช้ให้ระบบขึ้นเซิร์ฟเวอร์ได้เหมือนเดิมทุกครั้ง GitHub Actions build ให้ข้างนอก เซิร์ฟเวอร์แค่ดึงมารัน',
-      en: 'So that a system goes onto the server the same way every time. GitHub Actions builds it elsewhere, and the server only pulls and runs it.',
+      th: 'build image บน GitHub Actions แล้วให้เซิร์ฟเวอร์ดึงมารัน เพื่อคุม environment ให้ตรงกันทุกครั้ง',
+      en: 'Builds images in GitHub Actions and deploys them to servers for repeatable releases.',
     },
   },
   {
@@ -63,8 +63,8 @@ export const mainTools = [
     shortName: 'AI',
     matches: /claude|codex|ollama|openrouter|onnx|langgraph|qwen|gemini|openai|\bAI\b/i,
     text: {
-      th: 'ใช้ทั้งเป็นเพื่อนเขียนโค้ด และเป็นส่วนหนึ่งของระบบ เช่น ค้นเอกสาร ร่างคำตอบ และสรุปข้อมูลให้คนตรวจ',
-      en: 'Both a coding partner and a part of the product: searching documents, drafting replies and summing up data for a person to check.',
+      th: 'ใช้ทั้งช่วยพัฒนาและฝังเป็นฟีเจอร์ในระบบ เช่น RAG ค้นเอกสาร ร่างคำตอบ และสรุปข้อมูลให้คนตรวจสอบ',
+      en: 'Used both during development and inside products: document RAG, reply drafting and summaries for human review.',
     },
   },
 ];

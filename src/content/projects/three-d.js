@@ -5,8 +5,8 @@ export default {
   status: 'prototype',
   statusLabel: { th: 'ต้นแบบ', en: 'Prototype' },
   tag: {
-    th: 'ดูสินค้าต้นแบบแบบ 3D บนเว็บ หมุนและถอดชิ้นส่วนได้',
-    en: '3D product prototypes on the web that rotate and come apart',
+    th: 'เว็บแสดงสินค้าต้นแบบ 3D หมุนดูและถอดแยกชิ้นส่วนได้',
+    en: 'Interactive 3D product prototype viewer with exploded views',
   },
   question: {
     th: 'ของยังไม่ผลิต จะให้ลูกค้าเห็นข้างในได้ยังไง',
@@ -14,12 +14,12 @@ export default {
   },
   answer: { th: 'หมุนดูและถอดชิ้นส่วนได้บนเว็บ', en: 'They can turn it and take it apart on the web.' },
   problem: {
-    th: 'สินค้าที่ยังไม่ได้ผลิตจริงอธิบายด้วยภาพนิ่งได้ยาก โดยเฉพาะชิ้นส่วนข้างในและแสงไฟ งานนี้มีไว้ให้ลูกค้าเห็นของก่อนตัดสินใจผลิต',
-    en: 'A product that has not been made yet is hard to explain with still images, especially its inner parts and lighting. This lets a customer look at it before deciding on production.',
+    th: 'สินค้าที่ยังไม่ผลิตจริงอธิบายโครงสร้างภายในและแสงไฟด้วยภาพนิ่งได้ยาก งานนี้ช่วยให้ลูกค้าหมุนดูและถอดชิ้นส่วนก่อนตัดสินใจผลิต',
+    en: 'Unmanufactured products are hard to showcase with flat photos, especially internal parts and lighting. This viewer lets clients inspect them interactively before committing to production.',
   },
   built: {
-    th: 'ทำ viewer กลางที่หาไฟล์โมเดลใหม่เจอเองจากชื่อไฟล์ และมีแถบเลื่อนแยกชิ้นส่วนพร้อมป้ายบอกชื่อ จากนั้นต่อยอดเป็นเว็บนำเสนอสินค้าของลูกค้าแบบเลื่อนดูทีละฉาก กับหนังเปิดตัวสั้น ๆ ที่ render จากโค้ด',
-    en: "I made a shared viewer that finds new models by file name and has a slider that pulls the parts away with labels. On top of it I built a scroll-through presentation of a customer's product and a short launch film rendered from code.",
+    th: 'พัฒนา viewer กลางที่ตรวจจับไฟล์โมเดลใหม่จากชื่อไฟล์ พร้อมแถบเลื่อนแยกชิ้นส่วนและป้ายกำกับ ต่อยอดเป็นเว็บนำเสนอสินค้าแบบเลื่อนทีละฉากและวิดีโอเปิดตัวที่ render จากโค้ด',
+    en: 'Built a reusable viewer discovering models by filename with an exploded-view slider and callout labels, extended into a 12-scene scroll presentation and code-rendered launch clip.',
   },
   audience: { th: 'ใช้นำเสนอสินค้าต้นแบบให้ลูกค้าดู', en: 'For presenting product prototypes to customers' },
   features: [

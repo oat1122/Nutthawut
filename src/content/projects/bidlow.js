@@ -5,8 +5,8 @@ export default {
   status: 'prototype',
   statusLabel: { th: 'ต้นแบบ', en: 'Prototype' },
   tag: {
-    th: 'ต้นแบบระบบสินเชื่อที่มีทรัพย์ค้ำ สำหรับสามฝ่าย',
-    en: 'Prototype for asset-backed loans between three parties',
+    th: 'ต้นแบบระบบสินเชื่อที่มีทรัพย์ค้ำ แยกสิทธิ์ 5 บทบาท',
+    en: 'Asset-backed lending prototype with five-role access control',
   },
   question: {
     th: 'ใครเข้าระบบนี้ได้ และทำอะไรได้แค่ไหน',
@@ -14,12 +14,12 @@ export default {
   },
   answer: { th: 'แยก 5 บทบาท แต่ละคนเห็นข้อมูลไม่เท่ากัน', en: 'Five roles, each seeing a different part.' },
   problem: {
-    th: 'สินเชื่อที่มีทรัพย์ค้ำมีคนเกี่ยวข้องหลายฝ่าย ทั้งลูกหนี้ ผู้ประเมิน และนายทุน แต่ละฝ่ายควรเห็นข้อมูลไม่เท่ากัน และยอดจ่ายกับยอดค้างต้องตรงกันเสมอ',
-    en: 'An asset-backed loan involves a borrower, an appraiser and an investor, and each should see different information. Paid and outstanding amounts also have to agree at all times.',
+    th: 'สินเชื่อที่มีทรัพย์ค้ำเกี่ยวข้องกับหลายฝ่าย ทั้งลูกหนี้ ผู้ประเมิน และนายทุน แต่ละฝ่ายต้องเห็นข้อมูลตามสิทธิ์ และยอดชำระกับยอดคงค้างต้องสอดคล้องกันเสมอ',
+    en: 'Asset-backed lending involves borrowers, appraisers and investors, each with different data visibility while paid and outstanding balances stay reconciled.',
   },
   built: {
-    th: 'ทำ API ด้วย Go สำหรับบัญชีผู้ใช้ ลูกหนี้ สัญญา และการชำระเงิน โดยคำนวณยอดค้างจากรายการจ่ายจริงแทนการเก็บยอดแยก ฝั่งหน้าเว็บมีหน้าเข้าสู่ระบบ สมัครสมาชิก และหน้าจัดการผู้ใช้ ส่วนหน้าของนายทุนยังไม่ได้ทำ',
-    en: 'I built a Go API for accounts, borrowers, contracts and payments, with balances worked out from the payment records instead of stored separately. The web side has sign-in, sign-up and user management. The investor screens are not built yet.',
+    th: 'พัฒนา API ภาษา Go ครอบคลุมบัญชีผู้ใช้ ลูกหนี้ สัญญา และการชำระเงิน โดยคำนวณยอดค้างจากรายการจ่ายจริงแทนการเก็บยอดแยก ฝั่งหน้าเว็บมีล็อกอิน สมัครสมาชิก และจัดการผู้ใช้ ส่วนหน้าของนายทุนยังไม่ได้พัฒนา',
+    en: 'Go API covering accounts, borrowers, contracts and payments, deriving balances directly from payment records. Frontend covers auth and user admin; investor views are not built yet.',
   },
   audience: {
     th: 'ออกแบบไว้สำหรับลูกหนี้ ผู้ประเมิน นายทุน และทีมดูแล',

@@ -49,7 +49,7 @@ export const sidebar = (page) => {
       <button type="button" class="sidebar__toggle is-open" data-action="toggle-group"
           data-group="${status.id}" aria-expanded="true">
         ${icon('chevron', 12)}
-        ${text(status.name)}
+        <span>${text(status.name)}</span>
         <em>${members.length}</em>
       </button>
       <div class="sidebar__group is-open"><ul>${each(members, link)}</ul></div>

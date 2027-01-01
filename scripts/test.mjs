@@ -6,7 +6,7 @@ import { describe, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { projects } from '../src/content/projects/index.js';
 import { profile } from '../src/content/profile.js';
-import { redirects, site } from '../src/content/site.js';
+import { enPath, redirects, site } from '../src/content/site.js';
 import { filesIn, output, publicFolder, read, source } from './lib/files.mjs';
 
 const files = filesIn(output);
@@ -19,6 +19,7 @@ const pages = files
 const all = (html, pattern) => [...html.matchAll(pattern)].map((match) => match[1]);
 const count = (html, pattern) => [...html.matchAll(pattern)].length;
 const idsOf = (html) => all(html, /\sid="([^"]+)"/g);
+const THAI_TEXT = /[\u0E00-\u0E7F]/;
 
 /** The file in dist/ that an address on a page leads to, or null for another site. */
 function fileBehind(address, page) {
@@ -29,22 +30,25 @@ function fileBehind(address, page) {
   return file === '' || file.endsWith('/') ? `${file}index.html` : file;
 }
 
+const listedPaths = [
+  '/',
+  '/work/',
+  '/freelance/',
+  '/blood/',
+  '/tools/',
+  '/about/',
+  '/contact/',
+  ...projects.map(({ id }) => `/work/${id}/`),
+];
+
 describe('pages', () => {
-  test('there is one for every project, and one for each part of the menu', () => {
+  test('there is one Thai and one English page for every listed route, plus 404.html', () => {
     const expected = [
-      'index.html',
       '404.html',
-      'work',
-      'blood',
-      'tools',
-      'about',
-      'contact',
-      ...projects.map(({ id }) => `work/${id}`),
+      ...listedPaths.map((p) => `${p.slice(1)}index.html`),
+      ...listedPaths.map((p) => `${enPath(p).slice(1)}index.html`),
     ];
-    assert.deepEqual(
-      pages.map(({ file }) => file).sort(),
-      expected.map((name) => (name.endsWith('.html') ? name : `${name}/index.html`)).sort(),
-    );
+    assert.deepEqual(pages.map(({ file }) => file).sort(), expected.sort());
   });
 
   for (const { file, html } of pages) {
@@ -59,8 +63,25 @@ describe('pages', () => {
         'something was not filled in',
       );
 
-      assert.equal(count(html, /<span lang="th">/g), count(html, /<span lang="en">/g), 'Thai and English');
-      assert.equal(count(html, /<span lang="(?:th|en)"><\/span>/g), 0, 'a sentence is empty');
+      if (file === '404.html') {
+        assert.equal(count(html, /<span lang="th">/g), count(html, /<span lang="en">/g), 'Thai and English');
+        assert.equal(count(html, /<span lang="(?:th|en)"><\/span>/g), 0, 'a sentence is empty');
+      } else if (file.startsWith('en/')) {
+        assert.match(html, /^<!doctype html>\s*<html lang="en"/, 'English html lang');
+        assert.equal(count(html, /<span lang="th">/g), 0, 'no interleaved Thai spans on EN URL');
+        const [title] = all(html, /<title>([^<]+)<\/title>/g);
+        const [desc] = all(html, /<meta name="description" content="([^"]+)">/g);
+        const [ogTitle] = all(html, /<meta property="og:title" content="([^"]+)">/g);
+        const [ogDesc] = all(html, /<meta property="og:description" content="([^"]+)">/g);
+        assert.ok(!THAI_TEXT.test(title), `EN title contains Thai: ${title}`);
+        assert.ok(!THAI_TEXT.test(desc), `EN description contains Thai: ${desc}`);
+        assert.ok(!THAI_TEXT.test(ogTitle), `EN og:title contains Thai: ${ogTitle}`);
+        assert.ok(!THAI_TEXT.test(ogDesc), `EN og:description contains Thai: ${ogDesc}`);
+      } else {
+        assert.match(html, /^<!doctype html>\s*<html lang="th"/, 'Thai html lang');
+        assert.equal(count(html, /<span lang="en">/g), 0, 'no interleaved English spans on TH URL');
+      }
+
       const labels = /\s(?:aria-label|placeholder|data-[\w-]+-(?:th|en))="\s*"/g;
       assert.deepEqual(html.match(labels), null, 'a label is empty');
 
@@ -92,6 +113,19 @@ describe('links', () => {
         const id = address.split('#')[1];
         if (id) assert.ok(idsIn.get(target)?.has(id), `${address}: there is no #${id}`);
       }
+
+      // English pages must keep internal page navigation inside /en/ (except language switcher, assets and llms.txt)
+      if (file.startsWith('en/')) {
+        for (const match of html.matchAll(/<a\b([^>]*)\shref="([^"]+)"([^>]*)>/g)) {
+          const attrs = `${match[1]} ${match[3]}`;
+          const address = match[2];
+          if (/data-language-link="th"/.test(attrs) || /^(mailto:|https?:|#)/.test(address)) continue;
+          const target = fileBehind(address, file);
+          if (!target) continue;
+          if (/^(cv|images|assets)\//.test(target) || /^llms/.test(target)) continue;
+          assert.ok(target.startsWith('en/'), `${file}: internal link dropped out of /en/: ${address} -> ${target}`);
+        }
+      }
     });
   }
 
@@ -103,17 +137,17 @@ describe('links', () => {
     }
   });
 
-  test('the sitemap has every page', () => {
-    const listed = all(read(join(output, 'sitemap.xml')), /<loc>([^<]+)<\/loc>/g).map((address) =>
-      fileBehind(address, ''),
-    );
-    assert.deepEqual(
-      listed.sort(),
-      pages
-        .map(({ file }) => file)
-        .filter((file) => file !== '404.html')
-        .sort(),
-    );
+  test('the sitemap has every Thai and English page with hreflang alternates', () => {
+    const sitemap = read(join(output, 'sitemap.xml'));
+    const listed = all(sitemap, /<loc>([^<]+)<\/loc>/g).map((address) => fileBehind(address, ''));
+    const expected = pages
+      .map(({ file }) => file)
+      .filter((file) => file !== '404.html')
+      .sort();
+    assert.deepEqual(listed.sort(), expected);
+    assert.equal(count(sitemap, /xhtml:link rel="alternate" hreflang="th"/g), expected.length);
+    assert.equal(count(sitemap, /xhtml:link rel="alternate" hreflang="en"/g), expected.length);
+    assert.equal(count(sitemap, /xhtml:link rel="alternate" hreflang="x-default"/g), expected.length);
   });
 });
 
@@ -191,11 +225,48 @@ describe('styles and scripts', () => {
   });
 });
 
+test('SEO, AIO and GEO metadata with reciprocal hreflang', () => {
+  for (const { file, html } of pages) {
+    if (file === '404.html') continue;
+    const [canonical] = all(html, /<link rel="canonical" href="([^"]+)">/g);
+    assert.equal(fileBehind(canonical, file), file, `${file}: canonical must be self-referencing`);
+
+    const [hrefTh] = all(html, /<link rel="alternate" hreflang="th" href="([^"]+)">/g);
+    const [hrefEn] = all(html, /<link rel="alternate" hreflang="en" href="([^"]+)">/g);
+    const [hrefX] = all(html, /<link rel="alternate" hreflang="x-default" href="([^"]+)">/g);
+    assert.ok(hrefTh && hrefEn && hrefX, `${file}: missing hreflang links`);
+    const thFile = fileBehind(hrefTh, file);
+    const enFile = fileBehind(hrefEn, file);
+    assert.equal(hrefX, hrefEn, `${file}: x-default should match English URL`);
+    assert.ok(thFile && !thFile.startsWith('en/') && existsSync(join(output, thFile)), `${file}: bad hreflang th`);
+    assert.ok(enFile && enFile.startsWith('en/') && existsSync(join(output, enFile)), `${file}: bad hreflang en`);
+
+    const [jsonLd] = all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
+    assert.ok(jsonLd, `${file}: missing JSON-LD`);
+    const parsed = JSON.parse(jsonLd);
+    assert.ok(Array.isArray(parsed['@graph']) && parsed['@graph'].length >= 3, `${file}: invalid @graph`);
+
+    const [ogImage] = all(html, /<meta property="og:image" content="([^"]+)">/g);
+    assert.ok(ogImage, `${file}: missing og:image`);
+    const ogTarget = fileBehind(ogImage, file);
+    assert.ok(ogTarget && existsSync(join(output, ogTarget)), `${file}: og:image missing (${ogImage})`);
+    assert.equal(count(html, /<meta name="twitter:card" content="summary_large_image">/g), 1, file);
+    assert.equal(count(html, /<link rel="alternate" type="text\/plain" href="[^"]*llms\.txt"/g), 1, file);
+  }
+
+  for (const name of ['robots.txt', 'llms.txt', 'llms-full.txt']) {
+    const content = read(join(output, name));
+    assert.ok(content.includes(site.url), `${name}: missing site URL`);
+  }
+});
+
 test('the search box can find every page', () => {
   const index = JSON.parse(read(join(output, 'assets/search.json')));
-  const results = all(pages.find(({ file }) => file === 'index.html').html, /data-result="([^"]+)"/g);
-  assert.deepEqual(index.map(({ id }) => id).sort(), results.sort());
-  assert.equal(index.length, pages.length - 1);
+  for (const file of ['index.html', 'en/index.html']) {
+    const results = all(pages.find((page) => page.file === file).html, /data-result="([^"]+)"/g);
+    assert.deepEqual(index.map(({ id }) => id).sort(), results.sort());
+  }
+  assert.equal(index.length, listedPaths.length);
 });
 
 test('no e-mail address but mine, unless it is a made-up one', () => {

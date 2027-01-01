@@ -38,7 +38,7 @@
 }
 
 /* the pause button on the home page, and what js/pages/home/stillness.js finds outside the window */
-.has-still-drawings :is(.factory, .ability__picture) svg *,
+.has-still-drawings :is(.factory, .ability__picture, .freelance-board) svg *,
 .is-out-of-view svg * {
   animation-play-state: paused !important;
 }
@@ -55,7 +55,8 @@
 
   /* every drawing is finished as it stands */
   .factory svg *,
-  .ability__picture svg * {
+  .ability__picture svg *,
+  .freelance-board svg * {
     animation: none !important;
   }
 }

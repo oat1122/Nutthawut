@@ -5,8 +5,8 @@ export default {
   status: 'learning',
   statusLabel: { th: 'ทำเพื่อเรียนรู้', en: 'Learning project' },
   tag: {
-    th: 'โครงเริ่มต้นที่รวมเว็บ หลังบ้าน และ API ไว้ในไฟล์เดียว',
-    en: 'Starter that ships site, admin and API as one file',
+    th: 'โครงตั้งต้น monorepo รวมเว็บ หลังบ้าน และ API เป็น binary เดียว',
+    en: 'Monorepo starter bundling public site, admin panel and API into one binary',
   },
   question: {
     th: 'เว็บเล็ก ๆ ต้องดูแลหลายโปรแกรมด้วยหรือ',
@@ -14,12 +14,12 @@ export default {
   },
   answer: { th: 'รวมเว็บ หลังบ้าน และ API ไว้ในไฟล์เดียว', en: 'Site, admin and API are packed into one file.' },
   problem: {
-    th: 'โปรเจกต์เล็กที่มีทั้งเว็บหน้าบ้าน หลังบ้าน และ API มักต้องดูแลหลาย service ตอน deploy โครงนี้มีไว้ลองรวมทั้งหมดให้เหลือไฟล์โปรแกรมเดียว',
-    en: 'Small projects with a public site, an admin panel and an API often mean several services to deploy. This starter is for trying out how to pack all of them into a single program.',
+    th: 'โปรเจกต์ขนาดเล็กที่มีทั้งเว็บหน้าบ้าน หลังบ้าน และ API มักต้องแยก deploy หลาย service โครงนี้ทดลองรวมทั้งหมดเป็น binary เดียวเพื่อลดภาระการดูแล',
+    en: 'Small apps with a public site, admin UI and API often require managing multiple services. This starter packs all three into one deployable binary.',
   },
   built: {
-    th: 'วาง monorepo ที่ใช้ Astro ทำเว็บหน้าบ้าน React ทำหลังบ้าน และ Go ทำ API แล้วฝังหน้าเว็บทั้งสองลงในไฟล์ Go ตอน build ระหว่างพัฒนายังแก้หน้าเว็บแล้วเห็นผลทันทีได้ ตอนนี้เป็นโครงกับหน้าตัวอย่าง ยังไม่มีระบบธุรกิจข้างใน',
-    en: 'I set up a monorepo with Astro for the public site, React for the admin panel and Go for the API, and the build embeds both front ends in the Go program. Live reload still works during development. It is a skeleton with sample pages, with no business features yet.',
+    th: 'วาง monorepo ด้วย Astro (หน้าบ้าน) React (หลังบ้าน) และ Go (API) แล้ว embed ทั้งสอง frontend ลงใน Go binary ตอน build ขณะพัฒนาที่เครื่องยังรองรับ live reload ตามปกติ ปัจจุบันเป็นโครงตัวอย่างยังไม่มี business logic',
+    en: 'Monorepo combining Astro, React and Go, embedding both frontends into the Go binary at build time while preserving live reload in dev. Currently a template skeleton with no business logic yet.',
   },
   audience: { th: 'ใช้เป็นโครงตั้งต้นของนักพัฒนา', en: 'Developers starting a new project' },
   features: [

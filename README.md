@@ -1,6 +1,6 @@
 # เว็บผลงานของ Nutthawut Phosrithong
 
-เว็บสองภาษา (ไทย อังกฤษ) มี 26 หน้า เป็นหน้าโปรเจกต์ 20 หน้า เขียนด้วย HTML, CSS และ JavaScript
+เว็บสองภาษา (ไทย อังกฤษ) สร้างไฟล์แยก URL ชัดเจน 55 หน้า (ไทย 27 หน้า อังกฤษ 27 หน้าใต้ `/en/` และหน้า 404) เขียนด้วย HTML, CSS และ JavaScript
 ไม่ได้ใช้ framework และไม่ต้องลง package เพิ่ม ใช้ [Node.js](https://nodejs.org) 22 ขึ้นไปอย่างเดียว
 
 ## เปิดดูในเครื่อง
@@ -57,6 +57,11 @@ dist/           ผลลัพธ์ สร้างใหม่ได้เส
 | โครงสร้างโฟลเดอร์ของโปรเจกต์ | `src/content/folders/<ชื่อ>.js` |
 | สี ขนาด ตัวอักษร | `src/css/base/tokens.css` |
 | ข้อความและตัวเลขของหน้า Blood | `src/content/pages/blood.js` |
+| ข้อความ บริการ บรีฟ และ FAQ หน้า Freelance | `src/content/pages/freelance.js` |
+| การจัดวาง สไตล์ และการทำงานหน้า Freelance | `src/ui/pages/freelance.js`, `src/css/pages/freelance.css`, `src/js/pages/freelance.js` |
+| ภาพโต๊ะทำงาน SVG หน้า Freelance | `src/images/drawings/freelance-desk.svg`, `src/css/drawings/freelance.css` |
+| Schema.org JSON-LD, `llms.txt`, `robots.txt`, `hreflang` | `src/ui/layout/structured-data.js`, `src/ui/layout/llms.js`, `src/ui/layout/document.js`, `scripts/build.mjs` |
+| ภาพแชร์โซเชียล Open Graph | `public/images/og-cover.png`, `public/images/og-freelance.png` |
 | โค้ดและโน้ต Knowless ของหน้า Blood | `src/content/blood/` |
 | ภาพหัวใจของหน้า Blood | `src/images/drawings/blood-heart.svg` และ `src/js/pages/blood/heart.js` |
 | สีของหน้า Blood | `src/css/base/skin-blood.css` |

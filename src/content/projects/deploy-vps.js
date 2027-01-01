@@ -5,24 +5,24 @@ export default {
   status: 'production',
   statusLabel: { th: 'ใช้งานจริง', en: 'In production' },
   tag: {
-    th: 'push โค้ดแล้วขึ้นเว็บให้เอง พร้อมคู่มือดูแล server',
-    en: 'Push code and the site updates itself, with a guide for the servers',
+    th: 'ระบบ CI/CD และโครงสร้างพื้นฐาน VPS สำหรับ deploy และ rollback อัตโนมัติ',
+    en: 'VPS infrastructure and CI/CD pipelines for automated deploys and rollbacks',
   },
   question: {
-    th: 'แก้โค้ดเสร็จแล้ว|เว็บจริงเปลี่ยนตามยังไง',
-    en: 'The code is ready. How does it reach the live site?',
+    th: 'แก้โค้ดเสร็จแล้ว|เว็บจริงอัปเดตยังไง',
+    en: 'Once code is pushed, how does it reach production?',
   },
   answer: {
-    th: 'push ทีเดียว ระบบ build แล้วขึ้นเว็บให้เอง ถ้าพลาดก็ถอยกลับได้',
-    en: 'One push builds it and puts it live, with a way back if something goes wrong.',
+    th: 'push เข้า main แล้ว build/deploy อัตโนมัติ พร้อม rollback เมื่อแอปไม่ตอบ',
+    en: 'A push builds and deploys automatically, rolling back if health checks fail.',
   },
   problem: {
-    th: 'เว็บและระบบหลายตัวใช้ server เครื่องเดียวกัน เดิมแก้โค้ดทีไร server ต้อง build เองทุกครั้ง บางรอบหน่วยความจำเต็ม เว็บอื่นในเครื่องก็ช้าตามไปหมด อีกเรื่องคือปัญหาบางอย่างใช้เวลาหาสาเหตุนาน ถ้าไม่ได้จดไว้ เจออีกรอบก็ต้องเริ่มหาใหม่',
-    en: 'Many sites and systems shared one server, and every code change was built on that same machine. Some builds used up the memory and slowed every other site. Some problems also took a long time to track down, and without notes the search would start again from zero.',
+    th: 'เดิมหลายเว็บและระบบรันอยู่บนเซิร์ฟเวอร์เดียวกันและ build บนเครื่องจริงทุกครั้ง ทำให้ RAM เต็มและเว็บอื่นช้าตาม อีกทั้งปัญหาที่แก้ยากต้องจดบันทึกไว้เพื่อไม่ให้เสียเวลาหาซ้ำ',
+    en: 'Multiple apps shared one VPS and built directly on it, exhausting RAM and slowing neighbouring sites. Hard-to-diagnose issues also needed documentation to avoid repeated debugging.',
   },
   built: {
-    th: 'ตั้ง GitHub Actions ให้ 10 repo หลัก พอ push เข้า branch หลักก็ build เป็น Docker image ให้เอง ส่วน server แค่ดึงมาสลับ เช็กว่าแอปตอบไหม และถอยกลับเวอร์ชันก่อนได้ ทุกโดเมนเข้าผ่าน Caddy ที่ขอ HTTPS ให้เอง ส่วนตอนย้ายไป server ใหม่ ทำทีละกลุ่ม ลองบนเครื่องใหม่ให้ผ่านก่อน แล้วค่อยสลับ DNS สคริปต์กับคู่มือส่วนใหญ่เขียนโดยมี Claude ช่วย',
-    en: 'I set up GitHub Actions for the 10 main repositories: a push to the main branch builds a Docker image, and the server only pulls it, swaps it in and checks that the app answers, with the previous version to go back to. All domains go through Caddy, which gets HTTPS certificates by itself. For the move to a new server, I worked group by group and tried each one there before switching DNS. Most of the scripts and the guide were written with help from Claude.',
+    th: 'ตั้ง GitHub Actions ให้ 10 repo หลัก build เป็น Docker image นอกเซิร์ฟเวอร์ แล้วให้เครื่องจริงดึง image มาสลับ ตรวจ health check และ rollback ได้อัตโนมัติ ทุกโดเมนวิ่งผ่าน Caddy ที่จัดการ HTTPS และตอนย้ายเซิร์ฟเวอร์ทยอยทดสอบทีละกลุ่มก่อนสลับ DNS (สคริปต์และคู่มือส่วนใหญ่เขียนร่วมกับ Claude)',
+    en: 'Configured GitHub Actions for the 10 main repos to build Docker images off-server. Production pulls, swaps, health-checks and rolls back automatically behind Caddy HTTPS. Server migrations rolled out group by group before switching DNS (most scripts and docs written with Claude).',
   },
   audience: {
     th: 'ทีมพัฒนาที่ push โค้ด และคนที่ต้องเข้าไปดูแล server ต่อ',

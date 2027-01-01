@@ -13,15 +13,20 @@
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-line);
     height: var(--phone-menu-height);
-    padding: 0 8px;
+    padding: 0 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .phone-nav::-webkit-scrollbar {
+    display: none;
   }
   .phone-nav a {
     position: relative;
-    flex: 1 1 auto;
+    flex: 1 0 auto;
     display: grid;
     place-items: center;
-    padding: 0 6px;
-    font-size: 15px;
+    padding: 0 8px;
+    font-size: 14px;
     line-height: 1;
     color: var(--color-text-soft);
     white-space: nowrap;
@@ -67,13 +72,13 @@
   }
 }
 
-/* the narrowest phones: six names still fit */
-@media (max-width: 359px) {
+/* the narrowest phones: seven names still fit comfortably */
+@media (max-width: 390px) {
   .phone-nav {
     padding: 0 4px;
   }
   .phone-nav a {
-    padding: 0 3px;
-    font-size: 14px;
+    padding: 0 6px;
+    font-size: 13px;
   }
 }

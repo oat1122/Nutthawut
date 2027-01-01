@@ -2,6 +2,7 @@ import { projects } from '../../content/projects/index.js';
 import { aboutPage } from './about.js';
 import { bloodPage } from './blood.js';
 import { contactPage } from './contact.js';
+import { freelancePage } from './freelance.js';
 import { homePage } from './home.js';
 import { notFoundPage } from './not-found.js';
 import { projectPage } from './project.js';
@@ -22,6 +23,7 @@ import { workPage } from './work.js';
 export const pages = () => [
   homePage(),
   workPage(),
+  freelancePage(),
   ...projects.map(projectPage),
   bloodPage(),
   toolsPage(),

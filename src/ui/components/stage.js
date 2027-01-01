@@ -45,7 +45,7 @@ export const replayButton = () => html`
 const enlargeButton = () => html`
   <button type="button" class="stage__enlarge" data-enlarge ${translated('aria-label', words.fullPicture)}>
     ${icon('enlarge', 14)}
-    ${text(words.viewFullSize)}
+    <span>${text(words.viewFullSize)}</span>
   </button>
 `;
 

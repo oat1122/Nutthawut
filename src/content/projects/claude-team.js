@@ -5,21 +5,21 @@ export default {
   status: 'internal',
   statusLabel: { th: 'ใช้ภายใน', en: 'Internal tool' },
   tag: {
-    th: 'ทีม AI บน Claude Code แบ่งบทเป็นคนวางแผน คนเขียน คนตรวจ',
-    en: 'An AI agent team on Claude Code: one plans, one codes, one checks',
+    th: 'เวิร์กโฟลว์ทีม AI บน Claude Code แยกบทบาท planner, dev และ qa',
+    en: 'Multi-agent workflow on Claude Code separating planner, dev and qa roles',
   },
-  question: { th: 'ให้ AI เขียนโค้ด แล้วใครเป็นคนตรวจ', en: 'If AI writes the code, who checks it?' },
+  question: { th: 'ให้ AI เขียนโค้ด แล้วใครเป็นคนตรวจ', en: 'When AI writes the code, who verifies it?' },
   answer: {
-    th: 'AI อีกตัวที่เห็นแค่โจทย์กับงานที่ส่งมา และแก้ไฟล์เองไม่ได้',
-    en: 'A second AI that sees only the brief and the result, and cannot edit files.',
+    th: 'agent อีกตัวที่เห็นเฉพาะ spec กับโค้ดที่ส่ง และแก้ไฟล์เองไม่ได้',
+    en: 'A separate agent that only sees the spec and diff, with no edit tools.',
   },
   problem: {
-    th: 'ระบบนี้มีไว้สำหรับงานหลายขั้นที่อยากให้ AI ทำต่อเนื่องจนจบ โดยไม่หยุดกลางทางหรือถามเรื่องเล็กทุกครั้ง และไม่ต้องเชื่อคำว่า "เทสต์ผ่านแล้ว" จากตัวที่เขียนโค้ดเอง',
-    en: 'It is meant for multi-step work that an AI should carry to the end without stopping halfway or asking about every small choice. It also avoids taking "tests pass" on trust from the same agent that wrote the code.',
+    th: 'งานหลายขั้นตอนมักต้องให้ AI ทำงานต่อเนื่องโดยไม่หยุดถามเรื่องเล็กน้อยทุกครั้ง และไม่ควรเชื่อคำรายงานว่า “เทสต์ผ่านแล้ว” จากตัวที่เขียนโค้ดเอง',
+    en: 'Multi-step tasks need AI agents to execute continuously without stopping for minor questions — and without blindly trusting “tests pass” from the same agent that wrote the code.',
   },
   built: {
-    th: 'เขียนกติกาให้ agent แต่ละบท แล้วให้ session หลักเป็น PM คอยส่งงานจาก planner ไป dev ไป qa ผ่านไฟล์ spec และ backlog ใน repo มี CLI ชื่อ jev เขียนด้วย Go คอยรันเทสต์แล้วจำผลไว้กับโค้ดชุดนั้น ช่วยเลือกเรื่องเล็กเมื่อมั่นใจพอ และดันงานต่อจนคิวหมด',
-    en: 'I wrote the rules for each agent and made the main session a PM that passes work from planner to dev to qa through spec and backlog files in the repo. A Go CLI called jev runs the tests itself and ties the result to that exact code. It also settles small choices when its confidence is high enough, and keeps the queue moving.',
+    th: 'วางกติกาแยกบทบาทให้ session หลักเป็น PM ส่งต่องาน planner → dev → qa ผ่านไฟล์ spec และ backlog ใน repo พร้อม Go CLI ชื่อ jev คอยรันเทสต์ผูกผลกับโค้ดชุดนั้น ตัดสินใจเรื่องย่อยตามเกณฑ์ความมั่นใจ และดันงานถัดไปในคิวอัตโนมัติ',
+    en: 'Defined agent roles orchestrated through spec and backlog files in the repo (planner → dev → qa). Built jev, a Go CLI that executes checks bound to the exact code revision, resolves low-risk decisions above a confidence threshold, and advances the queue via Stop hooks.',
   },
   audience: { th: 'ใช้เองกับงานโค้ด งาน SEO และงานเขียนรายงาน', en: 'Me, for coding, SEO and report work' },
   features: [

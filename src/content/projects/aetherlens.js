@@ -5,8 +5,8 @@ export default {
   status: 'prototype',
   statusLabel: { th: 'ต้นแบบ', en: 'Prototype' },
   tag: {
-    th: 'ลากกรอบบนจอ แล้วแปลเป็นไทยทับจุดเดิม ด้วย AI ในเครื่อง',
-    en: 'Drag a box on screen to get a Thai translation in place',
+    th: 'แอป Windows ลากกรอบแปลภาษาไทยทับจุดเดิมบนหน้าจอด้วย AI ในเครื่อง',
+    en: 'Windows screen-region OCR translator running local AI models via Ollama',
   },
   question: {
     th: 'ข้อความในเกมคัดลอกไม่ได้ จะแปลยังไง',
@@ -14,12 +14,12 @@ export default {
   },
   answer: { th: 'ลากกรอบทับ คำแปลไทยขึ้นตรงนั้นเลย', en: 'Drag a box over it and the Thai appears right there.' },
   problem: {
-    th: 'โปรแกรมหรือเกมภาษาต่างประเทศหลายตัวคัดลอกข้อความออกมาแปลไม่ได้ จะแปลก็ต้องสลับหน้าจอไปมา โปรแกรมนี้มีไว้อ่านข้อความจากภาพบนจอ แล้วแปลให้ตรงนั้นเลย',
-    en: 'Many foreign-language apps and games do not let you copy their text, so translating means switching windows back and forth. This tool reads the text from the screen itself and translates it on the spot.',
+    th: 'เกมหรือโปรแกรมภาษาต่างประเทศหลายตัวคัดลอกข้อความไม่ได้ ต้องสลับหน้าต่างไปแปลเอง AetherLens จึงอ่านข้อความจากพื้นที่บนหน้าจอแล้วแสดงคำแปลทับจุดเดิม',
+    en: 'Many games and desktop apps prevent copying text, forcing constant window switching. AetherLens captures a screen region, runs OCR and overlays the translation in place.',
   },
   built: {
-    th: 'ทำโปรแกรม Windows ที่อยู่ใน tray กดคีย์ลัดแล้วลากกรอบ ระบบจะจับภาพ อ่านข้อความด้วย Windows OCR แล้วส่งให้โมเดลที่รันผ่าน Ollama ในเครื่อง คำแปลค่อย ๆ ขึ้นบนหน้าต่างโปร่งใสตรงจุดเดิม คุณภาพคำแปลยังขึ้นกับโมเดลขนาดเล็กที่ใช้',
-    en: 'I built a Windows tray app: press a shortcut, drag a box, and it captures the area, reads it with Windows OCR and sends the text to a model running locally in Ollama. The Thai text streams into a transparent window over the same spot. Translation quality is still limited by the small model.',
+    th: 'พัฒนาเป็นโปรแกรม Windows tray กดคีย์ลัดแล้วลากกรอบ จับภาพ อ่านข้อความด้วย Windows OCR และส่งให้โมเดลผ่าน Ollama ในเครื่อง คำแปลสตรีมลงหน้าต่างโปร่งใสตรงจุดเดิม โดยคุณภาพยังขึ้นกับขนาดโมเดลที่ใช้',
+    en: 'Windows tray app triggered by hotkey: drag a box to capture, extract text with Windows OCR, and stream Thai translations from a local Ollama model onto a transparent overlay. Quality depends on the local model size.',
   },
   audience: {
     th: 'คนที่ใช้โปรแกรมหรือเล่นเกมภาษาต่างประเทศบน Windows',

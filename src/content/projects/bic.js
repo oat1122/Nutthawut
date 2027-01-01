@@ -4,19 +4,19 @@ export default {
   logo: 'postgresql',
   status: 'prototype',
   statusLabel: { th: 'ต้นแบบ', en: 'Prototype' },
-  tag: { th: 'ต้นแบบหลังบ้านคลินิกผู้มีบุตรยาก รวมงานไว้ที่เดียว', en: 'Prototype back office for a fertility clinic' },
+  tag: { th: 'ต้นแบบระบบหลังบ้านคลินิกผู้มีบุตรยาก (IVF)', en: 'Prototype back office for a fertility clinic' },
   question: { th: 'ถังเก็บตัวอย่างถังไหนต้องเติมไนโตรเจน', en: 'Which storage tank needs more nitrogen?' },
   answer: {
     th: 'ถังที่ระดับต่ำเตือนขึ้นมาเอง พร้อมบอกว่ามีตัวอย่างอยู่กี่หลอด',
     en: 'The low tank raises an alert and says how many samples are inside.',
   },
   problem: {
-    th: 'งานคลินิกผู้มีบุตรยากต่อกันหลายฝ่าย ทั้งนัดหมาย รอบรักษา ห้องแล็บ คลังแช่แข็ง และการเงิน ต้นแบบนี้ทำมาเพื่อดูว่าถ้าทุกฝ่ายทำงานบนข้อมูลชุดเดียวกัน หน้าจอและกฎของระบบควรเป็นอย่างไร',
-    en: 'Fertility clinic work passes between many teams: appointments, treatment cycles, the lab, frozen storage and billing. This prototype is for working out the screens and rules when all of them share one set of records.',
+    th: 'งานคลินิกผู้มีบุตรยากเชื่อมโยงหลายฝ่าย ทั้งนัดหมาย รอบรักษา ห้องแล็บ คลังแช่แข็ง และการเงิน ต้นแบบนี้จำลองหน้าจอและกฎธุรกิจเมื่อทุกฝ่ายใช้ข้อมูลชุดเดียวกัน',
+    en: 'Fertility clinic workflows span appointments, treatment cycles, lab operations, cryo storage and billing. This prototype models the screens and strict rules on a shared record set.',
   },
   built: {
-    th: 'ทำ API ด้วย Go และหน้าเว็บด้วย Next.js ครบ 11 โมดูล ข้อมูลคนไข้ทั้งหมดเป็นข้อมูลสมมติ กฎสำคัญบังคับที่ฐานข้อมูล เช่น จะละลายตัวอย่างได้ต้องมีพยานสองคนที่ไม่ใช่คนเดียวกัน และประวัติการใช้งานแก้หรือลบไม่ได้',
-    en: 'I built a Go API and a Next.js web app covering 11 modules, with made-up patient data throughout. The important rules live in the database: a frozen sample cannot be thawed without two different witnesses, and the audit log cannot be edited or deleted.',
+    th: 'พัฒนา API ภาษา Go และหน้าเว็บ Next.js รวม 11 โมดูล (ข้อมูลคนไข้สมมติทั้งหมด) กฎสำคัญบังคับที่ฐานข้อมูล เช่น การละลายตัวอย่างต้องมีพยาน 2 คนที่ไม่ซ้ำกัน และ audit log แก้หรือลบไม่ได้',
+    en: 'Built a Go API and Next.js web app covering 11 modules with sample patient data. Critical constraints live in PostgreSQL: thawing requires two distinct witnesses and audit logs are append-only.',
   },
   audience: {
     th: 'ออกแบบให้แพทย์ นักวิทย์ พยาบาล การเงิน และแอดมินคลินิก',

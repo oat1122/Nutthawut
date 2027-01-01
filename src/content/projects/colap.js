@@ -5,21 +5,21 @@ export default {
   status: 'internal',
   statusLabel: { th: 'ใช้ภายใน', en: 'Internal tool' },
   tag: {
-    th: 'Gateway กลางให้ทั้งทีมใช้ GPU และโมเดล AI ร่วมกัน',
-    en: 'A gateway that lets a whole team share GPUs and AI models',
+    th: 'API gateway กลางให้ทีมแชร์ GPU และโมเดล AI ร่วมกัน',
+    en: 'Central gateway for sharing GPUs and AI models across a team',
   },
-  question: { th: 'GPU มีไม่กี่เครื่อง ใครได้ใช้ก่อน', en: 'There are only a few GPUs. Who goes next?' },
+  question: { th: 'GPU มีไม่กี่เครื่อง ใครได้ใช้ก่อน', en: 'With limited GPUs, who runs next?' },
   answer: {
-    th: 'ดูคิวได้เลย ว่าใครใช้อยู่ ใครรอ|และเครื่องเต็มแค่ไหน',
-    en: 'The queue shows who is running, who is waiting and how full each machine is.',
+    th: 'แสดงคิวแบบเรียลไทม์ ทั้งคนที่ใช้งานอยู่ คนที่รอ และโหลดของแต่ละเครื่อง',
+    en: 'Live queue showing active jobs, waiting users and machine load.',
   },
   problem: {
-    th: 'ทีมใช้ทั้งโมเดลที่รันเองบน cloud GPU และโมเดลของ Claude, OpenAI, Gemini ซึ่งแต่ละที่แยกบัญชีและ key กัน GPU เครื่องหนึ่งก็รับงานพร้อมกันได้จำกัด ถ้าไม่มีตัวกลาง งานยาวของคนเดียวอาจทำให้คนอื่นต้องรอ และดูไม่ออกว่าใครใช้ไปเท่าไร',
-    en: "The team uses models it runs on cloud GPUs as well as Claude, OpenAI and Gemini, and each of those comes with its own account and key. One GPU can only take a few requests at a time, so without something in the middle one person's long job can hold everyone up and nobody can see who used what.",
+    th: 'ทีมใช้ทั้งโมเดลบน cloud GPU และโมเดล Claude, OpenAI, Gemini ที่แยกบัญชีและ key กัน อีกทั้ง GPU แต่ละเครื่องรับงานพร้อมกันได้จำกัด หากไม่มีตัวกลางงานยาวของคนเดียวจะขวางคนอื่นและติดตามยอดใช้ไม่ได้',
+    en: 'The team mixes self-hosted cloud GPU models with Claude, OpenAI and Gemini across separate accounts and keys. Without a gateway, long GPU jobs block everyone else and usage is hard to track.',
   },
   built: {
-    th: 'เขียน gateway ด้วย Rust ให้ทีมเรียกทุกโมเดลผ่าน URL เดียวด้วย API key ของตัวเอง คำขอที่ไปโมเดลบน GPU จะเข้าคิวแบบสลับทีละคนก่อนส่งต่อ มีหน้าเว็บ React ไว้แชท เปิดปิดเครื่อง GPU และดูคิวกับยอดใช้งานที่อัปเดตตลอด ส่วนตอน deploy ตัวเก่าจะตอบคำขอที่ค้างอยู่ให้จบก่อนแล้วค่อยปิด',
-    en: 'I wrote a gateway in Rust so the team calls every model through one URL with their own API key, and requests for the GPU models wait in a queue that takes turns between people. A React web app covers chat, starting and stopping GPU machines, and live queue and usage views. During a deploy the old copy finishes the answers it is giving before it exits.',
+    th: 'เขียน gateway ด้วย Rust ให้เรียกทุกโมเดลผ่าน endpoint เดียวด้วย API key ของแต่ละคน มี fair queue สลับคิวรายคนสำหรับโมเดล GPU และหน้าเว็บ React สำหรับแชท เปิด/ปิดเครื่อง GPU ดูคิว และยอดใช้งาน พร้อม graceful shutdown ตอน deploy',
+    en: 'Built a Rust gateway exposing every model behind one endpoint with per-user keys and fair turn-taking queues for GPUs. A React app handles chat, GPU lifecycle, live queues and usage metrics, with graceful shutdown during deploys.',
   },
   audience: {
     th: 'ทีมในบริษัทที่ใช้ AI และแอดมินที่ดูแลเครื่อง GPU',

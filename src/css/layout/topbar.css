@@ -65,17 +65,19 @@
   height: 26px;
   margin-right: 4px;
 }
-.language-switch button {
+.language-switch :is(a, button) {
+  display: inline-flex;
+  align-items: center;
   padding: 0 9px;
   font-size: 13px;
   line-height: 26px;
   color: var(--color-text-soft);
   border-bottom: 2px solid transparent;
 }
-.language-switch button:hover {
+.language-switch :is(a, button):hover {
   color: var(--color-text);
 }
-.language-switch button[aria-pressed='true'] {
+.language-switch :is(a[aria-current='page'], button[aria-pressed='true']) {
   color: var(--color-text);
   font-weight: 600;
   border-color: var(--color-accent);
@@ -179,13 +181,13 @@
     height: 44px;
     margin: 0;
   }
-  .language-switch button {
+  .language-switch :is(a, button) {
     line-height: 42px;
     padding: 0 10px;
     font-size: 15px;
     border: 0;
   }
-  .language-switch button[aria-pressed='true'] {
+  .language-switch :is(a[aria-current='page'], button[aria-pressed='true']) {
     display: none;
   }
 }

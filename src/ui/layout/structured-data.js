@@ -1,0 +1,235 @@
+// Schema.org @graph JSON-LD generator, localized per URL language ('th' at "/" and 'en' at "/en/").
+import { freelanceFaqs, freelanceServices } from '../../content/pages/freelance.js';
+import { profile } from '../../content/profile.js';
+import { projects } from '../../content/projects/index.js';
+import { enPath, sectionById, site } from '../../content/site.js';
+import { plain } from '../text.js';
+
+const PERSON_ID = `${site.url}#person`;
+const WEBSITE_ID = `${site.url}#website`;
+
+const KNOWS_ABOUT = [
+  'Full-Stack Development',
+  'ERP Systems',
+  'CRM Systems',
+  'Thai Tax & Accounting Documents',
+  'Next.js',
+  'React',
+  'Laravel',
+  'NestJS',
+  'TypeScript',
+  'Go',
+  'Rust',
+  'Python',
+  'PostgreSQL',
+  'MySQL',
+  'AI Chatbots',
+  'RAG (Retrieval-Augmented Generation)',
+  'LINE OA Integration',
+  'Technical SEO',
+  'AIO and GEO Optimization',
+  'Docker',
+  'Linux VPS',
+  'GitHub Actions CI/CD',
+];
+
+const serviceIdFor = (lang) => (lang === 'en' ? `${site.url}en/freelance/#service` : `${site.url}freelance/#service`);
+const urlFor = (path, lang) => site.url + (lang === 'en' ? enPath(path) : path).slice(1);
+
+const personNode = (lang, includeOffer) => ({
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: profile.name,
+  alternateName: [profile.thaiName, 'Nutthawut'],
+  jobTitle: 'Full-Stack Developer',
+  description: plain(site.description[lang]),
+  url: lang === 'en' ? `${site.url}en/` : site.url,
+  image: `${site.url}images/og-cover.png`,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin, profile.github],
+  workLocation: {
+    '@type': 'Place',
+    name: 'Bangkok, Thailand',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bangkok',
+      addressCountry: 'TH',
+    },
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Phetchabun Rajabhat University',
+  },
+  knowsLanguage: ['th', 'en'],
+  knowsAbout: KNOWS_ABOUT,
+  ...(includeOffer ? { makesOffer: { '@id': serviceIdFor(lang) } } : {}),
+});
+
+const websiteNode = (lang) => ({
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  url: site.url,
+  name: site.owner,
+  alternateName: profile.thaiName,
+  description: plain(site.description[lang]),
+  inLanguage: lang === 'en' ? ['en', 'th'] : ['th', 'en'],
+  author: { '@id': PERSON_ID },
+});
+
+const breadcrumbNode = (page, lang, address, title) => {
+  if (page.id === 'home') return null;
+  const home = sectionById('home');
+  const work = sectionById('work');
+  const items = [{ '@type': 'ListItem', position: 1, name: home.name[lang], item: urlFor('/', lang) }];
+  if (page.isProject) {
+    items.push({ '@type': 'ListItem', position: 2, name: work.name[lang], item: urlFor('/work/', lang) });
+    items.push({ '@type': 'ListItem', position: 3, name: page.project.name, item: address });
+  } else {
+    const section = sectionById(page.id);
+    items.push({ '@type': 'ListItem', position: 2, name: section ? section.name[lang] : title, item: address });
+  }
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${address}#breadcrumb`,
+    itemListElement: items,
+  };
+};
+
+const pageTypeOf = (page) => {
+  if (page.id === 'home' || page.id === 'about') return 'ProfilePage';
+  if (page.id === 'work') return 'CollectionPage';
+  if (page.id === 'contact') return 'ContactPage';
+  return 'WebPage';
+};
+
+const serviceNode = (lang) => {
+  const isEn = lang === 'en';
+  const url = urlFor('/freelance/', lang);
+  return {
+    '@type': 'ProfessionalService',
+    '@id': serviceIdFor(lang),
+    name: isEn
+      ? 'Nutthawut Phosrithong — Freelance Full-Stack Services'
+      : 'สารพัดรับจ้างสาย Tech — Nutthawut Phosrithong',
+    alternateName: isEn
+      ? 'สารพัดรับจ้างสาย Tech — Nutthawut Phosrithong'
+      : 'Nutthawut Phosrithong Freelance Full-Stack Services',
+    url,
+    image: `${site.url}images/${isEn ? 'og-freelance-en.png' : 'og-freelance.png'}`,
+    provider: { '@id': PERSON_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Bangkok' },
+      { '@type': 'Country', name: 'Thailand' },
+    ],
+    availableLanguage: ['th', 'en'],
+    serviceType: 'Full-Stack Software Development, ERP/CRM, Websites, AI/RAG, Technical SEO and VPS Setup',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: isEn ? 'Freelance Tech Services' : 'บริการรับงานฟรีแลนซ์สาย Tech',
+      itemListElement: freelanceServices.map((service, index) => ({
+        '@type': 'Offer',
+        position: index + 1,
+        itemOffered: {
+          '@type': 'Service',
+          name: plain(service.title[lang]),
+          description: plain(service.summary[lang]),
+          serviceType: plain(service.title.en),
+          provider: { '@id': PERSON_ID },
+        },
+      })),
+    },
+  };
+};
+
+const faqNode = (lang) => ({
+  '@type': 'FAQPage',
+  '@id': `${urlFor('/freelance/', lang)}#faq`,
+  inLanguage: lang,
+  mainEntity: freelanceFaqs.map((item) => ({
+    '@type': 'Question',
+    name: plain(item.question[lang]),
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: plain(item.answer[lang]),
+    },
+  })),
+});
+
+const workListNode = (lang) => ({
+  '@type': 'ItemList',
+  '@id': `${urlFor('/work/', lang)}#projects`,
+  name:
+    lang === 'en'
+      ? 'Portfolio Projects by Nutthawut Phosrithong'
+      : 'ผลงาน 20 โปรเจกต์ของณัฐวุฒิ โพธิ์ศรีทอง',
+  numberOfItems: projects.length,
+  itemListElement: projects.map((project, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: project.name,
+    url: urlFor(`/work/${project.id}/`, lang),
+  })),
+});
+
+const softwareAppNode = (project, lang, address, ogImage) => ({
+  '@type': 'SoftwareApplication',
+  '@id': `${address}#software`,
+  name: project.name,
+  description: plain(project.tag[lang]),
+  url: address,
+  image: ogImage,
+  applicationCategory: 'BusinessApplication',
+  author: { '@id': PERSON_ID },
+  keywords: project.stack.join(', '),
+  inLanguage: lang,
+});
+
+const bloodSourceNode = (address, description) => ({
+  '@type': 'SoftwareSourceCode',
+  '@id': `${address}#code`,
+  name: 'bukuserver-blood',
+  codeRepository: 'https://github.com/oat1122/buku',
+  programmingLanguage: 'Blood',
+  author: { '@id': PERSON_ID },
+  description,
+  url: address,
+});
+
+export function structuredDataFor(page, { lang, address, title, description, ogImage }) {
+  const graph = [
+    personNode(lang, page.id === 'home' || page.id === 'freelance'),
+    websiteNode(lang),
+    {
+      '@type': pageTypeOf(page),
+      '@id': `${address}#webpage`,
+      url: address,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': PERSON_ID },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImage,
+      },
+      ...(page.id !== 'home' ? { breadcrumb: { '@id': `${address}#breadcrumb` } } : {}),
+    },
+  ];
+
+  const breadcrumb = breadcrumbNode(page, lang, address, title);
+  if (breadcrumb) graph.push(breadcrumb);
+  if (page.id === 'freelance') {
+    graph.push(serviceNode(lang), faqNode(lang));
+  } else if (page.id === 'work') {
+    graph.push(workListNode(lang));
+  } else if (page.isProject && page.project) {
+    graph.push(softwareAppNode(page.project, lang, address, ogImage));
+  } else if (page.id === 'blood') {
+    graph.push(bloodSourceNode(address, description));
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}

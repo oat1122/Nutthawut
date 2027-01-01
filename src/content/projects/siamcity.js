@@ -5,8 +5,8 @@ export default {
   status: 'prototype',
   statusLabel: { th: 'ต้นแบบ', en: 'Prototype' },
   tag: {
-    th: 'เว็บขายวัตถุเจือปนอาหาร พร้อมหลังบ้านรับใบขอราคา',
-    en: 'A food-additive supplier site with a back office for quote requests',
+    th: 'เว็บแคตตาล็อกวัตถุเจือปนอาหาร พร้อมหลังบ้านจัดการใบขอราคา (RFQ)',
+    en: 'Food-additive supplier site with an RFQ management back office',
   },
   question: {
     th: 'ลูกค้าคนไหนขอราคามา แล้วยังไม่มีใครตอบ',
@@ -14,12 +14,12 @@ export default {
   },
   answer: { th: 'ทุกคำขอเข้ามาที่เดียว แยกตามสถานะ', en: 'Every request lands in one place, sorted by status.' },
   problem: {
-    th: 'ผู้นำเข้าวัตถุเจือปนอาหารมีสินค้าหลายตัว ลูกค้าโรงงานต้องหาให้เจอก่อนแล้วค่อยขอราคาทีละหลายรายการ ระบบนี้ทำมาเพื่อให้คำขอราคาทุกใบเข้ามาที่เดียว ฝ่ายขายเห็นว่าใบไหนยังไม่ได้ตอบ',
-    en: 'A food-additive importer carries many products, and factory buyers need to find the right ones and ask for prices on several at once. The system is there so every request lands in one inbox where sales can see what still needs an answer.',
+    th: 'ผู้นำเข้าวัตถุเจือปนอาหารมีสินค้าจำนวนมาก ลูกค้าโรงงานต้องเลือกสินค้าและขอราคาทีละหลายรายการ จึงรวมคำขอราคาทุกใบเข้ากล่องเดียวให้ฝ่ายขายติดตามสถานะได้',
+    en: 'Food-additive importers manage large catalogs, and buyers request quotes for multiple items at once. This system funnels every RFQ into one inbox so sales can track pending responses.',
   },
   built: {
-    th: 'ทำทั้งหน้าเว็บและหลังบ้านในโปรเจกต์เดียวด้วย Next.js กับ PostgreSQL ลูกค้าเลือกสินค้าใส่รายการแล้วกดขอราคา ระบบออกเลขที่ใบให้และส่งเข้ากล่องงานของฝ่ายขาย จากใบขอราคากดสร้างใบเสนอราคาต่อได้เลย โดยไม่ต้องพิมพ์รายการซ้ำ',
-    en: 'I built the public site and the back office as one Next.js app on PostgreSQL. A buyer adds products to a list and sends it, the system gives the request a number and puts it in the sales inbox. From there a request becomes a draft quote without retyping the items.',
+    th: 'พัฒนาทั้งหน้าเว็บสาธารณะและหลังบ้านด้วย Next.js และ PostgreSQL ลูกค้าหยิบสินค้าใส่รายการเพื่อส่งใบขอราคา ระบบออกเลขที่ใบอัตโนมัติ และฝ่ายขายสร้างใบเสนอราคาต่อจากรายการเดิมได้โดยไม่ต้องพิมพ์ซ้ำ',
+    en: 'Single Next.js and PostgreSQL app serving both the catalog and back office. Buyers submit multi-item RFQs that receive auto-generated numbers, and sales convert them straight into draft quotes without retyping.',
   },
   audience: {
     th: 'ออกแบบไว้สำหรับลูกค้าโรงงานอาหาร ฝ่ายขาย คลังสินค้า และผู้ดูแลระบบ',

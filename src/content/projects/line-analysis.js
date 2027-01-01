@@ -5,8 +5,8 @@ export default {
   status: 'internal',
   statusLabel: { th: 'ใช้ภายใน', en: 'Internal tool' },
   tag: {
-    th: 'อ่านแชท LINE ย้อนหลัง แล้วสรุปว่างานหลุดเพราะอะไร',
-    en: 'Reads old LINE sales chats to show why jobs were lost',
+    th: 'pipeline วิเคราะห์แชท LINE ย้อนหลัง เพื่อหาสาเหตุที่ปิดการขายไม่ได้',
+    en: 'Pipeline analysing historical LINE sales chats to uncover lost-deal causes',
   },
   question: {
     th: 'ลูกค้าทักมาแล้วไม่สั่งเพราะอะไร|ควรแก้เรื่องไหนก่อน',
@@ -17,12 +17,12 @@ export default {
     en: 'Three things ranked, with the sales each could win back.',
   },
   problem: {
-    th: 'ร้านรับผลิตเสื้อคุยงานกับลูกค้าผ่าน LINE OA ข้อมูลว่าปิดได้กี่งานและงานหลุดเพราะอะไรจึงอยู่ในข้อความแชท การไล่อ่านทีละห้องเพื่อหาคำตอบทำไม่ไหว',
-    en: 'A clothing manufacturer talks to customers through its LINE account, so how many jobs closed and why others were lost is buried in chat messages. Reading every conversation by hand to find out is not practical.',
+    th: 'ลูกค้าเสื้อสั่งผลิตคุยงานผ่าน LINE OA เป็นหลัก ข้อมูลว่าปิดงานได้กี่รายและหลุดเพราะอะไรจึงฝังอยู่ในแชท ซึ่งไล่อ่านเองทั้งหมดไม่ไหว',
+    en: 'Custom-shirt enquiries happen over LINE OA, burying win rates and loss reasons inside thousands of chat threads that are impractical to review manually.',
   },
   built: {
-    th: 'ทำ pipeline ที่ปิดเบอร์โทร อีเมล และเลขบัญชีในแชทก่อน แล้วให้ Claude Code อ่านและสรุปเป็นข้อมูลราย "งาน" ตามโครงที่กำหนด ผลที่ได้ถูกตรวจรูปแบบก่อนเข้า SQLite แล้วส่งต่อให้ dashboard ที่กดจากตัวเลขกลับไปดูข้อความต้นทางได้',
-    en: 'I built a pipeline that masks phone numbers, emails and account numbers first, then has Claude Code read the chats and turn each job into structured data. The output is checked against a schema before it goes into SQLite and on to a dashboard, where a number can be traced back to the messages behind it.',
+    th: 'สร้าง pipeline ปิดบังเบอร์โทร อีเมล และเลขบัญชีก่อนส่งให้ Claude Code สกัดข้อมูลราย “งาน” ตาม JSON Schema นำเข้า SQLite และแสดงผลบน dashboard ที่กดย้อนดูข้อความต้นทางได้',
+    en: 'Built a pipeline that masks phone numbers, emails and bank accounts before Claude Code extracts structured job records validated against JSON Schema into SQLite, feeding a React dashboard linked back to source messages.',
   },
   audience: { th: 'ทีมขายและผู้บริหารภายในบริษัท', en: 'Sales team and management, in-house' },
   features: [

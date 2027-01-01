@@ -13,7 +13,7 @@ import { pointData, screenPicture, stageBesideList } from '../components/stage.j
 import { stats } from '../components/stats.js';
 import { inListOrder, statusDot, statusName } from '../components/status.js';
 import { each, escapeHtml, html } from '../html.js';
-import { text, translated } from '../text.js';
+import { text, translated, wholeWords } from '../text.js';
 
 const sectionHeader = (title, href, link) => html`
   <div class="section__header">
@@ -42,6 +42,7 @@ const whoIAm = () => html`
       </p>
       <div class="button-row">
         ${buttonLink('/work/', text(words.seeMyWork), { style: 'dark' })}
+        ${buttonLink('/freelance/', text(words.hireFreelance))}
         ${buttonLink('/contact/', text(words.contactMe))}
       </div>
     </div>
@@ -93,7 +94,7 @@ const whatICanDo = () => html`
               <h3>${text(ability.title)}</h3>
               <p>${text(ability.text)}</p>
               <ul>${each(ability.tools, (tool) => `<li>${technology(tool)}</li>`)}</ul>
-              <a class="link" href="/work/${ability.project}/">${text(ability.link)}</a>
+              <a class="link" href="/work/${ability.project}/">${wholeWords(projectById(ability.project).name)}</a>
             </div>
           </article>
         `,
@@ -111,7 +112,8 @@ const experience = () => html`
 
 function myStrengths() {
   const screenOf = ({ project, screen }) => projectById(project).screens.find((item) => item.id === screen);
-  const title = (strength) => `${logo(projectById(strength.project).logo)}<b>${text(strength.name)}</b>`;
+  const nameOf = (strength) => wholeWords(projectById(strength.project).name);
+  const title = (strength) => `${logo(projectById(strength.project).logo)}<b>${nameOf(strength)}</b>`;
 
   const item = (strength, index) => html`
     <li class="${index ? '' : 'is-active'}" ${pointData({ ...strength, scene: 0 })}>
@@ -121,7 +123,7 @@ function myStrengths() {
       </button>
       <div class="strengths__proof">
         <p>${text(strength.proof)}</p>
-        <a class="link" href="/work/${strength.project}/">${text(strength.link)}</a>
+        <a class="link" href="/work/${strength.project}/">${nameOf(strength)}</a>
       </div>
       <template data-stage-title>${title(strength)}</template>
       <template data-screen-title>${text(screenOf(strength).title)}</template>
@@ -185,7 +187,7 @@ const otherThings = () => html`
 export const homePage = () => ({
   id: 'home',
   path: '/',
-  title: site.title,
+  title: site.seoTitle,
   description: site.description,
   script: 'home',
   body: [
@@ -197,6 +199,7 @@ export const homePage = () => ({
     otherThings(),
     closing(
       buttonLink('/contact/', text(words.contactMe), { style: 'accent' }) +
+        buttonLink('/freelance/', text(words.hireFreelance)) +
         buttonLink(profile.cv, text(words.openCv), { opensNewTab: true }),
     ),
   ].join('\n'),

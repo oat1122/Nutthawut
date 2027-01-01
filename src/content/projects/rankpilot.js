@@ -5,8 +5,8 @@ export default {
   status: 'prototype',
   statusLabel: { th: 'ต้นแบบ', en: 'Prototype' },
   tag: {
-    th: 'ระบบตรวจ SEO ที่ให้ AI เสนอวิธีแก้ และให้คนกดอนุมัติ',
-    en: 'SEO audit tool where AI suggests fixes and a person approves',
+    th: 'ระบบตรวจ SEO ที่ให้ AI เสนอแนวทางแก้ไขพร้อมขั้นตอนคนอนุมัติ',
+    en: 'SEO audit tool where AI drafts fixes with human approval gates',
   },
   question: {
     th: 'เว็บมีหลายหน้า ควรแก้หน้าไหนก่อน',
@@ -17,12 +17,12 @@ export default {
     en: 'Every page gets a score. AI drafts the fix and a person approves it.',
   },
   problem: {
-    th: 'การตรวจ SEO ต้องเปิดหลายเครื่องมือ ทั้งตัว crawl เว็บ ข้อมูล keyword และการอ่านเนื้อหาทีละหน้า ระบบนี้มีไว้รวมขั้นตอนพวกนั้นให้ต่อกัน และให้คะแนนแต่ละหน้า จะได้เห็นว่าควรแก้หน้าไหนก่อน',
-    en: 'Checking SEO usually means several tools: a crawler, keyword data and reading pages one by one. This system connects those steps and scores each page, so you can see which to fix first.',
+    th: 'งานตรวจ SEO ปกติต้องสลับหลายเครื่องมือทั้ง crawler ข้อมูล keyword และการตรวจเนื้อหารายหน้า RankPilot เชื่อมขั้นตอนเหล่านี้เข้าด้วยกันและให้คะแนนแต่ละหน้าเพื่อจัดลำดับการแก้',
+    en: 'SEO audits usually span separate crawlers, keyword tools and manual page checks. RankPilot connects the workflow and scores each page to prioritise fixes.',
   },
   built: {
-    th: 'ทำ API และ worker แยกกันด้วย NestJS งานที่ใช้เวลานานอย่าง crawl ดึงข้อมูล Ahrefs ให้คะแนน และตรวจด้วย AI จะเข้าคิวทำเบื้องหลัง ขั้นตอน AI เขียนด้วย LangGraph ที่หยุดรอคนตรวจได้ แล้วทำต่อจากจุดเดิม',
-    en: 'I built the API and a separate worker in NestJS, so long jobs such as crawling, pulling Ahrefs data, scoring and AI audits run in background queues. The AI steps use LangGraph, which can pause for a person to review and then carry on from the same point.',
+    th: 'แยก API และ worker ด้วย NestJS เพื่อรันงานหนักอย่าง crawl ดึงข้อมูล Ahrefs ให้คะแนน และตรวจด้วย AI ผ่านคิว BullMQ ขั้นตอน AI ใช้ LangGraph ที่หยุดรอคนตรวจแล้วทำงานต่อจากจุดเดิมได้',
+    en: 'Split NestJS API and worker processes handle crawling, Ahrefs ingestion, scoring and AI audits over BullMQ queues. LangGraph pauses AI steps for human review before resuming.',
   },
   audience: {
     th: 'ออกแบบไว้สำหรับทีม SEO ที่ดูแลหลายเว็บ',

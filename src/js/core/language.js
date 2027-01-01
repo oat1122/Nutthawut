@@ -1,5 +1,6 @@
-// Both languages are in the HTML. <html lang> decides which one CSS shows, and this file changes the rest:
-// labels for screen readers, placeholders, the link to the CV and other attributes.
+// Listed pages live at separate URLs: Thai at "/" and English at "/en/".
+// On those pages, clicking the language switch saves preference and preserves query/hash while navigating.
+// On 404.html (data-dynamic-lang="true"), both languages stay in the DOM and switch in place.
 import { onAction } from './actions.js';
 import { find, findAll } from './dom.js';
 import { prefersCalm } from './media.js';
@@ -17,6 +18,7 @@ export const TRANSLATED_ATTRIBUTES = [
   'data-found',
   'data-nothing',
   'data-everything',
+  'data-page-title',
 ];
 
 const listeners = new Set();
@@ -36,6 +38,23 @@ function translateAttributes(language) {
   for (const button of findAll('[data-action="set-language"]')) {
     button.setAttribute('aria-pressed', button.dataset.language === language);
   }
+  if (document.documentElement.dataset.pageTitle) document.title = document.documentElement.dataset.pageTitle;
+}
+
+/** On 404.html reached under /en/, rewrite its site links to stay inside /en/. */
+function keepNotFoundInEnglish() {
+  if (!location.pathname.includes('/en/')) return;
+  for (const link of findAll('a[href]')) {
+    const raw = link.getAttribute('href');
+    if (!raw || /^(?:https?:|mailto:|#)/.test(raw)) continue;
+    if (/\/(?:en|assets|images|cv)\//.test(raw) || /llms(?:-full)?\.txt$/.test(raw)) continue;
+    const url = new URL(raw, location.href);
+    if (url.origin !== location.origin) continue;
+    const rootPath = new URL('/Nutthawut/', location.origin).pathname;
+    if (url.pathname.startsWith(rootPath) && !url.pathname.startsWith(`${rootPath}en/`)) {
+      link.setAttribute('href', `${rootPath}en/${url.pathname.slice(rootPath.length)}`);
+    }
+  }
 }
 
 /** The new words come in line by line, from the top of the window down. */
@@ -44,7 +63,6 @@ function animateWords() {
   const lines = findAll(
     '.page :is(h1, h2, h3, p, li, dt, dd, th, td, label), .sidebar a, .sidebar__toggle, .phone-nav a',
   );
-  // all places are read before anything moves, so that the browser works out the layout only once
   const places = lines.map((line) => line.getBoundingClientRect());
   for (const [index, line] of lines.entries()) {
     const { top, bottom, height } = places[index];
@@ -69,7 +87,24 @@ function setLanguage(language) {
 }
 
 export function startLanguage() {
-  if (currentLanguage() === 'en') translateAttributes('en');
+  const isDynamic = document.documentElement.dataset.dynamicLang === 'true';
+
+  for (const link of findAll('[data-language-link]')) {
+    link.addEventListener('click', (event) => {
+      saved.set('language', link.dataset.languageLink);
+      if (location.search || location.hash) {
+        event.preventDefault();
+        location.href = `${link.getAttribute('href')}${location.search}${location.hash}`;
+      }
+    });
+  }
+
+  if (!isDynamic) return;
+
+  if (currentLanguage() === 'en') {
+    translateAttributes('en');
+    keepNotFoundInEnglish();
+  }
 
   onAction('set-language', (button) => {
     const { language } = button.dataset;
@@ -77,11 +112,9 @@ export function startLanguage() {
     setLanguage(language);
     saved.set('language', language);
     animateWords();
-    // On a phone the pressed button gives its place to the other one, which takes the focus.
     if (!button.offsetWidth) find('[data-action="set-language"][aria-pressed="false"]')?.focus();
   });
 
-  // A page that comes back with the Back button may be older than the last choice.
   addEventListener('pageshow', (event) => {
     if (event.persisted) setLanguage(saved.get('language') === 'en' ? 'en' : 'th');
   });

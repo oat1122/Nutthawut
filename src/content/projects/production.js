@@ -6,18 +6,18 @@ export default {
   statusLabel: { th: 'ใช้ภายใน', en: 'Internal tool' },
   team: { th: 'งานทีม', en: 'Team project' },
   tag: {
-    th: 'แคตตาล็อกสินค้าซัพพลายเออร์ พร้อมคิวตรวจแก้ข้อมูล',
-    en: 'Supplier product catalogue with a review queue for bad data',
+    th: 'ระบบแคตตาล็อกสินค้าซัพพลายเออร์ พร้อมคิวตรวจแก้ข้อมูล',
+    en: 'Supplier product catalog with a data review queue',
   },
   question: { th: 'ของแจกชิ้นละ 100 ถึง 300 บาท มีอะไรให้เลือก', en: 'What giveaways cost 100 to 300 baht each?' },
   answer: { th: 'กรองครั้งเดียว เห็นของจากทุกผู้ขาย', en: 'One filter shows products from every supplier.' },
   problem: {
-    th: 'ฝ่ายผลิตดูแลข้อมูลสินค้า ผู้ขาย ราคาตามจำนวน และต้นทุน ส่วนฝ่ายขายต้องใช้ข้อมูลชุดเดียวกันไปเสนอลูกค้าโดยไม่ควรเห็นต้นทุน ระบบนี้มีไว้ให้สองฝ่ายทำงานบนข้อมูลเดียวกัน และตีกลับรายการที่ราคาหรือข้อมูลผิดได้',
-    en: 'Production staff look after products, sellers, tiered prices and cost, while sales need the same data to quote customers but should not see the cost. This system gives both teams one set of data, plus a way to send back items with a wrong price or missing details.',
+    th: 'ฝ่ายผลิตดูแลข้อมูลสินค้า ผู้ขาย ราคาตามจำนวน และต้นทุน ขณะที่ฝ่ายขายต้องใช้ข้อมูลชุดเดียวกันไปเสนอลูกค้าโดยไม่เห็นต้นทุน ระบบนี้เชื่อมสองฝ่ายบนข้อมูลเดียวพร้อมคิวตีกลับรายการที่ข้อมูลผิด',
+    en: 'Production maintains products, suppliers, tiered pricing and costs, while sales needs the same catalog without seeing cost data. Superlist gives both teams shared data plus a return queue for fixing bad entries.',
   },
   built: {
-    th: 'เป็นงานทีม ลงมือทั้งหน้าเว็บ Next.js และ API ที่ใช้ NestJS มีหน้าค้นหาและกรองสินค้า ฟอร์มสินค้า และคิวที่ตีกลับ แก้ไข ตรวจ แล้วอนุมัติ โดยเก็บค่าก่อนและหลังแก้ไว้ดูย้อนหลัง ส่วนบทบาทไหนเห็นข้อมูลช่องไหน ฝั่ง server เป็นตัวกำหนด',
-    en: 'This was team work, and I contributed to both the Next.js front end and the NestJS API. It has product search and filters, product forms, and a return, fix, review and approve queue that keeps the before and after values. The server decides which fields each role can see.',
+    th: 'พัฒนาเป็นงานทีมทั้งหน้าเว็บ Next.js และ API NestJS มีหน้าค้นหา/กรองสินค้า ฟอร์มจัดการข้อมูล และ workflow ตีกลับ แก้ไข ตรวจ และอนุมัติพร้อมเทียบค่าก่อน/หลัง โดยคุมสิทธิ์ฟิลด์ตามบทบาทฝั่ง server',
+    en: 'Team project across Next.js and NestJS: product search/filtering, management forms, and a return-fix-review-approve workflow tracking before/after diffs with server-side field permissions.',
   },
   audience: { th: 'ฝ่ายผลิต ฝ่ายขาย และผู้จัดการ', en: 'Production, sales and managers' },
   features: [

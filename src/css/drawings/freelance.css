@@ -1,0 +1,73 @@
+/* Subtle motion for the freelance workbench SVG. */
+.freelance-board {
+  --fd-fill: var(--color-selected);
+  --fd-stroke: var(--color-text);
+}
+.freelance-board .fd-signal {
+  stroke-dashoffset: 0;
+  animation: fd-flow 2.8s linear infinite;
+}
+.freelance-board .fd-pulse {
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  animation: fd-pulse 3.2s ease-in-out infinite;
+}
+.freelance-board .fd-badge {
+  animation: fd-float 3.6s ease-in-out infinite;
+}
+.freelance-board .fd-station {
+  transition: opacity 0.25s var(--ease-out);
+}
+.freelance-board[data-lane='0'] .fd-station--1,
+.freelance-board[data-lane='1'] .fd-station--2,
+.freelance-board[data-lane='2'] .fd-station--3,
+.freelance-board[data-lane='3'] .fd-station--4,
+.freelance-board[data-lane='4'] .fd-station--5,
+.freelance-board[data-lane='5'] .fd-station--6 {
+  --fd-fill: var(--color-accent);
+  --fd-stroke: var(--color-accent);
+}
+.freelance-board[data-lane='0'] .fd-out--1,
+.freelance-board[data-lane='1'] .fd-out--2,
+.freelance-board[data-lane='2'] .fd-out--3,
+.freelance-board[data-lane='3'] .fd-out--4,
+.freelance-board[data-lane='4'] .fd-out--5,
+.freelance-board[data-lane='5'] .fd-out--6 {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+@keyframes fd-flow {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fd-pulse {
+  0% {
+    stroke-dashoffset: 90;
+    opacity: 0.4;
+  }
+  45%,
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -90;
+    opacity: 0.4;
+  }
+}
+
+@keyframes fd-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}

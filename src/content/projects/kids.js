@@ -5,8 +5,8 @@ export default {
   status: 'prototype',
   statusLabel: { th: 'ต้นแบบ', en: 'Prototype' },
   tag: {
-    th: 'แอปครอบครัวให้เด็กจัดเวลาเอง ซ้อมเปียโน และแลกรางวัล',
-    en: 'Family app where kids plan their day, practise piano and earn rewards',
+    th: 'แอปครอบครัวสำหรับวางตารางเวลาเด็ก ติดตามการซ้อมเปียโน และแลกรางวัล',
+    en: 'Family app for kids scheduling, piano practice verification and rewards',
   },
   question: {
     th: 'ลูกขอเล่นเกมต่อ วันนี้ให้ได้อีกกี่นาที',
@@ -14,12 +14,12 @@ export default {
   },
   answer: { th: 'เห็นเวลาที่เหลือก่อน แล้วค่อยกดให้', en: 'See what is left first, then decide.' },
   problem: {
-    th: 'พ่อแม่ไม่รู้ว่าลูกซ้อมเปียโนจริงหรือแค่เปิดจับเวลาทิ้งไว้ แล้วยังต้องต่อรองเรื่องเวลาเล่นเกมกับดูทีวีกันทุกวัน ส่วนเด็กก็ไม่ได้ฝึกจัดเวลาของตัวเอง',
-    en: 'Parents could not tell whether a child was really practising piano or had just left a timer running, and they argued over game and TV time every day. The child never got to practise managing their own time.',
+    th: 'ผู้ปกครองแยกไม่ออกว่าลูกซ้อมเปียโนจริงหรือเปิดจับเวลาทิ้งไว้ ต้องเจรจาเรื่องเวลาหน้าจอทุกวัน และเด็กยังไม่มีพื้นที่ฝึกวางแผนเวลาเอง',
+    en: 'Parents cannot easily tell real piano practice from an idle timer, screen-time limits become daily arguments, and kids lack a space to plan their own schedule.',
   },
   built: {
-    th: 'ทำเว็บแอปแบบติดตั้งลงมือถือได้ แยกหน้าเด็กกับหน้าพ่อแม่ที่ล็อกด้วย PIN เด็กวางแผนวันเองและขอเวลาเพิ่มได้ พ่อแม่ตั้งกติกาแล้วกดตอบจากมือถือ ฝั่ง API เขียนด้วย Go มีโมเดลแยกเสียงเปียโนออกจากเสียงอื่น รอบซ้อมที่อัดเสียงจึงนับเวลาจากช่วงที่ได้ยินเสียงเปียโน',
-    en: 'I built an installable web app with a child side and a PIN-locked parent side. Children plan their own day and ask for extra time, and parents set the rules and answer from their phone. The Go API runs an audio model that separates piano from other sounds, so recorded sessions are credited from the time piano is heard.',
+    th: 'พัฒนาเป็น PWA แยกฝั่งเด็กและฝั่งผู้ปกครองที่ล็อกด้วย PIN เด็กจัดตารางวันและขอเวลาเพิ่มได้ ผู้ปกครองตั้งกติกาและอนุมัติจากมือถือ API ภาษา Go ใช้โมเดล ONNX แยกเสียงเปียโนจากเสียงอื่นเพื่อคำนวณเวลาซ้อมจริง',
+    en: 'Built as a PWA with child views and a PIN-locked parent console. Kids plan their day and request extra time; parents set rules and approve from mobile. The Go API runs an ONNX audio model to count only detected piano playing time.',
   },
   audience: {
     th: 'พ่อแม่และเด็กที่เรียนดนตรี ตอนนี้เป็นเดโมสำหรับครอบครัวเดียว',

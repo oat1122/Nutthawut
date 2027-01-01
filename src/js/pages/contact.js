@@ -3,6 +3,7 @@ import { copyText } from '../core/clipboard.js';
 import { find, findAll } from '../core/dom.js';
 import { currentLanguage, onLanguageChange } from '../core/language.js';
 import { showMessage } from '../core/message.js';
+import { session } from '../core/storage.js';
 
 const form = find('[data-mail]');
 const field = find('[data-mail-text]', form);
@@ -12,6 +13,19 @@ const topics = JSON.parse(find('[data-mail-topics]', form).textContent);
 
 const drafts = new Map(); // what the visitor wrote, for each topic and language
 let current = 0;
+
+const wantedTopic = new URLSearchParams(location.search).get('topic');
+const incomingBrief = session.get('freelanceBrief');
+const freelanceIndex = topics.findIndex((topic) => topic.id === 'freelance');
+if ((wantedTopic === 'freelance' || incomingBrief) && freelanceIndex >= 0) {
+  current = freelanceIndex;
+  for (const item of buttons) item.setAttribute('aria-pressed', Number(item.dataset.topic) === current);
+  if (incomingBrief && typeof incomingBrief === 'object') {
+    if (incomingBrief.th) drafts.set(`${current} th`, incomingBrief.th);
+    if (incomingBrief.en) drafts.set(`${current} en`, incomingBrief.en);
+    session.set('freelanceBrief', null);
+  }
+}
 
 const draftKey = () => `${current} ${currentLanguage()}`;
 

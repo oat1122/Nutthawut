@@ -5,7 +5,7 @@ import { sectionById } from '../../content/site.js';
 import { sectionBreadcrumb } from '../components/breadcrumb.js';
 import { pageHeader } from '../components/page-header.js';
 import { each, escapeHtml, html, jsonForScript, newTab } from '../html.js';
-import { hrefTo, text, translated } from '../text.js';
+import { currentBuildLanguage, hrefTo, text, translated } from '../text.js';
 
 const page = sectionById('contact');
 
@@ -27,13 +27,13 @@ const mailForm = () => html`
         ${each(
           mailTopics,
           (topic, index) => html`
-            <button type="button" data-topic="${index}" aria-pressed="${!index}">${text(topic.name)}</button>
+            <button type="button" data-topic="${index}" data-topic-id="${topic.id}" aria-pressed="${!index}">${text(topic.name)}</button>
           `,
         )}
       </span>
     </div>
     <textarea data-mail-text ${translated('aria-label', contactWords.message)} spellcheck="false">
-      ${escapeHtml(mailTopics[0].message.th)}
+      ${escapeHtml(mailTopics[0].message[currentBuildLanguage() === 'en' ? 'en' : 'th'])}
     </textarea>
     <div class="mail__actions">
       <a class="button button--accent" data-mail-link href="mailto:${profile.email}">
@@ -57,7 +57,7 @@ const contactLink = (href, name, detail) =>
 export const contactPage = () => ({
   id: page.id,
   path: page.path,
-  title: page.name.en,
+  title: contactWords.seoTitle,
   description: contactWords.description,
   script: 'contact',
   body: html`

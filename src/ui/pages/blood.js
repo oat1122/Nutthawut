@@ -215,7 +215,7 @@ const credit = () => html`
 export const bloodPage = () => ({
   id: page.id,
   path: page.path,
-  title: 'Blood',
+  title: bloodWords.seoTitle,
   description: bloodWords.description,
   script: 'blood',
   skin: 'blood',

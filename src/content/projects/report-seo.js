@@ -5,24 +5,24 @@ export default {
   status: 'production',
   statusLabel: { th: 'ใช้งานจริง', en: 'In production' },
   tag: {
-    th: 'ระบบรายงาน SEO ให้ลูกค้า พร้อมพื้นที่ทำงานของทีม',
-    en: 'SEO reporting for clients, with a workspace for the team',
+    th: 'ระบบรายงาน SEO สำหรับลูกค้าและพื้นที่ทำงานของทีมเอเจนซี่',
+    en: 'Client SEO reporting platform and agency workspace',
   },
   question: {
-    th: 'เว็บลูกค้าติดปัญหาอะไร แล้วควรแก้อะไรก่อน',
-    en: "What is holding the client's site back, and what comes first?",
+    th: 'เว็บลูกค้าติดปัญหาอะไร และควรแก้อะไรก่อน',
+    en: 'What is holding the client site back, and what should be fixed first?',
   },
   answer: {
-    th: 'AI สรุป 3 เรื่องที่ฉุดอันดับ ข้อที่ไม่มีหลักฐานถูกตัดทิ้ง',
-    en: 'AI picks the three biggest problems and drops any without evidence.',
+    th: 'AI สรุป 3 ประเด็นสำคัญที่ฉุดอันดับ โดยตัดข้อที่ไม่มีหลักฐานออก',
+    en: 'AI highlights the top 3 issues and discards claims without audit evidence.',
   },
   problem: {
-    th: 'งาน SEO ของลูกค้าหนึ่งรายมีทั้งอันดับคำค้น ผลตรวจเว็บ แผนงานรายเดือน แผนบทความ และเอกสารการเงิน ระบบนี้ทำมาให้ทีมกับลูกค้าดูข้อมูลชุดเดียวกันจากที่เดียว',
-    en: 'One SEO client means keyword rankings, site audits, monthly work plans, blog plans and billing documents. This system is there so the team and the client look at the same data in one place.',
+    th: 'งาน SEO ต่อลูกค้าหนึ่งรายมีทั้งอันดับคำค้น ผลตรวจเว็บ แผนงานรายเดือน แผนบทความ และเอกสารการเงิน จึงต้องรวมให้ทีมและลูกค้าดูข้อมูลชุดเดียวกันได้จากระบบเดียว',
+    en: 'Each SEO client involves keyword rankings, site audits, monthly plans, content calendars and billing docs. SEO Report puts them in one shared system for the team and clients.',
   },
   built: {
-    th: 'แยกหน้าจอตาม 4 บทบาท คือแอดมิน ทีม SEO คนเขียนบทความ และลูกค้า ส่วนตรวจเว็บจะ crawl ให้คะแนนด้วยสูตรตายตัว แล้วให้ AI สรุปและร่างสไลด์ โดยตัวเลขที่ AI เขียนต้องมีอยู่ในผลตรวจจริง ตอนนี้ทยอยย้าย API จาก Next.js ไป Rust และเทียบผลสองฝั่งด้วยเทสต์',
-    en: 'I built separate screens for four roles: admin, SEO team, blog writer and client. The audit part crawls a site, scores it with a fixed formula, then has AI summarise it and draft slides, and any number the AI writes must exist in the audit data. I am moving the API from Next.js to Rust step by step, with tests that compare both sides.',
+    th: 'แยกหน้าจอ 4 บทบาท (แอดมิน ทีม SEO นักเขียน และลูกค้า) ระบบ crawl และให้คะแนนด้วยสูตรตายตัวก่อนให้ AI สรุปและร่างสไลด์ โดยตัวเลขต้องอ้างอิงผลตรวจจริง ปัจจุบันกำลังทยอยย้าย API จาก Next.js ไป Rust พร้อมชุดเทสต์เทียบผลสองฝั่ง',
+    en: 'Separate views for four roles (admin, SEO team, writers, clients). Audits crawl and score sites deterministically before AI drafts summaries and slides constrained to real audit metrics. Currently migrating APIs from Next.js to Rust with parity tests.',
   },
   audience: { th: 'ทีม SEO แอดมิน คนเขียนบทความ และลูกค้า', en: 'SEO team, admins, blog writers and clients' },
   features: [

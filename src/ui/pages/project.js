@@ -1,3 +1,4 @@
+import { profile } from '../../content/profile.js';
 import { projectWords } from '../../content/pages/project.js';
 import { projects } from '../../content/projects/index.js';
 import { sectionById } from '../../content/site.js';
@@ -8,7 +9,7 @@ import { pointData, screenPicture, stageBesideList } from '../components/stage.j
 import { stats } from '../components/stats.js';
 import { inListOrder, statusDot, statusName } from '../components/status.js';
 import { each, escapeHtml, html, newTab } from '../html.js';
-import { text, translated, wholeWords, withoutMarks } from '../text.js';
+import { plain, text, translated, wholeWords } from '../text.js';
 import { folderExplorer } from './project/folder-explorer.js';
 
 const work = sectionById('work');
@@ -150,9 +151,18 @@ function pager(project) {
 export const projectPage = (project) => ({
   id: project.id,
   isProject: true,
+  project,
   path: `/work/${project.id}/`,
-  title: project.name,
-  description: withoutMarks(project.tag),
+  title: {
+    th: `${project.name} — ${plain(project.tag.th)} | ${profile.thaiName}`,
+    en: `${project.name} — ${plain(project.tag.en)} | ${profile.name}`,
+  },
+  description: {
+    th: `${plain(project.tag.th)} ${plain(project.answer.th)} (${project.stack.slice(0, 4).join(', ')})`,
+    en: `${plain(project.tag.en)}. ${plain(project.answer.en)} (${project.stack.slice(0, 4).join(', ')})`,
+  },
+  ogImage: `screens/${project.screens[0].id}.webp`,
+  ogImageSize: [1600, 1000],
   script: 'project',
   body: [
     breadcrumb([

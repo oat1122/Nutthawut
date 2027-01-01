@@ -14,7 +14,7 @@ const page = sectionById('about');
 export const aboutPage = () => ({
   id: page.id,
   path: page.path,
-  title: page.name.en,
+  title: aboutWords.seoTitle,
   description: aboutWords.introduction,
   body: html`
     ${sectionBreadcrumb(page)}
@@ -45,9 +45,12 @@ export const aboutPage = () => ({
       </div>
     </section>
     <section class="section">
-      <h2 class="heading-2">
-        ${text(aboutWords.sideProjects)}
-      </h2>
+      <div class="section__header">
+        <h2 class="heading-2">
+          ${text(aboutWords.sideProjects)}
+        </h2>
+        <a class="link" href="/freelance/">${text(aboutWords.seeFreelance)}</a>
+      </div>
       <dl class="definitions">
         ${each(sideProjects, (item) => `<div><dt>${text(item.title)}</dt><dd>${text(item.text)}</dd></div>`)}
       </dl>

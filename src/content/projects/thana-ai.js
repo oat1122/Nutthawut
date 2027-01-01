@@ -5,24 +5,24 @@ export default {
   status: 'production',
   statusLabel: { th: 'ใช้งานจริง', en: 'In production' },
   tag: {
-    th: 'ศูนย์กลาง AI ของบริษัท ถามข้อมูลและทำงานต่อได้ในที่เดียว',
-    en: 'Company AI hub: ask about company data, then get the work done',
+    th: 'ระบบ AI ภายในบริษัทสำหรับถามข้อมูล ERP ค้นเอกสาร และช่วยตอบลูกค้า',
+    en: 'Internal AI platform for ERP queries, document search and LINE support drafts',
   },
   question: {
-    th: 'ยอดขายเดือนนี้เท่าไร แล้วลูกค้าคนไหนเงียบไป',
-    en: 'How are sales this month, and which customers have gone quiet?',
+    th: 'ยอดขายเดือนนี้เท่าไร ลูกค้าคนไหนเงียบไปบ้าง',
+    en: 'How are sales this month, and which customers went quiet?',
   },
   answer: {
-    th: 'พิมพ์ถามเป็นภาษาไทย ได้ทั้งตัวเลขและรายชื่อ',
-    en: 'Ask in plain Thai and get both the figures and the names.',
+    th: 'พิมพ์ถามภาษาไทย ได้ทั้งตัวเลขและรายชื่อพร้อมแหล่งอ้างอิง',
+    en: 'Ask in Thai and get figures, customer lists and cited sources.',
   },
   problem: {
-    th: 'ข้อมูลที่ทีมขายและทีมผลิตใช้ทุกวันแยกกันอยู่ใน ERP เอกสารบริษัท และแชท LINE ลูกค้า ระบบนี้มีไว้ให้ถามและทำงานต่อจากหน้าเดียว โดยแต่ละคนเห็นเฉพาะข้อมูลที่ตัวเองมีสิทธิ์',
-    en: 'The data sales and production staff use every day sits apart in the ERP, company documents and customer LINE chats. This system lets them ask and act from one place, with each person seeing only the data they are allowed to see.',
+    th: 'ข้อมูลที่ทีมขายและฝ่ายผลิตใช้ประจำกระจัดกระจายอยู่ใน ERP เอกสารบริษัท และแชท LINE ระบบนี้รวมไว้ให้ค้นหาและทำงานต่อจากหน้าเดียว โดยคุมสิทธิ์การเข้าถึงตามบทบาทจริง',
+    en: 'Data used by sales and production is split across the ERP, internal docs and LINE chats. thana-ai brings them into one interface with role-based access control.',
   },
   built: {
-    th: 'แยกเป็น 3 ส่วน คือเว็บ Next.js, API ภาษา Go และ worker ภาษา Python ที่รับงานไฟล์หนักผ่านคิว ข้อมูล ERP ถูก sync เข้า PostgreSQL ตลอดเวลา แล้วให้ฐานข้อมูลคุมสิทธิ์ตาม role ไม่ได้ฝากไว้กับ prompt ส่วนการเขียนกลับ ERP นั้น AI แค่เตรียมข้อมูลให้ ต้องมีคนตรวจแล้วกดอนุมัติเอง',
-    en: 'I built it as three services: a Next.js web app, a Go API, and a Python worker that takes heavy file jobs from a queue. ERP data is synced into PostgreSQL continuously, and access per role is enforced by the database, not by the prompt. For writes back to the ERP, the AI only prepares the data and a person has to check and approve it.',
+    th: 'แบ่งเป็น 3 service คือเว็บ Next.js, API ภาษา Go และ worker ภาษา Python สำหรับงานไฟล์ผ่านคิว โดย sync ข้อมูล ERP เข้า PostgreSQL ต่อเนื่องและคุมสิทธิ์ระดับฐานข้อมูลแทนการฝากไว้กับ prompt ส่วนการแก้ไขกลับไปที่ ERP ให้ AI เตรียมข้อมูลอย่างเดียวและต้องมีคนอนุมัติก่อนบันทึก',
+    en: 'Three services: a Next.js frontend, a Go API, and a Python queue worker for heavy file jobs. ERP data syncs continuously into PostgreSQL with permissions enforced at the database layer instead of in prompts. Writes back to the ERP are only drafted by AI and require human approval.',
   },
   audience: {
     th: 'พนักงานในบริษัท ทั้งทีมขาย ทีมผลิต และทีมคอนเทนต์',
@@ -94,8 +94,8 @@ export default {
     {
       value: '10,057',
       text: {
-        th: 'commit จากบัญชีตัวเอง โดยมี AI agent ช่วยเขียน',
-        en: 'commits from my account, written with AI agents',
+        th: 'commit จากบัญชีตัวเอง (ร่วมกับ AI agent)',
+        en: 'commits from my account (with AI agents)',
       },
     },
   ],

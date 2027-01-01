@@ -41,12 +41,16 @@ function createTab(id, { isNew }) {
   if (id !== HOME) {
     const close = find('[data-tab-close]').content.firstElementChild.cloneNode(true);
     const name = link.textContent.trim();
-    for (const language of ['th', 'en']) {
-      const attribute = `data-aria-label-${language}`;
-      const pageName = find(`[lang="${language}"]`, link)?.textContent ?? name;
-      close.setAttribute(attribute, `${close.getAttribute(attribute)} ${pageName}`);
+    if (close.hasAttribute('data-aria-label-th')) {
+      for (const language of ['th', 'en']) {
+        const attribute = `data-aria-label-${language}`;
+        const pageName = find(`[lang="${language}"]`, link)?.textContent ?? name;
+        close.setAttribute(attribute, `${close.getAttribute(attribute)} ${pageName}`);
+      }
+      close.setAttribute('aria-label', close.getAttribute(`data-aria-label-${document.documentElement.lang}`));
+    } else {
+      close.setAttribute('aria-label', `${close.getAttribute('aria-label')} ${name}`);
     }
-    close.setAttribute('aria-label', close.getAttribute(`data-aria-label-${document.documentElement.lang}`));
     tab.append(close);
   }
   return tab;

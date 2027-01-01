@@ -44,6 +44,7 @@
 @import './pages/work/filters.css';
 @import './pages/work/project-browser.css';
 @import './pages/work/websites.css';
+@import './pages/freelance.css';
 @import './pages/project/header.css';
 @import './pages/project/showcase.css';
 @import './pages/project/story.css';
@@ -61,4 +62,5 @@
 /* the moving drawings */
 @import './drawings/factory.css';
 @import './drawings/abilities.css';
+@import './drawings/freelance.css';
 @import './drawings/blood-heart.css';

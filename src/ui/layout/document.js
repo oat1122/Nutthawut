@@ -1,11 +1,12 @@
-import { site } from '../../content/site.js';
+import { enPath, site } from '../../content/site.js';
 import { words } from '../../content/interface.js';
 import { logoSprite } from '../components/logos.js';
-import { escapeHtml } from '../html.js';
-import { plain, text } from '../text.js';
+import { escapeHtml, jsonForScript } from '../html.js';
+import { currentBuildLanguage, plain, text, translated } from '../text.js';
 import { dock, phoneNav, rail, sidebar, tabs } from './navigation.js';
 import { searchDialog } from './search.js';
 import { statusbar, toast } from './statusbar.js';
+import { structuredDataFor } from './structured-data.js';
 import { topbar } from './topbar.js';
 import { viewer } from './viewer.js';
 
@@ -14,6 +15,26 @@ const FONTS =
 const ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f1f1f'/%3E%3Cpath d='M9.5 23V9h3.3l6.4 8.6V9h3.3v14h-3.3l-6.4-8.6V23z' fill='%23f5b83d'/%3E%3C/svg%3E";
 
+function resolveTitles(page) {
+  if (typeof page.title === 'object' && page.title !== null) {
+    return { th: plain(page.title.th), en: plain(page.title.en) };
+  }
+  const full = page.title === site.title ? site.title : `${page.title} | ${site.owner}`;
+  return { th: full, en: full };
+}
+
+function resolveOgImage(page, lang) {
+  if (page.ogImage) {
+    const [width, height] = page.ogImageSize ?? [1200, 630];
+    return { url: `${site.url}images/${page.ogImage}`, width, height };
+  }
+  if (page.id === 'freelance') {
+    const file = lang === 'en' ? 'og-freelance-en.png' : 'og-freelance.png';
+    return { url: `${site.url}images/${file}`, width: 1200, height: 630 };
+  }
+  return { url: `${site.url}images/og-cover.png`, width: 1200, height: 630 };
+}
+
 /**
  * A complete HTML document. Addresses that start with "/" are changed to fit the page's place on the
  * server by scripts/build.mjs.
@@ -21,13 +42,35 @@ const ICON =
  *   modules   every module of the page, so that the browser can fetch them all at once
  */
 export function renderDocument(page, { bootScript, bootStyle, modules }) {
-  const title = page.title === site.title ? site.title : `${page.title} | ${site.owner}`;
-  const description = plain(page.description.en);
-  const { isListed = true } = page;
-  const address = site.url + page.path.slice(1);
+  const isListed = page.isListed !== false;
+  const buildLang = currentBuildLanguage();
+  const lang = buildLang === 'en' ? 'en' : 'th';
+  const titles = resolveTitles(page);
+  const title = titles[lang];
+  const description = plain(page.description[lang]);
+  const thPath = page.path;
+  const thAddress = site.url + thPath.slice(1);
+  const enAddress = site.url + enPath(thPath).slice(1);
+  const address = lang === 'en' ? enAddress : thAddress;
+  const ogImage = resolveOgImage(page, lang);
+  const ogType = page.id === 'home' || page.id === 'about' ? 'profile' : 'website';
+  const ogLocale = lang === 'en' ? 'en_US' : 'th_TH';
+  const ogLocaleAlt = lang === 'en' ? 'th_TH' : 'en_US';
+  const jsonLd = isListed
+    ? structuredDataFor(page, {
+        lang,
+        address,
+        title,
+        description,
+        ogImage: ogImage.url,
+      })
+    : null;
+  const htmlAttrs = isListed
+    ? `lang="${lang}" data-theme="light" data-sidebar="shown"${page.skin ? ` data-skin="${page.skin}"` : ''}`
+    : `lang="th" data-dynamic-lang="true" data-theme="light" data-sidebar="shown" ${translated('data-page-title', titles)}`;
   const body = `
 <a class="skip-link" href="#content">${text(words.skipToContent)}</a>
-${topbar()}
+${topbar(page)}
 ${rail(page)}
 ${sidebar(page)}
 ${tabs()}
@@ -42,17 +85,40 @@ ${searchDialog()}
 ${viewer()}`;
 
   return `<!doctype html>
-<html lang="th" data-theme="light" data-sidebar="shown"${page.skin ? ` data-skin="${page.skin}"` : ''}>
+<html ${htmlAttrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
-${isListed ? `<link rel="canonical" href="${address}">` : '<meta name="robots" content="noindex">'}
-<meta property="og:type" content="website">
+<meta name="author" content="${escapeHtml(site.owner)}">
+${
+  isListed
+    ? `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="${address}">
+<link rel="alternate" hreflang="th" href="${thAddress}">
+<link rel="alternate" hreflang="en" href="${enAddress}">
+<link rel="alternate" hreflang="x-default" href="${enAddress}">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">`
+    : '<meta name="robots" content="noindex">'
+}
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${escapeHtml(site.owner)}">
+<meta property="og:locale" content="${ogLocale}">
+<meta property="og:locale:alternate" content="${ogLocaleAlt}">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 ${isListed ? `<meta property="og:url" content="${address}">` : ''}
+<meta property="og:image" content="${ogImage.url}">
+<meta property="og:image:width" content="${ogImage.width}">
+<meta property="og:image:height" content="${ogImage.height}">
+<meta property="og:image:alt" content="${escapeHtml(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHtml(title)}">
+<meta name="twitter:description" content="${escapeHtml(description)}">
+<meta name="twitter:image" content="${ogImage.url}">
+<meta name="twitter:image:alt" content="${escapeHtml(title)}">
+${jsonLd ? `<script type="application/ld+json">${jsonForScript(jsonLd)}</script>` : ''}
 <link rel="icon" href="${ICON}">
 <script>${bootScript}</script>
 <style>${bootStyle}</style>

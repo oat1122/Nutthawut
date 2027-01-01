@@ -13,104 +13,104 @@ export const profile = {
 // just above it, `full` in the bar at the bottom and at the end of a page, and `invitation` on the Contact page.
 export const lookingFor = {
   short: {
-    th: 'กำลังมองหางานเต็มเวลา|ในกรุงเทพฯ หรือทำงานทางไกล',
-    en: 'Looking for a full-time job,|in Bangkok or remote',
+    th: 'เปิดรับงานประจำ Full-time|กรุงเทพฯ หรือ Remote',
+    en: 'Open to full-time roles|Bangkok or remote',
   },
   full: {
-    th: 'กำลังมองหางาน|Full-stack เต็มเวลา|ในกรุงเทพฯ หรือทำงานทางไกล',
-    en: 'Looking for a full-time full-stack job,|in Bangkok or remote',
+    th: 'เปิดรับงานประจำ|Full-Stack Developer|กรุงเทพฯ หรือ Remote',
+    en: 'Open to full-time|full-stack roles in Bangkok or remote',
   },
   invitation: {
-    th: 'เปิดรับงานประจำ Full-stack developer ในกรุงเทพฯ หรือทำงานทางไกล',
-    en: 'Open to full-time full-stack roles, in Bangkok or remote.',
+    th: 'เปิดรับงานประจำ Full-Stack Developer ในกรุงเทพฯ หรือทำงานแบบ Remote',
+    en: 'Open to full-time full-stack roles in Bangkok or remote.',
   },
 };
 
 export const jobs = [
   {
-    years: { th: '2025 ถึงปัจจุบัน', en: '2025 to now' },
+    years: { th: '2025 – ปัจจุบัน', en: '2025 – present' },
     title: 'Full-Stack Developer and Team Lead, Thanaplus 153 (TNP)',
     place: { th: 'โรงงานผลิตเสื้อผ้าสั่งทำ กรุงเทพฯ', en: 'Custom clothing manufacturer, Bangkok' },
     text: {
-      th: 'ทำ ERP ของโรงงานเสื้อเองทั้งระบบ ตอนนี้มี 10 โมดูล มีคนใช้ทุกวันราว 40 คน ทำ CRM, AI, เว็บ และดูแลเซิร์ฟเวอร์ให้บริษัทด้วย พร้อมนำทีมพัฒนา 3 คน',
-      en: 'I built the ERP of a clothing factory myself. It now has ten modules, and about 40 people use it every day. I also build its CRM, AI and websites, run its servers, and lead a dev team of three.',
+      th: 'พัฒนา TNP-FormHelpers ERP (10 โมดูล ผู้ใช้งาน ~40 คน/วัน) พร้อมทำ CRM, ระบบ AI, เว็บไซต์, CI/CD และดูแลทีมพัฒนา 3 คน',
+      en: 'Built TNP-FormHelpers ERP for a garment factory (10 modules, ~40 daily users), plus CRM, AI tools, websites, CI/CD and a 3-person dev team.',
     },
     details: [
       {
-        th: 'นำทีม: แบ่งงานตามที่แต่ละคนถนัด สอนรุ่นน้อง และตรวจงานก่อนเปิดใช้ ผมเป็นคนเริ่ม 51 จาก 54 โปรเจกต์ของทีม และวางมาตรฐานโค้ดให้ทีมทำต่อ',
-        en: "Leading the team: I assign work by strengths, teach juniors and check work before launch. I started 51 of the team's 54 projects and set the coding standards the team builds on",
+        th: 'นำทีม: แบ่งงานตามความถนัด โค้ชทีม และ review งานก่อนขึ้นใช้งาน เริ่มโปรเจกต์ไป 51 จาก 54 โปรเจกต์ของทีม และวางมาตรฐานโค้ดให้ทีมใช้ร่วมกัน',
+        en: "Team lead: assign work by strengths, mentor developers and review changes before release. Started 51 of the team's 54 projects and set shared coding standards",
       },
       {
-        th: 'วางแผนผลิต: มีปฏิทินกับบอร์ดที่ลากงานได้ คิดคะแนนงานตามวิธีผลิต เซลส์กับผู้บริหารเห็นเลยว่าวันไหนงานแน่น',
-        en: 'Production planning: a calendar and a board where jobs can be dragged. Jobs get points by production method, so sales and managers can see how full each day is',
+        th: 'วางแผนผลิต: ปฏิทินและบอร์ดลากวาง คำนวณคะแนนโหลดงานตามวิธีผลิต เซลส์และผู้บริหารเห็นกำลังผลิตแต่ละวันได้ทันที',
+        en: 'Production planning: drag-and-drop calendar and board scoring jobs by production method so sales and managers can see daily capacity',
       },
       {
-        th: 'บัญชี: ใบเสนอราคาไปจนถึงใบเสร็จตามกฎหมายไทย รองรับ VAT หัก ณ ที่จ่าย และมัดจำ ตัวใหม่ทำบนฐานข้อมูลเดิม เลยไม่ต้องย้ายข้อมูล',
-        en: 'Accounting: quotation to receipt as Thai law requires, with VAT, withholding tax and deposits. The rebuilt version runs on the same database, so no data had to be moved',
+        th: 'บัญชี: ใบเสนอราคาถึงใบเสร็จตามกฎหมายไทย รองรับ VAT หัก ณ ที่จ่าย และมัดจำ ตัว Accounting v2 ต่อฐานข้อมูลเดิมโดยไม่ต้อง migrate ข้อมูล',
+        en: 'Accounting: Thai-compliant quotation-to-receipt workflow with VAT, withholding tax and deposits. Accounting v2 shares the existing database with zero migration',
       },
       {
-        th: 'ลูกค้าใหม่: แจกจากกองกลางให้เซลส์ แยกที่อยู่ลงแต่ละช่องให้เอง และแต่ละคนเห็นเฉพาะที่มีสิทธิ์',
-        en: 'New customers: handed out to sales from one shared list, addresses split into the right fields, and people see only what they are allowed to',
+        th: 'ลูกค้าใหม่: แจกลูกค้าจากคิวกลางให้เซลส์ แยกฟิลด์ที่อยู่อัตโนมัติ และจำกัดการมองเห็นตามสิทธิ์',
+        en: 'Lead distribution: assigns customers from a shared pool, parses address fields, and enforces role-based visibility',
       },
       {
-        th: 'งานขาย: เตือนให้โทรตาม เช็กลูกค้าซ้ำ และให้เซลส์สรุปงานของตัวเองได้',
-        en: 'Sales: follow-up reminders, duplicate checks, and a work summary each rep can write',
+        th: 'งานขาย: ระบบเตือนรอบโทร เช็กลูกค้าซ้ำ และหน้าสรุปงานสำหรับเซลส์',
+        en: 'Sales: follow-up reminders, duplicate detection, and rep work summaries',
       },
       {
-        th: 'ใบงาน: แพทเทิร์น ผ้า คอ งานปัก และไซซ์อยู่ในใบเดียว ออกเป็น PDF ภาษาไทย',
-        en: 'Worksheets: pattern, fabric, collar, embroidery and sizes on one sheet, exported as a Thai PDF',
+        th: 'ใบงาน: รวมแพทเทิร์น ผ้า คอ งานปัก และไซซ์ไว้ในใบเดียว ส่งออกเป็น PDF ภาษาไทย',
+        en: 'Worksheets: pattern, fabric, collar, embroidery and size breakdown in one sheet, exported as Thai PDF',
       },
       {
-        th: 'โมดูลอื่น: ติดตามงานผลิต รับเรื่องขอราคา คำนวณต้นทุน กำหนดสิทธิ์ดูหรือแก้ และระบบ HR (ลงเวลา ลางาน) ที่เพิ่งขึ้นเดือนธันวาคม 2026',
-        en: 'Other modules: production tracking, price requests, a cost calculator, access rights, and a new HR system for attendance and leave, deployed in December 2026',
+        th: 'โมดูลอื่น: ติดตามงานผลิต ใบขอราคา คำนวณต้นทุน ระบบสิทธิ์ และระบบ HR (ลงเวลา ลางาน) ที่ขึ้นใช้งานธันวาคม 2026',
+        en: 'Other modules: production tracking, price requests, cost calculator, permissions, and an HR attendance/leave module shipped in December 2026',
       },
       {
-        th: 'AI ของบริษัท: พนักงานถามข้อมูลใน ERP เป็นภาษาไทยได้ตามสิทธิ์ของตัวเอง ทีมขายตอบ LINE ในหน้าเดียวโดยมี AI ร่างให้ ย้ายแชตเก่าเข้ามาราว 519,000 ข้อความ',
-        en: 'Company AI: staff ask about ERP data in Thai, within their access rights. Sales answer LINE customers in one inbox with AI drafts. About 519,000 past messages were moved in',
+        th: 'thana-ai: ให้พนักงานถามข้อมูล ERP เป็นภาษาไทยตามสิทธิ์จริง พร้อมหน้าตอบ LINE ที่มี AI ร่างคำตอบ นำเข้าแชทเก่าราว 519,000 ข้อความ',
+        en: 'thana-ai: Thai natural-language ERP queries scoped by database permissions, plus a unified LINE inbox with AI reply drafts (~519,000 historical messages imported)',
       },
       {
-        th: 'CRM ทีมขาย: จัดเกรดลูกค้า เตือนว่าวันนี้ต้องโทรหาใคร และกันลูกค้าซ้ำ เปิดรายชื่อลูกค้าเร็วขึ้น 14 เท่า (วัดในเครื่องที่ใช้พัฒนา)',
-        en: 'Sales CRM: grades customers, shows who to call today and stops duplicates. The customer list opens 14 times faster (measured on a development machine)',
+        th: 'THANAplus CRM: จัดเกรดลูกค้า คิวโทรประจำวัน และกันลูกค้าซ้ำ เปิดรายชื่อลูกค้าเร็วขึ้น 14 เท่า (วัดในเครื่องพัฒนา)',
+        en: 'THANAplus CRM: customer grading, daily call queue and duplicate checks. Customer list loads 14× faster (measured locally)',
       },
       {
-        th: 'วิเคราะห์งานขายที่หลุด: ให้ AI อ่านแชตลูกค้ากว่า 17,000 ราย หาว่าขายไม่ได้เพราะอะไร ผลตรงกับที่คนอ่านเอง 93% จาก 88 งาน',
-        en: 'Lost-sales analysis: AI read chats from over 17,000 customers to find why sales were lost, and matched human reading on 93% of 88 jobs',
+        th: 'LINE Sales Analysis: ให้ AI อ่านแชทลูกค้ากว่า 17,000 รายเพื่อวิเคราะห์สาเหตุที่ปิดงานไม่ได้ แม่นยำ 93% เทียบกับคนอ่านเอง (ทดสอบ 88 งาน)',
+        en: 'LINE Sales Analysis: AI analysis across 17,000+ customer chats to identify lost-deal causes, matching human review on 93% of 88 jobs',
       },
       {
-        th: 'เว็บของบริษัท: ทำ thanaplus.com ใหม่แทน WordPress มีเครื่องมือออกแบบเสื้อ 3 มิติและหลังบ้าน แล้วทำเว็บโรงงานอีก 13 เว็บ เปิดใช้อยู่ทุกเว็บ',
-        en: 'Company websites: rebuilt thanaplus.com from WordPress with a 3D shirt designer and a back office, and built 13 factory websites, all live',
+        th: 'เว็บไซต์บริษัท: ทำ thanaplus.com ใหม่แทน WordPress พร้อมตัวออกแบบเสื้อ 3D และหลังบ้าน รวมถึงเว็บโรงงานอีก 13 เว็บที่เปิดใช้งานอยู่',
+        en: 'Company websites: rebuilt thanaplus.com off WordPress with a 3D shirt designer and back office, plus 13 live factory sites',
       },
       {
-        th: 'เซิร์ฟเวอร์: ดูแล 2 เครื่อง ราว 40 เว็บและแอป ย้าย 22 โดเมนไปเครื่องใหม่ในวันเดียวโดยข้อมูลครบ และทำล็อกอินเดียวที่ใช้ร่วมกัน 5 ระบบ',
-        en: 'Servers: I run two with about 40 sites and apps, moved 22 domains to a new one in a day with all data intact, and built one login shared by five systems',
+        th: 'Server & CI/CD: ดูแล 2 เซิร์ฟเวอร์ (~40 เว็บและแอป) ย้าย 22 โดเมนในวันเดียวข้อมูลครบ และทำ SSO ใช้ร่วมกัน 5 ระบบ',
+        en: 'Server & CI/CD: run 2 servers (~40 sites and apps), migrated 22 domains in a single day with zero data loss, and built shared SSO for 5 systems',
       },
       {
-        th: 'CI/CD: ตั้ง GitHub Actions ให้ 10 repo หลัก build นอก server แล้วให้ server แค่ดึงมาสลับ เว็บอื่นไม่ช้าตาม',
-        en: 'CI/CD: GitHub Actions for the 10 main repositories. Builds run off the server, which only pulls and swaps, so other sites are not slowed',
+        th: 'CI/CD: ตั้ง GitHub Actions ให้ 10 repo หลัก build นอกเซิร์ฟเวอร์ แล้วดึง image มาสลับ ไม่ให้กระทบเว็บอื่นบนเครื่อง',
+        en: 'CI/CD: GitHub Actions for the 10 main repos, building off-server so deployments only pull and swap without slowing other sites',
       },
     ],
   },
   {
-    years: { th: '2025 ถึงปัจจุบัน', en: '2025 to now' },
-    tag: { th: 'ทำควบคู่กับงานแรก', en: 'Alongside the first job' },
+    years: { th: '2025 – ปัจจุบัน', en: '2025 – present' },
+    tag: { th: 'ทำควบคู่', en: 'Concurrent' },
     title: 'Full-Stack Developer, Seoprime-th',
     place: { th: 'เอเจนซี่ SEO', en: 'SEO agency' },
     text: {
-      th: 'ทำระบบรายงาน SEO ที่เทียบเว็บลูกค้ากับคู่แข่ง ให้คนดูแลลูกค้าเรียกดูได้เอง ทำแชตบอต AI ช่วยตอบลูกค้า และดูแลงาน WordPress กับ SEO',
-      en: 'I built an SEO reporting system that account managers can run themselves to compare a client with its competitors, and an AI chatbot that helps answer customers. I also do WordPress and SEO work.',
+      th: 'พัฒนา SEO Report เทียบเว็บลูกค้ากับคู่แข่งให้ทีมดูแลลูกค้าใช้งานเอง ทำแชทบอต AI และดูแลงาน WordPress กับ SEO',
+      en: 'Built SEO Report for account managers to benchmark clients against competitors, built an AI chatbot, and handled WordPress and SEO work.',
     },
     details: [
       {
-        th: 'ระบบรายงานตรวจเว็บ 72 หัวข้อ ติดตามคู่แข่งทุกคืน สรุปด้วย AI แล้วส่งให้ลูกค้าเป็น PDF หรือลิงก์',
-        en: 'The reporting system runs 72 checks, tracks competitors every night, sums up with AI, and goes to clients as a PDF or a link',
+        th: 'SEO Report ตรวจเว็บ 72 หัวข้อ ติดตามคู่แข่งทุกคืน สรุปด้วย AI แล้วส่งออกเป็น PDF หรือลิงก์แชร์',
+        en: 'SEO Report runs 72 site checks, tracks competitors nightly, generates AI summaries, and exports to PDF or shareable links',
       },
       {
-        th: 'ทำแชตบอตด้วย LangChain กับ OpenAI และทำต้นแบบ RAG ที่ตอบคำถามจากเอกสาร PDF ภาษาไทย',
-        en: 'The chatbot runs on LangChain and OpenAI, and I made a RAG prototype that answers from Thai PDF documents',
+        th: 'แชทบอตใช้ LangChain และ OpenAI พร้อมต้นแบบ RAG ตอบคำถามจากไฟล์ PDF ภาษาไทย',
+        en: 'Built a LangChain/OpenAI chatbot plus a RAG prototype querying Thai PDF documents',
       },
       {
-        th: 'ปรับโครงสร้างเว็บ WordPress ของลูกค้า และดูว่าเว็บคู่แข่งทำอะไรไว้ เพื่อให้อันดับค้นหาดีขึ้น',
-        en: "Improving clients' WordPress sites and studying competing sites, so that clients rank higher in search",
+        th: 'ปรับโครงสร้าง WordPress และวิเคราะห์เว็บคู่แข่งเพื่อช่วยเพิ่มอันดับค้นหา',
+        en: 'WordPress structural tuning and competitor analysis to improve search rankings',
       },
     ],
   },
@@ -118,45 +118,45 @@ export const jobs = [
     years: { th: '2024', en: '2024' },
     title: 'Web Developer Intern, Swift Dynamics',
     text: {
-      th: 'ทำเว็บให้บริษัทผู้ผลิตด้วย Astro แล้วใช้ Docker นำขึ้นเซิร์ฟเวอร์ เป็นงานแรกที่ได้ทำเองครบทุกขั้น',
-      en: "I built a manufacturer's website with Astro and put it on a server with Docker. It was the first job where I did every step myself.",
+      th: 'พัฒนาเว็บให้บริษัทผู้ผลิตด้วย Astro และ deploy ด้วย Docker เป็นงานแรกที่รับผิดชอบครบตั้งแต่เขียนโค้ดจนขึ้นเซิร์ฟเวอร์',
+      en: 'Built a manufacturer website with Astro and deployed it via Docker — my first end-to-end production ship.',
     },
   },
   {
     years: { th: 'ปริญญาตรี', en: 'Degree' },
     title: 'B.Sc. Computer Science',
     place: { th: 'มหาวิทยาลัยราชภัฏเพชรบูรณ์', en: 'Phetchabun Rajabhat University' },
-    text: { th: 'วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์ เกรด 3.37', en: 'GPA 3.37' },
+    text: { th: 'วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์ GPA 3.37', en: 'GPA 3.37' },
   },
 ];
 
 export const waysOfWorking = [
   {
-    title: { th: 'ทำแล้วเอาไปให้ลองใช้', en: 'I bring it back for people to try' },
+    title: { th: 'ทำและปรับจากผู้ใช้จริง', en: 'Ship and iterate with users' },
     text: {
-      th: 'ผมถามก่อนว่าติดตรงไหน ทำเสร็จก็เอากลับไปให้ลอง แล้วปรับจนคนที่ใช้งานจริงบอกว่าใช้ได้',
-      en: "I ask what gets in people's way, build something, take it back for them to try, and adjust it until they say it works.",
+      th: 'เริ่มจากปัญหาที่เจอหน้างาน ทำเวอร์ชันแรกให้ลองใช้ แล้วปรับแก้ตาม feedback จนใช้งานได้จริง',
+      en: 'Start from the actual workflow bottleneck, ship a working version for review, and iterate from feedback.',
     },
   },
   {
-    title: { th: 'ทำเองได้ทั้งระบบ', en: 'I can build every part' },
+    title: { th: 'รับผิดชอบได้ทั้งระบบ', en: 'Full-stack ownership' },
     text: {
-      th: 'ออกแบบฐานข้อมูล ทำหลังบ้านกับหน้าเว็บ เอาขึ้นเซิร์ฟเวอร์ แล้วคอยแก้เวลามีปัญหา ERP โรงงานเสื้อผมก็ทำเองแบบนี้',
-      en: 'I design the database, build the back end and the web pages, put it on a server, and fix it when there is a problem. I built the factory ERP that way, on my own.',
+      th: 'ออกแบบฐานข้อมูล เขียน Backend ทำ Frontend ขึ้นเซิร์ฟเวอร์ และดูแลแก้ปัญหาหลังเปิดใช้ TNP-FormHelpers ERP ทำในรูปแบบนี้ครบทุกชั้น',
+      en: 'Database design, backend, frontend, deployment and ongoing fixes — TNP-FormHelpers ERP was built end to end this way.',
     },
   },
   {
-    title: { th: 'เปลี่ยนเครื่องมือตามงานได้', en: 'I change tools to suit the job' },
+    title: { th: 'เลือกเครื่องมือตามงาน', en: 'Right tool for the job' },
     text: {
-      th: 'ตอนฝึกงานใช้ Astro กับ Docker พอมาทำ ERP ก็ใช้ Laravel กับ React งานหลังจากนั้นใช้ Next.js, NestJS, Go, Python และ Rust',
-      en: 'As an intern I used Astro and Docker. For the ERP I used Laravel and React. Since then I have built things with Next.js, NestJS, Go, Python and Rust.',
+      th: 'ตอนฝึกงานใช้ Astro กับ Docker งาน ERP ใช้ Laravel กับ React งานถัดมาขยายไป Next.js, NestJS, Go, Python และ Rust',
+      en: 'Started with Astro and Docker, built the ERP on Laravel and React, then moved across Next.js, NestJS, Go, Python and Rust as projects demanded.',
     },
   },
   {
-    title: { th: 'ดูแลทีม และยังเขียนโค้ดเอง', en: 'I look after a team and still code' },
+    title: { th: 'ดูแลทีมและยังเขียนโค้ดเอง', en: 'Hands-on team lead' },
     text: {
-      th: 'ผมดูแลทีมพัฒนา 3 คน และยังเป็นคนเขียนโค้ดหลักของ ERP อยู่',
-      en: 'I look after a dev team of three and am still the main developer of the ERP.',
+      th: 'ดูแลทีมพัฒนา 3 คน ควบคู่กับเป็นคนเขียนโค้ดหลักของระบบ ERP',
+      en: 'Manage a 3-person dev team while remaining the primary developer on the ERP.',
     },
   },
 ];
@@ -167,45 +167,45 @@ export const sideProjects = [
     icon: 'icon-game',
     title: { th: 'Game Hub', en: 'Game Hub' },
     text: {
-      th: 'เว็บเกม มีจัดอันดับ เปิดแผ่นป้ายทายภาพ และทายเสียง',
-      en: 'A site for making tier lists and playing picture and sound guessing games',
+      th: 'เว็บเกมทำ Tier List เปิดแผ่นป้ายทายภาพ และทายเสียง',
+      en: 'Web games for tier lists, picture reveals and sound guessing',
     },
   },
   {
     icon: 'icon-shop',
     title: { th: 'ร้านค้าออนไลน์', en: 'Online shops' },
     text: {
-      th: 'หน้าร้าน Next.js ที่ลองต่อกับหลังบ้านสามแบบ คือ NestJS, Go และ Laravel',
-      en: 'Next.js storefronts, tried with three back ends: NestJS, Go and Laravel',
+      th: 'หน้าร้าน Next.js เชื่อมต่อ Backend 3 แบบ: NestJS, Go และ Laravel',
+      en: 'Next.js storefronts tested against NestJS, Go and Laravel backends',
     },
   },
   {
     icon: 'icon-house',
     title: { th: 'เว็บอสังหาริมทรัพย์', en: 'Property listings' },
     text: {
-      th: 'รวมประกาศขายและเช่า ทำด้วย Next.js กับ TanStack Query',
-      en: 'Listings site built with Next.js and TanStack Query',
+      th: 'เว็บรวมประกาศขายและเช่า พัฒนาด้วย Next.js และ TanStack Query',
+      en: 'Sales and rental listings built with Next.js and TanStack Query',
     },
   },
   {
     icon: 'icon-finger',
-    title: { th: 'เครื่องสแกนนิ้วกับงาน HR', en: 'Fingerprint data for HR' },
+    title: { th: 'ดึงข้อมูลสแกนนิ้วเข้า HR', en: 'Fingerprint sync for HR' },
     text: {
-      th: 'ดึงข้อมูลจากเครื่องสแกนนิ้วแบบเรียลไทม์ส่งต่อให้ระบบ HR เขียนด้วย Python',
-      en: 'Reads a fingerprint scanner in real time and passes the data to an HR system, in Python',
+      th: 'สคริปต์ Python ดึงเวลาเข้าออกงานจากเครื่องสแกนนิ้วแบบเรียลไทม์ส่งเข้าระบบ HR',
+      en: 'Python service streaming fingerprint scanner logs into an HR system in real time',
     },
   },
   {
     icon: 'icon-link',
-    title: { th: 'ย่อลิงก์และสร้าง QR', en: 'Short links and QR codes' },
-    text: { th: 'มีสถิติการใช้งานให้ดูด้วย เขียนด้วย Go', en: 'Also keeps usage statistics. Written in Go' },
+    title: { th: 'ระบบย่อลิงก์และสร้าง QR', en: 'URL shortener & QR' },
+    text: { th: 'เขียนด้วย Go พร้อมหน้าสถิติการใช้งาน', en: 'Built in Go with click statistics' },
   },
   {
     icon: 'icon-chart',
-    title: { th: 'ฝึกวิเคราะห์ข้อมูล', en: 'Data practice' },
+    title: { th: 'โปรเจกต์ Data และ BI', en: 'Data & BI projects' },
     text: {
-      th: 'แยกชนิดมะเร็งสมอง วิเคราะห์ข้อมูล Titanic พรีเมียร์ลีก และรถ F1 และทำแดชบอร์ด Netflix ด้วย Power BI',
-      en: 'Classifying brain cancer types, analysing Titanic, Premier League and F1 car data, and a Netflix dashboard in Power BI',
+      th: 'จำแนกชนิดมะเร็งสมอง วิเคราะห์ข้อมูล Titanic, พรีเมียร์ลีก, F1 และแดชบอร์ด Netflix บน Power BI',
+      en: 'Brain cancer classification, Titanic/Premier League/F1 analysis, and a Netflix Power BI dashboard',
     },
   },
 ];

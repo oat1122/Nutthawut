@@ -78,7 +78,7 @@ export const toolsPage = () => {
   return {
     id: page.id,
     path: page.path,
-    title: page.name.en,
+    title: toolsWords.seoTitle,
     description: toolsWords.description,
     script: 'tools',
     body: html`

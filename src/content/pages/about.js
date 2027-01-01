@@ -2,12 +2,17 @@
 import { profile } from '../profile.js';
 
 export const aboutWords = {
-  introduction: {
-    th: `ผมชื่อ${profile.thaiName} เป็น Full-Stack Developer ในกรุงเทพฯ ทำงานมาประมาณ ${profile.yearsOfExperience} ปี งานหลักคือ ERP ของโรงงานเสื้อ นอกจากนั้นก็ทำ CRM ให้ทีมขาย AI ให้พนักงานถามข้อมูลบริษัท และระบบรายงาน SEO`,
-    en: `I'm Nutthawut, a full-stack developer in Bangkok with about ${profile.yearsOfExperience} years of experience. My main work is the ERP for a clothing factory. I have also built a CRM for a sales team, an AI assistant for company staff and an SEO reporting system.`,
+  seoTitle: {
+    th: 'เกี่ยวกับณัฐวุฒิ โพธิ์ศรีทอง — ประสบการณ์ Full-Stack Developer และ Team Lead',
+    en: 'About Nutthawut Phosrithong — Full-Stack Developer & Team Lead',
   },
-  title: { th: 'ฟังคนหน้างานก่อน|แล้วค่อยออกแบบระบบ', en: 'I listen first,|then design the system' },
+  introduction: {
+    th: `${profile.thaiName} — Full-Stack Developer ในกรุงเทพฯ ประสบการณ์ราว ${profile.yearsOfExperience} ปี งานหลักคือ TNP-FormHelpers ERP ของโรงงานเสื้อ รวมถึง THANAplus CRM, thana-ai และ SEO Report`,
+    en: `Nutthawut Phosrithong — full-stack developer in Bangkok with about ${profile.yearsOfExperience} years of experience. Core work includes TNP-FormHelpers ERP, THANAplus CRM, thana-ai and SEO Report.`,
+  },
+  title: { th: 'เก็บโจทย์จากหน้างาน|แล้วออกแบบระบบให้ใช้ได้จริง', en: 'Requirements first,|then practical systems' },
   jobs: { th: 'ประสบการณ์และการศึกษา', en: 'Experience and education' },
-  howIWork: { th: 'วิธีทำงานของผม', en: 'How I work' },
+  howIWork: { th: 'วิธีทำงาน', en: 'How I work' },
   sideProjects: { th: 'งานฟรีแลนซ์และโปรเจกต์ส่วนตัว', en: 'Freelance and personal projects' },
+  seeFreelance: { th: 'ดูบริการรับงานฟรีแลนซ์', en: 'See freelance services' },
 };

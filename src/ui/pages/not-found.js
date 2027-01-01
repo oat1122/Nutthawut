@@ -8,7 +8,7 @@ import { html } from '../html.js';
 export const notFoundPage = () => ({
   id: 'not-found',
   path: '/404.html',
-  title: 'Page not found',
+  title: notFoundWords.seoTitle,
   isListed: false,
   description: notFoundWords.description,
   body: html`

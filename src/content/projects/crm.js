@@ -4,20 +4,20 @@ export default {
   logo: 'nextdotjs',
   status: 'production',
   statusLabel: { th: 'ใช้งานจริง', en: 'In production' },
-  team: { th: 'ทำร่วมกับนักพัฒนาอีกหนึ่งคน', en: 'Built with one other developer' },
+  team: { th: 'พัฒนาร่วมกับทีม (2 คน)', en: 'Built with one other developer' },
   tag: {
-    th: 'CRM ทีมขาย เปิดมาก็รู้ว่าวันนี้ต้องโทรหาใครก่อน',
-    en: 'Sales CRM that shows each rep who to call first today',
+    th: 'ระบบ CRM ทีมขาย จัดเกรดลูกค้าและเรียงคิวโทรติดตามประจำวัน',
+    en: 'Sales CRM with customer grading and daily follow-up queues',
   },
   question: { th: 'วันนี้เซลส์ควรโทรหาใครก่อน', en: 'Who should a sales rep call first today?' },
-  answer: { th: 'คนที่เลยกำหนดนานสุดอยู่บนสุดของคิว', en: 'The most overdue customer is at the top of the queue.' },
+  answer: { th: 'รายที่เลยกำหนดนานสุดอยู่บนสุดของคิว', en: 'Most overdue customers surface at the top of the queue.' },
   problem: {
-    th: 'ทีมขายดูแลลูกค้าหลายช่องทางพร้อมกัน ระบบนี้ทำมาเพื่อไม่ให้ลูกค้าที่ถึงรอบโทรหลุดหาย เดิมโน้ตลูกค้ามีช่องเดียว บันทึกใหม่ทับของเก่า ย้อนดูไม่ได้ว่าใครคุยอะไรไว้เมื่อไร',
-    en: 'The sales team looks after customers from several channels, and this system is there so nobody due for a call gets missed. Customer notes used to be one field that each save overwrote, so there was no way to see who said what, or when.',
+    th: 'ทีมขายดูแลลูกค้าจากหลายช่องทางพร้อมกัน แต่เดิมโน้ตลูกค้ามีเพียงช่องเดียว บันทึกใหม่ทับของเก่า ทำให้ย้อนดูประวัติการคุยไม่ได้ และพลาดรอบโทรติดตาม',
+    en: 'Sales reps handle customers from multiple channels, but notes used to live in a single field that got overwritten on every save — losing conversation history and follow-up tracking.',
   },
   built: {
-    th: 'ลูกค้าแต่ละเกรดมีรอบติดตามของตัวเอง พอจดผลการคุย ระบบเก็บลง timeline แล้วนับรอบถัดไปให้ หน้าแรกดึงรายที่เลยกำหนดนานสุดขึ้นมาก่อน ในแอปเดียวกันมีสมุดโน้ตสำหรับลีดใหม่ คำขอราคาที่ส่งให้ฝ่ายผลิต และการโอนลูกค้าข้ามทีม',
-    en: 'I built it so each customer grade has its own follow-up cycle. When a rep logs a call, the note goes on the timeline and the next due date is set, and the dashboard puts the most overdue customers first. The same app also holds the lead notebook, price requests to production and customer transfers between teams.',
+    th: 'กำหนดรอบติดตามแยกตามเกรดลูกค้า เมื่อบันทึกผลการคุยระบบจะเก็บลง timeline และตั้งวันครบกำหนดรอบถัดไป หน้าแดชบอร์ดเรียงรายที่เลยกำหนดนานสุดขึ้นก่อน พร้อมสมุดโน้ตลีดใหม่ คำขอราคาส่งฝ่ายผลิต และการโอนลูกค้าข้ามทีม',
+    en: 'Each customer grade has its own follow-up cycle. Logged calls append to a timeline and compute the next due date, while the dashboard surfaces overdue customers first alongside a lead notebook, production price requests and cross-team transfers.',
   },
   audience: {
     th: 'เซลส์และหัวหน้าทีมขาย ฝ่ายผลิตที่ตีราคา และผู้จัดการ',

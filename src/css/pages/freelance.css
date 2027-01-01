@@ -1,0 +1,413 @@
+/* Freelance services page ("สารพัดรับจ้างสาย Tech"). */
+.freelance-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 36px 48px;
+  align-items: center;
+  padding: 28px 0 12px;
+}
+.freelance-hero__kicker {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  margin-bottom: 10px;
+}
+.freelance-hero__copy .heading-1 {
+  font-size: clamp(30px, 2.75vw, 42px);
+  line-height: 1.24;
+}
+:root[lang='th'] .freelance-hero__copy .heading-1 {
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.38;
+}
+.freelance-hero__copy .lead {
+  margin-top: 14px;
+}
+.freelance-hero__copy .button-row {
+  margin-top: 22px;
+}
+
+.freelance-board {
+  --drawing-accent: var(--color-accent);
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  padding: 16px;
+}
+.freelance-board__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.freelance-board__pause {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  background: var(--color-bg);
+}
+.freelance-board__pause:hover {
+  border-color: var(--color-text);
+}
+.freelance-board__pause .icon--play,
+.freelance-board.is-paused .freelance-board__pause .icon--pause {
+  display: none;
+}
+.freelance-board.is-paused .freelance-board__pause .icon--play {
+  display: block;
+}
+.freelance-board__canvas {
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  padding: 10px 8px;
+}
+.freelance-board__canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.freelance-board__flow {
+  margin-top: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-soft);
+}
+.freelance-board__lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.freelance-board__lane {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  background: var(--color-bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  text-align: center;
+}
+.freelance-board__lane:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+.freelance-board__lane.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.freelance-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--color-line);
+}
+.freelance-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-left: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-line);
+  margin: -1px 0 0 -1px;
+}
+.freelance-card__top {
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+.freelance-card__summary {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+}
+.freelance-card__body {
+  padding: 16px 22px;
+  flex: 1;
+}
+.freelance-card__label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-faint);
+  margin-bottom: 6px;
+}
+.freelance-card__list {
+  display: grid;
+  gap: 6px;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  list-style: disc;
+}
+.freelance-card__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--color-text-soft);
+}
+.freelance-card__tools li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.freelance-card__tools .logo {
+  width: 14px;
+  height: 14px;
+}
+.freelance-card__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--color-line);
+}
+.freelance-card__proof div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 14px;
+}
+.freelance-card__pick {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.freelance-card__pick.is-picked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.brief-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  border: 1px solid var(--color-line);
+}
+.brief-builder__controls {
+  padding: 22px;
+  display: grid;
+  gap: 20px;
+}
+.brief-builder__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+.brief-builder__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.brief-chip {
+  min-height: 38px;
+  padding: 6px 13px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-soft);
+  text-align: left;
+}
+.brief-chip:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+.brief-chip[aria-pressed='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+.brief-builder__output {
+  padding: 22px;
+  border-left: 1px solid var(--color-line);
+  background: var(--color-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.brief-builder__preview {
+  flex: 1;
+  min-height: 220px;
+  padding: 16px;
+  margin: 0;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  font: 14px/1.7 var(--font-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.freelance-process {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--color-line);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.freelance-process li {
+  padding: 20px;
+  border-left: 1px solid var(--color-line);
+  margin-left: -1px;
+}
+.freelance-process em {
+  display: inline-block;
+  font: 600 13px/1 var(--font-mono);
+  font-style: normal;
+  color: var(--color-text-faint);
+  margin-bottom: 10px;
+}
+.freelance-process p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-text-soft);
+}
+.freelance-ownership {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-panel);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.freelance-faqs {
+  border-top: 1px solid var(--color-line);
+}
+.freelance-faq {
+  border-bottom: 1px solid var(--color-line);
+}
+.freelance-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.freelance-faq summary::-webkit-details-marker {
+  display: none;
+}
+.freelance-faq summary b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.freelance-faq summary .icon {
+  flex: none;
+  transition: transform 0.2s var(--ease-out);
+}
+.freelance-faq[open] summary .icon {
+  transform: rotate(180deg);
+}
+.freelance-faq__body {
+  padding: 0 0 18px;
+  color: var(--color-text-soft);
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* small computer */
+@media (max-width: 1240px) and (min-width: 900px) {
+  .freelance-hero,
+  .brief-builder {
+    grid-template-columns: 1fr;
+  }
+  .brief-builder__output {
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .freelance-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .freelance-process li {
+    border-top: 1px solid var(--color-line);
+    margin-top: -1px;
+  }
+}
+
+/* phone and small tablet */
+@media (max-width: 899px) {
+  .freelance-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 18px;
+  }
+  .freelance-board {
+    margin: 0 calc(var(--page-padding) * -1);
+    border-width: 1px 0;
+  }
+  .freelance-board__pause {
+    width: 44px;
+    height: 44px;
+  }
+  .freelance-board__lane {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .freelance-services {
+    grid-template-columns: 1fr;
+    margin: 0 calc(var(--page-padding) * -1);
+    border-width: 1px 0;
+  }
+  .freelance-card {
+    border-left: 0;
+    margin-left: 0;
+  }
+  .freelance-card__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .freelance-card__pick {
+    height: 46px;
+    justify-content: center;
+  }
+  .brief-builder {
+    grid-template-columns: 1fr;
+    margin: 0 calc(var(--page-padding) * -1);
+    border-width: 1px 0;
+  }
+  .brief-chip {
+    min-height: 44px;
+  }
+  .brief-builder__output {
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .brief-builder__output .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .freelance-process {
+    grid-template-columns: 1fr;
+  }
+  .freelance-process li {
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+    margin: -1px 0 0;
+  }
+  .freelance-faq summary {
+    min-height: 52px;
+  }
+}

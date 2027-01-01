@@ -1,3 +1,4 @@
+import { freelanceServices } from '../../content/pages/freelance.js';
 import { words } from '../../content/interface.js';
 import { projects } from '../../content/projects/index.js';
 import { mainTools } from '../../content/tools.js';
@@ -58,8 +59,20 @@ export const searchIndex = () => [
     id: section.id,
     name: `${section.name.th} ${section.name.en}`,
     tools: section.keywords,
-    summary: '',
-    text: '',
+    summary:
+      section.id === 'freelance'
+        ? freelanceServices
+            .flatMap((service) => [service.title.th, service.title.en])
+            .map(plain)
+            .join(' ')
+        : '',
+    text:
+      section.id === 'freelance'
+        ? freelanceServices
+            .flatMap((service) => [service.summary.th, service.summary.en])
+            .map(plain)
+            .join(' ')
+        : '',
   })),
   ...projects.map((project) => ({
     id: project.id,

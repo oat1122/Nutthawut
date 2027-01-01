@@ -3,9 +3,13 @@ export const site = {
   url: 'https://oat1122.github.io/Nutthawut/',
   owner: 'Nutthawut Phosrithong',
   title: 'Nutthawut Phosrithong, full-stack developer',
+  seoTitle: {
+    th: 'ณัฐวุฒิ โพธิ์ศรีทอง (Nutthawut) — Full-Stack Developer รับทำระบบ ERP, เว็บ และ AI',
+    en: 'Nutthawut Phosrithong — Full-Stack Developer · ERP, Web, AI & SEO',
+  },
   description: {
-    th: 'พอร์ตของณัฐวุฒิ โพธิ์ศรีทอง Full-Stack Developer ในกรุงเทพฯ ผู้พัฒนา ERP ที่โรงงานเสื้อใช้ทุกวัน',
-    en: 'Portfolio of Nutthawut Phosrithong, a full-stack developer in Bangkok who built the ERP a clothing factory uses every day.',
+    th: 'พอร์ตของณัฐวุฒิ โพธิ์ศรีทอง Full-Stack Developer ในกรุงเทพฯ ผู้พัฒนา TNP-FormHelpers ERP และรับงานฟรีแลนซ์ทำระบบ ERP CRM เว็บไซต์บริษัท AI Chatbot และ Technical SEO',
+    en: 'Portfolio of Nutthawut Phosrithong, a full-stack developer in Bangkok who built TNP-FormHelpers ERP and takes freelance ERP, CRM, web, AI and Technical SEO projects.',
   },
 };
 
@@ -17,6 +21,13 @@ export const sections = [
     path: '/work/',
     name: { th: 'ผลงาน', en: 'Work' },
     keywords: 'projects portfolio website เว็บ โปรเจกต์',
+  },
+  {
+    id: 'freelance',
+    path: '/freelance/',
+    name: { th: 'รับงาน', en: 'Hire' },
+    keywords:
+      'freelance hire services contractor consultant ฟรีแลนซ์ รับงาน รับจ้าง สารพัดรับจ้าง รับทำเว็บ รับทำระบบ erp crm ai chatbot rag seo aio geo vps docker แก้บั๊ก',
   },
   {
     id: 'blood',
@@ -39,14 +50,16 @@ export const sections = [
   },
 ];
 
+export const enPath = (path) => (path === '/' ? '/en/' : `/en${path}`);
+
 export const sectionById = (id) => sections.find((section) => section.id === id);
 
 // The order here is the order of the groups in the project list.
 export const statuses = [
-  { id: 'production', name: { th: 'ใช้งานจริงแล้ว', en: 'Live and in use' } },
-  { id: 'internal', name: { th: 'ใช้ภายใน', en: 'Internal tools' } },
-  { id: 'prototype', name: { th: 'ต้นแบบ', en: 'Prototypes' } },
-  { id: 'learning', name: { th: 'ทำเพื่อเรียนรู้', en: 'Made to learn' } },
+  { id: 'production', name: { th: 'ใช้งานจริง', en: 'Production' } },
+  { id: 'internal', name: { th: 'ใช้ภายใน', en: 'Internal' } },
+  { id: 'prototype', name: { th: 'ต้นแบบ', en: 'Prototype' } },
+  { id: 'learning', name: { th: 'โปรเจกต์ทดลอง', en: 'Learning' } },
 ];
 
 // Addresses of the previous version of this site, and where they lead now.

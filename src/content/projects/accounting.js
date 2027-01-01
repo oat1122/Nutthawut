@@ -4,23 +4,23 @@ export default {
   logo: 'mariadb',
   status: 'internal',
   statusLabel: { th: 'ใช้ภายใน', en: 'Internal tool' },
-  team: { th: 'ทำร่วมกับทีม เป็นคนเขียนหลัก', en: 'Team project, main developer' },
+  team: { th: 'งานทีม (ผู้พัฒนาหลัก)', en: 'Team project, lead developer' },
   tag: {
-    th: 'ระบบบัญชีตัวใหม่ ออกเอกสารขายง่ายขึ้น โดยใช้สูตรเงินเดิม',
-    en: 'Accounting rewrite: simpler sales documents, same money rules',
+    th: 'ระบบบัญชีเวอร์ชันใหม่ ปรับ UX การออกเอกสารขาย โดยใช้สูตรคำนวณเดิม',
+    en: 'Rebuilt accounting UI simplifying sales documents on the existing database and rules',
   },
-  question: { th: 'วันนี้ฝ่ายบัญชีต้องทำใบไหนต่อ', en: 'Which document should accounting deal with next?' },
+  question: { th: 'วันนี้ฝ่ายบัญชีต้องจัดการเอกสารใบไหนต่อ', en: 'Which document needs action next?' },
   answer: {
-    th: 'งานที่รอทั้งหมดอยู่หน้าเดียว แต่ละแถวบอกขั้นต่อไป',
-    en: 'Everything waiting is on one page, and each row says what to do next.',
+    th: 'รวมงานที่ค้างทั้งหมดในหน้าเดียว พร้อมปุ่มดำเนินการขั้นถัดไป',
+    en: 'All pending documents in one inbox, each row showing the next step.',
   },
   problem: {
-    th: 'ระบบบัญชีเดิมทำงานได้ครบ แต่ใช้ยากสำหรับคนที่ไม่ถนัด IT ฟอร์มใบเสนอราคามีกว่า 30 ช่อง กระจายอยู่ 5 แท็บ และมีตัวเลขเงินบนจอตั้งแต่ 8 ตัวขึ้นไป',
-    en: 'The old accounting system did the job but was hard for people who are not technical. Its quotation form had more than 30 fields across 5 tabs, with 8 or more money figures on screen.',
+    th: 'ระบบบัญชีเดิมทำงานครบแต่ใช้งานยาก ฟอร์มใบเสนอราคามีกว่า 30 ช่องกระจาย 5 แท็บ และมีตัวเลขเงินบนหน้าจอ 8 ช่องขึ้นไป',
+    en: 'The legacy accounting module worked but was hard to navigate — quotations spread 30+ fields across 5 tabs with 8+ money totals on screen.',
   },
   built: {
-    th: 'ทำหน้าจอใหม่ตั้งแต่ใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จ ไปจนถึงใบส่งของ และมีหน้า "งานเข้า" ที่บอกว่าใบไหนรอใครทำอะไรต่อ ระบบต่อฐานข้อมูลเดิมโดยตรง จึงใช้ข้อมูลร่วมกับระบบเก่าได้ ส่วนสูตรเงินย้ายจาก Laravel มาเป็น TypeScript และล็อกแถวตอนออกเลขเอกสารเพื่อกันเลขชนกัน',
-    en: 'I rebuilt the flow from quotation to invoice, receipt and delivery note, plus a work inbox that shows what each document is waiting for. It connects straight to the existing database, so it shares data with the old system. I ported the money rules from Laravel to TypeScript and lock the row when a document number is issued so numbers do not clash.',
+    th: 'ออกแบบหน้าจอใหม่ตั้งแต่ใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จ จนถึงใบส่งของ และหน้า “งานเข้า” ที่บอกสถานะค้างของแต่ละใบ เชื่อมฐานข้อมูลเดิมโดยตรงไม่ต้อง migrate ย้ายสูตรคำนวณจาก Laravel เป็น TypeScript และล็อกแถวตอนออกเลขเอกสารกันเลขซ้ำ',
+    en: 'Rebuilt the quotation-to-receipt flow and added a work inbox for pending documents. Connects directly to the existing database with zero migration, ports money calculations from Laravel to TypeScript, and locks rows during document numbering to prevent collisions.',
   },
   audience: { th: 'ฝ่ายขาย ฝ่ายบัญชี และหัวหน้าในบริษัท', en: 'In-house sales, accounting and managers' },
   features: [

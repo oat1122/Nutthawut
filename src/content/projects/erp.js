@@ -5,28 +5,28 @@ export default {
   status: 'production',
   statusLabel: { th: 'ใช้งานจริง', en: 'In production' },
   team: {
-    th: 'ผมสร้างเองตั้งแต่ต้นจนจบ|ตอนนี้ดูแลทีม 3 คน',
-    en: 'I built it end to end,|and now look after a team of three',
+    th: 'พัฒนาเองตั้งแต่ต้นจนจบ|ปัจจุบันดูแลทีม 3 คน',
+    en: 'Built end to end,|now leading a team of three',
   },
   tag: {
-    th: 'ERP โรงงานเสื้อ คุมงานตั้งแต่รับออเดอร์จนออกบิล',
-    en: 'ERP for a garment factory, from the first order to the invoice',
+    th: 'ระบบ ERP โรงงานเสื้อ ครบวงจรตั้งแต่รับออเดอร์จนออกบิล',
+    en: 'Garment factory ERP covering orders through invoicing',
   },
   question: {
     th: 'เดือนนี้โรงงานต้องผลิตงานไหน วันไหนบ้าง',
-    en: 'What does the factory have to make this month, and when?',
+    en: 'What is scheduled for production this month?',
   },
   answer: {
-    th: 'ปฏิทินเดียวเห็นทุกงาน แยกสีตามวิธีผลิต',
-    en: 'One calendar shows every job, coloured by production method.',
+    th: 'ปฏิทินเดียวรวมทุกงาน แยกสีตามวิธีผลิต',
+    en: 'One calendar covering every job, color-coded by method.',
   },
   problem: {
-    th: 'เสื้อสั่งผลิตหนึ่งงานต้องผ่านเซลส์ กราฟิก ฝ่ายผลิต และบัญชี ทุกฝ่ายใช้สเปก จำนวน และวันส่งชุดเดียวกัน ถ้าต้องคีย์ข้อมูลใหม่ทุกขั้น งานจะซ้ำและตัวเลขเริ่มไม่ตรงกัน ระบบนี้มีไว้ตัดปัญหานั้น',
-    en: 'One custom-shirt order passes through sales, graphics, production and accounting, and they all need the same spec, quantity and due date. Typing it again at every step means duplicate work and numbers that stop matching, and this system is there to prevent that.',
+    th: 'ออเดอร์เสื้อสั่งผลิตหนึ่งงานผ่านทั้งเซลส์ กราฟิก ฝ่ายผลิต และบัญชี ซึ่งต้องใช้สเปก จำนวน และวันส่งชุดเดียวกัน ถ้ากรอกข้อมูลซ้ำทุกขั้นตอนจะเกิดงานซ้ำและตัวเลขไม่ตรงกัน',
+    en: 'A single custom-shirt order moves across sales, graphics, production and accounting using the same spec, quantity and due date. Re-entering data at each stage causes duplicate work and mismatched figures.',
   },
   built: {
-    th: 'เว็บเดียวรวม 10 โมดูล ตั้งแต่ลูกค้า ขอราคา ใบงาน แผนผลิต ไปจนถึงใบเสนอราคาและใบส่งของ ใบงานเก็บสเปกผ้า ไซซ์ และงานสกรีนไว้ที่เดียว แล้วออก PDF ให้หน้างานใช้ต่อ ส่วนโมดูลวางแผนผลิต (MaxSupply) เอางานขึ้นปฏิทินกับบอร์ด ดูได้ว่างานไหนผลิตช่วงไหนและใกล้ครบกำหนด',
-    en: 'One web app with 10 modules, covering customers, pricing requests, worksheets, production planning, quotations and delivery notes. A worksheet keeps the fabric, sizes and print spec in one place and exports a PDF for the shop floor. The production planning module, MaxSupply, puts those jobs on a calendar and a board, so planners can see what runs when and what is due soon.',
+    th: 'รวม 10 โมดูลไว้ในเว็บเดียว ตั้งแต่ลูกค้า ใบขอราคา ใบงาน แผนผลิต ไปจนถึงใบเสนอราคาและใบส่งของ ใบงานเก็บสเปกผ้า ไซซ์ และงานสกรีนไว้จุดเดียวแล้วส่งออก PDF ให้หน้างาน ส่วนโมดูลวางแผนผลิต (MaxSupply) แสดงงานบนปฏิทินและบอร์ดเพื่อติดตามกำลังผลิตและกำหนดส่ง',
+    en: 'Ten modules in one web app covering customers, price requests, worksheets, production planning, quotations and delivery notes. Worksheets store fabric, size and print specs in one place for shop-floor PDFs, while MaxSupply schedules jobs on a calendar and board against daily capacity.',
   },
   audience: {
     th: 'เซลส์ กราฟิก ฝ่ายผลิต บัญชี และผู้จัดการของโรงงาน',
