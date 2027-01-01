@@ -17,4 +17,15 @@
   root.dataset.theme = read('localStorage', 'theme') === 'dark' ? 'dark' : 'light';
   root.dataset.sidebar = read('sessionStorage', 'sidebar') || (innerWidth < 1080 ? 'hidden' : 'shown');
   if (!read('sessionStorage', 'tabs')) root.classList.add('is-first-visit');
+  const isSkeletonPinned = new URLSearchParams(location.search).get('skeleton') === '1';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isSkeletonPinned || !reduceMotion) {
+    root.dataset.skeleton = 'loading';
+    window.__skeletonStart = performance.now();
+    if (!isSkeletonPinned) {
+      window.__skeletonFailsafe = setTimeout(() => {
+        if (root.dataset.skeleton === 'loading') delete root.dataset.skeleton;
+      }, 2500);
+    }
+  }
 })();

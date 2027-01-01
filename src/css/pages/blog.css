@@ -81,6 +81,8 @@
 .blog-search .icon {
   position: absolute;
   left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--color-text-faint);
   pointer-events: none;
 }

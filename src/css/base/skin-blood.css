@@ -4,9 +4,11 @@
   --color-on-accent: #fff;
   /* red for words, which need more contrast than a surface does */
   --blood-text: #ad0f2a;
+  --color-skeleton-accent: rgba(191, 18, 48, 0.22);
 }
 
 :root[data-skin='blood'][data-theme='dark'] {
   --color-accent: #cf2440;
   --blood-text: #ff7d8c;
+  --color-skeleton-accent: rgba(207, 36, 64, 0.28);
 }

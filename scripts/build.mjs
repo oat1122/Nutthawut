@@ -1,5 +1,6 @@
 // npm run build: makes the whole site in dist/ from src/ and public/. Nothing in dist/ is written by hand.
 // Listed pages are built twice with clean single-language URLs: Thai at "/" and English at "/en/".
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { blogPosts } from '../src/blog/index.js';
@@ -18,14 +19,36 @@ import { buildScreen } from './lib/screens.mjs';
 import { compact, joinStyles } from './lib/styles.mjs';
 
 const started = performance.now();
+const hashOf = (content) => createHash('sha256').update(content).digest('hex').slice(0, 8);
+const assetVersions = new Map();
 
 // pictures, the CV and everything else that needs no work
 for (const file of filesIn(publicFolder)) writeOutput(file, readFileSync(join(publicFolder, file)));
 
 // CSS and JavaScript
-writeOutput('assets/site.css', compact(joinStyles(join(source, 'css/main.css'))));
+const siteCss = compact(joinStyles(join(source, 'css/main.css')));
+writeOutput('assets/site.css', siteCss);
+assetVersions.set('/assets/site.css', hashOf(siteCss));
 for (const file of filesIn(join(source, 'js'))) {
-  if (file !== 'boot.js') writeOutput(`assets/js/${file}`, read(join(source, 'js', file)));
+  if (file !== 'boot.js') {
+    const content = read(join(source, 'js', file));
+    writeOutput(`assets/js/${file}`, content);
+    assetVersions.set(`/assets/js/${file}`, hashOf(content));
+  }
+}
+
+// per-post assets for raw HTML/CSS/JS blog posts + AI-readable Markdown mirrors
+writeOutput('blog.md', renderBlogIndexMarkdown('th'));
+writeOutput('en/blog.md', renderBlogIndexMarkdown('en'));
+for (const post of blogPosts) {
+  writeOutput(`blog/${post.slug}.md`, renderBlogPostMarkdown(post, 'th'));
+  writeOutput(`en/blog/${post.slug}.md`, renderBlogPostMarkdown(post, 'en'));
+  for (const file of post.assetFiles) {
+    const full = join(post.dir, file);
+    const content = file.endsWith('.css') ? compact(read(full)) : readFileSync(full);
+    writeOutput(`assets/blog/${post.slug}/${file}`, content);
+    assetVersions.set(`/assets/blog/${post.slug}/${file}`, hashOf(content));
+  }
 }
 
 // pages: Thai at "/", English at "/en/", and one dual-language 404.html
@@ -36,7 +59,7 @@ const bootScript = read(join(source, 'js/boot.js'))
 
 const writePage = (page, { outPath, lang }) => {
   const entries = ['main.js', page.script && `pages/${page.script}.js`].filter(Boolean);
-  const html = renderDocument(page, { bootScript, bootStyle, modules: modulesFor(entries) });
+  const html = renderDocument(page, { bootScript, bootStyle, modules: modulesFor(entries), assetVersions });
   // the page for wrong addresses is shown at any address, so its links must be complete
   const base = outPath === '/404.html' ? new URL(site.url).pathname : wayToRoot(outPath);
   const file = outPath.endsWith('/') ? `${outPath}index.html` : outPath;
@@ -73,18 +96,6 @@ for (const screen of screens) {
   const file = join(source, screen);
   writeOutput(`assets/${screen}.html`, buildScreen(file));
   writeOutput(`assets/${screen}.scene.js`, read(`${file}.scene.js`));
-}
-
-// per-post assets for raw HTML/CSS/JS blog posts + AI-readable Markdown mirrors
-writeOutput('blog.md', renderBlogIndexMarkdown('th'));
-writeOutput('en/blog.md', renderBlogIndexMarkdown('en'));
-for (const post of blogPosts) {
-  writeOutput(`blog/${post.slug}.md`, renderBlogPostMarkdown(post, 'th'));
-  writeOutput(`en/blog/${post.slug}.md`, renderBlogPostMarkdown(post, 'en'));
-  for (const file of post.assetFiles) {
-    const full = join(post.dir, file);
-    writeOutput(`assets/blog/${post.slug}/${file}`, file.endsWith('.css') ? compact(read(full)) : readFileSync(full));
-  }
 }
 
 // for the search box, search engines and AI/GEO crawlers

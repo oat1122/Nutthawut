@@ -15,3 +15,8 @@
 - `@view-transition` ต้องอยู่ใน `boot.css` ถ้าอยู่ในไฟล์ที่โหลดทีหลัง Chrome จะยกเลิกการเปลี่ยนหน้าแบบนุ่มเป็นบางครั้ง
 - ภาพหน้าจอที่มีรายการอยู่ข้างๆ (หน้าแรกและหน้าโปรเจกต์) ใช้กฎมือถือร่วมกันใน
   [stage-beside-list.css](../../src/css/components/stage-beside-list.css)
+- skeleton loader แบบ 1:1 อยู่ที่ `src/ui/skeletons/`, [skeleton.css](../../src/css/components/skeleton.css) และ [skeleton.js](../../src/js/shell/skeleton.js)
+  โดย [boot.js](../../src/js/boot.js) ตั้ง `data-skeleton="loading"` บน `<html>` ก่อนวาดภาพแรก (ข้ามเมื่อ `prefers-reduced-motion: reduce`)
+  และซ่อน `.page-content` ด้วย `opacity: 0` แทน `display: none` เพื่อไม่ให้สคริปต์หน้าเว็บวัดขนาดผิดพลาด
+  เติม `?skeleton=1` ท้าย URL เพื่อค้างหน้า skeleton ไว้ตรวจหน้าตาได้ (HTML ที่ build ไม่มี `data-skeleton` จึงปลอดภัยต่อ SEO และกรณีปิด JS)
+  ห้ามใส่ `<h1>`, `<img>`, `<button>`, `<a>`, `id`, `data-action`, `data-screen`, `data-scene`, `data-result` หรือ `<span lang>` ในไฟล์ skeleton

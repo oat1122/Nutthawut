@@ -2,6 +2,7 @@ import { enPath, site } from '../../content/site.js';
 import { words } from '../../content/interface.js';
 import { logoSprite } from '../components/logos.js';
 import { escapeHtml, jsonForScript } from '../html.js';
+import { pageSkeleton } from '../skeletons/index.js';
 import { currentBuildLanguage, plain, text, translated } from '../text.js';
 import { dock, phoneNav, rail, sidebar, tabs } from './navigation.js';
 import { searchDialog } from './search.js';
@@ -41,7 +42,11 @@ function resolveOgImage(page, lang) {
  *   bootScript, bootStyle   what must be there before the first paint (src/js/boot.js, src/css/boot.css)
  *   modules   every module of the page, so that the browser can fetch them all at once
  */
-export function renderDocument(page, { bootScript, bootStyle, modules }) {
+export function renderDocument(page, { bootScript, bootStyle, modules, assetVersions = new Map() }) {
+  const versioned = (path) => {
+    const v = assetVersions.get(path);
+    return v ? `${path}?v=${v}` : path;
+  };
   const isListed = page.isListed !== false;
   const buildLang = currentBuildLanguage();
   const lang = buildLang === 'en' ? 'en' : 'th';
@@ -87,7 +92,10 @@ ${sidebar(page)}
 ${tabs()}
 ${phoneNav(page)}
 <main class="page page--${page.isProject ? 'project' : page.isBlogPost ? 'blog-post' : page.id}" id="content" tabindex="-1">
+${pageSkeleton(page)}
+<div class="page-content" data-page-content>
 ${page.body}
+</div>
 </main>
 ${statusbar()}
 ${dock()}
@@ -142,12 +150,12 @@ ${jsonLd ? `<script type="application/ld+json">${jsonForScript(jsonLd)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS.replace(/&/g, '&amp;')}">
-<link rel="stylesheet" href="/assets/site.css">
-${extraStyles.map((file) => `<link rel="stylesheet" href="${file}">`).join('\n')}
+<link rel="stylesheet" href="${versioned('/assets/site.css')}">
+${extraStyles.map((file) => `<link rel="stylesheet" href="${versioned(file)}">`).join('\n')}
 ${modules.map((file) => `<link rel="modulepreload" href="/assets/js/${file}">`).join('\n')}
 <script type="module" src="/assets/js/main.js" blocking="render"></script>
-${page.script ? `<script type="module" src="/assets/js/pages/${page.script}.js"></script>` : ''}
-${extraScripts.map((file) => `<script type="module" src="${file}"></script>`).join('\n')}
+${page.script ? `<script type="module" src="${versioned(`/assets/js/pages/${page.script}.js`)}"></script>` : ''}
+${extraScripts.map((file) => `<script type="module" src="${versioned(file)}"></script>`).join('\n')}
 </head>
 <body class="site" data-page="${page.isBlogPost ? 'blog' : page.id}">
 ${logoSprite(body)}${body}

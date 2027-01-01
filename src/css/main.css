@@ -33,6 +33,7 @@
 @import './components/stage.css';
 @import './components/stage-beside-list.css';
 @import './components/scene.css';
+@import './components/skeleton.css';
 
 /* one page each */
 @import './pages/home/hero.css';

@@ -12,6 +12,10 @@
   --color-accent: #f5b83d;
   --color-on-accent: #1f1f1f;
   --color-shade: rgba(24, 24, 24, 0.46);
+  --color-skeleton: #eaeaea;
+  --color-skeleton-strong: #dedede;
+  --color-skeleton-shine: rgba(255, 255, 255, 0.72);
+  --color-skeleton-accent: rgba(245, 184, 61, 0.32);
 
   --font-display: 'Mona Sans', 'IBM Plex Sans Thai', sans-serif;
   --font-text: 'IBM Plex Sans Thai', system-ui, sans-serif;
@@ -43,6 +47,10 @@
   --color-hover: #2a2a2a;
   --color-selected: #37373a;
   --color-shade: rgba(0, 0, 0, 0.58);
+  --color-skeleton: #2b2b2b;
+  --color-skeleton-strong: #373737;
+  --color-skeleton-shine: rgba(255, 255, 255, 0.08);
+  --color-skeleton-accent: rgba(245, 184, 61, 0.24);
 }
 
 /* small computer */
