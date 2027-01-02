@@ -3,12 +3,12 @@ import { profile } from '../profile.js';
 
 export const aboutWords = {
   seoTitle: {
-    th: 'เกี่ยวกับณัฐวุฒิ โพธิ์ศรีทอง — ประสบการณ์ Full-Stack Developer และ Team Lead',
-    en: 'About Nutthawut Phosrithong — Full-Stack Developer & Team Lead',
+    th: 'เกี่ยวกับณัฐวุฒิ โพธิ์ศรีทอง — Full-Stack Developer, Team Lead และฟรีแลนซ์',
+    en: 'About Nutthawut Phosrithong — Full-Stack Developer, Team Lead & Freelancer',
   },
   introduction: {
-    th: `${profile.thaiName} — Full-Stack Developer ในกรุงเทพฯ ประสบการณ์ราว ${profile.yearsOfExperience} ปี งานหลักคือ TNP-FormHelpers ERP ของโรงงานเสื้อ รวมถึง THANAplus CRM, thana-ai และ SEO Report`,
-    en: `Nutthawut Phosrithong — full-stack developer in Bangkok with about ${profile.yearsOfExperience} years of experience. Core work includes TNP-FormHelpers ERP, THANAplus CRM, thana-ai and SEO Report.`,
+    th: `${profile.thaiName} — Full-Stack Developer และ Team Lead (~${profile.yearsOfExperience} ปี) พัฒนา ERP, CRM, TNP Stock, thana-ai และ bruno-blood รับทั้งงานประจำและฟรีแลนซ์`,
+    en: `Nutthawut Phosrithong — Bangkok Full-Stack Developer & Team Lead (~${profile.yearsOfExperience} yrs): ERP, CRM, TNP Stock, thana-ai and bruno-blood; full-time & freelance.`,
   },
   title: { th: 'เก็บโจทย์จากหน้างาน|แล้วออกแบบระบบให้ใช้ได้จริง', en: 'Requirements first,|then practical systems' },
   jobs: { th: 'ประสบการณ์และการศึกษา', en: 'Experience and education' },

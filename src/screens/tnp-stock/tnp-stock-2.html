@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TNP Stock — 3D Map &amp; Mobile /m</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./tnp-stock-2.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-cube" viewBox="0 0 24 24">
+        <path d="M12 2 3 7v10l9 5 9-5V7z" />
+        <path d="m3 7 9 5 9-5" />
+        <path d="M12 12v10" />
+      </symbol>
+      <symbol id="i-dash" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="8" rx="1.5" />
+        <rect x="14" y="3" width="7" height="5" rx="1.5" />
+        <rect x="14" y="12" width="7" height="9" rx="1.5" />
+        <rect x="3" y="15" width="7" height="6" rx="1.5" />
+      </symbol>
+      <symbol id="i-stock" viewBox="0 0 24 24">
+        <path d="M3 8h18v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+        <path d="m3 8 3-4h12l3 4" />
+        <path d="M10 12h4" />
+      </symbol>
+      <symbol id="i-out" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M9 15h6" />
+        <path d="m12 12 3 3-3 3" />
+      </symbol>
+      <symbol id="i-in" viewBox="0 0 24 24">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M4 19h16" />
+      </symbol>
+      <symbol id="i-transfer" viewBox="0 0 24 24">
+        <path d="M17 3l4 4-4 4" />
+        <path d="M3 7h18" />
+        <path d="M7 21l-4-4 4-4" />
+        <path d="M21 17H3" />
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4" />
+        <rect x="9" y="3" width="6" height="4" rx="1" />
+        <path d="m9 14 2 2 4-4" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="M12 3 4 7.5v9L12 21l8-4.5v-9z" />
+        <path d="M4 7.5 12 12l8-4.5" />
+        <path d="M12 12v9" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="2.5" />
+        <path d="M10 18h4" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20a8 8 0 0 1 16 0" />
+      </symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8.5 12.2 2.4 2.4 4.8-4.9" />
+      </symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24">
+        <path d="M5 12.5a10 10 0 0 1 14 0" />
+        <path d="M8.5 16a5 5 0 0 1 7 0" />
+        <circle cx="12" cy="19" r="1" />
+      </symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24">
+        <rect x="2" y="7" width="18" height="10" rx="2" />
+        <path d="M22 10v4" />
+      </symbol>
+    </svg>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__mark">
+          <svg>
+            <use href="#i-cube" />
+          </svg>
+        </span>
+        <div class="brand__text">
+          <strong>TNP Stock</strong>
+          <span>คลังวัตถุดิบ (ตัวอย่าง)</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="nav__item">
+          <svg>
+            <use href="#i-dash" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-stock" />
+          </svg>
+          <span>Stock</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-out" />
+          </svg>
+          <span>Issue Requests</span>
+          <b class="nav__badge nav__badge--amber">12</b>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-in" />
+          </svg>
+          <span>Receiving</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-transfer" />
+          </svg>
+          <span>Transfers</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-bookmark" />
+          </svg>
+          <span>Reservations</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-check" />
+          </svg>
+          <span>Counts</span>
+        </a>
+        <div class="nav__group">มุมมองคลัง</div>
+        <a class="nav__item is-active">
+          <svg>
+            <use href="#i-map" />
+          </svg>
+          <span>3D Map</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-phone" />
+          </svg>
+          <span>Mobile /m</span>
+          <b class="nav__badge nav__badge--indigo">Live</b>
+        </a>
+      </nav>
+      <div class="profile">
+        <span class="profile__av">
+          <svg>
+            <use href="#i-user" />
+          </svg>
+        </span>
+        <div class="profile__info">
+          <strong>สมชาย</strong>
+          <span>เจ้าหน้าที่คลัง</span>
+        </div>
+        <span class="profile__dot" aria-hidden="true"></span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__title">
+          <h1>แผนผังคลัง 3 มิติ &amp; สแกนมือถือ</h1>
+          <p>ข้อมูลสมมติสำหรับตัวอย่าง · แสดงตำแหน่งชั้นวาง A–C เชื่อมกับหน้าตรวจนับ /m</p>
+        </div>
+        <div class="topbar__actions">
+          <span class="status-pill">
+            <i class="status-pill__dot"></i>
+            คลังหลัก · 8 โซนใช้งาน
+          </span>
+        </div>
+      </header>
+      <div class="split">
+        <section class="map-card">
+          <header class="map-card__head">
+            <div class="map-card__title">
+              <svg>
+                <use href="#i-map" />
+              </svg>
+              <h2>ผังชั้นวาง 3 มิติ (Zone A – C)</h2>
+            </div>
+            <div class="map-card__chips">
+              <span class="filter-chip is-active">ทั้งหมด</span>
+              <span class="filter-chip">ผ้าม้วน</span>
+              <span class="filter-chip">ใกล้หมด</span>
+            </div>
+          </header>
+          <div class="iso-stage">
+            <svg class="iso-svg" viewBox="0 0 656 426" role="img" aria-label="แผนผังคลังสินค้า 3 มิติ โซน A ถึง C">
+              <polygon points="48.8,231.6 344.6,379.5 344.6,389.5 48.8,241.6" fill="#cbd5e1" />
+              <polygon points="599.8,251.9 344.6,379.5 344.6,389.5 599.8,261.9" fill="#94a3b8" />
+              <polygon points="304,104 599.8,251.9 344.6,379.5 48.8,231.6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+              <g class="iso-grid">
+                <line x1="333" y1="118.5" x2="77.8" y2="246.1" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="362" y1="133" x2="106.8" y2="260.6" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="391" y1="147.5" x2="135.8" y2="275.1" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="420" y1="162" x2="164.8" y2="289.6" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="449" y1="176.5" x2="193.8" y2="304.1" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="478" y1="191" x2="222.8" y2="318.6" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="507" y1="205.5" x2="251.8" y2="333.1" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="536" y1="220" x2="280.8" y2="347.6" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="565" y1="234.5" x2="309.8" y2="362.1" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="594" y1="249" x2="338.8" y2="376.6" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="275" y1="118.5" x2="570.8" y2="266.4" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="246" y1="133" x2="541.8" y2="280.9" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="217" y1="147.5" x2="512.8" y2="295.4" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="188" y1="162" x2="483.8" y2="309.9" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="159" y1="176.5" x2="454.8" y2="324.4" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="130" y1="191" x2="425.8" y2="338.9" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="101" y1="205.5" x2="396.8" y2="353.4" stroke="#e2e8f0" stroke-width="0.9" />
+                <line x1="72" y1="220" x2="367.8" y2="367.9" stroke="#e2e8f0" stroke-width="0.9" />
+              </g>
+              <g class="iso-aisles">
+                <line x1="241.7" y1="146.8" x2="514.3" y2="283.1" stroke="#c7d2fe" stroke-width="1.6" stroke-dasharray="6 5" />
+                <line x1="154.7" y1="190.3" x2="427.3" y2="326.6" stroke="#c7d2fe" stroke-width="1.6" stroke-dasharray="6 5" />
+              </g>
+              <text class="iso-row-label" x="258.5" y="114.6" text-anchor="middle">A</text>
+              <text class="iso-row-label" x="172.9" y="157.4" text-anchor="middle">B</text>
+              <text class="iso-row-label" x="85.9" y="200.9" text-anchor="middle">C</text>
+              <g class="rack" id="rack-a1" data-zone="A1">
+                <polygon class="rack__pad" points="311.3,116 393,156.9 357.1,174.9 275.3,134" />
+                <polygon points="310.7,122.1 385.5,159.5 357.1,173.7 282.3,136.3" fill="#0f172a12" />
+                <line x1="311.3" y1="120.7" x2="311.3" y2="76.7" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="383.8" y1="156.9" x2="383.8" y2="112.9" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="284.6,132 357.1,168.3 357.1,166.3 284.6,130" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="383.8,154.9 357.1,168.3 357.1,166.3 383.8,152.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="311.3,116.7 383.8,152.9 357.1,166.3 284.6,130" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="292.7,130.6 312.2,140.4 312.2,131 292.7,121.2" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="331.9,130.5 312.2,140.4 312.2,131 331.9,121.1" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="312.4,111.3 331.9,121.1 312.2,131 292.7,121.2" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="314.5,141.5 334.1,151.3 334.1,141.9 314.5,132.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="353.8,141.4 334.1,151.3 334.1,141.9 353.8,132" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="334.3,122.3 353.8,132 334.1,141.9 314.5,132.1" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="336.4,152.4 355.9,162.2 355.9,152.8 336.4,143" fill="#10b981" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="375.6,152.3 355.9,162.2 355.9,152.8 375.6,142.9" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="356.1,133.2 375.6,142.9 355.9,152.8 336.4,143" fill="#6ee7b7" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="284.6,118 357.1,154.3 357.1,152.3 284.6,116" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="383.8,140.9 357.1,154.3 357.1,152.3 383.8,138.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="311.3,102.7 383.8,138.9 357.1,152.3 284.6,116" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="292.7,116.6 312.2,126.4 312.2,117 292.7,107.2" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="331.9,116.5 312.2,126.4 312.2,117 331.9,107.1" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="312.4,97.3 331.9,107.1 312.2,117 292.7,107.2" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="314.5,127.5 334.1,137.3 334.1,127.1 314.5,117.3" fill="#6366f1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="353.8,127.4 334.1,137.3 334.1,127.1 353.8,117.2" fill="#4338ca" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="334.3,107.5 353.8,117.2 334.1,127.1 314.5,117.3" fill="#a5b4fc" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="336.4,138.4 355.9,148.2 355.9,138.8 336.4,129" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="375.6,138.3 355.9,148.2 355.9,138.8 375.6,128.9" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="356.1,119.2 375.6,128.9 355.9,138.8 336.4,129" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="284.6,104 357.1,140.3 357.1,138.3 284.6,102" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="383.8,126.9 357.1,140.3 357.1,138.3 383.8,124.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="311.3,88.7 383.8,124.9 357.1,138.3 284.6,102" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="292.7,102.6 312.2,112.4 312.2,103 292.7,93.2" fill="#10b981" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="331.9,102.5 312.2,112.4 312.2,103 331.9,93.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="312.4,83.3 331.9,93.1 312.2,103 292.7,93.2" fill="#6ee7b7" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="314.5,113.5 334.1,123.3 334.1,113.9 314.5,104.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="353.8,113.4 334.1,123.3 334.1,113.9 353.8,104" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="334.3,94.3 353.8,104 334.1,113.9 314.5,104.1" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cap" points="284.6,90 357.1,126.3 357.1,124.7 284.6,88.4" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="383.8,112.9 357.1,126.3 357.1,124.7 383.8,111.3" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="311.3,75.1 383.8,111.3 357.1,124.7 284.6,88.4" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="284.6" y1="134" x2="284.6" y2="88.4" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="357.1" y1="170.3" x2="357.1" y2="124.7" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="rack" id="rack-a2" data-zone="A2">
+                <polygon class="rack__pad" points="402.6,161.7 484.4,202.6 448.4,220.6 366.6,179.7" />
+                <polygon points="402,167.8 476.8,205.2 448.4,219.4 373.6,182" fill="#0f172a12" />
+                <line x1="402.6" y1="166.3" x2="402.6" y2="122.3" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="475.1" y1="202.6" x2="475.1" y2="158.6" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="375.9,177.7 448.4,213.9 448.4,211.9 375.9,175.7" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="475.1,200.6 448.4,213.9 448.4,211.9 475.1,198.6" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="402.6,162.3 475.1,198.6 448.4,211.9 375.9,175.7" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="384,176.3 403.6,186 403.6,176.6 384,166.9" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="423.3,176.2 403.6,186 403.6,176.6 423.3,166.8" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="403.8,157 423.3,166.8 403.6,176.6 384,166.9" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="405.9,187.2 425.4,197 425.4,187.6 405.9,177.8" fill="#d97706" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="445.1,187.1 425.4,197 425.4,187.6 445.1,177.7" fill="#b45309" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="425.6,167.9 445.1,177.7 425.4,187.6 405.9,177.8" fill="#fbbf24" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="427.7,198.1 447.3,207.9 447.3,198.5 427.7,188.7" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="467,198 447.3,207.9 447.3,198.5 467,188.6" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="447.5,178.9 467,188.6 447.3,198.5 427.7,188.7" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="375.9,163.7 448.4,199.9 448.4,197.9 375.9,161.7" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="475.1,186.6 448.4,199.9 448.4,197.9 475.1,184.6" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="402.6,148.3 475.1,184.6 448.4,197.9 375.9,161.7" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="384,162.3 403.6,172 403.6,162.6 384,152.9" fill="#94a3b8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="423.3,162.2 403.6,172 403.6,162.6 423.3,152.8" fill="#64748b" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="403.8,143 423.3,152.8 403.6,162.6 384,152.9" fill="#cbd5e1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="405.9,173.2 425.4,183 425.4,173.6 405.9,163.8" fill="#10b981" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="445.1,173.1 425.4,183 425.4,173.6 445.1,163.7" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="425.6,153.9 445.1,163.7 425.4,173.6 405.9,163.8" fill="#6ee7b7" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="375.9,149.7 448.4,185.9 448.4,183.9 375.9,147.7" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="475.1,172.6 448.4,185.9 448.4,183.9 475.1,170.6" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="402.6,134.3 475.1,170.6 448.4,183.9 375.9,147.7" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="384,148.3 403.6,158 403.6,148.6 384,138.9" fill="#d97706" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="423.3,148.2 403.6,158 403.6,148.6 423.3,138.8" fill="#b45309" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="403.8,129 423.3,138.8 403.6,148.6 384,138.9" fill="#fbbf24" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cap" points="375.9,135.7 448.4,171.9 448.4,170.3 375.9,134.1" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="475.1,158.6 448.4,171.9 448.4,170.3 475.1,157" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="402.6,120.8 475.1,157 448.4,170.3 375.9,134.1" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="375.9" y1="179.7" x2="375.9" y2="134.1" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="448.4" y1="215.9" x2="448.4" y2="170.3" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="rack" id="rack-a3" data-zone="A3">
+                <polygon class="rack__pad" points="493.9,207.4 575.7,248.3 539.8,266.3 458,225.4" />
+                <polygon points="493.4,213.5 568.2,250.9 539.8,265.1 464.9,227.7" fill="#0f172a12" />
+                <line x1="493.9" y1="212" x2="493.9" y2="168" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="566.5" y1="248.3" x2="566.5" y2="204.3" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="467.3,223.4 539.8,259.6 539.8,257.6 467.3,221.4" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="566.5,246.3 539.8,259.6 539.8,257.6 566.5,244.3" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="493.9,208 566.5,244.3 539.8,257.6 467.3,221.4" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="475.4,221.9 494.9,231.7 494.9,222.3 475.4,212.5" fill="#e11d48" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="514.6,221.8 494.9,231.7 494.9,222.3 514.6,212.4" fill="#be123c" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="495.1,202.7 514.6,212.4 494.9,222.3 475.4,212.5" fill="#fb7185" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="497.2,232.9 516.8,242.6 516.8,233.2 497.2,223.5" fill="#e11d48" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="536.5,232.8 516.8,242.6 516.8,233.2 536.5,223.4" fill="#be123c" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="517,213.6 536.5,223.4 516.8,233.2 497.2,223.5" fill="#fb7185" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="467.3,209.4 539.8,245.6 539.8,243.6 467.3,207.4" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="566.5,232.3 539.8,245.6 539.8,243.6 566.5,230.3" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="493.9,194 566.5,230.3 539.8,243.6 467.3,207.4" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="475.4,207.9 494.9,217.7 494.9,208.3 475.4,198.5" fill="#e11d48" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="514.6,207.8 494.9,217.7 494.9,208.3 514.6,198.4" fill="#be123c" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="495.1,188.7 514.6,198.4 494.9,208.3 475.4,198.5" fill="#fb7185" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="467.3,195.4 539.8,231.6 539.8,229.6 467.3,193.4" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="566.5,218.3 539.8,231.6 539.8,229.6 566.5,216.3" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="493.9,180 566.5,216.3 539.8,229.6 467.3,193.4" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cap" points="467.3,181.4 539.8,217.6 539.8,216 467.3,179.8" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="566.5,204.3 539.8,217.6 539.8,216 566.5,202.7" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="493.9,166.4 566.5,202.7 539.8,216 467.3,179.8" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="467.3" y1="225.4" x2="467.3" y2="179.8" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="539.8" y1="261.6" x2="539.8" y2="216" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="rack" id="rack-b1" data-zone="B1">
+                <polygon class="rack__pad" points="219.9,161.7 301.7,202.6 265.7,220.6 183.9,179.7" />
+                <polygon points="219.3,167.8 294.1,205.2 265.7,219.4 190.9,182" fill="#0f172a12" />
+                <line x1="219.9" y1="166.4" x2="219.9" y2="122.4" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="292.4" y1="202.6" x2="292.4" y2="158.6" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="193.2,177.7 265.7,213.9 265.7,211.9 193.2,175.7" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="292.4,200.6 265.7,213.9 265.7,211.9 292.4,198.6" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="219.9,162.4 292.4,198.6 265.7,211.9 193.2,175.7" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="201.3,176.3 220.9,186 220.9,176.6 201.3,166.9" fill="#d97706" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="240.6,176.2 220.9,186 220.9,176.6 240.6,166.8" fill="#b45309" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="221.1,157 240.6,166.8 220.9,176.6 201.3,166.9" fill="#fbbf24" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="223.2,187.2 242.7,197 242.7,187.6 223.2,177.8" fill="#d97706" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="262.4,187.1 242.7,197 242.7,187.6 262.4,177.7" fill="#b45309" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="242.9,167.9 262.4,177.7 242.7,187.6 223.2,177.8" fill="#fbbf24" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="245,198.1 264.6,207.9 264.6,198.5 245,188.7" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="284.3,198 264.6,207.9 264.6,198.5 284.3,188.6" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="264.8,178.9 284.3,188.6 264.6,198.5 245,188.7" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="193.2,163.7 265.7,199.9 265.7,197.9 193.2,161.7" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="292.4,186.6 265.7,199.9 265.7,197.9 292.4,184.6" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="219.9,148.4 292.4,184.6 265.7,197.9 193.2,161.7" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="201.3,162.3 220.9,172 220.9,162.6 201.3,152.9" fill="#d97706" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="240.6,162.2 220.9,172 220.9,162.6 240.6,152.8" fill="#b45309" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="221.1,143 240.6,152.8 220.9,162.6 201.3,152.9" fill="#fbbf24" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="223.2,173.2 242.7,183 242.7,173.6 223.2,163.8" fill="#94a3b8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="262.4,173.1 242.7,183 242.7,173.6 262.4,163.7" fill="#64748b" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="242.9,153.9 262.4,163.7 242.7,173.6 223.2,163.8" fill="#cbd5e1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="193.2,149.7 265.7,185.9 265.7,183.9 193.2,147.7" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="292.4,172.6 265.7,185.9 265.7,183.9 292.4,170.6" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="219.9,134.4 292.4,170.6 265.7,183.9 193.2,147.7" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="201.3,148.3 220.9,158 220.9,148.6 201.3,138.9" fill="#d97706" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="240.6,148.2 220.9,158 220.9,148.6 240.6,138.8" fill="#b45309" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="221.1,129 240.6,138.8 220.9,148.6 201.3,138.9" fill="#fbbf24" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cap" points="193.2,135.7 265.7,171.9 265.7,170.3 193.2,134.1" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="292.4,158.6 265.7,171.9 265.7,170.3 292.4,157" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="219.9,120.8 292.4,157 265.7,170.3 193.2,134.1" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="193.2" y1="179.7" x2="193.2" y2="134.1" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="265.7" y1="215.9" x2="265.7" y2="170.3" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="rack rack--hero is-focused" id="rack-b2" data-zone="B2">
+                <polygon class="rack__pad" points="311.3,207.4 393,248.3 357.1,266.3 275.3,225.4" />
+                <polygon points="310.7,213.5 385.5,250.9 357.1,265.1 282.3,227.7" fill="#0f172a12" />
+                <line x1="311.3" y1="212" x2="311.3" y2="168" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="383.8" y1="248.3" x2="383.8" y2="204.3" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="284.6,223.4 357.1,259.6 357.1,257.6 284.6,221.4" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="383.8,246.3 357.1,259.6 357.1,257.6 383.8,244.3" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="311.3,208 383.8,244.3 357.1,257.6 284.6,221.4" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="292.7,221.9 312.2,231.7 312.2,221.5 292.7,211.7" fill="#4f46e5" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="331.9,221.8 312.2,231.7 312.2,221.5 331.9,211.6" fill="#3730a3" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="312.4,201.9 331.9,211.6 312.2,221.5 292.7,211.7" fill="#818cf8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="314.5,232.9 334.1,242.6 334.1,232.4 314.5,222.7" fill="#6366f1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="353.8,232.8 334.1,242.6 334.1,232.4 353.8,222.6" fill="#4338ca" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="334.3,212.8 353.8,222.6 334.1,232.4 314.5,222.7" fill="#a5b4fc" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="336.4,243.8 355.9,253.6 355.9,243.4 336.4,233.6" fill="#4f46e5" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="375.6,243.7 355.9,253.6 355.9,243.4 375.6,233.5" fill="#3730a3" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="356.1,223.7 375.6,233.5 355.9,243.4 336.4,233.6" fill="#818cf8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="284.6,209.4 357.1,245.6 357.1,243.6 284.6,207.4" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="383.8,232.3 357.1,245.6 357.1,243.6 383.8,230.3" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="311.3,194 383.8,230.3 357.1,243.6 284.6,207.4" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="292.7,207.9 312.2,217.7 312.2,207.5 292.7,197.7" fill="#4f46e5" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="331.9,207.8 312.2,217.7 312.2,207.5 331.9,197.6" fill="#3730a3" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="312.4,187.9 331.9,197.6 312.2,207.5 292.7,197.7" fill="#818cf8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="314.5,218.9 334.1,228.6 334.1,218.4 314.5,208.7" fill="#4f46e5" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="353.8,218.8 334.1,228.6 334.1,218.4 353.8,208.6" fill="#3730a3" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="334.3,198.8 353.8,208.6 334.1,218.4 314.5,208.7" fill="#818cf8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="336.4,229.8 355.9,239.6 355.9,229.4 336.4,219.6" fill="#6366f1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="375.6,229.7 355.9,239.6 355.9,229.4 375.6,219.5" fill="#4338ca" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="356.1,209.7 375.6,219.5 355.9,229.4 336.4,219.6" fill="#a5b4fc" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="284.6,195.4 357.1,231.6 357.1,229.6 284.6,193.4" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="383.8,218.3 357.1,231.6 357.1,229.6 383.8,216.3" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="311.3,180 383.8,216.3 357.1,229.6 284.6,193.4" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="292.7,193.9 312.2,203.7 312.2,193.5 292.7,183.7" fill="#6366f1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="331.9,193.8 312.2,203.7 312.2,193.5 331.9,183.6" fill="#4338ca" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="312.4,173.9 331.9,183.6 312.2,193.5 292.7,183.7" fill="#a5b4fc" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="314.5,204.9 334.1,214.6 334.1,204.4 314.5,194.7" fill="#4f46e5" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="353.8,204.8 334.1,214.6 334.1,204.4 353.8,194.6" fill="#3730a3" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="334.3,184.8 353.8,194.6 334.1,204.4 314.5,194.7" fill="#818cf8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cap" points="284.6,181.4 357.1,217.6 357.1,216 284.6,179.8" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="383.8,204.3 357.1,217.6 357.1,216 383.8,202.7" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="311.3,166.4 383.8,202.7 357.1,216 284.6,179.8" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="284.6" y1="225.4" x2="284.6" y2="179.8" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="357.1" y1="261.6" x2="357.1" y2="216" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="rack" id="rack-b3" data-zone="B3">
+                <polygon class="rack__pad" points="402.6,253.1 484.4,293.9 448.4,311.9 366.6,271" />
+                <polygon points="402,259.1 476.8,296.6 448.4,310.8 373.6,273.4" fill="#0f172a12" />
+                <line x1="402.6" y1="257.7" x2="402.6" y2="213.7" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="475.1" y1="293.9" x2="475.1" y2="249.9" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="375.9,269 448.4,305.3 448.4,303.3 375.9,267" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="475.1,291.9 448.4,305.3 448.4,303.3 475.1,289.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="402.6,253.7 475.1,289.9 448.4,303.3 375.9,267" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="384,267.6 403.6,277.4 403.6,268 384,258.2" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="423.3,267.5 403.6,277.4 403.6,268 423.3,258.1" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="403.8,248.4 423.3,258.1 403.6,268 384,258.2" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="405.9,278.5 425.4,288.3 425.4,278.9 405.9,269.1" fill="#10b981" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="445.1,278.4 425.4,288.3 425.4,278.9 445.1,269" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="425.6,259.3 445.1,269 425.4,278.9 405.9,269.1" fill="#6ee7b7" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="427.7,289.5 447.3,299.2 447.3,289.8 427.7,280.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="467,289.4 447.3,299.2 447.3,289.8 467,280" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="447.5,270.2 467,280 447.3,289.8 427.7,280.1" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="375.9,255 448.4,291.3 448.4,289.3 375.9,253" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="475.1,277.9 448.4,291.3 448.4,289.3 475.1,275.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="402.6,239.7 475.1,275.9 448.4,289.3 375.9,253" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="384,253.6 403.6,263.4 403.6,254 384,244.2" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="423.3,253.5 403.6,263.4 403.6,254 423.3,244.1" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="403.8,234.4 423.3,244.1 403.6,254 384,244.2" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="405.9,264.5 425.4,274.3 425.4,264.9 405.9,255.1" fill="#94a3b8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="445.1,264.4 425.4,274.3 425.4,264.9 445.1,255" fill="#64748b" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="425.6,245.3 445.1,255 425.4,264.9 405.9,255.1" fill="#cbd5e1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="427.7,275.5 447.3,285.2 447.3,275.8 427.7,266.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="467,275.4 447.3,285.2 447.3,275.8 467,266" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="447.5,256.2 467,266 447.3,275.8 427.7,266.1" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="375.9,241 448.4,277.3 448.4,275.3 375.9,239" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="475.1,263.9 448.4,277.3 448.4,275.3 475.1,261.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="402.6,225.7 475.1,261.9 448.4,275.3 375.9,239" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="384,239.6 403.6,249.4 403.6,240 384,230.2" fill="#10b981" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="423.3,239.5 403.6,249.4 403.6,240 423.3,230.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="403.8,220.4 423.3,230.1 403.6,240 384,230.2" fill="#6ee7b7" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cap" points="375.9,227 448.4,263.3 448.4,261.7 375.9,225.4" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="475.1,249.9 448.4,263.3 448.4,261.7 475.1,248.3" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="402.6,212.1 475.1,248.3 448.4,261.7 375.9,225.4" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="375.9" y1="271" x2="375.9" y2="225.4" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="448.4" y1="307.3" x2="448.4" y2="261.7" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="rack" id="rack-c1" data-zone="C1">
+                <polygon class="rack__pad" points="148.8,217.5 233.5,259.9 197.6,277.9 112.9,235.5" />
+                <polygon points="148.3,223.6 226,262.5 197.6,276.7 119.8,237.8" fill="#0f172a12" />
+                <line x1="148.9" y1="222.2" x2="148.9" y2="178.2" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="224.3" y1="259.9" x2="224.3" y2="215.9" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="122.2,233.5 197.6,271.2 197.6,269.2 122.2,231.5" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="224.3,257.9 197.6,271.2 197.6,269.2 224.3,255.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="148.9,218.2 224.3,255.9 197.6,269.2 122.2,231.5" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="130.3,232.1 150.8,242.3 150.8,232.9 130.3,222.7" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="170.5,232.5 150.8,242.3 150.8,232.9 170.5,223.1" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="150,212.8 170.5,223.1 150.8,232.9 130.3,222.7" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="153.1,243.5 173.6,253.7 173.6,244.3 153.1,234.1" fill="#94a3b8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="193.3,243.9 173.6,253.7 173.6,244.3 193.3,234.5" fill="#64748b" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="172.8,224.2 193.3,234.5 173.6,244.3 153.1,234.1" fill="#cbd5e1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="175.9,254.9 196.4,265.2 196.4,255.8 175.9,245.5" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="216.1,255.3 196.4,265.2 196.4,255.8 216.1,245.9" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="195.6,235.6 216.1,245.9 196.4,255.8 175.9,245.5" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="122.2,219.5 197.6,257.2 197.6,255.2 122.2,217.5" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="224.3,243.9 197.6,257.2 197.6,255.2 224.3,241.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="148.9,204.2 224.3,241.9 197.6,255.2 122.2,217.5" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="130.3,218.1 150.8,228.3 150.8,218.9 130.3,208.7" fill="#10b981" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="170.5,218.5 150.8,228.3 150.8,218.9 170.5,209.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="150,198.8 170.5,209.1 150.8,218.9 130.3,208.7" fill="#6ee7b7" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="153.1,229.5 173.6,239.7 173.6,230.3 153.1,220.1" fill="#059669" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="193.3,229.9 173.6,239.7 173.6,230.3 193.3,220.5" fill="#047857" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="172.8,210.2 193.3,220.5 173.6,230.3 153.1,220.1" fill="#34d399" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="122.2,205.5 197.6,243.2 197.6,241.2 122.2,203.5" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="224.3,229.9 197.6,243.2 197.6,241.2 224.3,227.9" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="148.9,190.2 224.3,227.9 197.6,241.2 122.2,203.5" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="130.3,204.1 150.8,214.3 150.8,204.9 130.3,194.7" fill="#94a3b8" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="170.5,204.5 150.8,214.3 150.8,204.9 170.5,195.1" fill="#64748b" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="150,184.8 170.5,195.1 150.8,204.9 130.3,194.7" fill="#cbd5e1" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cap" points="122.2,191.5 197.6,229.2 197.6,227.6 122.2,189.9" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="224.3,215.9 197.6,229.2 197.6,227.6 224.3,214.3" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="148.9,176.6 224.3,214.3 197.6,227.6 122.2,189.9" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="122.2" y1="235.5" x2="122.2" y2="189.9" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="197.6" y1="273.2" x2="197.6" y2="227.6" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="rack" id="rack-c2" data-zone="C2">
+                <polygon class="rack__pad" points="259,272.6 343.7,315 307.8,333 223.1,290.6" />
+                <polygon points="258.5,278.7 336.2,317.6 307.8,331.8 230.1,292.9" fill="#0f172a12" />
+                <line x1="259.1" y1="277.3" x2="259.1" y2="233.3" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="334.5" y1="315" x2="334.5" y2="271" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+                <polygon class="rack__shelf" points="232.4,288.6 307.8,326.3 307.8,324.3 232.4,286.6" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="334.5,313 307.8,326.3 307.8,324.3 334.5,311" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="259.1,273.3 334.5,311 307.8,324.3 232.4,286.6" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="240.5,287.2 261,297.4 261,288 240.5,277.8" fill="#e11d48" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="280.7,287.6 261,297.4 261,288 280.7,278.2" fill="#be123c" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="260.2,267.9 280.7,278.2 261,288 240.5,277.8" fill="#fb7185" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="263.3,298.6 283.8,308.8 283.8,299.4 263.3,289.2" fill="#d97706" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="303.5,299 283.8,308.8 283.8,299.4 303.5,289.6" fill="#b45309" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="283,279.3 303.5,289.6 283.8,299.4 263.3,289.2" fill="#fbbf24" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="232.4,274.6 307.8,312.3 307.8,310.3 232.4,272.6" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="334.5,299 307.8,312.3 307.8,310.3 334.5,297" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="259.1,259.3 334.5,297 307.8,310.3 232.4,272.6" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="240.5,273.2 261,283.4 261,274 240.5,263.8" fill="#e11d48" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="280.7,273.6 261,283.4 261,274 280.7,264.2" fill="#be123c" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__cargo" points="260.2,253.9 280.7,264.2 261,274 240.5,263.8" fill="#fb7185" stroke="#0f172a24" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="232.4,260.6 307.8,298.3 307.8,296.3 232.4,258.6" fill="#cbd5e1" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="334.5,285 307.8,298.3 307.8,296.3 334.5,283" fill="#94a3b8" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__shelf" points="259.1,245.3 334.5,283 307.8,296.3 232.4,258.6" fill="#e2e8f0" stroke="#64748b40" stroke-width="0.6" />
+                <polygon class="rack__cap" points="232.4,246.6 307.8,284.3 307.8,282.7 232.4,245" fill="#cbd5e1" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="334.5,271 307.8,284.3 307.8,282.7 334.5,269.4" fill="#94a3b8" stroke="#64748b44" stroke-width="0.6" />
+                <polygon class="rack__cap" points="259.1,231.7 334.5,269.4 307.8,282.7 232.4,245" fill="#e2e8f0" stroke="#64748b44" stroke-width="0.6" />
+                <line x1="232.4" y1="290.6" x2="232.4" y2="245" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+                <line x1="307.8" y1="328.3" x2="307.8" y2="282.7" stroke="#475569" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <g class="pin" id="b2-pin">
+                <line x1="334.2" y1="190.8" x2="334.2" y2="48" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.38" />
+                <circle cx="334.2" cy="190.8" r="4" fill="#4f46e5" stroke="#ffffff" stroke-width="1.8" />
+                <rect class="pin__pill" x="282.2" y="14" width="104" height="30" rx="15" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+                <text id="b2-badge-text" x="334.2" y="33" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">B2 · 86%</text>
+              </g>
+              <g class="rack-badges">
+                <g class="rack-badge">
+                  <rect x="301.2" y="84.5" width="66" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+                  <text class="rack-badge__text" x="334.2" y="97.9" text-anchor="middle" fill="#065f46">A1 · 80%</text>
+                </g>
+                <g class="rack-badge">
+                  <rect x="392.5" y="130.1" width="66" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+                  <text class="rack-badge__text" x="425.5" y="143.5" text-anchor="middle" fill="#065f46">A2 · 64%</text>
+                </g>
+                <g class="rack-badge">
+                  <rect x="483.9" y="175.8" width="66" height="20" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+                  <text class="rack-badge__text" x="516.9" y="189.2" text-anchor="middle" fill="#991b1b">A3 · 28%</text>
+                </g>
+                <g class="rack-badge">
+                  <rect x="209.8" y="130.1" width="66" height="20" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3" />
+                  <text class="rack-badge__text" x="242.8" y="143.5" text-anchor="middle" fill="#92400e">B1 · 68%</text>
+                </g>
+                <g class="rack-badge rack-badge--hero">
+                  <rect x="301.2" y="175.8" width="66" height="20" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.3" />
+                  <text class="rack-badge__text" id="b2-floor-label" x="334.2" y="189.2" text-anchor="middle" fill="#3730a3">B2 · 86%</text>
+                </g>
+                <g class="rack-badge">
+                  <rect x="392.5" y="221.5" width="66" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+                  <text class="rack-badge__text" x="425.5" y="234.9" text-anchor="middle" fill="#065f46">B3 · 76%</text>
+                </g>
+                <g class="rack-badge">
+                  <rect x="140.2" y="186.7" width="66" height="20" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3" />
+                  <text class="rack-badge__text" x="173.2" y="200.1" text-anchor="middle" fill="#065f46">C1 · 70%</text>
+                </g>
+                <g class="rack-badge">
+                  <rect x="250.4" y="241.8" width="66" height="20" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.3" />
+                  <text class="rack-badge__text" x="283.4" y="255.2" text-anchor="middle" fill="#991b1b">C2 · 32%</text>
+                </g>
+              </g>
+            </svg>
+            <div class="iso-legend">
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--indigo"></i>
+                โซน B2 (เลือก)
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--emerald"></i>
+                ปกติ
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--amber"></i>
+                จองแล้ว
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--rose"></i>
+                ใกล้หมด
+              </span>
+              <span class="legend-item">
+                <i class="legend-dot legend-dot--slate"></i>
+                สำรอง
+              </span>
+            </div>
+            <div class="iso-hint">ISO 30° · 3 LEVELS</div>
+          </div>
+          <div class="inspector" id="zone-inspector">
+            <div class="inspector__top">
+              <div class="inspector__title-group">
+                <span class="zone-badge">Zone B2</span>
+                <div class="inspector__sku">
+                  <strong>ผ้าคอตตอน 20s กรมท่า</strong>
+                  <span>FAB-CT20-NV · ชั้น B2-01 – B2-03</span>
+                </div>
+              </div>
+              <span class="inspector__state" id="zone-state-text">กำลังดู · B2</span>
+            </div>
+            <div class="inspector__bar-row">
+              <div class="fill-track">
+                <div class="fill-bar fill-86" id="zone-fill-bar"></div>
+              </div>
+              <strong class="fill-pct num" id="zone-fill-pct">86%</strong>
+            </div>
+            <div class="inspector__stats">
+              <div class="stat-chip">
+                <span>คงเหลือ</span>
+                <strong class="num" id="zone-qty">43 / 50 ม้วน</strong>
+              </div>
+              <div class="stat-chip">
+                <span>ผู้ดูแล</span>
+                <strong>สมชาย (คลัง)</strong>
+              </div>
+              <div class="stat-chip">
+                <span>อัปเดต</span>
+                <strong class="num" id="zone-updated">14:38</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="phone-col">
+          <div class="phone" aria-label="หน้าจอสแกนบาร์โค้ดบนมือถือ">
+            <div class="phone__screen">
+              <div class="phone__status">
+                <span class="num">14:38</span>
+                <span class="phone__island" aria-hidden="true"></span>
+                <span class="phone__icons">
+                  <svg>
+                    <use href="#i-wifi" />
+                  </svg>
+                  <svg>
+                    <use href="#i-battery" />
+                  </svg>
+                </span>
+              </div>
+              <header class="phone__header">
+                <div class="phone__brand">
+                  <strong>TNP Stock</strong>
+                  <span>/m · ตรวจนับสต็อก</span>
+                </div>
+                <span class="phone__zone">B2</span>
+              </header>
+              <div class="phone__body">
+                <div class="scanner" id="scanner">
+                  <i class="reticle reticle--tl"></i>
+                  <i class="reticle reticle--tr"></i>
+                  <i class="reticle reticle--bl"></i>
+                  <i class="reticle reticle--br"></i>
+                  <div class="barcode-card">
+                    <svg class="barcode-svg" viewBox="0 0 176 54" aria-hidden="true">
+                      <rect x="0" y="0" width="4" height="54" />
+                      <rect x="6" y="0" width="2" height="54" />
+                      <rect x="11" y="0" width="5" height="54" />
+                      <rect x="19" y="0" width="2" height="54" />
+                      <rect x="24" y="0" width="3" height="54" />
+                      <rect x="30" y="0" width="6" height="54" />
+                      <rect x="39" y="0" width="2" height="54" />
+                      <rect x="44" y="0" width="4" height="54" />
+                      <rect x="51" y="0" width="2" height="54" />
+                      <rect x="56" y="0" width="5" height="54" />
+                      <rect x="64" y="0" width="2" height="54" />
+                      <rect x="69" y="0" width="3" height="54" />
+                      <rect x="75" y="0" width="6" height="54" />
+                      <rect x="84" y="0" width="2" height="54" />
+                      <rect x="89" y="0" width="3" height="54" />
+                      <rect x="95" y="0" width="5" height="54" />
+                      <rect x="103" y="0" width="2" height="54" />
+                      <rect x="108" y="0" width="4" height="54" />
+                      <rect x="115" y="0" width="2" height="54" />
+                      <rect x="120" y="0" width="6" height="54" />
+                      <rect x="129" y="0" width="3" height="54" />
+                      <rect x="135" y="0" width="2" height="54" />
+                      <rect x="140" y="0" width="5" height="54" />
+                      <rect x="148" y="0" width="2" height="54" />
+                      <rect x="153" y="0" width="4" height="54" />
+                      <rect x="160" y="0" width="3" height="54" />
+                      <rect x="166" y="0" width="2" height="54" />
+                      <rect x="171" y="0" width="5" height="54" />
+                    </svg>
+                    <span>FAB-CT20-NV</span>
+                  </div>
+                  <div class="scanner__laser"></div>
+                  <div class="scanner__status" id="scan-status">อ่านรหัสสำเร็จ · FAB-CT20-NV</div>
+                </div>
+                <div class="decoded" id="scan-result">
+                  <div class="decoded__top">
+                    <span class="decoded__tag">พบข้อมูลสินค้า</span>
+                    <span class="decoded__sku">FAB-CT20-NV</span>
+                  </div>
+                  <strong class="decoded__name">ผ้าคอตตอน 20s กรมท่า</strong>
+                  <div class="decoded__meta">
+                    <span>ตำแหน่ง: <strong>Zone B2</strong></span>
+                    <span id="decoded-stock">ในระบบ 31 ม้วน</span>
+                  </div>
+                </div>
+                <div class="qty-box" id="scan-qty-wrap">
+                  <div class="qty-box__label">
+                    <span>จำนวนที่ตรวจนับเพิ่ม</span>
+                    <span id="qty-preview">ยอดใหม่ 43 ม้วน</span>
+                  </div>
+                  <div class="stepper">
+                    <span class="stepper__btn">−</span>
+                    <span class="stepper__val">+12 ม้วน</span>
+                    <span class="stepper__btn">+</span>
+                  </div>
+                </div>
+                <button type="button" class="confirm-btn" id="scan-confirm">
+                  <svg>
+                    <use href="#i-check-circle" />
+                  </svg>
+                  <span id="scan-confirm-label">บันทึกตรวจนับ</span>
+                </button>
+                <div class="scan-toast" id="scan-toast">
+                  <svg>
+                    <use href="#i-check-circle" />
+                  </svg>
+                  <span>บันทึก B2 +12 ม้วน · อัปเดตแผนผังแล้ว</span>
+                </div>
+              </div>
+              <div class="phone__home">
+                <i></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

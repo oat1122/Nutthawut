@@ -91,7 +91,7 @@ const NAMES = [
   [/actions/i, 'githubactions'],
   [/redux/i, 'redux'],
   [/^mui/i, 'mui'],
-  [/socket/i, 'socketdotio'],
+  [/socket\.io/i, 'socketdotio'],
   [/drizzle/i, 'drizzle'],
   [/electron/i, 'electron'],
   [/sqlite/i, 'sqlite'],

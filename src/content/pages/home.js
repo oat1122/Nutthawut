@@ -24,12 +24,12 @@ export const introduction = {
     en: 'Full-Stack Developer in Bangkok|Leading a 3-person dev team',
   },
   claim: {
-    th: 'พัฒนา TNP-FormHelpers ERP|ที่โรงงานเสื้อใช้ทุกวัน|ตั้งแต่รับออเดอร์จนออกบิล',
-    en: 'Built and run TNP-FormHelpers ERP,|from customer order to final invoice.',
+    th: 'พัฒนา ERP, CRM, ระบบคลังสินค้า|และเครื่องมือ AI ที่ใช้จริงทุกวัน|ตั้งแต่รับออเดอร์จนออกบิล',
+    en: 'Built and run ERP, CRM, warehouse|and AI systems from order to invoice.',
   },
   approach: {
-    th: 'เก็บโจทย์จากคนใช้งานจริง ออกแบบ เขียนโค้ด ขึ้นระบบ และปรับแก้ต่อเนื่อง',
-    en: 'Requirements from actual users, design, implementation, deployment, and ongoing iteration.',
+    th: 'รับผิดชอบครบตั้งแต่เก็บโจทย์ ออกแบบฐานข้อมูล เขียนเว็บจนถึง Go/Rust/Blood และวางเซิร์ฟเวอร์ใช้งานจริง',
+    en: 'Full-stack ownership from user requirements and schemas to web apps, Go/Rust/Blood systems, and production ops.',
   },
   numbers: [
     { value: `~${profile.yearsOfExperience}`, text: { th: 'ปีในงานพัฒนา', en: 'years experience' } },
@@ -98,8 +98,8 @@ export const abilities = [
     drawing: 'tile-2-api',
     title: { th: 'Backend และ API', en: 'Backend and APIs' },
     text: {
-      th: 'จัดการ business logic และสิทธิ์การใช้งานตามบทบาทไว้ฝั่งเซิร์ฟเวอร์',
-      en: 'Server-side business logic, APIs and role-based access control',
+      th: 'จัดการ business logic, สมุดคุมยอด และแยกสิทธิ์ตามบทบาทไว้ฝั่งเซิร์ฟเวอร์',
+      en: 'Server-side business logic, transactional ledgers and role-based access control',
     },
     tools: ['Laravel', 'NestJS', 'Go', 'FastAPI', 'Fastify', 'Express', 'Django', 'Flask'],
     project: 'crm',
@@ -108,8 +108,8 @@ export const abilities = [
     drawing: 'tile-3-db',
     title: { th: 'ออกแบบฐานข้อมูล', en: 'Database design' },
     text: {
-      th: 'ออกแบบ schema ให้ตรง flow งาน ทำ migration และเก็บ audit log',
-      en: 'Schema design, migrations and audit trails matching real workflows',
+      th: 'ออกแบบ schema งานบัญชีและคลังสินค้า ทำ migration และเก็บ audit log',
+      en: 'Schema design for billing and warehouse inventory ledgers, migrations and audit trails',
     },
     tools: ['PostgreSQL', 'MySQL', 'MariaDB', 'Prisma', 'Drizzle', 'Eloquent', 'SQLAlchemy'],
     project: 'accounting',
@@ -118,8 +118,8 @@ export const abilities = [
     drawing: 'tile-8-deploy',
     title: { th: 'เซิร์ฟเวอร์และ CI/CD', en: 'Servers and CI/CD' },
     text: {
-      th: 'push แล้ว deploy อัตโนมัติ มี HTTPS สำรองข้อมูลทุกคืน และ rollback ได้',
-      en: 'Automated deploys on push, HTTPS, nightly backups and rollbacks',
+      th: 'push แล้ว deploy อัตโนมัติแบบ zero-downtime พร้อม health check, rollback อัตโนมัติ, HTTPS และสำรองข้อมูลทุกคืน',
+      en: 'Zero-downtime deploys on push with health-checked auto-rollback, HTTPS and nightly backups',
     },
     tools: ['GitHub Actions', 'Docker', 'Caddy', 'nginx', 'Linux VPS'],
     project: 'deploy-vps',
@@ -138,8 +138,8 @@ export const abilities = [
     drawing: 'tile-5-ai',
     title: { th: 'AI และ Chatbot', en: 'AI and chatbots' },
     text: {
-      th: 'แชทบอตตอบลูกค้า และระบบค้นข้อมูลงานภาษาไทยพร้อมอ้างอิงแหล่งที่มา',
-      en: 'Support chatbots and Thai RAG assistants with source citations',
+      th: 'แชทบอตตอบลูกค้า AI gateway หลายผู้ให้บริการ และระบบค้นเอกสารภาษาไทยพร้อมอ้างอิงแหล่งที่มา',
+      en: 'Support chatbots, multi-provider AI gateway and Thai RAG assistants with source citations',
     },
     tools: ['Claude', 'OpenAI', 'LangChain', 'RAG', 'Vercel AI SDK'],
     project: 'thana-ai',

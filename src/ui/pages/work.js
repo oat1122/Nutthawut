@@ -107,7 +107,7 @@ const publicWebsites = () => html`
 export const workPage = () => ({
   id: work.id,
   path: work.path,
-  title: workWords.seoTitle,
+  title: workWords.seoTitle(projects.length),
   description: workWords.description(projects.length),
   script: 'work',
   body: html`

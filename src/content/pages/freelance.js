@@ -5,8 +5,8 @@ export const freelanceWords = {
     en: 'Freelance Full-Stack Developer in Bangkok — Nutthawut Phosrithong',
   },
   description: {
-    th: 'รับงานฟรีแลนซ์ Full-Stack โดยณัฐวุฒิ โพธิ์ศรีทอง รับทำระบบ ERP CRM เว็บไซต์บริษัท AI Chatbot RAG แก้ Technical SEO และวางระบบ VPS Docker ประเมินตามขอบเขตงานจริง',
-    en: 'Freelance full-stack developer in Bangkok: custom ERP & CRM, fast websites, AI chatbots & RAG, Technical SEO/GEO, and Docker VPS setup. Quoted by scope.',
+    th: 'รับงานฟรีแลนซ์ Full-Stack โดยณัฐวุฒิ โพธิ์ศรีทอง ทำ ERP, CRM, คลังสินค้า, เว็บไซต์, AI Chatbot RAG, Technical SEO และ VPS Docker ประเมินตามขอบเขตจริง',
+    en: 'Freelance full-stack developer in Bangkok: custom ERP, CRM, inventory, fast websites, AI chatbots/RAG, Technical SEO/GEO & Docker VPS. Quoted by scope.',
   },
   kicker: {
     th: 'รับงานฟรีแลนซ์ · กรุงเทพฯ และ Remote',
@@ -77,8 +77,8 @@ export const deskLanes = [
     id: 'erp',
     short: { th: 'ERP / CRM', en: 'ERP / CRM' },
     flow: {
-      th: 'แชตและไฟล์กระจัดกระจาย → ระบบเดียวพร้อมออกบิลและ PDF ไทย',
-      en: 'Scattered chats & sheets → one system with Thai PDF billing',
+      th: 'แชตและไฟล์กระจัดกระจาย → ระบบ ERP, CRM คลังสินค้า และออกบิล PDF ไทย',
+      en: 'Scattered sheets → ERP, CRM, inventory & Thai PDF billing',
     },
   },
   {
@@ -126,27 +126,30 @@ export const deskLanes = [
 export const freelanceServices = [
   {
     id: 'erp',
-    title: { th: 'ระบบภายใน ERP, CRM และเอกสารภาษีไทย', en: 'Internal ERP, CRM & Thai tax documents' },
+    title: {
+      th: 'ระบบภายใน ERP, CRM, คลังสินค้า และเอกสารภาษีไทย',
+      en: 'Internal ERP, CRM, inventory & Thai tax documents',
+    },
     summary: {
-      th: 'แทนที่ Google Sheets ที่เริ่มพันกัน ออกแบบให้ตรงงานจริงของโรงงาน ร้านค้า หรือทีมขาย',
-      en: 'Replace tangled spreadsheets with internal tools tailored to how your factory, shop, or sales team actually works.',
+      th: 'แทนที่ Google Sheets ที่เริ่มพันกัน ตั้งแต่นับสต็อกและสแกนบาร์โค้ดจนถึงออกบิล ออกแบบให้ตรงงานจริงของโรงงาน ร้านค้า หรือทีมขาย',
+      en: 'Replace tangled spreadsheets with tailored internal tools—from barcode stock tracking to billing—for your factory, warehouse, or sales team.',
     },
     deliverables: [
       {
-        th: 'บอร์ดงาน ปฏิทิน ตารางสิทธิ์พนักงาน และประวัติการแก้ไข',
-        en: 'Kanban boards, calendars, role permissions and audit logs',
+        th: 'บอร์ดงาน ปฏิทิน ตารางสิทธิ์พนักงาน สมุดคุมยอดสต็อก และประวัติการแก้ไข',
+        en: 'Kanban boards, calendars, role permissions, stock ledgers and audit logs',
       },
       {
         th: 'ใบเสนอราคา ใบแจ้งหนี้ ใบส่งของ ใบเสร็จ PDF ภาษาไทย พร้อม VAT และหัก ณ ที่จ่าย',
         en: 'Thai PDF quotations, invoices, delivery notes and receipts with VAT & WHT',
       },
       {
-        th: 'ออกแบบฐานข้อมูลให้ไม่ซ้ำซ้อนและขยายโมดูลต่อได้',
-        en: 'Clean relational schema ready to grow into future modules',
+        th: 'รับเข้า เบิกจ่าย โอนคลัง นับสต็อกสแกนบาร์โค้ด และฐานข้อมูลที่ขยายต่อได้',
+        en: 'Barcode stock receiving, issues, transfers and a clean relational schema ready to scale',
       },
     ],
     tools: ['Laravel', 'React', 'Next.js', 'NestJS', 'PostgreSQL', 'MySQL'],
-    projects: ['erp', 'crm', 'accounting'],
+    projects: ['erp', 'crm', 'tnp-stock', 'accounting'],
   },
   {
     id: 'web',
@@ -246,19 +249,22 @@ export const freelanceServices = [
   },
   {
     id: 'rescue',
-    title: { th: 'แก้บั๊ก จูนระบบเดิมที่ช้า และเขียน API เฉพาะกิจ', en: 'Bug fixes, performance tuning & custom APIs' },
+    title: {
+      th: 'แก้บั๊ก จูนระบบเดิม เขียน API และวัดผล benchmark ความเร็ว',
+      en: 'Bug fixes, API design, benchmarks & performance tuning',
+    },
     summary: {
-      th: 'รับช่วงงานต่อจากระบบที่มีอยู่แล้ว ไล่หาสาเหตุที่หน้าเว็บอืด เชื่อมต่อระบบข้ามกัน หรือเขียนสคริปต์ดึงข้อมูล',
-      en: 'Step into existing codebases to track down bugs, speed up slow queries, connect APIs, or automate manual jobs.',
+      th: 'รับช่วงงานต่อจากระบบที่มีอยู่แล้ว ไล่แก้คอขวดที่ช้า วัดผล benchmark ก่อนและหลัง ออกแบบ API และเขียนส่วนที่หนักใหม่ให้ไวขึ้น',
+      en: 'Step into existing codebases to design APIs, benchmark bottlenecks, rewrite slow hot paths, and integrate tools with measurable results.',
     },
     deliverables: [
       {
-        th: 'หาคอขวดฐานข้อมูลและแก้ให้หน้าหลักหรือรายงานเปิดเร็วขึ้นชัดเจน',
-        en: 'Profile queries and resolve bottlenecks so slow lists and reports load fast',
+        th: 'วัดผล benchmark หาคอขวดฐานข้อมูลหรือโค้ด แล้วเขียนส่วนที่ช้าใหม่ให้เร็วขึ้นชัดเจน',
+        en: 'Benchmark queries and hot paths, then tune or rewrite slow bottlenecks with before/after proof',
       },
       {
-        th: 'เชื่อม API ระหว่างระบบ เช่น เว็บขาย เครื่องสแกนนิ้ว LINE หรือบริการบัญชี',
-        en: 'Integrate external APIs, webhooks, scanners, LINE or accounting tools',
+        th: 'ออกแบบและเชื่อม API ระหว่างระบบ เช่น เว็บขาย เครื่องสแกนนิ้ว LINE หรือบริการบัญชี',
+        en: 'Design and integrate APIs, webhooks, scanners, LINE or accounting tools',
       },
       {
         th: 'แก้บั๊กพร้อมเขียนสรุปสาเหตุและวิธีป้องกันไม่ให้กลับมาเกิดซ้ำ',
@@ -266,7 +272,7 @@ export const freelanceServices = [
       },
     ],
     tools: ['Go', 'Rust', 'Python', 'TypeScript', 'PHP', 'PostgreSQL'],
-    projects: ['crm', 'argo'],
+    projects: ['crm', 'argo', 'bruno-blood'],
   },
 ];
 

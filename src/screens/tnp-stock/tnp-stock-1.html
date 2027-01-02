@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TNP Stock — Dashboard &amp; Ledger</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./tnp-stock-1.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-cube" viewBox="0 0 24 24">
+        <path d="M12 2 3 7v10l9 5 9-5V7z" />
+        <path d="m3 7 9 5 9-5" />
+        <path d="M12 12v10" />
+      </symbol>
+      <symbol id="i-dash" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="8" rx="1.5" />
+        <rect x="14" y="3" width="7" height="5" rx="1.5" />
+        <rect x="14" y="12" width="7" height="9" rx="1.5" />
+        <rect x="3" y="15" width="7" height="6" rx="1.5" />
+      </symbol>
+      <symbol id="i-stock" viewBox="0 0 24 24">
+        <path d="M3 8h18v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+        <path d="m3 8 3-4h12l3 4" />
+        <path d="M10 12h4" />
+      </symbol>
+      <symbol id="i-out" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="M9 15h6" />
+        <path d="m12 12 3 3-3 3" />
+      </symbol>
+      <symbol id="i-in" viewBox="0 0 24 24">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M4 19h16" />
+      </symbol>
+      <symbol id="i-transfer" viewBox="0 0 24 24">
+        <path d="M17 3l4 4-4 4" />
+        <path d="M3 7h18" />
+        <path d="M7 21l-4-4 4-4" />
+        <path d="M21 17H3" />
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4" />
+        <rect x="9" y="3" width="6" height="4" rx="1" />
+        <path d="m9 14 2 2 4-4" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="M12 3 4 7.5v9L12 21l8-4.5v-9z" />
+        <path d="M4 7.5 12 12l8-4.5" />
+        <path d="M12 12v9" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="2.5" />
+        <path d="M10 18h4" />
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24">
+        <path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2 4 14h7l-1 8 10-12h-7z" />
+      </symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 10h18" />
+        <path d="M16 14h2" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="11" width="16" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6z" />
+        <path d="m9.5 12 1.8 1.8 3.7-3.8" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20a8 8 0 0 1 16 0" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24">
+        <path d="M3 3l18 18" />
+        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+        <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6 0 9.5 7 9.5 7a16.8 16.8 0 0 1-3 3.9" />
+        <path d="M6.2 6.2A16.5 16.5 0 0 0 2.5 12S6 19 12 19a10.4 10.4 0 0 0 4.3-.9" />
+      </symbol>
+      <symbol id="i-database" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+        <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+      </symbol>
+    </svg>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__mark">
+          <svg>
+            <use href="#i-cube" />
+          </svg>
+        </span>
+        <div class="brand__text">
+          <strong>TNP Stock</strong>
+          <span>คลังวัตถุดิบ (ตัวอย่าง)</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="nav__item is-active">
+          <svg>
+            <use href="#i-dash" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-stock" />
+          </svg>
+          <span>Stock</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-out" />
+          </svg>
+          <span>Issue Requests</span>
+          <b class="nav__badge nav__badge--amber">12</b>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-in" />
+          </svg>
+          <span>Receiving</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-transfer" />
+          </svg>
+          <span>Transfers</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-bookmark" />
+          </svg>
+          <span>Reservations</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-check" />
+          </svg>
+          <span>Counts</span>
+        </a>
+        <div class="nav__group">มุมมองคลัง</div>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-map" />
+          </svg>
+          <span>3D Map</span>
+        </a>
+        <a class="nav__item">
+          <svg>
+            <use href="#i-phone" />
+          </svg>
+          <span>Mobile /m</span>
+        </a>
+      </nav>
+      <div class="profile">
+        <span class="profile__av">
+          <svg>
+            <use href="#i-user" />
+          </svg>
+        </span>
+        <div class="profile__info">
+          <strong>กิตติ</strong>
+          <span id="topbar-role-label">ผู้จัดการ</span>
+        </div>
+        <span class="profile__dot" aria-hidden="true"></span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar__title">
+          <h1>ภาพรวมคลังวัตถุดิบ</h1>
+          <p>ข้อมูลสมมติสำหรับตัวอย่าง · บัญชีเคลื่อนไหวแบบ append-only และควบคุมสิทธิ์ต้นทุน</p>
+        </div>
+        <div class="topbar__actions">
+          <div class="search-box">
+            <svg>
+              <use href="#i-search" />
+            </svg>
+            <span>ค้นหา SKU หรือเอกสาร...</span>
+          </div>
+          <span class="status-pill">
+            <i class="status-pill__dot"></i>
+            ซิงก์ล่าสุด 14:32
+          </span>
+        </div>
+      </header>
+      <section class="kpis" aria-label="ตัวชี้วัดหลัก">
+        <article class="kpi kpi--low">
+          <div class="kpi__head">
+            <span class="kpi__label">สินค้าใกล้หมด</span>
+            <span class="kpi__icon kpi__icon--rose">
+              <svg>
+                <use href="#i-alert" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi__value num" id="kpi-low">7</div>
+          <div class="kpi__sub">
+            <span class="chip chip--rose">ต้องสั่งเติม 3 SKU</span>
+            <span class="kpi__meta">ต่ำกว่าจุดสั่งซื้อ</span>
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi__head">
+            <span class="kpi__label">คำขอเบิกรอจ่าย</span>
+            <span class="kpi__icon kpi__icon--amber">
+              <svg>
+                <use href="#i-clock" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi__value num" id="kpi-pending">12</div>
+          <div class="kpi__sub">
+            <span class="chip chip--amber">ด่วน 4 ใบ</span>
+            <span class="kpi__meta">รอคลังอนุมัติจ่าย</span>
+          </div>
+        </article>
+        <article class="kpi" id="kpi-moves-card">
+          <div class="kpi__head">
+            <span class="kpi__label">ความเคลื่อนไหววันนี้</span>
+            <span class="kpi__icon kpi__icon--emerald">
+              <svg>
+                <use href="#i-bolt" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi__value num" id="kpi-moves">84</div>
+          <div class="kpi__sub">
+            <span class="chip chip--emerald">+18 รับเข้า</span>
+            <span class="kpi__meta">append-only</span>
+          </div>
+        </article>
+        <article class="kpi kpi--value" id="kpi-value-card">
+          <div class="kpi__head">
+            <span class="kpi__label">มูลค่าสต็อกรวม</span>
+            <span class="kpi__icon kpi__icon--indigo">
+              <svg>
+                <use href="#i-wallet" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi__value-wrap">
+            <div class="kpi__value num" id="kpi-value">฿1,284,500</div>
+            <div class="kpi__mask">
+              <svg>
+                <use href="#i-eye-off" />
+              </svg>
+              <span>ซ่อนตามสิทธิ์</span>
+            </div>
+          </div>
+          <div class="kpi__sub">
+            <span class="chip chip--indigo kpi__sub-open">ต้นทุนถัวเฉลี่ย</span>
+            <span class="kpi__meta kpi__sub-open">เฉพาะผู้จัดการ</span>
+            <span class="chip chip--slate kpi__sub-lock">สิทธิ์พนักงานฝ่ายผลิต</span>
+          </div>
+        </article>
+      </section>
+      <div class="workspace">
+        <section class="panel ledger">
+          <header class="panel__head">
+            <div class="panel__title-wrap">
+              <div class="panel__title-row">
+                <svg class="panel__icon">
+                  <use href="#i-database" />
+                </svg>
+                <h2>stock_movements</h2>
+              </div>
+              <p class="panel__desc">บันทึกประวัติความเคลื่อนไหวถาวร ตรวจสอบย้อนหลังได้ทุกรายการ</p>
+            </div>
+            <div class="lock-badge" id="ledger-lock">
+              <svg>
+                <use href="#i-lock" />
+              </svg>
+              <span>Append-only</span>
+            </div>
+          </header>
+          <div class="ledger__wrap">
+            <table class="ledger__table">
+              <thead>
+                <tr>
+                  <th class="col-type">ประเภท</th>
+                  <th class="col-sku">SKU / วัตถุดิบ</th>
+                  <th class="col-qty">จำนวน</th>
+                  <th class="col-bal">คงเหลือ</th>
+                  <th class="col-actor">ผู้ทำรายการ</th>
+                  <th class="col-time">เวลา</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body">
+                <tr>
+                  <td>
+                    <span class="mv mv--in">IN</span>
+                  </td>
+                  <td>
+                    <div class="sku-cell">
+                      <code>FAB-CT20-NV</code>
+                      <span>ผ้าคอตตอน 20s กรมท่า</span>
+                    </div>
+                  </td>
+                  <td class="num qty qty--in">+240 ม้วน</td>
+                  <td class="num bal">284</td>
+                  <td class="actor">สมชาย (คลัง)</td>
+                  <td class="num time">09:14</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="mv mv--out">OUT</span>
+                  </td>
+                  <td>
+                    <div class="sku-cell">
+                      <code>ZIP-NY5-BK</code>
+                      <span>ซิปไนลอน #5 ดำ</span>
+                    </div>
+                  </td>
+                  <td class="num qty qty--out">-48 ชิ้น</td>
+                  <td class="num bal">312</td>
+                  <td class="actor">วิภา (ผลิต)</td>
+                  <td class="num time">10:05</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="mv mv--reserve">RESERVE</span>
+                  </td>
+                  <td>
+                    <div class="sku-cell">
+                      <code>THD-GLD-40</code>
+                      <span>ด้ายปักสีทอง</span>
+                    </div>
+                  </td>
+                  <td class="num qty qty--reserve">-20 หลอด</td>
+                  <td class="num bal">64</td>
+                  <td class="actor">กิตติ (ผู้จัดการ)</td>
+                  <td class="num time">11:22</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="mv mv--transfer">TRANSFER</span>
+                  </td>
+                  <td>
+                    <div class="sku-cell">
+                      <code>LBL-SIZ-M</code>
+                      <span>ป้ายไซซ์ M</span>
+                    </div>
+                  </td>
+                  <td class="num qty qty--transfer">→ 500 ดวง</td>
+                  <td class="num bal">1,450</td>
+                  <td class="actor">สมชาย (คลัง)</td>
+                  <td class="num time">13:08</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="mv mv--out">OUT</span>
+                  </td>
+                  <td>
+                    <div class="sku-cell">
+                      <code>BTN-PRL-18</code>
+                      <span>กระดุมมุก 18L ขาว</span>
+                    </div>
+                  </td>
+                  <td class="num qty qty--out">-120 เม็ด</td>
+                  <td class="num bal">880</td>
+                  <td class="actor">วิภา (ผลิต)</td>
+                  <td class="num time">13:49</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="mv mv--in">IN</span>
+                  </td>
+                  <td>
+                    <div class="sku-cell">
+                      <code>RIB-PL-GR</code>
+                      <span>ริบบอนคอโปโล เทา</span>
+                    </div>
+                  </td>
+                  <td class="num qty qty--in">+60 พับ</td>
+                  <td class="num bal">112</td>
+                  <td class="actor">นารี (ตรวจนับ)</td>
+                  <td class="num time">14:32</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <footer class="ledger__foot">
+            <svg>
+              <use href="#i-shield" />
+            </svg>
+            <span>ไม่สามารถลบหรือแก้ไขแถวย้อนหลังได้ · ปรับยอดต้องเพิ่มรายการใหม่เท่านั้น</span>
+          </footer>
+        </section>
+        <section class="panel rbac" id="role-panel">
+          <header class="panel__head panel__head--stack">
+            <div class="panel__title-wrap">
+              <div class="panel__title-row">
+                <svg class="panel__icon">
+                  <use href="#i-shield" />
+                </svg>
+                <h2>สิทธิ์การดูต้นทุน</h2>
+              </div>
+              <p class="panel__desc">สลับบทบาทเพื่อดูการปกปิดข้อมูลราคาตามสิทธิ์ผู้ใช้</p>
+            </div>
+            <div class="role-tabs" role="tablist" aria-label="บทบาทผู้ใช้">
+              <button type="button" class="role-tab is-active" id="role-btn-mgr">ผู้จัดการ</button>
+              <button type="button" class="role-tab" id="role-btn-prod">พนักงานฝ่ายผลิต</button>
+            </div>
+          </header>
+          <div class="perm-banner" id="perm-banner">
+            <span class="perm-banner__dot"></span>
+            <span id="perm-status">สิทธิ์เต็ม: แสดงราคาทุนและมูลค่ารวม</span>
+          </div>
+          <div class="cost-list">
+            <div class="cost-row">
+              <div class="cost-row__main">
+                <code>FAB-CT20-NV</code>
+                <span class="cost-row__name">ผ้าคอตตอน 20s กรมท่า</span>
+                <span class="cost-row__qty num">คงเหลือ 284 ม้วน</span>
+              </div>
+              <div class="cost-row__price">
+                <div class="cost-val">
+                  <strong class="num">฿185</strong>
+                  <span class="num">รวม ฿52,540</span>
+                </div>
+                <div class="cost-mask" id="first-mask">
+                  <svg>
+                    <use href="#i-lock" />
+                  </svg>
+                  <span>ซ่อนตามสิทธิ์</span>
+                </div>
+              </div>
+            </div>
+            <div class="cost-row">
+              <div class="cost-row__main">
+                <code>ZIP-NY5-BK</code>
+                <span class="cost-row__name">ซิปไนลอน #5 ดำ</span>
+                <span class="cost-row__qty num">คงเหลือ 312 ชิ้น</span>
+              </div>
+              <div class="cost-row__price">
+                <div class="cost-val">
+                  <strong class="num">฿14</strong>
+                  <span class="num">รวม ฿4,368</span>
+                </div>
+                <div class="cost-mask">
+                  <svg>
+                    <use href="#i-lock" />
+                  </svg>
+                  <span>ซ่อนตามสิทธิ์</span>
+                </div>
+              </div>
+            </div>
+            <div class="cost-row">
+              <div class="cost-row__main">
+                <code>THD-GLD-40</code>
+                <span class="cost-row__name">ด้ายปักสีทอง</span>
+                <span class="cost-row__qty num">คงเหลือ 64 หลอด</span>
+              </div>
+              <div class="cost-row__price">
+                <div class="cost-val">
+                  <strong class="num">฿95</strong>
+                  <span class="num">รวม ฿6,080</span>
+                </div>
+                <div class="cost-mask">
+                  <svg>
+                    <use href="#i-lock" />
+                  </svg>
+                  <span>ซ่อนตามสิทธิ์</span>
+                </div>
+              </div>
+            </div>
+            <div class="cost-row">
+              <div class="cost-row__main">
+                <code>LBL-SIZ-M</code>
+                <span class="cost-row__name">ป้ายไซซ์ M</span>
+                <span class="cost-row__qty num">คงเหลือ 1,450 ดวง</span>
+              </div>
+              <div class="cost-row__price">
+                <div class="cost-val">
+                  <strong class="num">฿2.50</strong>
+                  <span class="num">รวม ฿3,625</span>
+                </div>
+                <div class="cost-mask">
+                  <svg>
+                    <use href="#i-lock" />
+                  </svg>
+                  <span>ซ่อนตามสิทธิ์</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="rbac__total">
+            <span class="rbac__total-label">มูลค่ารวมรายการตัวอย่าง</span>
+            <div class="rbac__total-val">
+              <strong class="num cost-val">฿66,613</strong>
+              <div class="cost-mask cost-mask--total" id="panel-total-mask">
+                <svg>
+                  <use href="#i-eye-off" />
+                </svg>
+                <span>ซ่อนตามสิทธิ์</span>
+              </div>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
