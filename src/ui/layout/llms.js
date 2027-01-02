@@ -13,7 +13,7 @@ export function renderLlmsTxt() {
   const lines = [
     `# ${profile.name} (${profile.thaiName})`,
     '',
-    `> Full-Stack Developer & Team Lead in Bangkok, Thailand (~${profile.yearsOfExperience} years experience). Built TNP-FormHelpers ERP (10 modules, ~40 daily users), CRM, AI/RAG tools, and SEO reporting platforms. Available for full-time roles and freelance tech work (สารพัดรับจ้างสาย Tech) across ERP/CRM, fast websites, AI chatbots/RAG, Technical SEO/AIO/GEO, Docker VPS setup, and system rescue.`,
+    `> Full-Stack Developer & Team Lead in Bangkok, Thailand (~${profile.yearsOfExperience} years experience). Built TNP-FormHelpers ERP (10 modules, ~40 daily users), TNP Stock (append-only warehouse ledger with 3D map), CRM, AI/RAG tools, SEO Report (migrating to Rust), and bruno-blood (native GPU API client in Blood). Available for full-time roles and freelance tech work (สารพัดรับจ้างสาย Tech) across ERP/CRM/inventory, fast websites, AI chatbots/RAG, Technical SEO/AIO/GEO, Docker VPS setup, and API/performance engineering.`,
     '',
     '## Contact & Identity',
     `- Name: ${profile.name} (${profile.thaiName})`,
@@ -36,6 +36,13 @@ export function renderLlmsTxt() {
     ...freelanceServices.map(
       (service) => `- **${plain(service.title.en)}** (${plain(service.title.th)}): ${plain(service.summary.en)}`,
     ),
+    '',
+    '## Verified Engineering Highlights',
+    '- **TNP Stock**: Append-only warehouse & inventory ledger with role-based cost redaction, barcode workflows, and an interactive 3D warehouse map (`Three.js`).',
+    '- **bruno-blood**: Native macOS API client rewritten from Bruno 4.4.0 in Blood (GPU UI, zero Electron): 126–143 ms startup (~11x faster), 58–60 MB idle RAM (~6x lighter), and 1.4 s for 1,000 requests (~50x faster).',
+    '- **Rust Back-Office & OAuth 2.0 SSO**: Shared OAuth 2.0 SSO (`Go` + `Next.js 16`) across 5 internal systems, an internal back-office rebuilt on Laravel for Rust (224 commits), and a bilingual e-commerce monorepo (`Astro` + `React` + `Rust`/`Axum`/`SeaORM`, 133 commits).',
+    '- **astro-gg (Open-Source Starter)**: Public Astro 7 starter with Preact islands, Tailwind v4, JSON-LD, Lighthouse CI, and Playwright e2e tests.',
+    '- **Organization Scale (`thanaplus-dev`)**: 54 core project repositories plus 57 auto-generated satellite sites managed with GitHub Actions off-server Docker builds, Caddy HTTPS, and health-checked rollbacks.',
     '',
     `## Case Studies (${projects.length} Systems)`,
     ...projects.map(
@@ -103,6 +110,13 @@ export function renderLlmsFullTxt() {
     ]),
     '## Core Stack',
     ...mainTools.map((tool) => `- **${tool.name.en}**: ${plain(tool.text.en)}`),
+    '',
+    '## Verified Engineering Highlights',
+    '- **TNP Stock**: Append-only warehouse & inventory ledger with role-based cost redaction, barcode workflows, and an interactive 3D warehouse map (`Three.js`).',
+    '- **bruno-blood**: Native macOS API client rewritten from Bruno 4.4.0 in Blood (GPU UI, zero Electron): 126–143 ms startup (~11x faster), 58–60 MB idle RAM (~6x lighter), and 1.4 s for 1,000 requests (~50x faster).',
+    '- **Rust Back-Office & OAuth 2.0 SSO**: Shared OAuth 2.0 SSO (`Go` + `Next.js 16`) across 5 internal systems, an internal back-office rebuilt on Laravel for Rust (224 commits), and a bilingual e-commerce monorepo (`Astro` + `React` + `Rust`/`Axum`/`SeaORM`, 133 commits).',
+    '- **astro-gg (Open-Source Starter)**: Public Astro 7 starter with Preact islands, Tailwind v4, JSON-LD, Lighthouse CI, and Playwright e2e tests.',
+    '- **Organization Scale (`thanaplus-dev`)**: 54 core project repositories plus 57 auto-generated satellite sites managed with GitHub Actions off-server Docker builds, Caddy HTTPS, and health-checked rollbacks.',
     '',
     `## Case Studies (${projects.length} Systems)`,
     ...projects.flatMap((project) => [

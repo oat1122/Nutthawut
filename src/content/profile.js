@@ -32,13 +32,13 @@ export const jobs = [
     title: 'Full-Stack Developer and Team Lead, Thanaplus 153 (TNP)',
     place: { th: 'โรงงานผลิตเสื้อผ้าสั่งทำ กรุงเทพฯ', en: 'Custom clothing manufacturer, Bangkok' },
     text: {
-      th: 'พัฒนา TNP-FormHelpers ERP (10 โมดูล ผู้ใช้งาน ~40 คน/วัน) พร้อมทำ CRM, ระบบ AI, เว็บไซต์, CI/CD และดูแลทีมพัฒนา 3 คน',
-      en: 'Built TNP-FormHelpers ERP for a garment factory (10 modules, ~40 daily users), plus CRM, AI tools, websites, CI/CD and a 3-person dev team.',
+      th: 'พัฒนา TNP-FormHelpers ERP (10 โมดูล ผู้ใช้งาน ~40 คน/วัน) พร้อมทำ CRM, ระบบคลัง, ระบบ AI, SSO, เว็บไซต์, CI/CD และดูแลทีมพัฒนา 3 คน',
+      en: 'Built TNP-FormHelpers ERP for a garment factory (10 modules, ~40 daily users), plus CRM, stock, AI tools, SSO, websites, CI/CD and a 3-person dev team.',
     },
     details: [
       {
-        th: 'นำทีม: แบ่งงานตามความถนัด โค้ชทีม และ review งานก่อนขึ้นใช้งาน เริ่มโปรเจกต์ไป 51 จาก 54 โปรเจกต์ของทีม และวางมาตรฐานโค้ดให้ทีมใช้ร่วมกัน',
-        en: "Team lead: assign work by strengths, mentor developers and review changes before release. Started 51 of the team's 54 projects and set shared coding standards",
+        th: 'นำทีม: แบ่งงานตามความถนัด โค้ชทีม และ review งานก่อนขึ้นใช้งาน เริ่มโปรเจกต์ไป 51 จาก 54 โปรเจกต์หลักของทีม (รวมทั้งหมด 111 repo เมื่อนับเว็บลูก AI ที่สร้างอัตโนมัติ 57 repo) และวางมาตรฐานโค้ดให้ทีมใช้ร่วมกัน',
+        en: "Team lead: assign work by strengths, mentor developers and review changes before release. Started 51 of the team's 54 core projects (111 repos total including 57 auto-generated AI satellite site repos) and set shared coding standards",
       },
       {
         th: 'วางแผนผลิต: ปฏิทินและบอร์ดลากวาง คำนวณคะแนนโหลดงานตามวิธีผลิต เซลส์และผู้บริหารเห็นกำลังผลิตแต่ละวันได้ทันที',
@@ -65,6 +65,10 @@ export const jobs = [
         en: 'Other modules: production tracking, price requests, cost calculator, permissions, and an HR attendance/leave module shipped in December 2026',
       },
       {
+        th: 'TNP Stock: ระบบคลังสินค้าและสต็อก (13 โมดูล NestJS, Next.js 16) ใช้บัญชีเคลื่อนไหวแบบ append-only ใน MariaDB transaction ซ่อนต้นทุนตามสิทธิ์ แผนที่คลัง 3D ด้วย Three.js สแกนบาร์โค้ดผ่านมือถือ และ CI/CD เช็กสุขภาพ 60 วินาทีพร้อม rollback อัตโนมัติ',
+        en: 'TNP Stock: warehouse and stock management (13 NestJS domain modules, Next.js 16) with an append-only ledger in MariaDB transactions, role-based cost redaction, a 3D Three.js warehouse map, mobile barcode scanning, and 60s health-check auto-rollback CI/CD',
+      },
+      {
         th: 'thana-ai: ให้พนักงานถามข้อมูล ERP เป็นภาษาไทยตามสิทธิ์จริง พร้อมหน้าตอบ LINE ที่มี AI ร่างคำตอบ นำเข้าแชทเก่าราว 519,000 ข้อความ',
         en: 'thana-ai: Thai natural-language ERP queries scoped by database permissions, plus a unified LINE inbox with AI reply drafts (~519,000 historical messages imported)',
       },
@@ -75,6 +79,10 @@ export const jobs = [
       {
         th: 'LINE Sales Analysis: ให้ AI อ่านแชทลูกค้ากว่า 17,000 รายเพื่อวิเคราะห์สาเหตุที่ปิดงานไม่ได้ แม่นยำ 93% เทียบกับคนอ่านเอง (ทดสอบ 88 งาน)',
         en: 'LINE Sales Analysis: AI analysis across 17,000+ customer chats to identify lost-deal causes, matching human review on 93% of 88 jobs',
+      },
+      {
+        th: 'SSO และหลังบ้าน Rust: ระบบ OAuth 2.0 SSO และจัดการผู้ใช้ส่วนกลางด้วย Go (chi + sqlc) กับ Next.js 16 เสริมการป้องกัน CSRF และ username probing (tnp-login-usermanager) พัฒนาหลังบ้านภายในใหม่บน Laravel for Rust (black-office, 224 commits, queue, scheduler, OCR และ deploy ผ่าน Caddy แบบไม่สะดุด) และเว็บอีคอมเมิร์ซสองภาษา (thana-premium, 133 commits, Astro + React + Rust/Axum/SeaORM)',
+        en: 'SSO & Rust back-office: central Go (chi + sqlc) + Next.js 16 OAuth 2.0 SSO and user manager hardened against CSRF and username probing (tnp-login-usermanager), an internal back-office rebuilt on Laravel for Rust (black-office, 224 commits, queues, scheduler, OCR integration, zero-downtime Caddy deploys), and a bilingual e-commerce monorepo (thana-premium, 133 commits, Astro + React + Rust/Axum/SeaORM)',
       },
       {
         th: 'เว็บไซต์บริษัท: ทำ thanaplus.com ใหม่แทน WordPress พร้อมตัวออกแบบเสื้อ 3D และหลังบ้าน รวมถึงเว็บโรงงานอีก 13 เว็บที่เปิดใช้งานอยู่',
@@ -148,8 +156,8 @@ export const waysOfWorking = [
   {
     title: { th: 'เลือกเครื่องมือตามงาน', en: 'Right tool for the job' },
     text: {
-      th: 'ตอนฝึกงานใช้ Astro กับ Docker งาน ERP ใช้ Laravel กับ React งานถัดมาขยายไป Next.js, NestJS, Go, Python และ Rust',
-      en: 'Started with Astro and Docker, built the ERP on Laravel and React, then moved across Next.js, NestJS, Go, Python and Rust as projects demanded.',
+      th: 'ตอนฝึกงานใช้ Astro กับ Docker งาน ERP ใช้ Laravel กับ React ก่อนขยายไป Next.js, NestJS, Go, Python, Rust รวมถึงภาษา Blood สำหรับงานระดับระบบและเครื่องมือ API',
+      en: 'Started with Astro and Docker, built the ERP on Laravel and React, then moved across Next.js, NestJS, Go, Python, Rust and Blood (systems and API tooling) as projects demanded.',
     },
   },
   {
@@ -164,41 +172,44 @@ export const waysOfWorking = [
 // `icon` is a drawing in src/images/drawings.
 export const sideProjects = [
   {
-    icon: 'icon-game',
-    title: { th: 'Game Hub', en: 'Game Hub' },
+    icon: 'icon-link',
+    title: { th: 'bruno-blood', en: 'bruno-blood' },
     text: {
-      th: 'เว็บเกมทำ Tier List เปิดแผ่นป้ายทายภาพ และทายเสียง',
-      en: 'Web games for tier lists, picture reveals and sound guessing',
+      th: 'ไคลเอนต์ทดสอบ API โอเพนซอร์สที่เขียนใหม่จาก Bruno 4.4.0 ด้วยภาษา Blood พร้อม UI แบบ GPU: เปิดแอป 126–143 ms, ใช้ RAM ว่าง 58–60 MB และยิง 1,000 คำขอเร็วขึ้น 50 เท่า',
+      en: 'Public open-source API client rewritten from Bruno 4.4.0 in Blood with a GPU UI: 126–143 ms startup, 58–60 MB idle RAM and 50× faster 1,000-request batch',
     },
   },
   {
     icon: 'icon-shop',
-    title: { th: 'ร้านค้าออนไลน์', en: 'Online shops' },
+    title: { th: 'Kitly', en: 'Kitly' },
     text: {
-      th: 'หน้าร้าน Next.js เชื่อมต่อ Backend 3 แบบ: NestJS, Go และ Laravel',
-      en: 'Next.js storefronts tested against NestJS, Go and Laravel backends',
+      th: 'แอปเดสก์ท็อปวางแพทเทิร์นเสื้อพิมพ์ซับลิเมชัน (Rust core + Electron + React) เรขาคณิตระดับมิลลิเมตร polygon nesting ตรวจ preflight 3 ระดับ และส่งออก SVG/PDF สเกล 1:1',
+      en: 'Desktop app for sublimation jersey layout (Rust core + Electron + React) with mm-precision geometry, polygon nesting, 3-level preflight and 1:1 SVG/PDF export',
     },
   },
   {
     icon: 'icon-house',
-    title: { th: 'เว็บอสังหาริมทรัพย์', en: 'Property listings' },
+    title: { th: 'astro-gg', en: 'astro-gg' },
     text: {
-      th: 'เว็บรวมประกาศขายและเช่า พัฒนาด้วย Next.js และ TanStack Query',
-      en: 'Sales and rental listings built with Next.js and TanStack Query',
+      th: 'เทมเพลตเริ่มต้น Astro 7 เน้น SEO (โอเพนซอร์ส) ใช้ Preact islands, Tailwind v4, DaisyUI 5, JSON-LD, Lighthouse CI, Playwright e2e พร้อมคู่มือภาษาไทย',
+      en: 'Public Astro 7 SEO starter with Preact islands, Tailwind v4, DaisyUI 5, JSON-LD, Lighthouse CI, Playwright e2e and a Thai guide',
+    },
+  },
+  {
+    icon: 'icon-game',
+    title: { th: 'Game Hub และเว็บเดโม', en: 'Game Hub & web demos' },
+    text: {
+      th: 'เว็บเกมทำ Tier List เปิดแผ่นป้ายทายภาพและเสียง หน้าร้าน Next.js เชื่อม Backend 3 แบบ (NestJS, Go, Laravel) และเว็บประกาศอสังหาฯ ด้วย Next.js + TanStack Query',
+      en: 'Web games for tier lists, picture reveals and sound guessing; Next.js storefronts against NestJS, Go and Laravel backends; and property listings built with Next.js and TanStack Query',
     },
   },
   {
     icon: 'icon-finger',
-    title: { th: 'ดึงข้อมูลสแกนนิ้วเข้า HR', en: 'Fingerprint sync for HR' },
+    title: { th: 'สแกนนิ้ว HR และเครื่องมือ Go', en: 'HR sync & Go utilities' },
     text: {
-      th: 'สคริปต์ Python ดึงเวลาเข้าออกงานจากเครื่องสแกนนิ้วแบบเรียลไทม์ส่งเข้าระบบ HR',
-      en: 'Python service streaming fingerprint scanner logs into an HR system in real time',
+      th: 'สคริปต์ Python ดึงเวลาเข้าออกงานจากเครื่องสแกนนิ้วเข้า HR แบบเรียลไทม์ และระบบย่อลิงก์พร้อมสร้าง QR ด้วย Go กับหน้าสถิติการใช้งาน',
+      en: 'Real-time Python service streaming fingerprint scanner logs into an HR system, plus a Go URL shortener and QR generator with click statistics',
     },
-  },
-  {
-    icon: 'icon-link',
-    title: { th: 'ระบบย่อลิงก์และสร้าง QR', en: 'URL shortener & QR' },
-    text: { th: 'เขียนด้วย Go พร้อมหน้าสถิติการใช้งาน', en: 'Built in Go with click statistics' },
   },
   {
     icon: 'icon-chart',

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>bruno-blood — Benchmarks &amp; DAG Runner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./bruno-blood-2.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="drop" viewBox="0 0 24 24">
+        <path d="M12 2.5C12 2.5 5.5 10 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5Z" />
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path d="M3 6.5A2 2 0 0 1 5 4.5h4.2l2 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11Z" />
+      </symbol>
+      <symbol id="gauge" viewBox="0 0 24 24">
+        <path d="M5.5 17a8 8 0 1 1 13 0" />
+        <path d="m12 13 4-4" />
+        <circle cx="12" cy="13" r="1.4" />
+      </symbol>
+      <symbol id="dag" viewBox="0 0 24 24">
+        <rect x="3" y="9" width="5" height="6" rx="1.2" />
+        <rect x="16" y="4" width="5" height="5" rx="1.2" />
+        <rect x="16" y="15" width="5" height="5" rx="1.2" />
+        <path d="M8 12h4l4-5.5M12 12l4 5.5" />
+      </symbol>
+      <symbol id="wave" viewBox="0 0 24 24">
+        <path d="M3 13h3.5l2.5-6 4 10 2.5-4H21" />
+      </symbol>
+      <symbol id="ci" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <path d="m8.5 12.2 2.4 2.4 4.6-4.8" />
+      </symbol>
+      <symbol id="key" viewBox="0 0 24 24">
+        <circle cx="8" cy="14" r="4" />
+        <path d="m11 11 8-8M16 6l2.5 2.5M18.5 3.5 21 6" />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="2.5" />
+        <circle cx="6" cy="18" r="2.5" />
+        <circle cx="18" cy="9" r="2.5" />
+        <path d="M6 8.5v7M18 11.5c0 3.5-2.5 4.5-6 4.5H8.5" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      </symbol>
+      <symbol id="xml" viewBox="0 0 24 24">
+        <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+      </symbol>
+      <symbol id="chip" viewBox="0 0 24 24">
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+      </symbol>
+    </svg>
+
+    <header class="titlebar">
+      <div class="tb-left">
+        <div class="traffic" aria-hidden="true">
+          <span class="dot dot--close">
+          </span>
+          <span class="dot dot--min">
+          </span>
+          <span class="dot dot--max">
+          </span>
+        </div>
+        <div class="app-brand">
+          <span class="app-mark">
+            <svg viewBox="0 0 24 24">
+              <use href="#drop" />
+            </svg>
+          </span>
+          <span class="app-name">bruno-blood</span>
+          <span class="app-ver">0.0.26</span>
+        </div>
+      </div>
+
+      <div class="tb-center">
+        <span class="ws-chip">
+          <svg viewBox="0 0 24 24">
+            <use href="#git" />
+          </svg>
+          <span>demo-api.git</span>
+        </span>
+        <span class="tb-sep">/</span>
+        <span class="tb-branch">benchmarks</span>
+      </div>
+
+      <div class="tb-right">
+        <span class="hw-badge">
+          <svg viewBox="0 0 24 24">
+            <use href="#chip" />
+          </svg>
+          <span>Apple M4 · Blood 0.0.26 · Native GPU UI · No Electron</span>
+        </span>
+      </div>
+    </header>
+
+    <aside class="rail">
+      <nav class="rail-nav" aria-label="Workspace views">
+        <div class="rail-item">
+          <svg viewBox="0 0 24 24">
+            <use href="#folder" />
+          </svg>
+          <span>Collections</span>
+        </div>
+        <div class="rail-item is-active">
+          <svg viewBox="0 0 24 24">
+            <use href="#gauge" />
+          </svg>
+          <span>Benchmarks</span>
+        </div>
+        <div class="rail-item">
+          <svg viewBox="0 0 24 24">
+            <use href="#dag" />
+          </svg>
+          <span>DAG Runner</span>
+        </div>
+        <div class="rail-item">
+          <svg viewBox="0 0 24 24">
+            <use href="#wave" />
+          </svg>
+          <span>Load Profile</span>
+        </div>
+        <div class="rail-item">
+          <svg viewBox="0 0 24 24">
+            <use href="#ci" />
+          </svg>
+          <span>CI / JUnit</span>
+        </div>
+        <div class="rail-item">
+          <svg viewBox="0 0 24 24">
+            <use href="#key" />
+          </svg>
+          <span>Keychain</span>
+        </div>
+      </nav>
+
+      <div class="spec-card">
+        <div class="spec-title">TEST ENVIRONMENT</div>
+        <div class="spec-row">
+          <span class="spec-k">Chip</span>
+          <span class="spec-v">Apple M4</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Runtime</span>
+          <span class="spec-v">Blood 0.0.26</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">UI Engine</span>
+          <span class="spec-v">Native GPU UI</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Baseline</span>
+          <span class="spec-v">Bruno 4.4.0</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k">Mock API</span>
+          <span class="spec-v num">20 ms latency</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="ws-strip">
+      <div class="ws-strip__left">
+        <span class="ws-strip__title">Performance vs Electron Baseline</span>
+        <span class="ws-strip__sub">Measured locally on Apple M4 · No Electron</span>
+      </div>
+      <div class="legend">
+        <span class="legend-item">
+          <span class="swatch swatch--blood">
+          </span>
+          <span>bruno-blood</span>
+        </span>
+        <span class="legend-item">
+          <span class="swatch swatch--bruno">
+          </span>
+          <span>Bruno 4.4.0</span>
+        </span>
+      </div>
+    </div>
+
+    <section class="bench-panel">
+      <div class="panel-head">
+        <div class="panel-head__left">
+          <svg viewBox="0 0 24 24">
+            <use href="#gauge" />
+          </svg>
+          <span>Benchmark Comparison</span>
+          <span class="panel-sub">bruno-blood vs Bruno 4.4.0</span>
+        </div>
+        <div class="panel-head__right">
+          <span class="stat-pill">~11× startup</span>
+          <span class="stat-pill">~6× RAM</span>
+          <span class="stat-pill stat-pill--hot">~50× batch</span>
+        </div>
+      </div>
+
+      <div class="bench-grid">
+        <div class="bench-row">
+          <div class="bench-meta">
+            <div class="bench-label">เปิดแอปซ้ำจนกดได้</div>
+            <div class="bench-en">Cold / warm startup to interactive</div>
+          </div>
+          <div class="bench-bars">
+            <div class="bar-pair">
+              <span class="bar-name bar-name--blood">bruno-blood</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill--blood bar--blood-start">
+                </div>
+              </div>
+              <span class="bar-val bar-val--blood val-blood-start num">126–143 ms</span>
+            </div>
+            <div class="bar-pair">
+              <span class="bar-name">Bruno 4.4.0</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill--bruno bar--bruno-full">
+                </div>
+              </div>
+              <span class="bar-val val-bruno-start num">1,540 ms</span>
+            </div>
+          </div>
+          <div class="speed-col">
+            <span class="speed-badge badge-start num">~11× เร็วกว่า</span>
+          </div>
+        </div>
+
+        <div class="bench-row">
+          <div class="bench-meta">
+            <div class="bench-label">RAM ขณะว่าง</div>
+            <div class="bench-en">Idle resident memory footprint</div>
+          </div>
+          <div class="bench-bars">
+            <div class="bar-pair">
+              <span class="bar-name bar-name--blood">bruno-blood</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill--blood bar--blood-ram">
+                </div>
+              </div>
+              <span class="bar-val bar-val--blood val-blood-ram num">58–60 MB</span>
+            </div>
+            <div class="bar-pair">
+              <span class="bar-name">Bruno 4.4.0</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill--bruno bar--bruno-full">
+                </div>
+              </div>
+              <span class="bar-val val-bruno-ram num">351 MB</span>
+            </div>
+          </div>
+          <div class="speed-col">
+            <span class="speed-badge badge-ram num">~6× ประหยัด</span>
+          </div>
+        </div>
+
+        <div class="bench-row">
+          <div class="bench-meta">
+            <div class="bench-label">รัน 1,000 request (20 ms server)</div>
+            <div class="bench-en">Parallel DAG collection runner batch</div>
+          </div>
+          <div class="bench-bars">
+            <div class="bar-pair">
+              <span class="bar-name bar-name--blood">bruno-blood</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill--blood bar--blood-batch">
+                </div>
+              </div>
+              <span class="bar-val bar-val--blood val-blood-batch num">1.4 s</span>
+            </div>
+            <div class="bar-pair">
+              <span class="bar-name">Bruno 4.4.0</span>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill--bruno bar--bruno-full">
+                </div>
+              </div>
+              <span class="bar-val val-bruno-batch num">71 s</span>
+            </div>
+          </div>
+          <div class="speed-col">
+            <span class="speed-badge speed-badge--peak badge-batch num">~50× เร็วกว่า</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="runner-panel">
+      <div class="panel-head">
+        <div class="panel-head__left">
+          <svg viewBox="0 0 24 24">
+            <use href="#dag" />
+          </svg>
+          <span>DAG Parallel Collection Runner</span>
+          <span class="panel-sub">concurrency: 16</span>
+        </div>
+        <div class="panel-head__right">
+          <span class="runner-count num">1,000 / 1,000</span>
+          <span class="ci-badge">
+            <svg viewBox="0 0 24 24">
+              <use href="#xml" />
+            </svg>
+            <span>junit-report.xml · 0 failures</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="runner-body">
+        <div class="dag-stage">
+          <div class="dag-caption">
+            <span>Dependency Graph</span>
+            <span class="dag-caption__meta num">3 stages · 1.4 s total</span>
+          </div>
+
+          <div class="dag-canvas">
+            <svg class="dag-wires" viewBox="0 0 520 156" aria-hidden="true">
+              <path class="wire is-done" data-wire="1" d="M138 78 C168 78 172 38 196 38" />
+              <path class="wire is-done" data-wire="1" d="M138 78 C168 78 172 118 196 118" />
+              <path class="wire is-done" data-wire="2" d="M332 38 C358 38 362 78 384 78" />
+              <path class="wire is-done" data-wire="2" d="M332 118 C358 118 362 78 384 78" />
+            </svg>
+
+            <div class="dag-node dag-node--s1 is-done" data-node="auth">
+              <div class="node-top">
+                <span class="node-method method--post">POST</span>
+                <span class="node-check">
+                  <svg viewBox="0 0 24 24">
+                    <use href="#check" />
+                  </svg>
+                </span>
+              </div>
+              <div class="node-name">auth.api</div>
+              <div class="node-ms num">12 ms · 200</div>
+            </div>
+
+            <div class="dag-node dag-node--s2a is-done" data-node="order">
+              <div class="node-top">
+                <span class="node-method method--post">POST</span>
+                <span class="node-check">
+                  <svg viewBox="0 0 24 24">
+                    <use href="#check" />
+                  </svg>
+                </span>
+              </div>
+              <div class="node-name">create-order.api</div>
+              <div class="node-ms num">14 ms · 200</div>
+            </div>
+
+            <div class="dag-node dag-node--s2b is-done" data-node="stock">
+              <div class="node-top">
+                <span class="node-method method--get">GET</span>
+                <span class="node-check">
+                  <svg viewBox="0 0 24 24">
+                    <use href="#check" />
+                  </svg>
+                </span>
+              </div>
+              <div class="node-name">stock-check.api</div>
+              <div class="node-ms num">9 ms · 200</div>
+            </div>
+
+            <div class="dag-node dag-node--s3 is-done" data-node="invoice">
+              <div class="node-top">
+                <span class="node-method method--post">POST</span>
+                <span class="node-check">
+                  <svg viewBox="0 0 24 24">
+                    <use href="#check" />
+                  </svg>
+                </span>
+              </div>
+              <div class="node-name">invoice-pdf.api</div>
+              <div class="node-ms num">18 ms · 200</div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill">
+              </div>
+            </div>
+            <div class="progress-stats num">
+              <span>p50 18 ms</span>
+              <span>p99 27 ms</span>
+              <span>0 errors</span>
+              <span class="export-tag">Export JUnit XML</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-stage">
+          <div class="dag-caption">
+            <span class="chart-title">oha Load Throughput</span>
+            <span class="peak-badge num">714 req/s steady</span>
+          </div>
+
+          <div class="chart-box">
+            <svg class="spark-svg" viewBox="0 0 390 156" aria-label="Throughput chart">
+              <defs>
+                <linearGradient id="bloodGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e11d48" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#e11d48" stop-opacity="0.01" />
+                </linearGradient>
+              </defs>
+              <line class="chart-grid" x1="0" y1="28" x2="390" y2="28" />
+              <line class="chart-grid" x1="0" y1="74" x2="390" y2="74" />
+              <line class="chart-grid" x1="0" y1="120" x2="390" y2="120" />
+              <path
+                class="chart-area"
+                d="M8 142 L34 114 L64 62 L98 44 L132 48 L168 32 L202 36 L236 28 L272 34 L306 26 L342 30 L382 32 L382 142 Z"
+              />
+              <path
+                class="chart-line"
+                d="M8 142 L34 114 L64 62 L98 44 L132 48 L168 32 L202 36 L236 28 L272 34 L306 26 L342 30 L382 32"
+              />
+              <circle class="chart-dot" cx="306" cy="26" r="4.5" />
+            </svg>
+            <div class="chart-axes num">
+              <span>0.0 s</span>
+              <span>0.7 s</span>
+              <span>1.4 s</span>
+            </div>
+          </div>
+
+          <div class="chart-foot num">
+            <span class="chart-chip">20 ms target</span>
+            <span class="chart-chip">HTTP/2 pool</span>
+            <span class="chart-chip">CI ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <div class="sb-left">
+        <span class="sb-dot">
+        </span>
+        <span>Apple M4 · Blood 0.0.26 · Native GPU UI · No Electron</span>
+      </div>
+      <div class="sb-right num">
+        <span>oat1122/bruno-blood</span>
+        <span class="sb-sep">·</span>
+        <span>README verified benchmarks</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -13,9 +13,12 @@ const KNOWS_ABOUT = [
   'Full-Stack Development',
   'ERP Systems',
   'CRM Systems',
+  'Warehouse & Inventory Systems',
+  'Append-Only Ledger Architecture',
   'Thai Tax & Accounting Documents',
   'Next.js',
   'React',
+  'Three.js & 3D Web',
   'Laravel',
   'NestJS',
   'TypeScript',
@@ -24,6 +27,7 @@ const KNOWS_ABOUT = [
   'Python',
   'PostgreSQL',
   'MySQL',
+  'OAuth 2.0 & SSO',
   'AI Chatbots',
   'RAG (Retrieval-Augmented Generation)',
   'LINE OA Integration',
@@ -32,6 +36,7 @@ const KNOWS_ABOUT = [
   'Docker',
   'Linux VPS',
   'GitHub Actions CI/CD',
+  'Systems Programming & Benchmarking',
 ];
 
 const serviceIdFor = (lang) => (lang === 'en' ? `${site.url}en/freelance/#service` : `${site.url}freelance/#service`);
@@ -42,7 +47,7 @@ const personNode = (lang, includeOffer) => ({
   '@id': PERSON_ID,
   name: profile.name,
   alternateName: [profile.thaiName, 'Nutthawut'],
-  jobTitle: 'Full-Stack Developer',
+  jobTitle: 'Full-Stack Developer & Team Lead',
   description: plain(site.description[lang]),
   url: lang === 'en' ? `${site.url}en/` : site.url,
   image: `${site.url}images/og-cover.png`,
@@ -128,7 +133,8 @@ const serviceNode = (lang) => {
       { '@type': 'Country', name: 'Thailand' },
     ],
     availableLanguage: ['th', 'en'],
-    serviceType: 'Full-Stack Software Development, ERP/CRM, Websites, AI/RAG, Technical SEO and VPS Setup',
+    serviceType:
+      'Full-Stack Software Development, ERP/CRM, Warehouse & Inventory, Websites, AI/RAG, Technical SEO and VPS Setup',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: isEn ? 'Freelance Tech Services' : 'บริการรับงานฟรีแลนซ์สาย Tech',
@@ -166,8 +172,8 @@ const workListNode = (lang) => ({
   '@id': `${urlFor('/work/', lang)}#projects`,
   name:
     lang === 'en'
-      ? 'Portfolio Projects by Nutthawut Phosrithong'
-      : 'ผลงาน 20 โปรเจกต์ของณัฐวุฒิ โพธิ์ศรีทอง',
+      ? `Portfolio Projects (${projects.length}) by Nutthawut Phosrithong`
+      : `ผลงาน ${projects.length} โปรเจกต์ของณัฐวุฒิ โพธิ์ศรีทอง`,
   numberOfItems: projects.length,
   itemListElement: projects.map((project, index) => ({
     '@type': 'ListItem',

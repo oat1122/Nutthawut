@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>bruno-blood — API Client</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./bruno-blood-1.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="drop" viewBox="0 0 24 24">
+        <path d="M12 2.5C12 2.5 5.5 10 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5Z" />
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path d="M3 6.5A2 2 0 0 1 5 4.5h4.2l2 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-11Z" />
+      </symbol>
+      <symbol id="chev" viewBox="0 0 24 24">
+        <path d="m7 10 5 5 5-5" />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="2.5" />
+        <circle cx="6" cy="18" r="2.5" />
+        <circle cx="18" cy="9" r="2.5" />
+        <path d="M6 8.5v7M18 11.5c0 3.5-2.5 4.5-6 4.5H8.5" />
+      </symbol>
+      <symbol id="key" viewBox="0 0 24 24">
+        <circle cx="8" cy="14" r="4" />
+        <path d="m11 11 8-8M16 6l2.5 2.5M18.5 3.5 21 6" />
+      </symbol>
+      <symbol id="send" viewBox="0 0 24 24">
+        <path d="m21 3-9.5 18-3-7.5L1 10.5 21 3Z" />
+        <path d="m21 3-12.5 10.5" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.5 2" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24">
+        <path d="m15.5 7 5 5-5 5M8.5 7l-5 5 5 5" />
+      </symbol>
+      <symbol id="bolt" viewBox="0 0 24 24">
+        <path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z" />
+      </symbol>
+      <symbol id="shield" viewBox="0 0 24 24">
+        <path d="M12 3 4.5 6.2v5.6c0 4.6 3.2 8.2 7.5 9.2 4.3-1 7.5-4.6 7.5-9.2V6.2L12 3Z" />
+        <path d="m9 12 2.2 2.2 4-4.2" />
+      </symbol>
+    </svg>
+
+    <header class="titlebar">
+      <div class="tb-left">
+        <div class="traffic" aria-hidden="true">
+          <span class="dot dot--close">
+          </span>
+          <span class="dot dot--min">
+          </span>
+          <span class="dot dot--max">
+          </span>
+        </div>
+        <div class="app-brand">
+          <span class="app-mark">
+            <svg viewBox="0 0 24 24">
+              <use href="#drop" />
+            </svg>
+          </span>
+          <span class="app-name">bruno-blood</span>
+          <span class="app-ver">0.0.26</span>
+        </div>
+      </div>
+
+      <div class="tb-center">
+        <span class="ws-chip">
+          <svg viewBox="0 0 24 24">
+            <use href="#git" />
+          </svg>
+          <span>demo-api.git</span>
+        </span>
+        <span class="tb-sep">/</span>
+        <span class="tb-branch">main</span>
+      </div>
+
+      <div class="tb-right">
+        <span class="status-pill status-pill--proto">
+          <svg viewBox="0 0 24 24">
+            <use href="#shield" />
+          </svg>
+          <span>HTTP/2 · Keychain</span>
+        </span>
+        <span class="kbd-hint">⌘K</span>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="side-head">
+        <span class="side-title">COLLECTION</span>
+        <span class="side-count num">7 .api</span>
+      </div>
+
+      <div class="side-search">
+        <svg viewBox="0 0 24 24">
+          <use href="#search" />
+        </svg>
+        <span class="side-search__text">Filter .api files…</span>
+      </div>
+
+      <nav class="tree" aria-label="API collection">
+        <div class="tree-group">
+          <div class="tree-folder">
+            <svg class="tree-chev" viewBox="0 0 24 24">
+              <use href="#chev" />
+            </svg>
+            <svg class="tree-fic" viewBox="0 0 24 24">
+              <use href="#folder" />
+            </svg>
+            <span>orders/</span>
+          </div>
+          <div class="tree-items">
+            <div class="tree-item is-active" data-file="create-order">
+              <span class="method method--post">POST</span>
+              <span class="tree-name">create-order.api</span>
+            </div>
+            <div class="tree-item" data-file="list-orders">
+              <span class="method method--get">GET</span>
+              <span class="tree-name">list-orders.api</span>
+            </div>
+            <div class="tree-item" data-file="get-order">
+              <span class="method method--get">GET</span>
+              <span class="tree-name">get-order.api</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tree-group">
+          <div class="tree-folder">
+            <svg class="tree-chev" viewBox="0 0 24 24">
+              <use href="#chev" />
+            </svg>
+            <svg class="tree-fic" viewBox="0 0 24 24">
+              <use href="#folder" />
+            </svg>
+            <span>streaming/</span>
+          </div>
+          <div class="tree-items">
+            <div class="tree-item" data-file="inventory-feed">
+              <span class="method method--sse">SSE</span>
+              <span class="tree-name">inventory-feed.api</span>
+            </div>
+            <div class="tree-item" data-file="order-events">
+              <span class="method method--ws">WS</span>
+              <span class="tree-name">order-events.api</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tree-group">
+          <div class="tree-folder">
+            <svg class="tree-chev" viewBox="0 0 24 24">
+              <use href="#chev" />
+            </svg>
+            <svg class="tree-fic" viewBox="0 0 24 24">
+              <use href="#folder" />
+            </svg>
+            <span>grpc/</span>
+          </div>
+          <div class="tree-items">
+            <div class="tree-item" data-file="get-profile">
+              <span class="method method--gql">GQL</span>
+              <span class="tree-name">get-profile.api</span>
+            </div>
+            <div class="tree-item" data-file="quote-service">
+              <span class="method method--grpc">gRPC</span>
+              <span class="tree-name">quote-service.api</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="side-foot">
+        <div class="env-row">
+          <span class="env-pill">
+            <span class="env-dot">
+            </span>
+            <span>env: staging</span>
+          </span>
+        </div>
+        <div class="key-row">
+          <svg viewBox="0 0 24 24">
+            <use href="#key" />
+          </svg>
+          <code class="mono">keychain://demo-staging</code>
+        </div>
+        <div class="git-badge">
+          <svg viewBox="0 0 24 24">
+            <use href="#git" />
+          </svg>
+          <span class="git-text">branch: main · .api plain text</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="req-panel">
+      <div class="url-bar">
+        <span class="url-method method-pill--post">POST</span>
+        <div class="url-input">
+          <span class="url-scheme">https://</span>
+          <span class="url-host">api.example.com</span>
+          <span class="url-path">/v2/orders</span>
+        </div>
+        <span class="proto-tag">HTTP/2</span>
+        <button class="send-btn" type="button">
+          <svg viewBox="0 0 24 24">
+            <use href="#send" />
+          </svg>
+          <span class="send-label">Send</span>
+          <span class="send-kbd">⌘↵</span>
+        </button>
+      </div>
+
+      <div class="tabs-bar">
+        <div class="tab-list">
+          <span class="tab is-active" data-tab="body">Body</span>
+          <span class="tab" data-tab="headers">Headers</span>
+          <span class="tab" data-tab="lua">Lua Tests</span>
+          <span class="tab" data-tab="auth">Auth: Keychain</span>
+        </div>
+        <div class="file-crumb">
+          <svg viewBox="0 0 24 24">
+            <use href="#code" />
+          </svg>
+          <code class="mono file-crumb__text">orders/create-order.api</code>
+        </div>
+      </div>
+
+      <div class="req-content req-view--body">
+        <div class="code-pane">
+          <div class="pane-label">
+            <span>JSON Request Body</span>
+            <span class="pane-meta">utf-8 · 164 B</span>
+          </div>
+          <div class="code-scroll">
+            <div class="code-line">
+              <span class="ln num">1</span>
+              <span class="lc tok-p">{</span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">2</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"customer_id"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"cus_demo_01"</span>
+                <span class="tok-p">,</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">3</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"currency"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"THB"</span>
+                <span class="tok-p">,</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">4</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"items"</span>
+                <span class="tok-p">: [</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">5</span>
+              <span class="lc ind-2">
+                <span class="tok-p">{ </span>
+                <span class="tok-k">"sku"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"sku_widget_04"</span>
+                <span class="tok-p">, </span>
+                <span class="tok-k">"qty"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-n">2</span>
+                <span class="tok-p"> }</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">6</span>
+              <span class="lc ind-1">
+                <span class="tok-p">],</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">7</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"idempotency_key"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"req_01j8x2k9"</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">8</span>
+              <span class="lc tok-p">}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lua-preview">
+          <div class="pane-label">
+            <span class="lua-title">
+              <svg viewBox="0 0 24 24">
+                <use href="#bolt" />
+              </svg>
+              <span>Lua Hook Preview</span>
+            </span>
+            <span class="pane-meta">3 tests</span>
+          </div>
+          <div class="code-scroll code-scroll--compact">
+            <div class="code-line">
+              <span class="ln num">1</span>
+              <span class="lc tok-c">-- pre-request</span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">2</span>
+              <span class="lc">
+                <span class="tok-kw">local</span>
+                <span> sig = </span>
+                <span class="tok-fn">hmac_sha256</span>
+                <span>(req.body)</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">3</span>
+              <span class="lc">
+                <span>req.headers[</span>
+                <span class="tok-s">"x-demo-sig"</span>
+                <span>] = sig</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">4</span>
+              <span class="lc tok-c">-- tests</span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">5</span>
+              <span class="lc">
+                <span class="tok-fn">test</span>
+                <span>(</span>
+                <span class="tok-s">"200 OK"</span>
+                <span>, </span>
+                <span class="tok-kw">function</span>
+                <span>()</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">6</span>
+              <span class="lc ind-1">
+                <span class="tok-fn">assert</span>
+                <span>(res.status == </span>
+                <span class="tok-n">200</span>
+                <span>)</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">7</span>
+              <span class="lc">
+                <span class="tok-kw">end</span>
+                <span>)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="req-content req-view--lua is-hidden">
+        <div class="code-pane code-pane--full">
+          <div class="pane-label">
+            <span>orders/create-order.api · Lua 5.4 Test Script</span>
+            <span class="pane-meta">sandboxed · zero GC pauses</span>
+          </div>
+          <div class="code-scroll">
+            <div class="code-line lua-line">
+              <span class="ln num">1</span>
+              <span class="lc tok-c">-- Embedded Lua runs directly inside Blood native runtime</span>
+            </div>
+            <div class="code-line lua-line" data-assert="1">
+              <span class="ln num">2</span>
+              <span class="lc">
+                <span class="tok-fn">assert</span>
+                <span>(res.status == </span>
+                <span class="tok-n">200</span>
+                <span>, </span>
+                <span class="tok-s">"expected 200 OK"</span>
+                <span>)</span>
+              </span>
+            </div>
+            <div class="code-line lua-line" data-assert="2">
+              <span class="ln num">3</span>
+              <span class="lc">
+                <span class="tok-fn">assert</span>
+                <span>(res.body.order_id ~= </span>
+                <span class="tok-kw">nil</span>
+                <span>, </span>
+                <span class="tok-s">"order_id missing"</span>
+                <span>)</span>
+              </span>
+            </div>
+            <div class="code-line lua-line" data-assert="3">
+              <span class="ln num">4</span>
+              <span class="lc">
+                <span class="tok-fn">assert</span>
+                <span>(res.latency_ms &lt; </span>
+                <span class="tok-n">50</span>
+                <span>, </span>
+                <span class="tok-s">"p99 budget exceeded"</span>
+                <span>)</span>
+              </span>
+            </div>
+            <div class="code-line lua-line">
+              <span class="ln num">5</span>
+              <span class="lc">
+                <span class="tok-fn">env.set</span>
+                <span>(</span>
+                <span class="tok-s">"last_order_id"</span>
+                <span>, res.body.order_id)</span>
+              </span>
+            </div>
+            <div class="code-line lua-line">
+              <span class="ln num">6</span>
+              <span class="lc">
+                <span class="tok-fn">log</span>
+                <span>(</span>
+                <span class="tok-s">"verified"</span>
+                <span>, res.body.order_id, res.latency_ms .. </span>
+                <span class="tok-s">"ms"</span>
+                <span>)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="res-panel">
+      <div class="res-bar">
+        <div class="res-metrics">
+          <span class="res-title">Response</span>
+          <span class="res-status">200 OK</span>
+          <span class="res-meta">
+            <svg viewBox="0 0 24 24">
+              <use href="#clock" />
+            </svg>
+            <span class="res-latency num">14 ms</span>
+          </span>
+          <span class="res-meta num">412 B</span>
+          <span class="proto-tag">HTTP/2</span>
+        </div>
+        <div class="res-right">
+          <span class="res-tab is-active">Pretty</span>
+          <span class="res-tab">Headers</span>
+          <span class="res-tab">Timeline</span>
+          <span class="assert-summary num">3 / 3 passed</span>
+        </div>
+      </div>
+
+      <div class="res-content">
+        <div class="res-json">
+          <div class="code-scroll">
+            <div class="code-line">
+              <span class="ln num">1</span>
+              <span class="lc tok-p">{</span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">2</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"order_id"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"ord_9f2k4x8m"</span>
+                <span class="tok-p">,</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">3</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"status"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"confirmed"</span>
+                <span class="tok-p">,</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">4</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"currency"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"THB"</span>
+                <span class="tok-p">,</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">5</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"total_cents"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-n">42900</span>
+                <span class="tok-p">,</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">6</span>
+              <span class="lc ind-1">
+                <span class="tok-k">"created_at"</span>
+                <span class="tok-p">: </span>
+                <span class="tok-s">"2027-01-02T09:14:22Z"</span>
+              </span>
+            </div>
+            <div class="code-line">
+              <span class="ln num">7</span>
+              <span class="lc tok-p">}</span>
+            </div>
+          </div>
+          <div class="timing-strip num">
+            <span class="timing-chip">DNS 1 ms</span>
+            <span class="timing-chip">TLS 3 ms</span>
+            <span class="timing-chip">TTFB 8 ms</span>
+            <span class="timing-chip">Body 2 ms</span>
+          </div>
+        </div>
+
+        <div class="assert-panel">
+          <div class="pane-label">
+            <span>Lua Assertions</span>
+            <span class="pane-meta num">0.11 ms</span>
+          </div>
+          <div class="assert-list">
+            <div class="assert-row is-pass" data-row="1">
+              <span class="assert-icon">
+                <svg viewBox="0 0 24 24">
+                  <use href="#check" />
+                </svg>
+              </span>
+              <div class="assert-body">
+                <code class="mono assert-expr">status == 200</code>
+                <span class="assert-note num">actual: 200 · 0.04 ms</span>
+              </div>
+            </div>
+            <div class="assert-row is-pass" data-row="2">
+              <span class="assert-icon">
+                <svg viewBox="0 0 24 24">
+                  <use href="#check" />
+                </svg>
+              </span>
+              <div class="assert-body">
+                <code class="mono assert-expr">body.order_id ~= nil</code>
+                <span class="assert-note mono">"ord_9f2k4x8m"</span>
+              </div>
+            </div>
+            <div class="assert-row is-pass" data-row="3">
+              <span class="assert-icon">
+                <svg viewBox="0 0 24 24">
+                  <use href="#check" />
+                </svg>
+              </span>
+              <div class="assert-body">
+                <code class="mono assert-expr">latency_ms &lt; 50</code>
+                <span class="assert-note num">actual: 14 ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <div class="sb-left">
+        <span class="sb-dot">
+        </span>
+        <span>Native GPU UI · No Electron</span>
+        <span class="sb-sep">·</span>
+        <span>git: clean</span>
+      </div>
+      <div class="sb-right num">
+        <span>macOS Keychain</span>
+        <span class="sb-sep">·</span>
+        <span>UTF-8</span>
+        <span class="sb-sep">·</span>
+        <span>LF</span>
+      </div>
+    </footer>
+  </body>
+</html>
