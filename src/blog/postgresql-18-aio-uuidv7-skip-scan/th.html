@@ -1,0 +1,267 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi">
+    <b>2–3×</b>
+    <span>อ่านสแกนใหญ่เร็วขึ้นด้วย AIO</span>
+  </div>
+  <div class="viz-kpi">
+    <b>uuidv7()</b>
+    <span>Time-ordered ในตัวไม่ต้องลงส่วนเสริม</span>
+  </div>
+  <div class="viz-kpi">
+    <b>Skip Scan</b>
+    <span>ใช้ composite index แม้ขาดคอลัมน์แรก</span>
+  </div>
+  <div class="viz-kpi">
+    <b>On</b>
+    <span>Data checksums &amp; stats หลัง upgrade</span>
+  </div>
+</div>
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#pg-aio">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Async I/O Queue
+    </span>
+  </a>
+  <a class="viz-chip" href="#pg-uuid">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      UUIDv4 vs UUIDv7
+    </span>
+  </a>
+  <a class="viz-chip" href="#pg-skip">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      B-tree Skip Scan
+    </span>
+  </a>
+  <a class="viz-chip" href="#pg-sql">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      SQL &amp; Config จริง
+    </span>
+  </a>
+</nav>
+<section id="pg-aio">
+  <h2 data-toc="01 · Async I/O Queue">
+    1. Async I/O (AIO): เลิกรออ่านดิสก์ทีละหน้า
+  </h2>
+  <p class="viz-lead">
+    <strong>PostgreSQL 18</strong> (เปิดตัว 25 ก.ย. 2025) เพิ่มซับซิสเต็ม Asynchronous I/O อย่างเป็นทางการ ให้ <code>Seq Scan</code>, <code>Bitmap Heap Scan</code> และ <code>VACUUM</code> ส่งคำขออ่านหลาย page พร้อมกันได้ผ่าน <code>io_uring</code> หรือ background <code>worker</code>
+  </p>
+  <div class="viz-box" data-pg-aio data-md-ignore data-md-summary="จำลองคิวการอ่าน Storage Pages แบบอัตโนมัติ เปรียบเทียบโหมด sync (รออ่านทีละ 1 page) กับโหมด io_uring (ยิงคำขออ่านพร้อมกัน 4 slot) พร้อมแถบปรับ Storage Latency ระหว่าง Local NVMe กับ Cloud EBS เพื่อดูส่วนต่างความเร็วอ่าน 16 pages">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกโหมด I/O">
+        <button type="button" class="viz-seg__btn" data-pg-io="sync" aria-pressed="false">
+          sync (รอทีละ page)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-pg-io="io_uring" aria-pressed="true">
+          io_uring (AIO ขนาน)
+        </button>
+      </div>
+      <div class="pg-latency">
+        <label for="pg-lat-range">
+          Latency
+        </label>
+        <input id="pg-lat-range" type="range" min="1" max="5" step="1" value="3" data-pg-lat>
+        <output class="viz-readout" for="pg-lat-range" data-pg-lat-out>
+          Cloud 3ms
+        </output>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="pg-stats">
+        <span>
+          Pages read:
+          <strong data-pg-pages>0 / 16</strong>
+        </span>
+        <span>
+          Elapsed:
+          <strong data-pg-elapsed>0 ms</strong>
+        </span>
+        <button type="button" class="viz-btn viz-btn--accent" data-pg-run>
+          รัน Scan ใหม่
+        </button>
+      </div>
+      <div class="pg-grid" data-pg-grid></div>
+      <div class="viz-log" data-pg-log>
+        พร้อมทดสอบการอ่าน 16 disk pages...
+      </div>
+    </div>
+    <p class="viz-note">
+      *ตั้งค่าได้ผ่าน <code>io_method = io_uring | worker | sync</code> และดูคำขอที่กำลังบินอยู่จริงในวิว <code>pg_aios</code>
+    </p>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/postgresql-18-aio-uuidv7-skip-scan/fig-1.jpg" alt="ภาพประกอบวงแหวนคิว I/O ส่งลำแสงอ่านข้อมูลสีเหลือง 4 เส้นพร้อมกันเข้าสู่ชั้น storage" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Async I/O ส่งคำขออ่านหลาย page ค้างไว้ในคิวพร้อมกัน ช่วยซ่อน latency ของดิสก์และ cloud storage ได้มาก
+    </figcaption>
+  </figure>
+</section>
+<section id="pg-uuid">
+  <h2 data-toc="02 · UUIDv4 vs UUIDv7">
+    2. ห้องทดลอง B-tree: UUIDv4 vs Native uuidv7()
+  </h2>
+  <p class="viz-lead">
+    <code>uuidv7()</code> ใส่ timestamp ไว้ด้านหน้า ทำให้ index insert เรียงตัวไปทางขวาของต้นไม้ B-tree ไม่กระโดดสุ่มจนเกิด page split และ index bloat เหมือน UUIDv4
+  </p>
+  <div class="viz-box" data-pg-uuid data-md-ignore data-md-summary="ห้องทดลองเปรียบเทียบการ insert แถวลง 8 B-tree leaf pages ระหว่าง UUIDv4 (กระจายเขียนสุ่มครบทุก page ทำให้ต้องอ่าน-เขียนและแตก page สูง) กับ UUIDv7 (เขียนต่อเนื่องที่ page ขวาสุดทำให้ cache locality ดีเยี่ยม)">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกรูปแบบ UUID">
+        <button type="button" class="viz-seg__btn" data-pg-ver="v4" aria-pressed="false">
+          UUIDv4 (สุ่มทั้งก้อน)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-pg-ver="v7" aria-pressed="true">
+          UUIDv7 (เรียงตามเวลา)
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-pg-insert>
+          Insert +16 แถว
+        </button>
+        <button type="button" class="viz-btn" data-pg-reset>
+          ล้าง
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="pg-leaf-row" data-pg-leaves></div>
+      <div class="viz-log" data-pg-uuid-log>
+        กด Insert เพื่อดูว่าแถวใหม่ตกลง B-tree leaf page ไหนบ้าง
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/postgresql-18-aio-uuidv7-skip-scan/fig-2.jpg" alt="ภาพประกอบเทียบการเขียนสุ่มสีแดงกระจายทั่วทุกบล็อกกับการเขียนต่อเนื่องสีเขียวเหลืองที่บล็อกขวาสุด" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      ซ้าย: UUIDv4 กระจาย write ทั่วทุก leaf page — ขวา: UUIDv7 เรียงตามเวลาจึงลงที่ hot page ขวาสุดอย่างเป็นระเบียบ
+    </figcaption>
+  </figure>
+</section>
+<section id="pg-skip">
+  <h2 data-toc="03 · B-tree Skip Scan">
+    3. B-tree Skip Scan: ค้นคอลัมน์หลังโดยไม่ต้องสร้าง index ซ้ำ
+  </h2>
+  <p class="viz-lead">
+    สมมติมี composite index บน <code>(tenant_id, status)</code> เดิมถ้า query ค้นแค่ <code>WHERE status = 'failed'</code> จะใช้ index นี้ไม่ได้เลย แต่ PostgreSQL 18 กระโดดข้ามค่าไม่ซ้ำของคอลัมน์แรกได้เอง
+  </p>
+  <div class="viz-box" data-md-ignore data-md-summary="แผนภาพ SVG อธิบายการทำงานของ B-tree Skip Scan บน index (tenant_id, status): query ข้ามจาก tenant_id=1 ไปยัง tenant_id=2 และ tenant_id=3 เพื่อดึงเฉพาะแถว status='failed' โดยไม่ต้องทำ Full Sequential Scan">
+    <div class="viz-stage">
+      <svg class="viz-svg" viewBox="0 0 640 156" aria-hidden="true">
+        <rect class="viz-svg__box" x="24" y="56" width="166" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="107" y="80" text-anchor="middle">
+          tenant_id = 1
+        </text>
+        <rect class="viz-svg__good" x="42" y="94" width="130" height="24" rx="3"></rect>
+        <text class="viz-svg__sub" x="107" y="110" text-anchor="middle">
+          status = 'failed' ✓
+        </text>
+        <rect class="viz-svg__box" x="237" y="56" width="166" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="80" text-anchor="middle">
+          tenant_id = 2
+        </text>
+        <rect class="viz-svg__good" x="255" y="94" width="130" height="24" rx="3"></rect>
+        <text class="viz-svg__sub" x="320" y="110" text-anchor="middle">
+          status = 'failed' ✓
+        </text>
+        <rect class="viz-svg__box" x="450" y="56" width="166" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="533" y="80" text-anchor="middle">
+          tenant_id = 3
+        </text>
+        <rect class="viz-svg__good" x="468" y="94" width="130" height="24" rx="3"></rect>
+        <text class="viz-svg__sub" x="533" y="110" text-anchor="middle">
+          status = 'failed' ✓
+        </text>
+        <path class="viz-svg__beam viz-svg__beam--good" d="M107 56 Q213 10 320 56"></path>
+        <path class="viz-svg__beam viz-svg__beam--good" d="M320 56 Q426 10 533 56"></path>
+        <text class="viz-svg__sub" x="213" y="24" text-anchor="middle">
+          skip distinct key
+        </text>
+        <text class="viz-svg__sub" x="426" y="24" text-anchor="middle">
+          skip distinct key
+        </text>
+      </svg>
+    </div>
+  </div>
+  <h3 class="viz-subhead">
+    ของดีอื่นที่ติดมาพร้อม PostgreSQL 18
+  </h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>Virtual Generated</b>
+      <code>default</code>
+      <span>คำนวณตอนอ่าน ไม่เปลืองพื้นที่ดิสก์และ write</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>pg_upgrade Stats</b>
+      <code>retained</code>
+      <span>เก็บสถิติ planner ข้ามเวอร์ชัน ไม่ช้าหลังอัปเกรด</span>
+    </div>
+    <div class="viz-bit viz-bit--accent" style="--span: 1">
+      <b>OAuth 2.0 + Checksums</b>
+      <code>built-in</code>
+      <span>รองรับ SSO และเปิด checksum ตรวจข้อมูลเสียเป็นค่าเริ่มต้น</span>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/postgresql-18-aio-uuidv7-skip-scan/fig-3.jpg" alt="ภาพประกอบเส้นโค้งสีเหลืองกระโดดข้ามช่องว่างระหว่างเสาคอลัมน์ index ไปยังจุดสีเขียวเป้าหมาย" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      B-tree Skip Scan กระโดดข้ามค่าไม่ซ้ำของคอลัมน์แรกเพื่อดึงแถวที่ตรงเงื่อนไขคอลัมน์หลังได้ทันที
+    </figcaption>
+  </figure>
+</section>
+<section id="pg-sql">
+  <h2 data-toc="04 · SQL &amp; Config จริง">
+    4. ตัวอย่าง SQL และค่าคอนฟิกที่ใช้งานได้ทันที
+  </h2>
+  <pre data-lang="SQL"><code><span class="tok-com">-- 1. ใช้ native uuidv7() และ virtual generated column (ค่าเริ่มต้นใน PG 18)</span>
+<span class="tok-at">CREATE TABLE</span> <span class="tok-sel">orders</span> <span class="tok-punct">(</span>
+  <span class="tok-prop">id</span>          uuid <span class="tok-at">PRIMARY KEY DEFAULT</span> <span class="tok-sel">uuidv7</span><span class="tok-punct">(),</span>
+  <span class="tok-prop">subtotal</span>    numeric<span class="tok-punct">(</span><span class="tok-val">12</span><span class="tok-punct">,</span> <span class="tok-val">2</span><span class="tok-punct">)</span> <span class="tok-at">NOT NULL</span><span class="tok-punct">,</span>
+  <span class="tok-prop">vat_total</span>   numeric<span class="tok-punct">(</span><span class="tok-val">12</span><span class="tok-punct">,</span> <span class="tok-val">2</span><span class="tok-punct">)</span> <span class="tok-at">GENERATED ALWAYS AS</span> <span class="tok-punct">(</span>subtotal <span class="tok-punct">*</span> <span class="tok-val">1.07</span><span class="tok-punct">)</span> <span class="tok-at">VIRTUAL</span>
+<span class="tok-punct">);</span>
+
+<span class="tok-com">-- 2. ดึงทั้งค่าเก่าและค่าใหม่ในคำสั่ง UPDATE เดียวด้วย OLD / NEW</span>
+<span class="tok-at">UPDATE</span> <span class="tok-sel">orders</span>
+<span class="tok-at">SET</span> <span class="tok-prop">subtotal</span> <span class="tok-punct">=</span> <span class="tok-val">500.00</span>
+<span class="tok-at">WHERE</span> <span class="tok-prop">id</span> <span class="tok-punct">=</span> <span class="tok-val">'01950000-0000-7000-8000-000000000001'</span>
+<span class="tok-at">RETURNING</span> <span class="tok-sel">OLD</span><span class="tok-punct">.</span>subtotal <span class="tok-at">AS</span> before_amt<span class="tok-punct">,</span> <span class="tok-sel">NEW</span><span class="tok-punct">.</span>subtotal <span class="tok-at">AS</span> after_amt<span class="tok-punct">;</span>
+
+<span class="tok-com">-- 3. ตรวจดูคำขอ Async I/O ที่กำลังทำงานอยู่</span>
+<span class="tok-at">SELECT</span> io_id<span class="tok-punct">,</span> io_generation<span class="tok-punct">,</span> state<span class="tok-punct">,</span> op <span class="tok-at">FROM</span> <span class="tok-sel">pg_aios</span><span class="tok-punct">;</span></code></pre>
+  <pre data-lang="CONF"><code><span class="tok-com"># postgresql.conf — เลือกใช้บน Linux kernel ใหม่ที่มี io_uring</span>
+<span class="tok-prop">io_method</span> <span class="tok-punct">=</span> <span class="tok-val">'io_uring'</span>
+<span class="tok-prop">effective_io_concurrency</span> <span class="tok-punct">=</span> <span class="tok-val">16</span>
+<span class="tok-prop">io_combine_limit</span> <span class="tok-punct">=</span> <span class="tok-val">'128kB'</span></code></pre>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>ข้อควรระวังเมื่อใช้ io_uring ใน container:</strong> คอนเทนเนอร์ที่มี seccomp profile เข้มงวดอาจบล็อก syscall ของ <code>io_uring</code> หากใช้งานไม่ได้ให้สลับเป็น <code>io_method = 'worker'</code> เพื่อยังได้ประโยชน์จาก Async I/O ผ่าน background workers
+  </div>
+</section>
+<section id="pg-refs">
+  <h2 data-toc="05 · แหล่งอ้างอิง">
+    แหล่งอ้างอิง
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://www.postgresql.org/docs/release/18.0/" target="_blank" rel="noopener noreferrer">PostgreSQL 18.0 Official Release Notes</a>
+      <span>postgresql.org</span>
+    </li>
+    <li>
+      <a href="https://www.postgresql.org/docs/18/functions-uuid.html" target="_blank" rel="noopener noreferrer">PostgreSQL 18 Documentation — UUID Functions</a>
+      <span>postgresql.org</span>
+    </li>
+    <li>
+      <a href="https://www.postgresql.org/docs/18/runtime-config-resource.html" target="_blank" rel="noopener noreferrer">PostgreSQL 18 Documentation — Asynchronous I/O Configuration</a>
+      <span>postgresql.org</span>
+    </li>
+  </ul>
+</section>

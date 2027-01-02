@@ -1,0 +1,308 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#rl-lab">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Traffic Simulator
+    </span>
+  </a>
+  <a class="viz-chip" href="#rl-spike">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Boundary Spike SVG
+    </span>
+  </a>
+  <a class="viz-chip" href="#rl-lua">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      Redis Lua Atomic
+    </span>
+  </a>
+  <a class="viz-chip" href="#rl-table">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      Algorithm Guide
+    </span>
+  </a>
+</nav>
+<section id="rl-lab">
+  <h2 data-toc="01 · Traffic Simulator">
+    1. Live Burst Simulator: Compare 4 Rate-Limiting Algorithms
+  </h2>
+  <p class="viz-lead">
+    Click <strong>+1 Req</strong> or <strong>Burst ×5</strong> to watch how each algorithm allows <code>200 OK</code> or drops <code>429 Too Many Requests</code> as quota refills in real time.
+  </p>
+  <div class="viz-box" data-rl-lab data-md-ignore data-md-summary="Interactive simulator comparing Token Bucket, Leaky Bucket, Fixed Window, and Sliding Window under single requests and x5 bursts, with live capacity/refill sliders and 200 OK vs 429 Too Many Requests counters.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Choose rate-limit algorithm">
+        <button type="button" class="viz-seg__btn is-active" data-rl-algo="token" aria-pressed="true">
+          Token Bucket
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-algo="leaky" aria-pressed="false">
+          Leaky Bucket
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-algo="fixed" aria-pressed="false">
+          Fixed Window
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-algo="sliding" aria-pressed="false">
+          Sliding Window
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-rl-hit="1">
+          +1 Req
+        </button>
+        <button type="button" class="viz-btn" data-rl-hit="5">
+          Burst ×5
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="rl-controls">
+        <label class="rl-slider">
+          <span>
+            Capacity / Limit
+          </span>
+          <input id="rl-cap" type="range" min="3" max="10" step="1" value="6" data-rl-cap>
+          <output class="viz-readout" for="rl-cap" data-rl-cap-out>
+            6
+          </output>
+        </label>
+        <label class="rl-slider">
+          <span>
+            Refill / Drain (req/s)
+          </span>
+          <input id="rl-rate" type="range" min="1" max="4" step="1" value="1" data-rl-rate>
+          <output class="viz-readout" for="rl-rate" data-rl-rate-out>
+            1/s
+          </output>
+        </label>
+      </div>
+      <div class="rl-visual">
+        <div class="rl-tank-wrap">
+          <div class="rl-tank" aria-hidden="true">
+            <div class="rl-tank__fill" data-rl-fill></div>
+          </div>
+          <strong class="rl-tank__label" data-rl-level>
+            6 / 6 tokens
+          </strong>
+        </div>
+        <div class="rl-stats">
+          <div class="rl-stat rl-stat--ok">
+            <span>
+              200 OK
+            </span>
+            <strong data-rl-ok>
+              0
+            </strong>
+          </div>
+          <div class="rl-stat rl-stat--bad">
+            <span>
+              429 Rejected
+            </span>
+            <strong data-rl-drop>
+              0
+            </strong>
+          </div>
+          <div class="rl-stream" data-rl-stream></div>
+        </div>
+      </div>
+      <div class="viz-log" data-rl-log>
+        Token Bucket allows short bursts up to capacity while refilling steadily over time.
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/rate-limiting-token-bucket-visual/fig-1.jpg" alt="Illustration comparing an amber coin-filled token bucket on the left with a steady emerald dripping funnel on the right" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Token Bucket absorbs short traffic bursts cleanly, while Leaky Bucket smooths outbound flow to a steady drip.
+    </figcaption>
+  </figure>
+</section>
+<section id="rl-spike">
+  <h2 data-toc="02 · Boundary Spike">
+    2. Why Fixed Window Fails: The 2× Boundary Spike
+  </h2>
+  <p class="viz-lead">
+    With a limit of <strong>6 req / minute</strong>, toggle between <strong>Fixed Window</strong> and <strong>Sliding Window</strong> to see what happens when 6 requests hit at <code>00:59</code> and 6 more hit at <code>01:01</code>.
+  </p>
+  <div class="viz-box" data-rl-spike data-mode="fixed" data-md-ignore data-md-summary="Interactive boundary-spike comparison: when 6 requests arrive at 00:59 and 6 more at 01:01, Fixed Window resets at 01:00 and accepts 12/12 requests (2x the limit), whereas Sliding Window looks back across the full 60s span, allowing 6 and rejecting 6 with 429.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Select boundary-spike algorithm">
+        <button type="button" class="viz-seg__btn is-active" data-rl-spike-mode="fixed" aria-pressed="true">
+          Fixed Window
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-spike-mode="sliding" aria-pressed="false">
+          Sliding Window
+        </button>
+      </div>
+      <span class="viz-badge viz-status--bad" data-rl-spike-badge>
+        12 / 6 Allowed (2×!)
+      </span>
+    </div>
+    <div class="viz-stage">
+      <svg class="viz-svg rl-spike-svg" viewBox="0 0 640 168" aria-hidden="true">
+        <line x1="320" y1="16" x2="320" y2="144" stroke="var(--color-accent)" stroke-width="2" stroke-dasharray="5 4"></line>
+        <text class="viz-svg__sub" x="320" y="158" text-anchor="middle">
+          01:00 (window reset!)
+        </text>
+        <rect class="viz-svg__box" x="40" y="28" width="276" height="96" rx="4"></rect>
+        <text class="viz-svg__text" x="178" y="50" text-anchor="middle">
+          Window 1 (00:00–00:59)
+        </text>
+        <rect class="viz-svg__box" x="324" y="28" width="276" height="96" rx="4"></rect>
+        <text class="viz-svg__text" x="462" y="50" text-anchor="middle">
+          Window 2 (01:00–01:59)
+        </text>
+        <rect class="rl-spike-left" x="218" y="64" width="96" height="44" rx="3"></rect>
+        <text class="viz-svg__sub" x="266" y="90" text-anchor="middle" data-rl-spike-left>
+          6 req · 200 OK
+        </text>
+        <rect class="rl-spike-right" x="326" y="64" width="96" height="44" rx="3"></rect>
+        <text class="viz-svg__sub" x="374" y="90" text-anchor="middle" data-rl-spike-right>
+          6 req · 200 OK
+        </text>
+        <rect class="rl-spike-window" x="218" y="56" width="204" height="60" rx="4"></rect>
+        <text class="viz-svg__sub" x="320" y="138" text-anchor="middle" data-rl-spike-caption>
+          12 requests accepted in 2 seconds! (2× Limit)
+        </text>
+      </svg>
+      <div class="viz-log is-bad" data-rl-spike-log>
+        Fixed Window forgets everything before 01:00, letting 12 requests slip through in 2 seconds.
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/rate-limiting-token-bucket-visual/fig-2.jpg" alt="Illustration of a timeline divided by an amber vertical wall with tall crimson request bars clustering on both sides" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Requests clustering immediately before and after a window reset allow Fixed Window to pass up to 2× the configured rate limit.
+    </figcaption>
+  </figure>
+</section>
+<section id="rl-lua">
+  <h2 data-toc="03 · Redis Lua Atomic">
+    3. Race-Free Token Bucket With Atomic Redis Lua
+  </h2>
+  <p class="viz-lead">
+    Splitting <code>GET</code> and <code>SET</code> across multiple app instances introduces race conditions. Running a single Lua script inside Redis keeps checks and decrements <strong>atomic</strong>.
+  </p>
+  <pre data-lang="LUA"><code><span class="tok-com">-- Atomic Token Bucket (KEYS[1] = bucket key, ARGV = cap, refill_per_ms, now_ms)</span>
+<span class="tok-at">local</span> cap    <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>ARGV<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">])</span>
+<span class="tok-at">local</span> rate   <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>ARGV<span class="tok-punct">[</span><span class="tok-val">2</span><span class="tok-punct">])</span>
+<span class="tok-at">local</span> now    <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>ARGV<span class="tok-punct">[</span><span class="tok-val">3</span><span class="tok-punct">])</span>
+<span class="tok-at">local</span> data   <span class="tok-punct">=</span> redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'HMGET'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">'tokens'</span><span class="tok-punct">,</span> <span class="tok-val">'ts'</span><span class="tok-punct">)</span>
+
+<span class="tok-at">local</span> tokens <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>data<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">])</span> <span class="tok-at">or</span> cap
+<span class="tok-at">local</span> last   <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>data<span class="tok-punct">[</span><span class="tok-val">2</span><span class="tok-punct">])</span> <span class="tok-at">or</span> now
+<span class="tok-at">local</span> refill <span class="tok-punct">=</span> math<span class="tok-punct">.</span>max<span class="tok-punct">(</span><span class="tok-val">0</span><span class="tok-punct">,</span> now <span class="tok-punct">-</span> last<span class="tok-punct">)</span> <span class="tok-punct">*</span> rate
+tokens <span class="tok-punct">=</span> math<span class="tok-punct">.</span>min<span class="tok-punct">(</span>cap<span class="tok-punct">,</span> tokens <span class="tok-punct">+</span> refill<span class="tok-punct">)</span>
+
+<span class="tok-at">if</span> tokens <span class="tok-punct">&lt;</span> <span class="tok-val">1</span> <span class="tok-at">then</span>
+  redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'HMSET'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">'tokens'</span><span class="tok-punct">,</span> tokens<span class="tok-punct">,</span> <span class="tok-val">'ts'</span><span class="tok-punct">,</span> now<span class="tok-punct">)</span>
+  <span class="tok-at">return</span> <span class="tok-punct">{</span> <span class="tok-val">0</span><span class="tok-punct">,</span> <span class="tok-val">0</span> <span class="tok-punct">}</span>
+<span class="tok-at">end</span>
+
+tokens <span class="tok-punct">=</span> tokens <span class="tok-punct">-</span> <span class="tok-val">1</span>
+redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'HMSET'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">'tokens'</span><span class="tok-punct">,</span> tokens<span class="tok-punct">,</span> <span class="tok-val">'ts'</span><span class="tok-punct">,</span> now<span class="tok-punct">)</span>
+redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'PEXPIRE'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">60000</span><span class="tok-punct">)</span>
+<span class="tok-at">return</span> <span class="tok-punct">{</span> <span class="tok-val">1</span><span class="tok-punct">,</span> math<span class="tok-punct">.</span>floor<span class="tok-punct">(</span>tokens<span class="tok-punct">)</span> <span class="tok-punct">}</span></code></pre>
+  <figure class="blog-figure">
+    <img src="/assets/blog/rate-limiting-token-bucket-visual/fig-3.jpg" alt="Illustration of three server towers feeding signal beams through an interlocking amber ring around a central memory cube" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Executing the check-and-decrement inside a single Redis Lua script eliminates race conditions across horizontally scaled API servers.
+    </figcaption>
+  </figure>
+</section>
+<section id="rl-table">
+  <h2 data-toc="04 · Algorithm Guide">
+    4. Quick Comparison Guide
+  </h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">
+            Algorithm
+          </th>
+          <th scope="col">
+            Burst Handling
+          </th>
+          <th scope="col">
+            Boundary Spike
+          </th>
+          <th scope="col">
+            Best Fit
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Token Bucket</strong>
+          </td>
+          <td>
+            Allows bursts up to capacity
+          </td>
+          <td>
+            None
+          </td>
+          <td>
+            General public REST APIs with spiky client traffic
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Leaky Bucket</strong>
+          </td>
+          <td>
+            Smooths to constant outflow
+          </td>
+          <td>
+            None
+          </td>
+          <td>
+            Webhooks, queues, and strict downstream rate limits
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Fixed Window</strong>
+          </td>
+          <td>
+            Up to 2× near reset edge
+          </td>
+          <td>
+            Yes
+          </td>
+          <td>
+            Ultra-simple coarse quotas with tiny memory cost
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Sliding Window</strong>
+          </td>
+          <td>
+            Strictly enforced
+          </td>
+          <td>
+            Minimal
+          </td>
+          <td>
+            Auth, OTP, and billing endpoints requiring fairness
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-callout viz-callout--good callout">
+    <strong>Ship Standard Headers:</strong> Always return <code>RateLimit-Remaining</code>, <code>Retry-After</code>, and HTTP <code>429</code> so well-behaved clients can back off cleanly.
+  </div>
+</section>

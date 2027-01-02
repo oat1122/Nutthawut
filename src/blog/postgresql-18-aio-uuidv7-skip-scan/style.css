@@ -1,0 +1,102 @@
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-latency {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 12px/1 var(--font-text);
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-latency input {
+  width: 96px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  font: 500 12.5px/1.2 var(--font-mono);
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-stats strong {
+  color: var(--color-text);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-page {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  font: 600 11px/1 var(--font-mono);
+  color: var(--color-text-faint);
+  transition: background 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-page.is-inflight {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-page.is-done {
+  border-color: var(--color-good);
+  background: var(--color-good-bg);
+  color: var(--color-good);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-leaf-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-leaf {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 112px;
+  padding: 6px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-leaf__bar {
+  width: 100%;
+  background: var(--color-good);
+  transition: height 220ms var(--ease-out), background 220ms var(--ease-out);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-leaf.is-split {
+  border-color: var(--color-bad);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-leaf.is-split .pg-leaf__bar {
+  background: var(--color-bad);
+}
+
+.blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-leaf__meta {
+  display: flex;
+  justify-content: space-between;
+  font: 600 10px/1 var(--font-mono);
+  color: var(--color-text-faint);
+}
+
+@media (max-width: 899px) {
+  .blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-grid,
+  .blog-post[data-post='postgresql-18-aio-uuidv7-skip-scan'] .pg-leaf-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

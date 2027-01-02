@@ -1,0 +1,485 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi">
+    <b>10–30×</b>
+    <span>Faster production builds</span>
+  </div>
+  <div class="viz-kpi">
+    <b>40.1s → 1.6s</b>
+    <span>19,000-module test (~25×)</span>
+  </div>
+  <div class="viz-kpi">
+    <b>46s → 6s</b>
+    <span>Linear production case study</span>
+  </div>
+  <div class="viz-kpi">
+    <b>1</b>
+    <span>Unified bundler for dev &amp; prod</span>
+  </div>
+</div>
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#v8-race">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Live Build Race
+    </span>
+  </a>
+  <a class="viz-chip" href="#v8-bench">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Real Team Benchmarks
+    </span>
+  </a>
+  <a class="viz-chip" href="#v8-arch">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      SVG Pipeline Diff
+    </span>
+  </a>
+  <a class="viz-chip" href="#v8-config">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      Config &amp; Checklist
+    </span>
+  </a>
+</nav>
+<section id="v8-race">
+  <h2 data-toc="01 · Live Build Race">
+    1. Live Race: Rolldown + Oxc (Rust) vs esbuild + Rollup
+  </h2>
+  <p class="viz-lead">
+    Released March 12, 2026, <strong>Vite 8</strong> consolidates parsing, resolution, transforms, and bundling into VoidZero’s Rust stack: <strong>Rolldown</strong> and <strong>Oxc</strong>.
+  </p>
+  <div class="viz-box" data-v8-race data-md-ignore data-md-summary="Auto-running production build race comparing Vite 8 (parallel Rust Rolldown + Oxc) against Vite 7 (single-threaded JS Rollup) across three scales: Medium App (3k modules), Linear Scale (46s to 6s), and the 19k Modules Benchmark (40.1s to 1.6s).">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Choose project scale">
+        <button type="button" class="viz-seg__btn" data-v8-size="medium" aria-pressed="false">
+          Medium App (3k)
+        </button>
+        <button type="button" class="viz-seg__btn" data-v8-size="linear" aria-pressed="false">
+          Linear Scale
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-v8-size="bench19k" aria-pressed="true">
+          19k Modules
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-play is-playing" data-v8-play aria-pressed="true">
+          <i class="viz-play__dot" aria-hidden="true"></i>
+          <span data-v8-play-label>
+            Live racing
+          </span>
+        </button>
+        <button type="button" class="viz-btn viz-btn--accent" data-v8-restart>
+          Restart
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="v8-group">
+        <div class="v8-head">
+          <span>
+            <strong>Vite 8</strong> (Rolldown + Oxc · Parallel Rust)
+          </span>
+          <strong class="v8-metric v8-metric--rust" data-v8-time-rust>
+            0.0s / 1.6s
+          </strong>
+        </div>
+        <div class="v8-lanes" data-v8-lanes></div>
+      </div>
+      <div class="v8-group">
+        <div class="v8-head">
+          <span>
+            <strong>Vite 7</strong> (Rollup JS · Single Thread)
+          </span>
+          <strong class="v8-metric v8-metric--js" data-v8-time-js>
+            0.0s / 40.1s
+          </strong>
+        </div>
+        <div class="v8-track">
+          <div class="v8-fill v8-fill--js" data-v8-bar-js></div>
+        </div>
+      </div>
+      <div class="v8-phases">
+        <span class="v8-phase" data-v8-phase="parse">
+          1. Oxc Parse
+        </span>
+        <span class="v8-phase" data-v8-phase="resolve">
+          2. Oxc Resolve
+        </span>
+        <span class="v8-phase" data-v8-phase="transform">
+          3. Oxc Transform
+        </span>
+        <span class="v8-phase" data-v8-phase="chunk">
+          4. Rolldown Bundle
+        </span>
+      </div>
+      <div class="viz-log" data-v8-log>
+        Preparing race...
+      </div>
+    </div>
+    <p class="viz-note">
+      *19k-module numbers (~40.1s → ~1.61s) and Linear (46s → 6s) reflect published VoidZero and Vite Blog benchmarks.
+    </p>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/vite-8-rolldown-oxc-unified/fig-1.jpg" alt="Illustration of four parallel amber and emerald build lanes outpacing a single dark track" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Spreading parsing, resolution, transforms, and bundling across Rust worker threads breaks Rollup’s single-thread ceiling.
+    </figcaption>
+  </figure>
+</section>
+<section id="v8-bench">
+  <h2 data-toc="02 · Team Benchmarks">
+    2. Real-World Numbers From Production Teams
+  </h2>
+  <p class="viz-lead">
+    Beyond synthetic benchmarks, production engineering teams reported steep build-time drops across multi-thousand-module apps.
+  </p>
+  <div class="viz-bar-list">
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>19,000 Modules Benchmark (Rollup → Rolldown)</b>
+        <span>40.10s → 1.61s (~25×)</span>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--bad" style="width: 43%"></div>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--good" style="width: 1.7%"></div>
+      </div>
+    </div>
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>Linear (Production Build)</b>
+        <span>46s → 6s (~7.6×)</span>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--bad" style="width: 49%"></div>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--good" style="width: 6.4%"></div>
+      </div>
+    </div>
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>TypeScript Codebase (~180k LoC)</b>
+        <span>94s → 11s (~8.5×)</span>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--bad" style="width: 100%"></div>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--good" style="width: 11.7%"></div>
+      </div>
+    </div>
+    <div class="viz-bar-row">
+      <div class="viz-bar-head">
+        <b>Beehiiv &amp; Ramp (Reported Build Reductions)</b>
+        <span>Beehiiv −64% · Ramp −57%</span>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--bad" style="width: 100%"></div>
+      </div>
+      <div class="viz-bar-track">
+        <div class="viz-bar-fill viz-bar-fill--good" style="width: 39%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="viz-callout viz-callout--good callout">
+    <strong>Even Bigger Than Speed Is Dev/Prod Parity:</strong> Previously, running <code>esbuild</code> in dev and <code>Rollup</code> in production caused subtle mismatches where apps worked locally and broke on deploy. Unifying onto Rolldown eliminates that entire failure class.
+  </div>
+</section>
+<section id="v8-arch">
+  <h2 data-toc="03 · SVG Pipeline">
+    3. Architecture Shift: Dual Pipeline vs Unified Rust Stack
+  </h2>
+  <p class="viz-lead">
+    Toggle between Vite 7 and Vite 8 to see how duplicate AST parsing disappears when Oxc shares one memory arena across every stage.
+  </p>
+  <div class="viz-box" data-v8-arch data-mode="unified" data-md-ignore data-md-summary="Interactive SVG comparing Vite 7’s split pipeline (esbuild for dev plus Rollup for production with duplicate parsing and glue code) against Vite 8’s unified Rust pipeline built around a single shared Oxc AST and Rolldown bundler.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Select architecture">
+        <button type="button" class="viz-seg__btn" data-v8-mode="legacy" aria-pressed="false">
+          Vite 7 (esbuild + Rollup)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-v8-mode="unified" aria-pressed="true">
+          Vite 8 (Rolldown + Oxc)
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good" data-v8-badge>
+        Unified Dev &amp; Prod
+      </span>
+    </div>
+    <div class="viz-stage">
+      <svg class="viz-svg v8-arch-svg" viewBox="0 0 640 190" aria-hidden="true">
+        <g class="v8-diagram v8-diagram--legacy">
+          <rect class="viz-svg__box" x="20" y="64" width="102" height="60" rx="4"></rect>
+          <text class="viz-svg__text" x="71" y="90" text-anchor="middle">
+            Source
+          </text>
+          <text class="viz-svg__sub" x="71" y="108" text-anchor="middle">
+            .ts / .tsx / .css
+          </text>
+          <path class="viz-svg__beam" d="M122 80 L198 46"></path>
+          <path class="viz-svg__beam viz-svg__beam--bad" d="M122 108 L198 144"></path>
+          <rect class="viz-svg__box" x="198" y="18" width="160" height="58" rx="4"></rect>
+          <text class="viz-svg__text" x="278" y="42" text-anchor="middle">
+            esbuild (Go)
+          </text>
+          <text class="viz-svg__sub" x="278" y="60" text-anchor="middle">
+            Dev transform &amp; pre-bundle
+          </text>
+          <rect class="viz-svg__bad" x="198" y="116" width="160" height="58" rx="4"></rect>
+          <text class="viz-svg__text" x="278" y="140" text-anchor="middle">
+            Rollup (JS)
+          </text>
+          <text class="viz-svg__sub" x="278" y="158" text-anchor="middle">
+            Prod graph &amp; chunking
+          </text>
+          <path class="viz-svg__beam viz-svg__beam--bad" d="M358 46 L432 82"></path>
+          <path class="viz-svg__beam viz-svg__beam--bad" d="M358 144 L432 108"></path>
+          <rect class="viz-svg__bad" x="432" y="64" width="188" height="60" rx="4"></rect>
+          <text class="viz-svg__text" x="526" y="88" text-anchor="middle">
+            Glue Code &amp; Drift
+          </text>
+          <text class="viz-svg__sub" x="526" y="106" text-anchor="middle">
+            AST parsed twice, subtle bugs
+          </text>
+        </g>
+        <g class="v8-diagram v8-diagram--unified">
+          <rect class="viz-svg__box" x="20" y="64" width="96" height="60" rx="4"></rect>
+          <text class="viz-svg__text" x="68" y="90" text-anchor="middle">
+            Source
+          </text>
+          <text class="viz-svg__sub" x="68" y="108" text-anchor="middle">
+            .ts / .tsx / .css
+          </text>
+          <path class="viz-svg__beam viz-svg__beam--good" d="M116 94 L166 94"></path>
+          <rect class="viz-svg__good" x="166" y="34" width="236" height="122" rx="4"></rect>
+          <text class="viz-svg__text" x="284" y="58" text-anchor="middle">
+            Oxc Shared Rust AST
+          </text>
+          <rect class="viz-svg__box" x="184" y="70" width="92" height="32" rx="3"></rect>
+          <text class="viz-svg__sub" x="230" y="90" text-anchor="middle">
+            oxc-parser
+          </text>
+          <rect class="viz-svg__box" x="292" y="70" width="92" height="32" rx="3"></rect>
+          <text class="viz-svg__sub" x="338" y="90" text-anchor="middle">
+            oxc-resolver
+          </text>
+          <rect class="viz-svg__box" x="184" y="110" width="92" height="32" rx="3"></rect>
+          <text class="viz-svg__sub" x="230" y="130" text-anchor="middle">
+            oxc-transform
+          </text>
+          <rect class="viz-svg__box" x="292" y="110" width="92" height="32" rx="3"></rect>
+          <text class="viz-svg__sub" x="338" y="130" text-anchor="middle">
+            oxc-minify
+          </text>
+          <path class="viz-svg__beam viz-svg__beam--good" d="M402 94 L452 94"></path>
+          <rect class="viz-svg__good" x="452" y="52" width="168" height="84" rx="4"></rect>
+          <text class="viz-svg__text" x="536" y="84" text-anchor="middle">
+            Rolldown Bundler
+          </text>
+          <text class="viz-svg__sub" x="536" y="104" text-anchor="middle">
+            Dev &amp; Prod parity +
+          </text>
+          <text class="viz-svg__sub" x="536" y="120" text-anchor="middle">
+            Rollup plugin compat
+          </text>
+        </g>
+      </svg>
+      <div class="viz-card v8-arch-card">
+        <h3 data-v8-arch-title>
+          One AST, Zero Cross-Language Serialization
+        </h3>
+        <p data-v8-arch-text>
+          Oxc allocates AST nodes inside a shared memory arena consumed directly by parsing, resolution, transforms, and minification — cutting CPU and RAM while keeping Rollup-compatible plugin hooks working.
+        </p>
+      </div>
+    </div>
+  </div>
+  <h3 class="viz-subhead">
+    Why Oxc Outpaces Legacy JS Tooling
+  </h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>oxc-resolver</b>
+      <code>~28× faster</code>
+      <span>Versus JS enhanced-resolve implementations</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>Arena Alloc</b>
+      <code>zero-copy</code>
+      <span>Contiguous AST nodes slash GC pauses</span>
+    </div>
+    <div class="viz-bit viz-bit--accent" style="--span: 1">
+      <b>Vite+ Stack</b>
+      <code>Oxlint · Oxfmt</code>
+      <span>Extends to linting and formatting on one core</span>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/vite-8-rolldown-oxc-unified/fig-2.jpg" alt="Illustration of interlocking geometric AST tree nodes packed inside a single amber-framed memory arena" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Oxc packs AST nodes inside one shared memory arena so parsing, resolution, transforms, and minification avoid duplicate allocations.
+    </figcaption>
+  </figure>
+</section>
+<section id="v8-config">
+  <h2 data-toc="04 · Config &amp; Checklist">
+    4. Vite 8 Config Example &amp; Upgrade Checklist
+  </h2>
+  <p class="viz-lead">
+    Most standard Vite and Rollup plugins work out of the box. The main areas to audit are legacy esbuild-specific options and intricate chunk-splitting hooks.
+  </p>
+  <pre data-lang="TS"><code><span class="tok-at">import</span> <span class="tok-punct">{</span> defineConfig <span class="tok-punct">}</span> <span class="tok-at">from</span> <span class="tok-val">'vite'</span><span class="tok-punct">;</span>
+
+<span class="tok-at">export default</span> <span class="tok-sel">defineConfig</span><span class="tok-punct">({</span>
+  <span class="tok-prop">build</span><span class="tok-punct">:</span> <span class="tok-punct">{</span>
+    <span class="tok-prop">rolldownOptions</span><span class="tok-punct">:</span> <span class="tok-punct">{</span>
+      <span class="tok-prop">output</span><span class="tok-punct">:</span> <span class="tok-punct">{</span>
+        <span class="tok-com">// Declarative chunk grouping with codeSplitting</span>
+        <span class="tok-prop">codeSplitting</span><span class="tok-punct">:</span> <span class="tok-punct">{</span>
+          <span class="tok-prop">groups</span><span class="tok-punct">:</span> <span class="tok-punct">[</span>
+            <span class="tok-punct">{</span>
+              <span class="tok-prop">name</span><span class="tok-punct">:</span> <span class="tok-val">'vendor-ui'</span><span class="tok-punct">,</span>
+              <span class="tok-prop">test</span><span class="tok-punct">:</span> <span class="tok-val">/node_modules\/(react|react-dom)/</span><span class="tok-punct">,</span>
+            <span class="tok-punct">},</span>
+          <span class="tok-punct">],</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">});</span></code></pre>
+  <div class="viz-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">
+            Layer
+          </th>
+          <th scope="col">
+            Vite 7 (Legacy)
+          </th>
+          <th scope="col">
+            Vite 8 (VoidZero Stack)
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            Dev transform &amp; pre-bundle
+          </td>
+          <td>
+            <code>esbuild</code> (Go)
+          </td>
+          <td>
+            <code>Rolldown</code> + <code>Oxc</code> (Rust)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Production bundler
+          </td>
+          <td>
+            <code>Rollup</code> (JavaScript)
+          </td>
+          <td>
+            <code>Rolldown</code> (Rust)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Minifier
+          </td>
+          <td>
+            <code>esbuild</code> / Terser
+          </td>
+          <td>
+            <code>oxc-minify</code> (default)
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Plugin ecosystem
+          </td>
+          <td>
+            Rollup / Vite plugins
+          </td>
+          <td>
+            Compatible + <code>registry.vite.dev</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>
+        Good Upgrade Steps
+      </h3>
+      <ul>
+        <li>
+          Verify core plugins on <code>registry.vite.dev</code> for Rolldown hook compatibility.
+        </li>
+        <li>
+          Migrate brittle chunking scripts to declarative <code>output.codeSplitting</code> groups.
+        </li>
+        <li>
+          Capture CI wall-clock time and gzipped bundle sizes before and after upgrading.
+        </li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>
+        Watch Out For
+      </h3>
+      <ul>
+        <li>
+          Don’t expect 25× speedups if PostCSS, Tailwind, or image pipelines dominate build time.
+        </li>
+        <li>
+          Don’t skip testing custom plugins that call <code>this.parse()</code> or mutate Rollup internals.
+        </li>
+      </ul>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/vite-8-rolldown-oxc-unified/fig-3.jpg" alt="Illustration of modular charcoal, slate, and amber tiles slotting cleanly into a browser frame grid" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Declarative <code>output.codeSplitting</code> groups let teams shape production chunks cleanly without relying on fragile Rollup internals.
+    </figcaption>
+  </figure>
+</section>
+<section id="v8-refs">
+  <h2 data-toc="05 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://vite.dev/" target="_blank" rel="noopener noreferrer">Vite Official Documentation &amp; Blog</a>
+      <span>vite.dev</span>
+    </li>
+    <li>
+      <a href="https://rolldown.rs/" target="_blank" rel="noopener noreferrer">Rolldown — Fast Rust Bundler for JavaScript</a>
+      <span>rolldown.rs</span>
+    </li>
+    <li>
+      <a href="https://oxc.rs/" target="_blank" rel="noopener noreferrer">Oxc — The JavaScript Oxidation Compiler</a>
+      <span>oxc.rs</span>
+    </li>
+    <li>
+      <a href="https://voidzero.dev/" target="_blank" rel="noopener noreferrer">VoidZero — Next Generation Toolchain for JavaScript</a>
+      <span>voidzero.dev</span>
+    </li>
+  </ul>
+</section>

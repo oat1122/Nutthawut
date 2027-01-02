@@ -14,6 +14,11 @@ export default {
   category: 'coding', // 'world' | 'coding' (see src/blog/categories.js)
   tags: ['HTML', 'CSS', 'JavaScript'],
   readingMinutes: 4,
-  ogImage: null, // optional path under public/images/, e.g. 'og-cover.png'
+  cover: null, // optional image filename in this folder, e.g. 'cover.png' (auto-detects cover.webp/png/jpg)
+  coverAlt: {
+    th: 'คำอธิบายภาพปกภาษาไทย',
+    en: 'English alt text for the cover image',
+  },
+  ogImage: null, // optional override path under public/images/; defaults to cover when present
   draft: true,
 };

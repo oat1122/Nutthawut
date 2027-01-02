@@ -138,6 +138,25 @@ export function htmlToMarkdown(markup, { lang = 'th', siteUrl = site.url } = {})
     return stash(`\`\`\`${fenceLang}\n${decoded}\n\`\`\``);
   });
 
+  // Convert figures and standalone images into clean Markdown image references
+  const imgToMd = (attrs, captionHtml = '') => {
+    const srcMatch = attrs.match(/\bsrc="([^"]+)"/i);
+    if (!srcMatch) return '';
+    const rawSrc = decodeEntities(srcMatch[1]).trim();
+    const absSrc = rawSrc.startsWith('/') ? `${siteUrl}${rawSrc.slice(1)}` : rawSrc;
+    const altMatch = attrs.match(/\balt="([^"]*)"/i);
+    const alt = altMatch ? decodeEntities(altMatch[1]).replace(/\s+/g, ' ').trim() : '';
+    const caption = captionHtml ? cleanInline(captionHtml, { siteUrl }) : '';
+    return stash(caption ? `![${alt}](${absSrc})\n*${caption}*` : `![${alt}](${absSrc})`);
+  };
+  out = out.replace(/<figure\b[^>]*>([\s\S]*?)<\/figure>/gi, (whole, inner) => {
+    const imgMatch = inner.match(/<img\b([^>]*)>/i);
+    if (!imgMatch) return whole;
+    const capMatch = inner.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i);
+    return imgToMd(imgMatch[1], capMatch ? capMatch[1] : '');
+  });
+  out = out.replace(/<img\b([^>]*)>/gi, (_, attrs) => imgToMd(attrs));
+
   // Remove non-text visual tags
   out = out
     .replace(/<svg\b[\s\S]*?<\/svg>/gi, '')

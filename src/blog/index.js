@@ -33,6 +33,58 @@ const listAssetFiles = (dir) =>
     .filter((file) => !CONTENT_FILES.has(file))
     .sort();
 
+const COVER_CANDIDATES = ['cover.webp', 'cover.png', 'cover.jpg', 'cover.jpeg'];
+
+function readImageSize(filePath) {
+  const buf = readFileSync(filePath);
+  // PNG: signature + IHDR chunk (width @16, height @20, big-endian uint32)
+  if (buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47 && buf.readUInt32BE(4) === 0x0d0a1a0a) {
+    return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+  }
+  // WebP: RIFF....WEBP
+  if (buf.length >= 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+    const chunk = buf.toString('ascii', 12, 16);
+    if (chunk === 'VP8X' && buf.length >= 30) {
+      return [1 + buf.readUIntLE(24, 3), 1 + buf.readUIntLE(27, 3)];
+    }
+    if (chunk === 'VP8 ' && buf.length >= 30 && buf[23] === 0x9d && buf[24] === 0x01 && buf[25] === 0x2a) {
+      return [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff];
+    }
+    if (chunk === 'VP8L' && buf.length >= 25 && buf[20] === 0x2f) {
+      const bits = buf.readUInt32LE(21);
+      return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)];
+    }
+  }
+  // JPEG: SOI (0xFFD8) followed by segments until SOF0..SOF15 (excluding DHT/JPG/DAC)
+  if (buf.length >= 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < buf.length) {
+      if (buf[offset] !== 0xff) {
+        offset += 1;
+        continue;
+      }
+      const marker = buf[offset + 1];
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset += 2;
+        continue;
+      }
+      if (marker === 0xd9 || marker === 0xda) break;
+      const length = buf.readUInt16BE(offset + 2);
+      if (
+        marker >= 0xc0 &&
+        marker <= 0xcf &&
+        marker !== 0xc4 &&
+        marker !== 0xc8 &&
+        marker !== 0xcc
+      ) {
+        return [buf.readUInt16BE(offset + 7), buf.readUInt16BE(offset + 5)];
+      }
+      offset += 2 + length;
+    }
+  }
+  return null;
+}
+
 const assertString = (value, label) => {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Blog post validation error: ${label} is required.`);
 };
@@ -71,17 +123,37 @@ async function loadPost(slug) {
 
   const assetFiles = listAssetFiles(dir);
   const tags = Array.isArray(meta.tags) ? meta.tags.map((tag) => String(tag).trim()).filter(Boolean) : [];
+  const title = { th: meta.title.th.trim(), en: meta.title.en.trim() };
+  const coverFile =
+    typeof meta.cover === 'string' && meta.cover.trim()
+      ? meta.cover.trim()
+      : (COVER_CANDIDATES.find((name) => assetFiles.includes(name)) ?? null);
+  if (coverFile && !assetFiles.includes(coverFile)) {
+    throw new Error(`Blog post "${slug}" cover image "${coverFile}" was not found in src/blog/${slug}/.`);
+  }
+  const cover = coverFile ? `/assets/blog/${slug}/${coverFile}` : null;
+  const coverSize = coverFile ? readImageSize(join(dir, coverFile)) : null;
+  const coverAlt = {
+    th: meta.coverAlt?.th?.trim() || title.th,
+    en: meta.coverAlt?.en?.trim() || title.en,
+  };
+  const ogImage = meta.ogImage ?? cover ?? null;
+  const ogImageSize = meta.ogImage ? null : coverSize;
 
   return {
     slug,
-    title: { th: meta.title.th.trim(), en: meta.title.en.trim() },
+    title,
     summary: { th: meta.summary.th.trim(), en: meta.summary.en.trim() },
     date: meta.date,
     updated: meta.updated ?? null,
     category: meta.category,
     tags,
     readingMinutes: Number(meta.readingMinutes) > 0 ? Number(meta.readingMinutes) : 3,
-    ogImage: meta.ogImage ?? null,
+    cover,
+    coverAlt,
+    coverSize,
+    ogImage,
+    ogImageSize,
     interactive: Boolean(meta.interactive ?? assetFiles.includes('script.js')),
     body: { th: thHtml, en: enHtml },
     plainText: { th: stripHtml(thHtml), en: stripHtml(enHtml) },

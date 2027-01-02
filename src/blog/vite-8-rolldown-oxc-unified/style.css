@@ -1,0 +1,117 @@
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-group + .v8-group {
+  margin-top: 14px;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-metric {
+  font: 700 12.5px/1.2 var(--font-mono);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-metric--rust {
+  color: var(--color-good);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-metric--js {
+  color: var(--color-bad);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-lane {
+  padding: 5px 6px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-lane span {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 10px/1.2 var(--font-mono);
+  color: var(--color-text-faint);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-lane__track {
+  height: 10px;
+  background: var(--color-panel);
+  overflow: hidden;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-lane__fill {
+  width: 0;
+  height: 100%;
+  background: var(--color-good);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-track {
+  height: 22px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-fill {
+  width: 0;
+  height: 100%;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-fill--js {
+  background: var(--color-accent);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-phase {
+  padding: 6px 8px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  font: 600 11px/1.2 var(--font-mono);
+  color: var(--color-text-faint);
+  text-align: center;
+  transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-phase.is-lit {
+  border-color: var(--color-good);
+  background: var(--color-good-bg);
+  color: var(--color-good);
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-diagram--legacy {
+  display: none;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] [data-v8-arch][data-mode='legacy'] .v8-diagram--legacy {
+  display: block;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] [data-v8-arch][data-mode='legacy'] .v8-diagram--unified {
+  display: none;
+}
+
+.blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-arch-card {
+  margin-top: 12px;
+}
+
+@media (max-width: 899px) {
+  .blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-lanes,
+  .blog-post[data-post='vite-8-rolldown-oxc-unified'] .v8-phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
