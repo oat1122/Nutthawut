@@ -1,0 +1,365 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#hc-sim">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Request Flow สด
+    </span>
+  </a>
+  <a class="viz-chip" href="#hc-builder">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Cache-Control Builder
+    </span>
+  </a>
+  <a class="viz-chip" href="#hc-etag">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      ETag &amp; 304 SVG
+    </span>
+  </a>
+  <a class="viz-chip" href="#hc-recipes">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      สูตร Production
+    </span>
+  </a>
+</nav>
+<section id="hc-sim">
+  <h2 data-toc="01 · Request Flow สด">
+    1. ทดลองส่ง Request จริง: Browser → CDN Edge → Origin
+  </h2>
+  <p class="viz-lead">
+    สลับกลยุทธ์ <code>Cache-Control</code> แล้วกด <strong>ส่ง Request</strong> ซ้ำหลายครั้ง (หรือปล่อย Auto) เพื่อเห็นความต่างระหว่าง <code>200 OK</code>, <code>304 Not Modified</code> และ <code>stale-while-revalidate</code>
+  </p>
+  <div class="viz-box" data-hc-sim data-md-ignore data-md-summary="Simulator แบบ SVG แสดงเส้นทาง HTTP request ผ่าน Browser, CDN Edge และ Origin เปรียบเทียบ 4 โหมด: no-store (ชน Origin ทุกครั้ง), max-age + ETag (ส่ง 304 เมื่อข้อมูลไม่เปลี่ยน), immutable (จบที่ Browser ทันที) และ stale-while-revalidate (คืนค่าเก่าทันใจพร้อมอัปเดตเบื้องหลัง)">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกกลยุทธ์ Cache">
+        <button type="button" class="viz-seg__btn" data-hc-mode="nostore" aria-pressed="false">
+          no-store
+        </button>
+        <button type="button" class="viz-seg__btn" data-hc-mode="etag" aria-pressed="false">
+          ETag + 304
+        </button>
+        <button type="button" class="viz-seg__btn" data-hc-mode="immutable" aria-pressed="false">
+          immutable
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-hc-mode="swr" aria-pressed="true">
+          SWR
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-hc-send>
+          ส่ง Request
+        </button>
+        <button type="button" class="viz-btn" data-hc-expire>
+          เร่งเวลาหมดอายุ
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <svg class="viz-svg hc-svg" viewBox="0 0 640 156" aria-hidden="true">
+        <line class="hc-wire" data-hc-wire="edge" x1="168" y1="78" x2="256" y2="78"></line>
+        <line class="hc-wire" data-hc-wire="origin" x1="384" y1="78" x2="472" y2="78"></line>
+        <rect class="viz-svg__box hc-node" data-hc-node="browser" x="30" y="42" width="138" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="99" y="72" text-anchor="middle">
+          Browser Cache
+        </text>
+        <text class="viz-svg__sub" x="99" y="92" text-anchor="middle" data-hc-browser-state>
+          Empty
+        </text>
+        <rect class="viz-svg__box hc-node" data-hc-node="edge" x="256" y="42" width="128" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="72" text-anchor="middle">
+          CDN Edge
+        </text>
+        <text class="viz-svg__sub" x="320" y="92" text-anchor="middle" data-hc-edge-state>
+          Empty
+        </text>
+        <rect class="viz-svg__box hc-node" data-hc-node="origin" x="472" y="42" width="138" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="541" y="72" text-anchor="middle">
+          Origin Server
+        </text>
+        <text class="viz-svg__sub" x="541" y="92" text-anchor="middle" data-hc-origin-state>
+          v1 · 48 KB
+        </text>
+        <text class="viz-svg__sub hc-label" x="212" y="64" text-anchor="middle" data-hc-hop-1>
+          HIT / MISS
+        </text>
+        <text class="viz-svg__sub hc-label" x="428" y="64" text-anchor="middle" data-hc-hop-2>
+          Origin fetch
+        </text>
+      </svg>
+      <div class="hc-metrics">
+        <div class="hc-metric">
+          <span>
+            Latency ล่าสุด
+          </span>
+          <strong data-hc-latency>
+            0 ms
+          </strong>
+        </div>
+        <div class="hc-metric">
+          <span>
+            Transferred
+          </span>
+          <strong data-hc-bytes>
+            0 KB
+          </strong>
+        </div>
+        <div class="hc-metric">
+          <span>
+            Origin Hits
+          </span>
+          <strong data-hc-origin-hits>
+            0
+          </strong>
+        </div>
+        <div class="hc-metric">
+          <span>
+            Cache Age
+          </span>
+          <strong data-hc-age>
+            0s (fresh)
+          </strong>
+        </div>
+      </div>
+      <div class="viz-log" data-hc-log>
+        เลือกโหมดแล้วกด "ส่ง Request" เพื่อเริ่มทดสอบ
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/http-caching-etag-stale-while-revalidate/fig-1.jpg" alt="ภาพประกอบโหนด CDN Edge สีเหลืองตอบไฟล์ให้เบราว์เซอร์ทันทีพร้อมส่งเส้นอัปเดตสีเขียวบางๆ ไปยัง Origin" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      โหมด <code>stale-while-revalidate</code> ตอบผู้ใช้จาก Edge ทันใจ และค่อยส่งคำขอรีเฟรชเบื้องหลังไปยัง Origin
+    </figcaption>
+  </figure>
+</section>
+<section id="hc-builder">
+  <h2 data-toc="02 · Header Builder">
+    2. ตัวสร้าง Cache-Control Header แบบสด
+  </h2>
+  <p class="viz-lead">
+    ปรับค่าแต่ละ directive เพื่อดู Header จริงที่ส่งออกไป และสรุปพฤติกรรมที่เกิดในแต่ละสถานการณ์
+  </p>
+  <div class="viz-box" data-hc-builder data-md-ignore data-md-summary="เครื่องมือสร้าง HTTP Cache-Control Header แบบโต้ตอบ ปรับค่า scope (public/private), max-age, s-maxage, stale-while-revalidate และ immutable เพื่อดู header และผลลัพธ์ต่อ First Visit, Fresh Hit และ Stale Window ทันที">
+    <div class="viz-stage">
+      <div class="hc-controls">
+        <label class="hc-field">
+          <span>
+            Visibility
+          </span>
+          <select data-hc-scope>
+            <option value="public" selected>
+              public (CDN เก็บได้)
+            </option>
+            <option value="private">
+              private (เฉพาะ Browser)
+            </option>
+          </select>
+        </label>
+        <label class="hc-field">
+          <span>
+            Browser <code>max-age</code>
+          </span>
+          <select data-hc-maxage>
+            <option value="0">
+              0s (revalidate ทุกครั้ง)
+            </option>
+            <option value="60" selected>
+              60s (1 นาที)
+            </option>
+            <option value="3600">
+              3600s (1 ชม.)
+            </option>
+            <option value="31536000">
+              31536000s (1 ปี)
+            </option>
+          </select>
+        </label>
+        <label class="hc-field">
+          <span>
+            CDN <code>s-maxage</code>
+          </span>
+          <select data-hc-smaxage>
+            <option value="">
+              ไม่ระบุ
+            </option>
+            <option value="300" selected>
+              300s (5 นาที)
+            </option>
+            <option value="86400">
+              86400s (1 วัน)
+            </option>
+          </select>
+        </label>
+        <label class="hc-field">
+          <span>
+            <code>stale-while-revalidate</code>
+          </span>
+          <select data-hc-swr>
+            <option value="">
+              ไม่ใช้
+            </option>
+            <option value="600" selected>
+              600s (10 นาที)
+            </option>
+            <option value="86400">
+              86400s (1 วัน)
+            </option>
+          </select>
+        </label>
+      </div>
+      <div class="hc-checks">
+        <label>
+          <input type="checkbox" data-hc-immutable>
+          <span>
+            <code>immutable</code> (ห้าม re-fetch ตอนกด F5)
+          </span>
+        </label>
+        <label>
+          <input type="checkbox" data-hc-mustrev>
+          <span>
+            <code>must-revalidate</code> (ห้ามใช้ของหมดอายุเมื่อ Origin ล่ม)
+          </span>
+        </label>
+      </div>
+      <div class="hc-preview">
+        <span class="hc-preview__label">
+          RESPONSE HEADER
+        </span>
+        <code data-hc-output>
+          Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+        </code>
+      </div>
+      <div class="viz-grid-3 hc-outcomes">
+        <div class="viz-card">
+          <h3>
+            Browser Fresh
+          </h3>
+          <p data-hc-out-browser>
+            ใช้ไฟล์จากดิสก์ในเครื่อง 60 วินาทีแรก ไม่แตะเครือข่ายเลย
+          </p>
+        </div>
+        <div class="viz-card">
+          <h3>
+            CDN Edge
+          </h3>
+          <p data-hc-out-edge>
+            แชร์ไฟล์เดียวกันให้ผู้ใช้ทุกคนนาน 300 วินาที ก่อนเช็กใหม่
+          </p>
+        </div>
+        <div class="viz-card">
+          <h3>
+            ช่วง Stale Window
+          </h3>
+          <p data-hc-out-stale>
+            หลังหมดอายุ ยังตอบไฟล์เดิมทันทีนาน 600 วินาที พร้อมอัปเดตเบื้องหลัง
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="hc-etag">
+  <h2 data-toc="03 · ETag &amp; 304 SVG">
+    3. กลไก ETag: ประหยัด Bandwidth ด้วย 304 Not Modified
+  </h2>
+  <p class="viz-lead">
+    เมื่อ <code>max-age</code> หมดอายุ Browser ไม่ได้โหลดไฟล์ 48 KB ใหม่เสมอไป — มันส่ง <code>If-None-Match</code> ไปถามเซิร์ฟเวอร์ว่า hash ยังตรงไหม
+  </p>
+  <div class="viz-box" data-md-ignore data-md-summary="แผนภาพ SVG แสดงวงจร ETag: รอบแรกเซิร์ฟเวอร์ตอบ 200 OK พร้อมไฟล์ 48 KB และ ETag 'v9f3' รอบถัดมา Browser ส่ง If-None-Match 'v9f3' หากไฟล์ไม่เปลี่ยนเซิร์ฟเวอร์ตอบเพียง 304 Not Modified (~0.3 KB) โดยไม่ต้องส่งเนื้อไฟล์ซ้ำ">
+    <div class="viz-stage">
+      <svg class="viz-svg" viewBox="0 0 640 166" aria-hidden="true">
+        <rect class="viz-svg__box" x="28" y="18" width="136" height="44" rx="4"></rect>
+        <text class="viz-svg__text" x="96" y="45" text-anchor="middle">
+          Browser
+        </text>
+        <rect class="viz-svg__box" x="476" y="18" width="136" height="44" rx="4"></rect>
+        <text class="viz-svg__text" x="544" y="45" text-anchor="middle">
+          Origin / CDN
+        </text>
+        <line class="viz-svg__beam" x1="164" y1="84" x2="476" y2="84"></line>
+        <text class="viz-svg__sub" x="320" y="77" text-anchor="middle">
+          1. GET /app.json · If-None-Match: "v9f3"
+        </text>
+        <line class="viz-svg__beam viz-svg__beam--good" x1="476" y1="128" x2="164" y2="128"></line>
+        <text class="viz-svg__sub" x="320" y="121" text-anchor="middle">
+          2. 304 Not Modified (empty body · ~0.3 KB)
+        </text>
+        <text class="viz-svg__sub" x="320" y="150" text-anchor="middle">
+          ประหยัด bandwidth กว่า 99% เมื่อไฟล์ยังไม่เปลี่ยน
+        </text>
+      </svg>
+    </div>
+  </div>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>ข้อควรระวังเรื่อง Weak ETag และ Vary:</strong> หากมี API ส่งข้อมูลต่างกันตามผู้ใช้หรือภาษา อย่าลืมใส่ <code>private</code> หรือระบุ <code>Vary: Accept-Language</code> ให้ชัด มิฉะนั้น CDN อาจเผลอเสิร์ฟแคชข้ามผู้ใช้
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/http-caching-etag-stale-while-revalidate/fig-2.jpg" alt="ภาพประกอบการ์ดสองใบที่ตราประทับสีเขียวตรงกันจึงส่งเพียงแผ่นยืนยันจิ๋วแทนกล่องข้อมูลใหญ่" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      เมื่อ hash <code>ETag</code> ตรงกัน เซิร์ฟเวอร์ส่งเพียง <code>304 Not Modified</code> ขนาดไม่กี่ร้อยไบต์แทนเนื้อไฟล์ทั้งก้อน
+    </figcaption>
+  </figure>
+</section>
+<section id="hc-recipes">
+  <h2 data-toc="04 · สูตร Production">
+    4. สูตร Cache-Control 3 แบบที่ใช้ได้กับทุกเว็บ
+  </h2>
+  <pre data-lang="HTTP"><code><span class="tok-com"># 1. ไฟล์ static ที่มี hash ในชื่อ (เช่น app.8f3c1a.js)</span>
+<span class="tok-prop">Cache-Control</span><span class="tok-punct">:</span> <span class="tok-val">public, max-age=31536000, immutable</span>
+
+<span class="tok-com"># 2. หน้า HTML หลัก (ให้ Browser เช็กทุกครั้ง แต่ CDN ช่วยรับโหลด)</span>
+<span class="tok-prop">Cache-Control</span><span class="tok-punct">:</span> <span class="tok-val">public, max-age=0, s-maxage=60, stale-while-revalidate=600</span>
+
+<span class="tok-com"># 3. ข้อมูลส่วนตัวหรือ token การเงิน (ห้ามแชร์บน CDN เด็ดขาด)</span>
+<span class="tok-prop">Cache-Control</span><span class="tok-punct">:</span> <span class="tok-val">private, no-store</span></code></pre>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>
+        ควรทำเสมอ
+      </h3>
+      <ul>
+        <li>
+          ใส่ content hash ลงในชื่อไฟล์ JS/CSS/font เพื่อให้ตั้ง <code>immutable</code> 1 ปีได้อย่างปลอดภัย
+        </li>
+        <li>
+          ใช้ <code>stale-while-revalidate</code> กับ feed หรือหน้าเนื้อหาที่ไม่ต้องการอัปเดตระดับเสี้ยววินาที
+        </li>
+        <li>
+          เปิด <code>ETag</code> คู่กับ <code>max-age=0</code> สำหรับหน้า HTML เพื่อเปลี่ยน <code>200</code> เป็น <code>304</code>
+        </li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>
+        ข้อผิดพลาดที่พบบ่อย
+      </h3>
+      <ul>
+        <li>
+          อย่าตั้ง <code>max-age=31536000</code> กับ <code>index.html</code> — ผู้ใช้จะติดเว็บเวอร์ชันเก่าตลอดกาล
+        </li>
+        <li>
+          อย่าใส่ <code>public</code> บน endpoint ที่อ่าน <code>Authorization</code> หรือ session cookie
+        </li>
+        <li>
+          อย่าสับสนระหว่าง <code>no-cache</code> (เก็บได้แต่ต้องเช็กก่อน) กับ <code>no-store</code> (ห้ามเก็บเลย)
+        </li>
+      </ul>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/http-caching-etag-stale-while-revalidate/fig-3.jpg" alt="ภาพประกอบชั้นเก็บแคช 3 รูปแบบคือตู้นิรภัยส่วนตัว ชั้นแชร์สีเหลือง และลูกบาศก์คริสตัลแบบถาวร" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      แยกชั้นเก็บแคชให้ชัด: <code>private, no-store</code> สำหรับข้อมูลส่วนตัว, <code>s-maxage</code> สำหรับแชร์บน CDN และ <code>immutable</code> สำหรับไฟล์มี hash
+    </figcaption>
+  </figure>
+</section>

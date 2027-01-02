@@ -1,0 +1,308 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#rl-lab">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Traffic Simulator
+    </span>
+  </a>
+  <a class="viz-chip" href="#rl-spike">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Boundary Spike SVG
+    </span>
+  </a>
+  <a class="viz-chip" href="#rl-lua">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      Redis Lua Atomic
+    </span>
+  </a>
+  <a class="viz-chip" href="#rl-table">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      ตารางเลือกใช้จริง
+    </span>
+  </a>
+</nav>
+<section id="rl-lab">
+  <h2 data-toc="01 · Traffic Simulator">
+    1. ห้องทดลองยิง Burst สด: 4 อัลกอริทึม Rate Limit
+  </h2>
+  <p class="viz-lead">
+    กด <strong>+1 Req</strong> หรือ <strong>Burst ×5</strong> เพื่อดูว่าแต่ละอัลกอริทึมอนุญาต <code>200 OK</code> หรือตอบ <code>429 Too Many Requests</code> และดูการเติมโควตาแบบเรียลไทม์
+  </p>
+  <div class="viz-box" data-rl-lab data-md-ignore data-md-summary="Simulator โต้ตอบเปรียบเทียบอัลกอริทึม Rate Limiting 4 แบบ ได้แก่ Token Bucket, Leaky Bucket, Fixed Window และ Sliding Window พร้อมปุ่มยิง +1 Req, Burst x5 และปรับความจุ Bucket เพื่อดูการตอบ 200 OK เทียบ 429 Too Many Requests แบบสด">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกอัลกอริทึม Rate Limit">
+        <button type="button" class="viz-seg__btn is-active" data-rl-algo="token" aria-pressed="true">
+          Token Bucket
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-algo="leaky" aria-pressed="false">
+          Leaky Bucket
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-algo="fixed" aria-pressed="false">
+          Fixed Window
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-algo="sliding" aria-pressed="false">
+          Sliding Window
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-rl-hit="1">
+          +1 Req
+        </button>
+        <button type="button" class="viz-btn" data-rl-hit="5">
+          Burst ×5
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="rl-controls">
+        <label class="rl-slider">
+          <span>
+            Capacity / Limit
+          </span>
+          <input id="rl-cap" type="range" min="3" max="10" step="1" value="6" data-rl-cap>
+          <output class="viz-readout" for="rl-cap" data-rl-cap-out>
+            6
+          </output>
+        </label>
+        <label class="rl-slider">
+          <span>
+            Refill / Drain (req/s)
+          </span>
+          <input id="rl-rate" type="range" min="1" max="4" step="1" value="1" data-rl-rate>
+          <output class="viz-readout" for="rl-rate" data-rl-rate-out>
+            1/s
+          </output>
+        </label>
+      </div>
+      <div class="rl-visual">
+        <div class="rl-tank-wrap">
+          <div class="rl-tank" aria-hidden="true">
+            <div class="rl-tank__fill" data-rl-fill></div>
+          </div>
+          <strong class="rl-tank__label" data-rl-level>
+            6 / 6 tokens
+          </strong>
+        </div>
+        <div class="rl-stats">
+          <div class="rl-stat rl-stat--ok">
+            <span>
+              200 OK
+            </span>
+            <strong data-rl-ok>
+              0
+            </strong>
+          </div>
+          <div class="rl-stat rl-stat--bad">
+            <span>
+              429 Rejected
+            </span>
+            <strong data-rl-drop>
+              0
+            </strong>
+          </div>
+          <div class="rl-stream" data-rl-stream></div>
+        </div>
+      </div>
+      <div class="viz-log" data-rl-log>
+        Token Bucket: รองรับ burst ได้เท่าความจุถัง และเติม token กลับอัตโนมัติตามอัตราที่ตั้งไว้
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/rate-limiting-token-bucket-visual/fig-1.jpg" alt="ภาพประกอบเปรียบเทียบถัง Token Bucket สีเหลืองทางซ้ายกับกรวย Leaky Bucket ปล่อยหยดสีเขียวสม่ำเสมอทางขวา" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Token Bucket ยอมรับทราฟฟิกกระชากสั้นๆ ได้ ส่วน Leaky Bucket เกลี่ยอัตราการไหลออกให้คงที่ทุกวินาที
+    </figcaption>
+  </figure>
+</section>
+<section id="rl-spike">
+  <h2 data-toc="02 · Boundary Spike">
+    2. จุดตายของ Fixed Window: Boundary Spike 2× Limit
+  </h2>
+  <p class="viz-lead">
+    สมมติตั้งลิมิต <strong>6 req / นาที</strong> — สลับระหว่าง <strong>Fixed Window</strong> กับ <strong>Sliding Window</strong> เพื่อดูผลเมื่อผู้ใช้ยิง 6 req ตอน <code>00:59</code> และอีก 6 req ตอน <code>01:01</code>
+  </p>
+  <div class="viz-box" data-rl-spike data-mode="fixed" data-md-ignore data-md-summary="Demo เปรียบเทียบ Boundary Spike แบบโต้ตอบ: เมื่อยิง 6 requests ตอน 00:59 และอีก 6 requests ตอน 01:01 โหมด Fixed Window รีเซ็ตตัวนับที่ขอบนาที 01:00 จึงปล่อยผ่าน 12/12 requests (2 เท่าของลิมิต) ส่วน Sliding Window นับย้อนหลัง 60 วินาที จึงอนุญาต 6 และบล็อก 6 requests ด้วย 429">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกโหมดทดสอบ Boundary Spike">
+        <button type="button" class="viz-seg__btn is-active" data-rl-spike-mode="fixed" aria-pressed="true">
+          Fixed Window
+        </button>
+        <button type="button" class="viz-seg__btn" data-rl-spike-mode="sliding" aria-pressed="false">
+          Sliding Window
+        </button>
+      </div>
+      <span class="viz-badge viz-status--bad" data-rl-spike-badge>
+        ผ่านจริง 12 / 6 (2×!)
+      </span>
+    </div>
+    <div class="viz-stage">
+      <svg class="viz-svg rl-spike-svg" viewBox="0 0 640 168" aria-hidden="true">
+        <line x1="320" y1="16" x2="320" y2="144" stroke="var(--color-accent)" stroke-width="2" stroke-dasharray="5 4"></line>
+        <text class="viz-svg__sub" x="320" y="158" text-anchor="middle">
+          01:00 (window reset!)
+        </text>
+        <rect class="viz-svg__box" x="40" y="28" width="276" height="96" rx="4"></rect>
+        <text class="viz-svg__text" x="178" y="50" text-anchor="middle">
+          Window 1 (00:00–00:59)
+        </text>
+        <rect class="viz-svg__box" x="324" y="28" width="276" height="96" rx="4"></rect>
+        <text class="viz-svg__text" x="462" y="50" text-anchor="middle">
+          Window 2 (01:00–01:59)
+        </text>
+        <rect class="rl-spike-left" x="218" y="64" width="96" height="44" rx="3"></rect>
+        <text class="viz-svg__sub" x="266" y="90" text-anchor="middle" data-rl-spike-left>
+          6 req · 200 OK
+        </text>
+        <rect class="rl-spike-right" x="326" y="64" width="96" height="44" rx="3"></rect>
+        <text class="viz-svg__sub" x="374" y="90" text-anchor="middle" data-rl-spike-right>
+          6 req · 200 OK
+        </text>
+        <rect class="rl-spike-window" x="218" y="56" width="204" height="60" rx="4"></rect>
+        <text class="viz-svg__sub" x="320" y="138" text-anchor="middle" data-rl-spike-caption>
+          12 req ผ่านจริงใน 2 วินาที! (2× Limit)
+        </text>
+      </svg>
+      <div class="viz-log is-bad" data-rl-spike-log>
+        Fixed Window ลืมประวัติก่อน 01:00 ทันที ทำให้ปล่อยผ่าน 12 requests ภายใน 2 วินาที
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/rate-limiting-token-bucket-visual/fig-2.jpg" alt="ภาพประกอบเส้นเวลาที่มีกำแพงแบ่งกลางสีเหลืองและแท่งทราฟฟิกสีแดงพุ่งสูงเบียดทั้งสองฝั่งขอบ" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      แท่งคำขอที่มากระจุกทั้งก่อนและหลังเส้นแบ่ง window ทำให้ Fixed Window ปล่อยผ่านสูงถึง 2 เท่าของลิมิต
+    </figcaption>
+  </figure>
+</section>
+<section id="rl-lua">
+  <h2 data-toc="03 · Redis Lua Atomic">
+    3. เขียน Token Bucket ให้ปลอด Race Condition ด้วย Redis Lua
+  </h2>
+  <p class="viz-lead">
+    ถ้าแยกคำสั่ง <code>GET</code> แล้วค่อย <code>SET</code> ในแอปที่มีหลาย instance จะเกิด race condition ทันที — ใช้ Lua script ให้ Redis รันแบบ <strong>atomic</strong> ภายในคำสั่งเดียว
+  </p>
+  <pre data-lang="LUA"><code><span class="tok-com">-- Atomic Token Bucket (KEYS[1] = bucket key, ARGV = cap, refill_per_ms, now_ms)</span>
+<span class="tok-at">local</span> cap    <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>ARGV<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">])</span>
+<span class="tok-at">local</span> rate   <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>ARGV<span class="tok-punct">[</span><span class="tok-val">2</span><span class="tok-punct">])</span>
+<span class="tok-at">local</span> now    <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>ARGV<span class="tok-punct">[</span><span class="tok-val">3</span><span class="tok-punct">])</span>
+<span class="tok-at">local</span> data   <span class="tok-punct">=</span> redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'HMGET'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">'tokens'</span><span class="tok-punct">,</span> <span class="tok-val">'ts'</span><span class="tok-punct">)</span>
+
+<span class="tok-at">local</span> tokens <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>data<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">])</span> <span class="tok-at">or</span> cap
+<span class="tok-at">local</span> last   <span class="tok-punct">=</span> <span class="tok-sel">tonumber</span><span class="tok-punct">(</span>data<span class="tok-punct">[</span><span class="tok-val">2</span><span class="tok-punct">])</span> <span class="tok-at">or</span> now
+<span class="tok-at">local</span> refill <span class="tok-punct">=</span> math<span class="tok-punct">.</span>max<span class="tok-punct">(</span><span class="tok-val">0</span><span class="tok-punct">,</span> now <span class="tok-punct">-</span> last<span class="tok-punct">)</span> <span class="tok-punct">*</span> rate
+tokens <span class="tok-punct">=</span> math<span class="tok-punct">.</span>min<span class="tok-punct">(</span>cap<span class="tok-punct">,</span> tokens <span class="tok-punct">+</span> refill<span class="tok-punct">)</span>
+
+<span class="tok-at">if</span> tokens <span class="tok-punct">&lt;</span> <span class="tok-val">1</span> <span class="tok-at">then</span>
+  redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'HMSET'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">'tokens'</span><span class="tok-punct">,</span> tokens<span class="tok-punct">,</span> <span class="tok-val">'ts'</span><span class="tok-punct">,</span> now<span class="tok-punct">)</span>
+  <span class="tok-at">return</span> <span class="tok-punct">{</span> <span class="tok-val">0</span><span class="tok-punct">,</span> <span class="tok-val">0</span> <span class="tok-punct">}</span>
+<span class="tok-at">end</span>
+
+tokens <span class="tok-punct">=</span> tokens <span class="tok-punct">-</span> <span class="tok-val">1</span>
+redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'HMSET'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">'tokens'</span><span class="tok-punct">,</span> tokens<span class="tok-punct">,</span> <span class="tok-val">'ts'</span><span class="tok-punct">,</span> now<span class="tok-punct">)</span>
+redis<span class="tok-punct">.</span>call<span class="tok-punct">(</span><span class="tok-val">'PEXPIRE'</span><span class="tok-punct">,</span> KEYS<span class="tok-punct">[</span><span class="tok-val">1</span><span class="tok-punct">],</span> <span class="tok-val">60000</span><span class="tok-punct">)</span>
+<span class="tok-at">return</span> <span class="tok-punct">{</span> <span class="tok-val">1</span><span class="tok-punct">,</span> math<span class="tok-punct">.</span>floor<span class="tok-punct">(</span>tokens<span class="tok-punct">)</span> <span class="tok-punct">}</span></code></pre>
+  <figure class="blog-figure">
+    <img src="/assets/blog/rate-limiting-token-bucket-visual/fig-3.jpg" alt="ภาพประกอบเซิร์ฟเวอร์ 3 เครื่องส่งสัญญาณเข้าสู่แหวนล็อกสีเหลืองที่ล้อมลูกบาศก์หน่วยความจำ Redis ตรงกลาง" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Lua script ทำงานแบบ atomic ภายใน Redis จึงป้องกัน race condition แม้มี API server หลายเครื่องยิงพร้อมกัน
+    </figcaption>
+  </figure>
+</section>
+<section id="rl-table">
+  <h2 data-toc="04 · ตารางเลือกใช้จริง">
+    4. สรุปเปรียบเทียบทั้ง 4 อัลกอริทึม
+  </h2>
+  <div class="viz-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">
+            อัลกอริทึม
+          </th>
+          <th scope="col">
+            ยอมให้ Burst
+          </th>
+          <th scope="col">
+            Boundary Spike
+          </th>
+          <th scope="col">
+            เหมาะกับงานแบบไหน
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Token Bucket</strong>
+          </td>
+          <td>
+            ได้ (ตาม capacity)
+          </td>
+          <td>
+            ไม่เกิด
+          </td>
+          <td>
+            Public REST API ทั่วไปที่ต้องรองรับทราฟฟิกกระชากสั้นๆ
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Leaky Bucket</strong>
+          </td>
+          <td>
+            เกลี่ยให้คงที่
+          </td>
+          <td>
+            ไม่เกิด
+          </td>
+          <td>
+            Webhook / Job queue / ระบบปลายทางที่รับโหลดได้คงที่
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Fixed Window</strong>
+          </td>
+          <td>
+            ได้ถึง 2× ที่ขอบ
+          </td>
+          <td>
+            เกิดได้
+          </td>
+          <td>
+            โค้ดง่ายและกิน memory ต่ำสุด เหมาะกับโควตาหยาบๆ
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Sliding Window</strong>
+          </td>
+          <td>
+            คุมเข้มเรียบเนียน
+          </td>
+          <td>
+            ลดลงมาก
+          </td>
+          <td>
+            Auth / OTP / Billing endpoint ที่ต้องการความแม่นยำสูง
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="viz-callout viz-callout--good callout">
+    <strong>อย่าลืมส่ง HTTP Headers มาตรฐาน:</strong> คืน <code>RateLimit-Remaining</code>, <code>Retry-After</code> และสถานะ <code>429</code> เสมอ เพื่อให้ SDK และ client ถอยหลัง (exponential backoff) ได้อย่างสุภาพ
+  </div>
+</section>

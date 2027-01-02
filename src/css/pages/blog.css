@@ -247,6 +247,26 @@
   background: var(--color-hover);
 }
 
+.blog-card__cover {
+  margin: -24px -26px 6px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+
+.blog-card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms var(--ease-out);
+}
+
+.blog-card__link:hover .blog-card__cover img {
+  transform: scale(1.025);
+}
+
 .blog-card__meta {
   display: flex;
   flex-wrap: wrap;
@@ -478,6 +498,22 @@
 
 .blog-post__tags {
   margin-top: 16px;
+}
+
+.blog-post__cover {
+  margin: 24px 0 0;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-panel);
+  overflow: hidden;
+}
+
+.blog-post__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 0;
 }
 
 /* Sticky right rail (wide desktop) */
@@ -800,6 +836,29 @@
   max-width: 100%;
   height: auto;
   border: 1px solid var(--color-line);
+}
+
+.blog-post__body .blog-figure {
+  margin: 20px 0 24px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-panel);
+  overflow: hidden;
+}
+
+.blog-post__body .blog-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+}
+
+.blog-post__body .blog-figure figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-bg);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--color-text-soft);
 }
 
 .blog-post__body table {
@@ -1659,6 +1718,10 @@
 
   .blog-card__link {
     padding: 18px;
+  }
+
+  .blog-card__cover {
+    margin: -18px -18px 4px;
   }
 
   .blog-card__title {

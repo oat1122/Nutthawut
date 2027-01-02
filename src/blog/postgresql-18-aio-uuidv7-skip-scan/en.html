@@ -1,0 +1,267 @@
+<div class="viz-kpi-row">
+  <div class="viz-kpi">
+    <b>2–3×</b>
+    <span>Faster large reads with AIO</span>
+  </div>
+  <div class="viz-kpi">
+    <b>uuidv7()</b>
+    <span>Native time-ordered UUIDs</span>
+  </div>
+  <div class="viz-kpi">
+    <b>Skip Scan</b>
+    <span>Uses composite indexes even without col 1</span>
+  </div>
+  <div class="viz-kpi">
+    <b>On</b>
+    <span>Default checksums &amp; retained stats</span>
+  </div>
+</div>
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#pg-aio">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Async I/O Queue
+    </span>
+  </a>
+  <a class="viz-chip" href="#pg-uuid">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      UUIDv4 vs UUIDv7
+    </span>
+  </a>
+  <a class="viz-chip" href="#pg-skip">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      B-tree Skip Scan
+    </span>
+  </a>
+  <a class="viz-chip" href="#pg-sql">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      SQL &amp; Config
+    </span>
+  </a>
+</nav>
+<section id="pg-aio">
+  <h2 data-toc="01 · Async I/O Queue">
+    1. Async I/O (AIO): Stop Waiting One Disk Page at a Time
+  </h2>
+  <p class="viz-lead">
+    <strong>PostgreSQL 18</strong> (released September 25, 2025) introduces a native Asynchronous I/O subsystem so <code>Seq Scan</code>, <code>Bitmap Heap Scan</code>, and <code>VACUUM</code> can keep multiple reads in flight via <code>io_uring</code> or background <code>worker</code> processes.
+  </p>
+  <div class="viz-box" data-pg-aio data-md-ignore data-md-summary="Interactive storage read queue simulator comparing sync (1 blocking page read at a time) against io_uring (4 concurrent in-flight slots) across 16 pages, with a latency slider from Local NVMe to Cloud EBS.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Select I/O method">
+        <button type="button" class="viz-seg__btn" data-pg-io="sync" aria-pressed="false">
+          sync (1 page blocking)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-pg-io="io_uring" aria-pressed="true">
+          io_uring (AIO parallel)
+        </button>
+      </div>
+      <div class="pg-latency">
+        <label for="pg-lat-range">
+          Latency
+        </label>
+        <input id="pg-lat-range" type="range" min="1" max="5" step="1" value="3" data-pg-lat>
+        <output class="viz-readout" for="pg-lat-range" data-pg-lat-out>
+          Cloud 3ms
+        </output>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="pg-stats">
+        <span>
+          Pages read:
+          <strong data-pg-pages>0 / 16</strong>
+        </span>
+        <span>
+          Elapsed:
+          <strong data-pg-elapsed>0 ms</strong>
+        </span>
+        <button type="button" class="viz-btn viz-btn--accent" data-pg-run>
+          Run Scan Again
+        </button>
+      </div>
+      <div class="pg-grid" data-pg-grid></div>
+      <div class="viz-log" data-pg-log>
+        Ready to scan 16 disk pages...
+      </div>
+    </div>
+    <p class="viz-note">
+      *Configured via <code>io_method = io_uring | worker | sync</code>; inspect live in-flight handles with the <code>pg_aios</code> view.
+    </p>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/postgresql-18-aio-uuidv7-skip-scan/fig-1.jpg" alt="Illustration of a submission ring radiating four synchronized amber read beams into layered storage slabs" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Asynchronous I/O keeps multiple page reads in flight concurrently, hiding disk and cloud-volume latency.
+    </figcaption>
+  </figure>
+</section>
+<section id="pg-uuid">
+  <h2 data-toc="02 · UUIDv4 vs UUIDv7">
+    2. B-tree Leaf Lab: UUIDv4 vs Native uuidv7()
+  </h2>
+  <p class="viz-lead">
+    <code>uuidv7()</code> leads with a timestamp, so new rows append cleanly to the rightmost B-tree leaf page instead of scattering random writes across the entire index like UUIDv4.
+  </p>
+  <div class="viz-box" data-pg-uuid data-md-ignore data-md-summary="Interactive B-tree leaf-page lab comparing UUIDv4 (random inserts scattered across all 8 leaf pages causing cache misses and page splits) with native PostgreSQL 18 UUIDv7 (chronological inserts concentrated cleanly on the rightmost leaf page).">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Select UUID version">
+        <button type="button" class="viz-seg__btn" data-pg-ver="v4" aria-pressed="false">
+          UUIDv4 (Random)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-pg-ver="v7" aria-pressed="true">
+          UUIDv7 (Time-ordered)
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-pg-insert>
+          Insert +16 Rows
+        </button>
+        <button type="button" class="viz-btn" data-pg-reset>
+          Reset
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="pg-leaf-row" data-pg-leaves></div>
+      <div class="viz-log" data-pg-uuid-log>
+        Click Insert to see which B-tree leaf pages receive writes.
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/postgresql-18-aio-uuidv7-skip-scan/fig-2.jpg" alt="Illustration comparing scattered crimson cubes across every storage block against orderly emerald and amber cubes on the right" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Left: random UUIDv4 inserts scatter across every leaf page. Right: time-ordered UUIDv7 concentrates inserts on the hot rightmost page.
+    </figcaption>
+  </figure>
+</section>
+<section id="pg-skip">
+  <h2 data-toc="03 · B-tree Skip Scan">
+    3. B-tree Skip Scan: Query Trailing Columns Efficiently
+  </h2>
+  <p class="viz-lead">
+    With a composite index on <code>(tenant_id, status)</code>, filtering only by <code>WHERE status = 'failed'</code> used to miss the index. PostgreSQL 18 skips across distinct leading keys automatically.
+  </p>
+  <div class="viz-box" data-md-ignore data-md-summary="SVG diagram showing B-tree Skip Scan hopping across distinct tenant_id values (1, 2, 3) on an index (tenant_id, status) to match status='failed' without creating redundant single-column indexes.">
+    <div class="viz-stage">
+      <svg class="viz-svg" viewBox="0 0 640 156" aria-hidden="true">
+        <rect class="viz-svg__box" x="24" y="56" width="166" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="107" y="80" text-anchor="middle">
+          tenant_id = 1
+        </text>
+        <rect class="viz-svg__good" x="42" y="94" width="130" height="24" rx="3"></rect>
+        <text class="viz-svg__sub" x="107" y="110" text-anchor="middle">
+          status = 'failed' ✓
+        </text>
+        <rect class="viz-svg__box" x="237" y="56" width="166" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="80" text-anchor="middle">
+          tenant_id = 2
+        </text>
+        <rect class="viz-svg__good" x="255" y="94" width="130" height="24" rx="3"></rect>
+        <text class="viz-svg__sub" x="320" y="110" text-anchor="middle">
+          status = 'failed' ✓
+        </text>
+        <rect class="viz-svg__box" x="450" y="56" width="166" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="533" y="80" text-anchor="middle">
+          tenant_id = 3
+        </text>
+        <rect class="viz-svg__good" x="468" y="94" width="130" height="24" rx="3"></rect>
+        <text class="viz-svg__sub" x="533" y="110" text-anchor="middle">
+          status = 'failed' ✓
+        </text>
+        <path class="viz-svg__beam viz-svg__beam--good" d="M107 56 Q213 10 320 56"></path>
+        <path class="viz-svg__beam viz-svg__beam--good" d="M320 56 Q426 10 533 56"></path>
+        <text class="viz-svg__sub" x="213" y="24" text-anchor="middle">
+          skip distinct key
+        </text>
+        <text class="viz-svg__sub" x="426" y="24" text-anchor="middle">
+          skip distinct key
+        </text>
+      </svg>
+    </div>
+  </div>
+  <h3 class="viz-subhead">
+    Other Standout Upgrades in PostgreSQL 18
+  </h3>
+  <div class="viz-bit-row">
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>Virtual Generated</b>
+      <code>default</code>
+      <span>Computed on read to save storage and write cost</span>
+    </div>
+    <div class="viz-bit viz-bit--good" style="--span: 1">
+      <b>pg_upgrade Stats</b>
+      <code>retained</code>
+      <span>Preserves planner stats across major upgrades</span>
+    </div>
+    <div class="viz-bit viz-bit--accent" style="--span: 1">
+      <b>OAuth 2.0 + Checksums</b>
+      <code>built-in</code>
+      <span>Native SSO auth and data checksums enabled by default</span>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/postgresql-18-aio-uuidv7-skip-scan/fig-3.jpg" alt="Illustration of a sweeping amber arc leaping across spaced index columns directly onto emerald target nodes" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      B-tree Skip Scan jumps cleanly across distinct leading-column keys to locate matching trailing-column entries.
+    </figcaption>
+  </figure>
+</section>
+<section id="pg-sql">
+  <h2 data-toc="04 · SQL &amp; Config">
+    4. Ready-to-Use SQL &amp; Configuration Snippets
+  </h2>
+  <pre data-lang="SQL"><code><span class="tok-com">-- 1. Native uuidv7() and virtual generated column (default in PG 18)</span>
+<span class="tok-at">CREATE TABLE</span> <span class="tok-sel">orders</span> <span class="tok-punct">(</span>
+  <span class="tok-prop">id</span>          uuid <span class="tok-at">PRIMARY KEY DEFAULT</span> <span class="tok-sel">uuidv7</span><span class="tok-punct">(),</span>
+  <span class="tok-prop">subtotal</span>    numeric<span class="tok-punct">(</span><span class="tok-val">12</span><span class="tok-punct">,</span> <span class="tok-val">2</span><span class="tok-punct">)</span> <span class="tok-at">NOT NULL</span><span class="tok-punct">,</span>
+  <span class="tok-prop">vat_total</span>   numeric<span class="tok-punct">(</span><span class="tok-val">12</span><span class="tok-punct">,</span> <span class="tok-val">2</span><span class="tok-punct">)</span> <span class="tok-at">GENERATED ALWAYS AS</span> <span class="tok-punct">(</span>subtotal <span class="tok-punct">*</span> <span class="tok-val">1.07</span><span class="tok-punct">)</span> <span class="tok-at">VIRTUAL</span>
+<span class="tok-punct">);</span>
+
+<span class="tok-com">-- 2. Read OLD and NEW row states in a single UPDATE</span>
+<span class="tok-at">UPDATE</span> <span class="tok-sel">orders</span>
+<span class="tok-at">SET</span> <span class="tok-prop">subtotal</span> <span class="tok-punct">=</span> <span class="tok-val">500.00</span>
+<span class="tok-at">WHERE</span> <span class="tok-prop">id</span> <span class="tok-punct">=</span> <span class="tok-val">'01950000-0000-7000-8000-000000000001'</span>
+<span class="tok-at">RETURNING</span> <span class="tok-sel">OLD</span><span class="tok-punct">.</span>subtotal <span class="tok-at">AS</span> before_amt<span class="tok-punct">,</span> <span class="tok-sel">NEW</span><span class="tok-punct">.</span>subtotal <span class="tok-at">AS</span> after_amt<span class="tok-punct">;</span>
+
+<span class="tok-com">-- 3. Inspect active Async I/O operations</span>
+<span class="tok-at">SELECT</span> io_id<span class="tok-punct">,</span> io_generation<span class="tok-punct">,</span> state<span class="tok-punct">,</span> op <span class="tok-at">FROM</span> <span class="tok-sel">pg_aios</span><span class="tok-punct">;</span></code></pre>
+  <pre data-lang="CONF"><code><span class="tok-com"># postgresql.conf — modern Linux kernels supporting io_uring</span>
+<span class="tok-prop">io_method</span> <span class="tok-punct">=</span> <span class="tok-val">'io_uring'</span>
+<span class="tok-prop">effective_io_concurrency</span> <span class="tok-punct">=</span> <span class="tok-val">16</span>
+<span class="tok-prop">io_combine_limit</span> <span class="tok-punct">=</span> <span class="tok-val">'128kB'</span></code></pre>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>Container Seccomp Caveat:</strong> Locked-down container runtimes may block <code>io_uring</code> syscalls by default. Fall back to <code>io_method = 'worker'</code> to keep asynchronous prefetching active via background workers.
+  </div>
+</section>
+<section id="pg-refs">
+  <h2 data-toc="05 · References">
+    References
+  </h2>
+  <ul class="blog-refs">
+    <li>
+      <a href="https://www.postgresql.org/docs/release/18.0/" target="_blank" rel="noopener noreferrer">PostgreSQL 18.0 Official Release Notes</a>
+      <span>postgresql.org</span>
+    </li>
+    <li>
+      <a href="https://www.postgresql.org/docs/18/functions-uuid.html" target="_blank" rel="noopener noreferrer">PostgreSQL 18 Documentation — UUID Functions</a>
+      <span>postgresql.org</span>
+    </li>
+    <li>
+      <a href="https://www.postgresql.org/docs/18/runtime-config-resource.html" target="_blank" rel="noopener noreferrer">PostgreSQL 18 Documentation — Asynchronous I/O Configuration</a>
+      <span>postgresql.org</span>
+    </li>
+  </ul>
+</section>

@@ -1,0 +1,365 @@
+<nav class="viz-overview" aria-label="Jump to sections" data-md-ignore>
+  <a class="viz-chip" href="#hc-sim">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      Live Request Flow
+    </span>
+  </a>
+  <a class="viz-chip" href="#hc-builder">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Header Builder
+    </span>
+  </a>
+  <a class="viz-chip" href="#hc-etag">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      ETag &amp; 304 SVG
+    </span>
+  </a>
+  <a class="viz-chip" href="#hc-recipes">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      Production Recipes
+    </span>
+  </a>
+</nav>
+<section id="hc-sim">
+  <h2 data-toc="01 · Live Request Flow">
+    1. Live Request Simulator: Browser → CDN Edge → Origin
+  </h2>
+  <p class="viz-lead">
+    Switch <code>Cache-Control</code> strategies and click <strong>Send Request</strong> repeatedly to see <code>200 OK</code>, <code>304 Not Modified</code>, and <code>stale-while-revalidate</code> in action.
+  </p>
+  <div class="viz-box" data-hc-sim data-md-ignore data-md-summary="Interactive SVG simulator tracing HTTP requests through Browser Cache, CDN Edge, and Origin Server across four policies: no-store, max-age with ETag 304, immutable, and stale-while-revalidate.">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="Choose caching strategy">
+        <button type="button" class="viz-seg__btn" data-hc-mode="nostore" aria-pressed="false">
+          no-store
+        </button>
+        <button type="button" class="viz-seg__btn" data-hc-mode="etag" aria-pressed="false">
+          ETag + 304
+        </button>
+        <button type="button" class="viz-seg__btn" data-hc-mode="immutable" aria-pressed="false">
+          immutable
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-hc-mode="swr" aria-pressed="true">
+          SWR
+        </button>
+      </div>
+      <div class="viz-seg">
+        <button type="button" class="viz-btn viz-btn--accent" data-hc-send>
+          Send Request
+        </button>
+        <button type="button" class="viz-btn" data-hc-expire>
+          Age / Expire Cache
+        </button>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <svg class="viz-svg hc-svg" viewBox="0 0 640 156" aria-hidden="true">
+        <line class="hc-wire" data-hc-wire="edge" x1="168" y1="78" x2="256" y2="78"></line>
+        <line class="hc-wire" data-hc-wire="origin" x1="384" y1="78" x2="472" y2="78"></line>
+        <rect class="viz-svg__box hc-node" data-hc-node="browser" x="30" y="42" width="138" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="99" y="72" text-anchor="middle">
+          Browser Cache
+        </text>
+        <text class="viz-svg__sub" x="99" y="92" text-anchor="middle" data-hc-browser-state>
+          Empty
+        </text>
+        <rect class="viz-svg__box hc-node" data-hc-node="edge" x="256" y="42" width="128" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="72" text-anchor="middle">
+          CDN Edge
+        </text>
+        <text class="viz-svg__sub" x="320" y="92" text-anchor="middle" data-hc-edge-state>
+          Empty
+        </text>
+        <rect class="viz-svg__box hc-node" data-hc-node="origin" x="472" y="42" width="138" height="72" rx="4"></rect>
+        <text class="viz-svg__text" x="541" y="72" text-anchor="middle">
+          Origin Server
+        </text>
+        <text class="viz-svg__sub" x="541" y="92" text-anchor="middle" data-hc-origin-state>
+          v1 · 48 KB
+        </text>
+        <text class="viz-svg__sub hc-label" x="212" y="64" text-anchor="middle" data-hc-hop-1>
+          HIT / MISS
+        </text>
+        <text class="viz-svg__sub hc-label" x="428" y="64" text-anchor="middle" data-hc-hop-2>
+          Origin fetch
+        </text>
+      </svg>
+      <div class="hc-metrics">
+        <div class="hc-metric">
+          <span>
+            Last Latency
+          </span>
+          <strong data-hc-latency>
+            0 ms
+          </strong>
+        </div>
+        <div class="hc-metric">
+          <span>
+            Transferred
+          </span>
+          <strong data-hc-bytes>
+            0 KB
+          </strong>
+        </div>
+        <div class="hc-metric">
+          <span>
+            Origin Hits
+          </span>
+          <strong data-hc-origin-hits>
+            0
+          </strong>
+        </div>
+        <div class="hc-metric">
+          <span>
+            Cache Age
+          </span>
+          <strong data-hc-age>
+            0s (fresh)
+          </strong>
+        </div>
+      </div>
+      <div class="viz-log" data-hc-log>
+        Pick a strategy and click "Send Request" to trace the hops.
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/http-caching-etag-stale-while-revalidate/fig-1.jpg" alt="Illustration of an amber CDN edge node returning an instant packet left while sending a background emerald refresh beam right" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      <code>stale-while-revalidate</code> serves visitors immediately from the edge while quietly refreshing Origin in the background.
+    </figcaption>
+  </figure>
+</section>
+<section id="hc-builder">
+  <h2 data-toc="02 · Header Builder">
+    2. Interactive Cache-Control Header Builder
+  </h2>
+  <p class="viz-lead">
+    Adjust each directive to generate the exact response header and inspect what happens in Browser, CDN Edge, and stale revalidation windows.
+  </p>
+  <div class="viz-box" data-hc-builder data-md-ignore data-md-summary="Interactive HTTP Cache-Control builder with scope (public/private), max-age, s-maxage, stale-while-revalidate, immutable, and must-revalidate controls that preview the exact header and cache behavior.">
+    <div class="viz-stage">
+      <div class="hc-controls">
+        <label class="hc-field">
+          <span>
+            Visibility
+          </span>
+          <select data-hc-scope>
+            <option value="public" selected>
+              public (CDN cacheable)
+            </option>
+            <option value="private">
+              private (Browser only)
+            </option>
+          </select>
+        </label>
+        <label class="hc-field">
+          <span>
+            Browser <code>max-age</code>
+          </span>
+          <select data-hc-maxage>
+            <option value="0">
+              0s (revalidate every visit)
+            </option>
+            <option value="60" selected>
+              60s (1 min)
+            </option>
+            <option value="3600">
+              3600s (1 hr)
+            </option>
+            <option value="31536000">
+              31536000s (1 yr)
+            </option>
+          </select>
+        </label>
+        <label class="hc-field">
+          <span>
+            CDN <code>s-maxage</code>
+          </span>
+          <select data-hc-smaxage>
+            <option value="">
+              Not set
+            </option>
+            <option value="300" selected>
+              300s (5 min)
+            </option>
+            <option value="86400">
+              86400s (1 day)
+            </option>
+          </select>
+        </label>
+        <label class="hc-field">
+          <span>
+            <code>stale-while-revalidate</code>
+          </span>
+          <select data-hc-swr>
+            <option value="">
+              Disabled
+            </option>
+            <option value="600" selected>
+              600s (10 min)
+            </option>
+            <option value="86400">
+              86400s (1 day)
+            </option>
+          </select>
+        </label>
+      </div>
+      <div class="hc-checks">
+        <label>
+          <input type="checkbox" data-hc-immutable>
+          <span>
+            <code>immutable</code> (skip reload revalidation)
+          </span>
+        </label>
+        <label>
+          <input type="checkbox" data-hc-mustrev>
+          <span>
+            <code>must-revalidate</code> (forbid stale responses when origin fails)
+          </span>
+        </label>
+      </div>
+      <div class="hc-preview">
+        <span class="hc-preview__label">
+          RESPONSE HEADER
+        </span>
+        <code data-hc-output>
+          Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+        </code>
+      </div>
+      <div class="viz-grid-3 hc-outcomes">
+        <div class="viz-card">
+          <h3>
+            Browser Fresh
+          </h3>
+          <p data-hc-out-browser>
+            Serves instantly from local cache for 60s with zero network requests.
+          </p>
+        </div>
+        <div class="viz-card">
+          <h3>
+            CDN Edge
+          </h3>
+          <p data-hc-out-edge>
+            Shares one cached copy across users for 300s before checking origin.
+          </p>
+        </div>
+        <div class="viz-card">
+          <h3>
+            Stale Window
+          </h3>
+          <p data-hc-out-stale>
+            After expiry, serves stale instantly for 600s while refreshing in the background.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="hc-etag">
+  <h2 data-toc="03 · ETag &amp; 304 SVG">
+    3. How ETag Cuts Bandwidth With 304 Not Modified
+  </h2>
+  <p class="viz-lead">
+    When <code>max-age</code> expires, the browser doesn’t blindly re-download 48 KB — it sends <code>If-None-Match</code> so the server can confirm the hash unchanged.
+  </p>
+  <div class="viz-box" data-md-ignore data-md-summary="SVG sequence diagram showing ETag validation: the browser sends GET /app.json with If-None-Match: 'v9f3', and the server replies with 304 Not Modified (~0.3 KB, empty body) saving over 99% bandwidth.">
+    <div class="viz-stage">
+      <svg class="viz-svg" viewBox="0 0 640 166" aria-hidden="true">
+        <rect class="viz-svg__box" x="28" y="18" width="136" height="44" rx="4"></rect>
+        <text class="viz-svg__text" x="96" y="45" text-anchor="middle">
+          Browser
+        </text>
+        <rect class="viz-svg__box" x="476" y="18" width="136" height="44" rx="4"></rect>
+        <text class="viz-svg__text" x="544" y="45" text-anchor="middle">
+          Origin / CDN
+        </text>
+        <line class="viz-svg__beam" x1="164" y1="84" x2="476" y2="84"></line>
+        <text class="viz-svg__sub" x="320" y="77" text-anchor="middle">
+          1. GET /app.json · If-None-Match: "v9f3"
+        </text>
+        <line class="viz-svg__beam viz-svg__beam--good" x1="476" y1="128" x2="164" y2="128"></line>
+        <text class="viz-svg__sub" x="320" y="121" text-anchor="middle">
+          2. 304 Not Modified (empty body · ~0.3 KB)
+        </text>
+        <text class="viz-svg__sub" x="320" y="150" text-anchor="middle">
+          Saves over 99% bandwidth when content has not changed
+        </text>
+      </svg>
+    </div>
+  </div>
+  <div class="viz-callout viz-callout--warn callout">
+    <strong>Watch Out for Shared Caches &amp; Vary:</strong> If a response varies by user or language, mark it <code>private</code> or set <code>Vary: Accept-Language</code> explicitly so a CDN never serves one user’s copy to another.
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/http-caching-etag-stale-while-revalidate/fig-2.jpg" alt="Illustration of two cards with matching emerald seals exchanging a tiny confirmation tile instead of a bulky dark crate" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      When the <code>ETag</code> hash matches, the server sends back a tiny empty-body <code>304 Not Modified</code> response instead of resending the payload.
+    </figcaption>
+  </figure>
+</section>
+<section id="hc-recipes">
+  <h2 data-toc="04 · Production Recipes">
+    4. Three Cache-Control Recipes That Cover Most Web Apps
+  </h2>
+  <pre data-lang="HTTP"><code><span class="tok-com"># 1. Content-hashed static assets (e.g. app.8f3c1a.js)</span>
+<span class="tok-prop">Cache-Control</span><span class="tok-punct">:</span> <span class="tok-val">public, max-age=31536000, immutable</span>
+
+<span class="tok-com"># 2. Main HTML documents (revalidate in browser, buffer load at CDN)</span>
+<span class="tok-prop">Cache-Control</span><span class="tok-punct">:</span> <span class="tok-val">public, max-age=0, s-maxage=60, stale-while-revalidate=600</span>
+
+<span class="tok-com"># 3. Authenticated or financial payloads (never store on shared caches)</span>
+<span class="tok-prop">Cache-Control</span><span class="tok-punct">:</span> <span class="tok-val">private, no-store</span></code></pre>
+  <div class="viz-do-dont">
+    <div class="viz-do">
+      <h3>
+        Always Do
+      </h3>
+      <ul>
+        <li>
+          Hash JS/CSS/font filenames so <code>immutable</code> 1-year caching is safe forever.
+        </li>
+        <li>
+          Pair <code>stale-while-revalidate</code> with feeds and catalog pages where sub-second freshness isn’t required.
+        </li>
+        <li>
+          Combine <code>ETag</code> with <code>max-age=0</code> on HTML so repeat visits become tiny <code>304</code> checks.
+        </li>
+      </ul>
+    </div>
+    <div class="viz-dont">
+      <h3>
+        Common Traps
+      </h3>
+      <ul>
+        <li>
+          Never put <code>max-age=31536000</code> on <code>index.html</code> — users will stay stuck on old deploys.
+        </li>
+        <li>
+          Never use <code>public</code> on routes reading <code>Authorization</code> headers or session cookies.
+        </li>
+        <li>
+          Don’t confuse <code>no-cache</code> (may store, must revalidate) with <code>no-store</code> (never write to cache).
+        </li>
+      </ul>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/http-caching-etag-stale-while-revalidate/fig-3.jpg" alt="Illustration of three cache shelves showing a private locked vault, shared amber speedway shelf, and immutable crystal cube" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Separate policies clearly: <code>private, no-store</code> for sensitive data, <code>s-maxage</code> for shared edge caching, and <code>immutable</code> for hashed assets.
+    </figcaption>
+  </figure>
+</section>

@@ -35,7 +35,10 @@ function trimDescription(value, max = 160) {
 function resolveOgImage(page, lang) {
   if (page.ogImage) {
     const [width, height] = page.ogImageSize ?? [1200, 630];
-    return { url: `${site.url}images/${page.ogImage}`, width, height };
+    const url = page.ogImage.startsWith('/')
+      ? `${site.url}${page.ogImage.slice(1)}`
+      : `${site.url}images/${page.ogImage}`;
+    return { url, width, height };
   }
   if (page.id === 'freelance') {
     const file = lang === 'en' ? 'og-freelance-en.png' : 'og-freelance.png';

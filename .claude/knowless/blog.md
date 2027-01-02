@@ -4,7 +4,12 @@
 [scripts/build.mjs](../../scripts/build.mjs) และ [scripts/test.mjs](../../scripts/test.mjs)
 
 - บทความแต่ละเรื่องเก็บเป็นโฟลเดอร์ใต้ `src/blog/<slug>/` โดยไม่ใช้ไฟล์ `.md`:
-  `meta.js`, `th.html`, `en.html` (จำเป็น) และ `style.css`, `script.js` หรือไฟล์ประกอบอื่น (ตามต้องการ)
+  `meta.js`, `th.html`, `en.html` (จำเป็น) และ `style.css`, `script.js`, ภาพประกอบ `cover.png`/`fig-*.png` หรือไฟล์ประกอบอื่น (ตามต้องการ)
+- ภาพปกและภาพในบทความ:
+  - `src/blog/index.js` ตรวจจับภาพปกอัตโนมัติจาก `meta.cover` หรือไฟล์ `cover.webp`/`cover.png`/`cover.jpg`/`cover.jpeg` ในโฟลเดอร์บทความ อ่านขนาด `width`/`height` จริงแบบ zero-dependency และใช้เป็น `ogImage` / JSON-LD อัตโนมัติเมื่อไม่ได้ตั้ง `meta.ogImage`
+  - ภาพปกแสดงบนการ์ดหน้ารวม `/blog/` (`.blog-card__cover`) และหัวบทความ `/blog/<slug>/` (`.blog-post__cover`) พร้อม `coverAlt` สองภาษา
+  - ภาพในเนื้อหาใช้ `<figure class="blog-figure"><img ... width="..." height="..."><figcaption>...</figcaption></figure>` โดย `blog-markdown.js` แปลงเป็น Markdown `![alt](url)` + caption ให้อัตโนมัติ
+  - มาตรฐานบทความใหม่จาก `weekend-blog-writer`: 4 ภาพต่อบทความ (ปก 1 + ในเนื้อหา 3) และกราฟิก/Demo โต้ตอบ 2–3 ตัวอย่าง เปิด PR เข้า `main` โดยตั้ง `draft: false` บน branch ของ PR (ไม่ push ตรงเข้า `main`)
 - `src/blog/index.js` เป็น Node-only loader (ใช้ `node:fs` และ `node:url`) จะข้ามโฟลเดอร์ที่ขึ้นต้นด้วย `_` หรือ `.` (เช่น `_template/`)
   และข้ามบทความที่ `draft: true`
 - หมวดหมู่เริ่มต้นอยู่ที่ [categories.js](../../src/blog/categories.js) มี 2 หมวดคือ `world` (ข่าว Tech / Tech News) และ `coding` (โค้ด & เทคนิค / Engineering)

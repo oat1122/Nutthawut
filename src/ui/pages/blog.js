@@ -151,6 +151,17 @@ const blogCard = (post, lang) => {
     <article class="blog-card" data-blog-card data-category="${post.category}"
         data-tags="${escapeHtml(tagKeys)}" data-search="${escapeHtml(searchText)}">
       <a class="blog-card__link" href="/blog/${post.slug}/">
+        ${
+          post.cover && post.coverSize
+            ? html`
+              <figure class="blog-card__cover">
+                <img src="${post.cover}" alt="${escapeHtml(plain(post.coverAlt[lang]))}"
+                    width="${post.coverSize[0]}" height="${post.coverSize[1]}"
+                    loading="lazy" decoding="async">
+              </figure>
+            `
+            : ''
+        }
         <div class="blog-card__meta">
           <span class="blog-badge blog-badge--${category.id}">${text(category.short)}</span>
           <time datetime="${post.date}">${dateLabel(post.date)}</time>
@@ -236,6 +247,7 @@ export const blogPostPage = (post) => {
       en: plain(post.summary.en),
     },
     ogImage: post.ogImage,
+    ogImageSize: post.ogImageSize,
     script: 'blog-post',
     extraStyles: post.hasStyle ? [`/assets/blog/${post.slug}/style.css`] : [],
     extraScripts: post.hasScript ? [`/assets/blog/${post.slug}/script.js`] : [],
@@ -293,6 +305,17 @@ export const blogPostPage = (post) => {
                 : ''
             }
           </header>
+          ${
+            post.cover && post.coverSize
+              ? html`
+                <figure class="blog-post__cover">
+                  <img src="${post.cover}" alt="${escapeHtml(plain(post.coverAlt[lang]))}"
+                      width="${post.coverSize[0]}" height="${post.coverSize[1]}"
+                      fetchpriority="high" decoding="async">
+                </figure>
+              `
+              : ''
+          }
           <details class="blog-toc-mobile" data-blog-toc-mobile hidden>
             <summary>
               <span class="blog-toc-mobile__label">

@@ -1,0 +1,168 @@
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  gap: 3px;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-cell {
+  height: 28px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  font: 700 10.5px/1 var(--font-mono);
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-cell.is-active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-cell.is-center {
+  background: var(--color-panel);
+  color: var(--color-text-faint);
+  cursor: default;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-sliders {
+  display: grid;
+  gap: 6px;
+  min-width: 190px;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-sliders label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 12px/1 var(--font-mono);
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-sliders input {
+  flex: 1 1 auto;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-canvas {
+  position: relative;
+  height: 220px;
+  border: 2px dashed var(--color-line-strong);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-anchor {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-btn-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: 600 12.5px/1 var(--font-text);
+  white-space: nowrap;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-tip {
+  position: absolute;
+  width: 170px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-good);
+  background: var(--color-panel);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--color-text);
+  z-index: 2;
+  transition: border-color 180ms var(--ease-out);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-tip strong {
+  display: block;
+  font: 700 11px/1.25 var(--font-mono);
+  color: var(--color-good);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-tip.is-flipped {
+  border-color: var(--color-accent);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-tip.is-flipped strong {
+  color: var(--color-text);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-clip-shell {
+  padding: 12px 0 88px;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-clip-card {
+  position: relative;
+  max-width: 340px;
+  padding: 16px;
+  border: 2px solid var(--color-line-strong);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-clip-card p {
+  margin: 6px 0 12px;
+  font-size: 13.5px;
+  color: var(--color-text-soft);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-pop-anchor {
+  position: relative;
+  display: inline-block;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 9999;
+  display: grid;
+  gap: 2px;
+  min-width: 190px;
+  padding: 8px;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-panel);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-menu[hidden] {
+  display: none;
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-menu b {
+  padding: 4px 8px;
+  font: 700 11px/1.2 var(--font-mono);
+  color: var(--color-text-faint);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] .ap-menu span {
+  padding: 6px 8px;
+  font-size: 13px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] [data-ap-clip][data-layer='top'] .ap-clip-card {
+  overflow: visible;
+  border-color: var(--color-good);
+}
+
+.blog-post[data-post='css-anchor-positioning-popovers'] [data-ap-clip][data-layer='legacy'] .ap-clip-card {
+  overflow: hidden;
+  border-color: var(--color-bad);
+}

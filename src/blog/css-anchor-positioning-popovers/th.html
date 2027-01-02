@@ -1,0 +1,239 @@
+<nav class="viz-overview" aria-label="ข้ามไปยังแต่ละหัวข้อ" data-md-ignore>
+  <a class="viz-chip" href="#ap-grid">
+    <span class="viz-chip__num">
+      01
+    </span>
+    <span class="viz-chip__label">
+      9-Zone Anchor Lab
+    </span>
+  </a>
+  <a class="viz-chip" href="#ap-top">
+    <span class="viz-chip__num">
+      02
+    </span>
+    <span class="viz-chip__label">
+      Top Layer vs Clip
+    </span>
+  </a>
+  <a class="viz-chip" href="#ap-svg">
+    <span class="viz-chip__num">
+      03
+    </span>
+    <span class="viz-chip__label">
+      SVG Auto-Flip
+    </span>
+  </a>
+  <a class="viz-chip" href="#ap-code">
+    <span class="viz-chip__num">
+      04
+    </span>
+    <span class="viz-chip__label">
+      CSS &amp; Fallback
+    </span>
+  </a>
+</nav>
+<section id="ap-grid">
+  <h2 data-toc="01 · 9-Zone Anchor Lab">
+    1. Studio 9 ตำแหน่ง position-area &amp; สลับหนีขอบจออัตโนมัติ
+  </h2>
+  <p class="viz-lead">
+    กดเลือกช่องตำแหน่งรอบปุ่ม หรือเลื่อนแถบ <strong>แกน X / Y</strong> พาปุ่มชิดขอบกล่องเพื่อเห็น <code>position-try-fallbacks</code> สลับตำแหน่ง tooltip หนีการถูกตัดขอบทันที
+  </p>
+  <div class="viz-box" data-ap-studio data-md-ignore data-md-summary="Studio ทดลอง CSS position-area แบบ 3x3 พร้อมแถบเลื่อนตำแหน่งปุ่ม Anchor ในแกน X/Y เมื่อปุ่มชิดขอบกล่องจน tooltip ล้น ระบบจะจำลองการทำงานของ @position-try เพื่อกลับด้านไปอีกฝั่งอัตโนมัติ">
+    <div class="viz-toolbar">
+      <div class="ap-picker" role="group" aria-label="เลือกตำแหน่ง position-area">
+        <button type="button" class="ap-cell" data-ap-pos="top-left" aria-pressed="false">
+          TL
+        </button>
+        <button type="button" class="ap-cell" data-ap-pos="top" aria-pressed="false">
+          T
+        </button>
+        <button type="button" class="ap-cell" data-ap-pos="top-right" aria-pressed="false">
+          TR
+        </button>
+        <button type="button" class="ap-cell" data-ap-pos="left" aria-pressed="false">
+          L
+        </button>
+        <button type="button" class="ap-cell is-center" disabled>
+          BTN
+        </button>
+        <button type="button" class="ap-cell" data-ap-pos="right" aria-pressed="false">
+          R
+        </button>
+        <button type="button" class="ap-cell" data-ap-pos="bottom-left" aria-pressed="false">
+          BL
+        </button>
+        <button type="button" class="ap-cell is-active" data-ap-pos="bottom" aria-pressed="true">
+          B
+        </button>
+        <button type="button" class="ap-cell" data-ap-pos="bottom-right" aria-pressed="false">
+          BR
+        </button>
+      </div>
+      <div class="ap-sliders">
+        <label>
+          <span>
+            X
+          </span>
+          <input id="ap-x" type="range" min="14" max="86" value="50" data-ap-x>
+        </label>
+        <label>
+          <span>
+            Y
+          </span>
+          <input id="ap-y" type="range" min="18" max="82" value="38" data-ap-y>
+        </label>
+      </div>
+    </div>
+    <div class="viz-stage">
+      <div class="ap-canvas" data-ap-canvas>
+        <div class="ap-anchor" data-ap-anchor>
+          <span class="ap-btn-face">
+            Anchor Button
+          </span>
+          <div class="ap-tip" data-ap-tip>
+            <strong data-ap-tip-label>
+              position-area: bottom
+            </strong>
+            <span>
+              ไม่ตกขอบจอ!
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="viz-log" data-ap-log>
+        เลือกตำแหน่งหรือขยับปุ่มเข้าใกล้ขอบเพื่อดูการ flip อัตโนมัติ
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/css-anchor-positioning-popovers/fig-1.jpg" alt="ภาพประกอบกริด 3x3 รอบปุ่ม Anchor ตรงกลางพร้อมการ์ดสีเหลืองที่จัดแนวด้วยเส้นประ" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      <code>position-area</code> แบ่งพื้นที่รอบ Anchor ออกเป็นตาราง 3×3 ให้เลือกวาง tooltip ได้โดยไม่ต้องคำนวณ <code>top/left</code> ด้วย JavaScript
+    </figcaption>
+  </figure>
+</section>
+<section id="ap-top">
+  <h2 data-toc="02 · Top Layer vs Clip">
+    2. Top Layer ของ Popover API: ทะลุ overflow: hidden ได้จริง
+  </h2>
+  <p class="viz-lead">
+    เดิมแม้ใส่ <code>z-index: 9999</code> ถ้ากล่องแม่มี <code>overflow: hidden</code> เมนูก็ยังโดนตัด — แต่ <code>popover="auto"</code> ถูกเบราว์เซอร์ยกไปวาดบน <strong>Top Layer</strong> เหนือทุก stacking context
+  </p>
+  <div class="viz-box" data-ap-layer data-md-ignore data-md-summary="เปรียบเทียบการ์ดที่มี overflow: hidden สองใบ: ฝั่ง Legacy ใช้ position: absolute + z-index: 9999 จึงถูกขอบการ์ดตัดขาด ส่วนฝั่ง Native Popover API ถูกเรนเดอร์บน Top Layer ทำให้เมนูโผล่ออกนอกกรอบอย่างสมบูรณ์พร้อม light-dismiss">
+    <div class="viz-toolbar">
+      <div class="viz-seg" role="group" aria-label="เลือกชนิดเมนู">
+        <button type="button" class="viz-seg__btn" data-ap-layer-mode="legacy" aria-pressed="false">
+          Legacy (z-index: 9999)
+        </button>
+        <button type="button" class="viz-seg__btn is-active" data-ap-layer-mode="top" aria-pressed="true">
+          Popover Top Layer
+        </button>
+      </div>
+      <span class="viz-badge viz-status--good" data-ap-layer-badge>
+        ไม่โดนตัดขอบ
+      </span>
+    </div>
+    <div class="viz-stage">
+      <div class="ap-clip-shell" data-ap-clip>
+        <div class="ap-clip-card">
+          <strong>
+            Card (overflow: hidden)
+          </strong>
+          <p>
+            สมมติการ์ดในตารางหรือ sidebar ที่ล็อกขอบไว้ไม่ให้เนื้อหาล้น
+          </p>
+          <div class="ap-pop-anchor">
+            <button type="button" class="viz-btn viz-btn--accent" data-ap-toggle-pop>
+              เปิดเมนูตัวเลือก
+            </button>
+            <div class="ap-menu" data-ap-menu hidden>
+              <b>
+                จัดการรายการ
+              </b>
+              <span>
+                แก้ไขรายละเอียด
+              </span>
+              <span>
+                คัดลอกลิงก์
+              </span>
+              <span>
+                ลบรายการ
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/css-anchor-positioning-popovers/fig-2.jpg" alt="ภาพประกอบระนาบกระจกซ้อนกันแสดงการ์ด Popover สีเหลืองลอยพ้นกล่องที่มีขอบตัดด้านล่าง" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      Top Layer ของ Popover API ยกเมนูขึ้นเหนือทุก stacking context ทำให้ไม่ถูก <code>overflow: hidden</code> ของการ์ดตัดขอบ
+    </figcaption>
+  </figure>
+</section>
+<section id="ap-svg">
+  <h2 data-toc="03 · SVG Auto-Flip">
+    3. กลไก Collision Detection ใน 1 ภาพ
+  </h2>
+  <div class="viz-box" data-md-ignore data-md-summary="แผนภาพ SVG อธิบายหลักการของ position-try-fallbacks: เมื่อวาง tooltip ไว้ด้านล่างแล้วชนขอบล่างของ viewport เบราว์เซอร์จะคำนวณกล่องตกกระทบและสลับไปวางด้านบนของปุ่ม Anchor อัตโนมัติใน layout pass เดียว">
+    <div class="viz-stage">
+      <svg class="viz-svg" viewBox="0 0 640 168" aria-hidden="true">
+        <rect class="viz-svg__box" x="24" y="16" width="592" height="136" rx="4"></rect>
+        <text class="viz-svg__sub" x="42" y="36">
+          Viewport Boundary
+        </text>
+        <rect class="viz-svg__accent" x="256" y="96" width="128" height="32" rx="4"></rect>
+        <text class="viz-svg__text" x="320" y="116" text-anchor="middle" style="fill: var(--color-on-accent)">
+          Anchor
+        </text>
+        <rect class="viz-svg__bad" x="240" y="132" width="160" height="30" rx="4" stroke-dasharray="5 4"></rect>
+        <text class="viz-svg__sub" x="320" y="149" text-anchor="middle">
+          overflows bottom! ✗
+        </text>
+        <rect class="viz-svg__good" x="240" y="42" width="160" height="38" rx="4"></rect>
+        <text class="viz-svg__sub" x="320" y="65" text-anchor="middle">
+          flip-block → top ✓
+        </text>
+        <path class="viz-svg__beam viz-svg__beam--good" d="M240 144 Q190 96 240 62"></path>
+      </svg>
+    </div>
+  </div>
+  <figure class="blog-figure">
+    <img src="/assets/blog/css-anchor-positioning-popovers/fig-3.jpg" alt="ภาพประกอบกล่องเส้นประสีแดงชนขอบล่างแล้วมีลูกศรสีเขียวพลิกขึ้นไปวางการ์ดด้านบนแทน" width="1344" height="756" loading="lazy" decoding="async">
+    <figcaption>
+      <code>position-try-fallbacks: flip-block</code> ตรวจการชนขอบและสลับด้านให้อัตโนมัติใน layout pass เดียว
+    </figcaption>
+  </figure>
+</section>
+<section id="ap-code">
+  <h2 data-toc="04 · CSS &amp; Fallback">
+    4. โค้ด CSS + HTML พร้อมใช้จริงและ @supports fallback
+  </h2>
+  <pre data-lang="HTML"><code><span class="tok-at">&lt;button</span> <span class="tok-prop">type</span>=<span class="tok-val">"button"</span> <span class="tok-prop">class</span>=<span class="tok-val">"trigger"</span> <span class="tok-prop">popovertarget</span>=<span class="tok-val">"help-tip"</span><span class="tok-at">&gt;</span>
+  ดูคำอธิบาย
+<span class="tok-at">&lt;/button&gt;</span>
+
+<span class="tok-at">&lt;div</span> <span class="tok-prop">id</span>=<span class="tok-val">"help-tip"</span> <span class="tok-prop">class</span>=<span class="tok-val">"tooltip"</span> <span class="tok-prop">popover</span>=<span class="tok-val">"auto"</span><span class="tok-at">&gt;</span>
+  ปิดอัตโนมัติเมื่อกด Esc หรือคลิกนอกกรอบ
+<span class="tok-at">&lt;/div&gt;</span></code></pre>
+  <pre data-lang="CSS"><code><span class="tok-sel">.trigger</span> <span class="tok-punct">{</span>
+  <span class="tok-prop">anchor-name</span><span class="tok-punct">:</span> <span class="tok-val">--help-btn</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-sel">.tooltip</span> <span class="tok-punct">{</span>
+  <span class="tok-prop">position</span><span class="tok-punct">:</span> <span class="tok-val">fixed</span><span class="tok-punct">;</span>
+  <span class="tok-prop">position-anchor</span><span class="tok-punct">:</span> <span class="tok-val">--help-btn</span><span class="tok-punct">;</span>
+  <span class="tok-prop">position-area</span><span class="tok-punct">:</span> <span class="tok-val">bottom span-all</span><span class="tok-punct">;</span>
+  <span class="tok-prop">position-try-fallbacks</span><span class="tok-punct">:</span> <span class="tok-val">flip-block, flip-inline</span><span class="tok-punct">;</span>
+  <span class="tok-prop">margin-top</span><span class="tok-punct">:</span> <span class="tok-val">8px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span>
+
+<span class="tok-com">/* Progressive enhancement สำหรับเบราว์เซอร์ที่ยังไม่รองรับ */</span>
+<span class="tok-at">@supports not</span> <span class="tok-sel">(position-anchor: --a)</span> <span class="tok-punct">{</span>
+  <span class="tok-sel">.tooltip</span> <span class="tok-punct">{</span>
+    <span class="tok-prop">inset</span><span class="tok-punct">:</span> <span class="tok-val">auto 16px 16px</span><span class="tok-punct">;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
+</section>
